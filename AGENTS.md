@@ -362,6 +362,7 @@ nombre,institucion,tipo_beca,monto,fecha_inicio,fecha_cierre,rsh_maximo,nem_mini
 
 1. **Ruta de carga**: Guardar CSV en `ScrapperBecasFind/data_lake_becas/02_pendientes/`
 2. **Autenticación**: `POST /api/auth/login` con `admin@becasfind.cl` / `admin123` → extraer JWT del campo `data.token`
+   - Solo entorno local con perfil `dev`: `DatabaseSeeder` crea esa cuenta únicamente en `dev`. En la preview o producción se usa la cuenta ADMIN propia; nunca escribir sus credenciales en el repositorio.
 3. **Importación**: `POST /api/becas/importar-csv` con header `Authorization: Bearer <JWT>` y `multipart/form-data` con campo `file`
 4. **Verificación**: Si `errores: 0`, mover CSV a `03_procesados/`
 5. **Usar `curl.exe`** (no PowerShell) para importar — evita problemas de encoding

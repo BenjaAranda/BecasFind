@@ -26,7 +26,7 @@ class CsvImportIntegrityTest extends BaseTest {
     @Autowired private BecaRepository becas;
 
     private String row(String name) {
-        return name + ",DUOC UC,Beca de Arancel,100000,2026-01-01,2026-12-31,60,5.0,RM,Educación,Enseñanza,https://example.com/becas";
+        return name + ",DUOC UC,Beca de Arancel,100000,2026-01-01,2099-12-31,60,5.0,RM,Educación,Enseñanza,https://example.com/becas";
     }
 
     @SuppressWarnings("unchecked")
@@ -131,8 +131,8 @@ class CsvImportIntegrityTest extends BaseTest {
                 row("CSV rango inválido").replace(",60,5.0,", ",101,5.0,"),
                 row("CSV NEM inválido").replace(",60,5.0,", ",60,7.1,"),
                 row("CSV precisión inválida").replace(",60,5.0,", ",60,5.25,"),
-                row("CSV fecha inválida").replace("2026-12-31", "2026-02-30"),
-                row("CSV fechas invertidas").replace("2026-01-01", "2027-01-01"),
+                row("CSV fecha inválida").replace("2099-12-31", "2026-02-30"),
+                row("CSV fechas invertidas").replace("2026-01-01", "2100-01-01"),
                 row("CSV URL raíz").replace("https://example.com/becas", "https://example.com/"),
                 row("CSV nombre largo " + "a".repeat(255)) }) {
             rejected(upload(HEADER + "\n" + row("CSV otra válida") + "\n" + invalid), before);
@@ -282,7 +282,7 @@ class CsvImportIntegrityTest extends BaseTest {
 
     @Test void missingDatesAndRequirementsStayUnknownAndCannotAppearCurrent() {
         String name = "CSV sin datos confirmados";
-        String unknown = row(name).replace("2026-01-01,2026-12-31,60,5.0", ",,,");
+        String unknown = row(name).replace("2026-01-01,2099-12-31,60,5.0", ",,,");
         assertEquals(0, upload(HEADER + "\n" + unknown).get("errores"));
         Long id = jdbc.queryForObject("select id_beca from becas where nombre = ?", Long.class, name);
         assertNull(jdbc.queryForObject("select fecha_cierre_postulacion from becas where id_beca = ?", java.sql.Date.class, id));

@@ -1,11 +1,12 @@
 """Comprueba catálogo público remoto sin iniciar sesión ni modificar registros."""
+import os
 import json
 import urllib.request
 from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 
-BASE = 'https://155-181-41-231.sslip.io/api'
+BASE = os.environ['BECASFIND_API_URL'].rstrip('/') + '/api'  # URL pública de la API, sin guardarla en Git
 ORIGIN = 'https://becasfind-pf8timp72-benjatlou13-1274.vercel.app'
 ROOT = Path(__file__).resolve().parents[1]
 

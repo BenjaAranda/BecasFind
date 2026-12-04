@@ -28,7 +28,7 @@ class CsvBatchTest extends BaseTest {
 
     @Test void fiftyOneScholarshipsUseRealJdbcBatches() {
         StringBuilder csv = new StringBuilder("nombre,institucion,tipo_beca,monto,fecha_inicio,fecha_cierre,rsh_maximo,nem_minimo,regiones,descripcion,descripcion_larga,url\n");
-        for (int i = 0; i < 51; i++) csv.append("Batch medida ").append(i).append(",DUOC UC,Beca de Arancel,100,2026-01-01,2026-12-31,,,RM,Educación,Enseñanza,https://example.com/becas\n");
+        for (int i = 0; i < 51; i++) csv.append("Batch medida ").append(i).append(",DUOC UC,Beca de Arancel,100,2026-01-01,2099-12-31,,,RM,Educación,Enseñanza,https://example.com/becas\n");
         batches.clear();
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("admin@becasfind.cl", null, List.of()));
         try {

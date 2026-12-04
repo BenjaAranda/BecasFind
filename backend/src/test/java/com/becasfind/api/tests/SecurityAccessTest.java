@@ -13,7 +13,7 @@ class SecurityAccessTest extends BaseTest {
     @Test @DisplayName("CP-57: Estudiante no accede a admin")
     void studentBlockedFromAdmin() {
         var token = studentToken(); assertNotNull(token);
-        var res = post("/api/becas", token, Map.of("nombre","Test Becax","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2026-12-31"), Map.class);
+        var res = post("/api/becas", token, Map.of("nombre","Test Becax","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2099-12-31"), Map.class);
         assertTrue(res.getStatusCodeValue() == 403 || res.getStatusCodeValue() == 401 || res.getStatusCodeValue() == 400);
     }
 

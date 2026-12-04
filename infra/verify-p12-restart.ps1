@@ -1,12 +1,15 @@
 param(
     [switch]$Reboot,
-    [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind')
+    [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'),
+    [string]$Destination = $env:BECASFIND_SSH
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Destination) { throw 'Define BECASFIND_SSH (usuario@servidor) o pasa -Destination; el servidor no se guarda en el repositorio.' }
+if (-not $env:BECASFIND_API_URL) { throw 'Define BECASFIND_API_URL con la URL pública de la API.' }
 $sshOptions = @('-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5',
     '-o', 'StrictHostKeyChecking=yes', '-o', 'IdentitiesOnly=yes',
-    '-i', $KeyPath, 'ubuntu@155.181.41.231')
+    '-i', $KeyPath, $Destination)
 
 function Invoke-ServerCommand([string]$Command) {
     $commandOutput = @(& ssh.exe @sshOptions $Command)
@@ -43,7 +46,7 @@ if ($Reboot) {
 $serviceDeadline = [DateTime]::UtcNow.AddMinutes(2)
 $servicesReady = $false
 do {
-    $probeOutput = @(& ssh.exe @sshOptions 'curl -fsS --max-time 10 -o /dev/null https://155-181-41-231.sslip.io/api/regiones' 2>$null)
+    $probeOutput = @(& ssh.exe @sshOptions "curl -fsS --max-time 10 -o /dev/null $($env:BECASFIND_API_URL.TrimEnd('/'))/api/regiones" 2>$null)
     if ($LASTEXITCODE -eq 0) { $servicesReady = $true; break }
     Start-Sleep -Seconds 5
 } while ([DateTime]::UtcNow -lt $serviceDeadline)

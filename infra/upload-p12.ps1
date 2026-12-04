@@ -1,9 +1,10 @@
 param(
     [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'),
-    [string]$Destination = 'ubuntu@155.181.41.231'
+    [string]$Destination = $env:BECASFIND_SSH
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Destination) { throw 'Define BECASFIND_SSH (usuario@servidor) o pasa -Destination; el servidor no se guarda en el repositorio.' }
 $repoPath = Split-Path -Parent $PSScriptRoot
 $packagePath = Join-Path ([System.IO.Path]::GetTempPath()) 'becasfind-p12.tar.gz'
 

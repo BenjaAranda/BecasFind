@@ -64,7 +64,7 @@ Actualizado el 27 de octubre de 2026. Trabajo operativo completado en la preview
 | Elemento | Resultado |
 |---|---|
 | Oracle existente | Ubuntu 22.04 ARM64; 2 OCPU/12 GB; PostgreSQL 17.11; sin recursos nuevos de pago. |
-| API HTTPS | https://155-181-41-231.sslip.io ; HTTP 301; TLS, renovación y reinicio ya comprobados. |
+| API HTTPS | `$BECASFIND_API_URL` (URL pública de la API, fuera de Git) ; HTTP 301; TLS, renovación y reinicio ya comprobados. |
 | Preview Vercel | https://becasfind-afeqpkmym-benjatlou13-1274.vercel.app ; origen CORS exacto. |
 | Backend | Perfil prod; usuario UID 999; solo 127.0.0.1:8080; memoria 2 GB; capacidades retiradas y privilegios nuevos deshabilitados. |
 | Base | Contenedor becasfind-db sin puerto público; volumen preservado; 14 tablas. |

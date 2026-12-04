@@ -1,5 +1,9 @@
-param([string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'))
+param(
+    [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'),
+    [string]$Destination = $env:BECASFIND_SSH
+)
 $ErrorActionPreference = 'Stop'
+if (-not $Destination) { throw 'Define BECASFIND_SSH (usuario@servidor) o pasa -Destination; el servidor no se guarda en el repositorio.' }
 $helperPath = Join-Path $PSScriptRoot 'connect-p12-preview.py'
 foreach ($requiredPath in @($KeyPath, $helperPath)) {
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
@@ -10,5 +14,5 @@ foreach ($requiredPath in @($KeyPath, $helperPath)) {
 $encoded = [Convert]::ToBase64String([IO.File]::ReadAllBytes($helperPath))
 $remoteCommand = "printf '%s' '$encoded' | base64 --decode | python3 -"
 & ssh.exe -T -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes `
-    -i $KeyPath ubuntu@155.181.41.231 $remoteCommand
+    -i $KeyPath $Destination $remoteCommand
 if ($LASTEXITCODE -ne 0) { throw 'La transición no terminó correctamente. Revisar antes de repetir.' }

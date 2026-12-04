@@ -39,7 +39,7 @@ class BecaDetailAdminTest extends BaseTest {
 
     @Test @DisplayName("CP-45: Crear beca (admin)")
     void adminCreateBeca() {
-        var body = Map.of("nombre","Test Beca","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2026-12-31","estadoActiva",true,"descripcionCorta","Test");
+        var body = Map.of("nombre","Test Beca","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2099-12-31","estadoActiva",true,"descripcionCorta","Test");
         var res = post("/api/becas", adminToken(), body, Map.class);
         assertEquals(201, res.getStatusCodeValue());
     }
@@ -53,7 +53,7 @@ class BecaDetailAdminTest extends BaseTest {
     @Test @DisplayName("CP-47: Editar beca")
     void adminEditBeca() {
         var token = adminToken(); assertNotNull(token);
-        var body = Map.of("nombre","Beca Editada","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2026-12-31","estadoActiva",true,"descripcionCorta","X");
+        var body = Map.of("nombre","Beca Editada","idTipoBeca",1,"idInstitucion",1,"fechaCierrePostulacion","2099-12-31","estadoActiva",true,"descripcionCorta","X");
         var res = put("/api/becas/1", token, body, Map.class);
         assertEquals(200, res.getStatusCodeValue());
         assertEquals("Beca Editada", ((Map)res.getBody().get("data")).get("nombre"));
