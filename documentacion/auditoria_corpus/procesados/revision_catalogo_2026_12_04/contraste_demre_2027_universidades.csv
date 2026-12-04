@@ -1,0 +1,170 @@
+public_id,institucion,nombre,en_revision,palabras,coincidencia,frase_exacta
+645f5e78-a187-4198-8b94-568b9973f208,Pontificia Universidad Católica de Chile,Beca Padre Hurtado,True,padre hurtado,0.0,False
+ab08a79f-417d-426b-b966-9a561ad7a1dc,Universidad Arturo Prat,Beca Primeras Preferencias UNAP,True,primeras preferencias,0.0,False
+4c9c4533-7b00-4b77-8542-a3bb88c1b178,Universidad Austral de Chile,Laborancia UACh,False,laborancia,0.0,False
+e1fa97ad-9e9d-47d4-a16e-d9bc092aa6d0,Universidad Austral de Chile,Bono Alimenticio UACh,False,bono alimenticio,0.0,False
+67032cda-7bcc-4b59-8293-6522cd1663ab,Universidad Autónoma de Chile,Beca Familiar UA,False,familiar,0.0,False
+dea68947-564e-46b2-83ca-c086208efdff,Universidad Bernardo O'Higgins,Beca de Contingencia UBO,False,contingencia,0.0,False
+1b141394-e39a-43b3-905e-d76beccd32e3,Universidad Católica de Temuco,Beca de Residencia UCT,True,residencia,0.0,False
+7c4cf49e-9e43-432a-b662-a72837ca5a94,Universidad Católica del Norte,Alojamiento UCN,False,alojamiento,0.0,False
+fa7f66c1-8d80-4594-ba58-be96dc378931,Universidad Finis Terrae,Beca Alumni UFT,False,alumni,0.0,False
+9fffa3df-fe63-4cbb-aff2-2b27ceb28a6a,Universidad Mayor,Beca Alumni UMayor,False,alumni,0.0,False
+419b8f9d-a696-4139-be2d-2e1561801e90,Universidad San Sebastián,Beca USS,False,,0,False
+47940298-b473-496b-8257-e7995ea82d43,Universidad Técnica Federico Santa Maria,Beca Deportista Elite USM,False,deportista elite,0.0,False
+e12518fa-caec-47b6-b7e7-e241ab301941,Universidad de Chile,Beca de Alimentación UChile,False,alimentacion,0.0,False
+7becac1b-17c8-4653-babf-1d5dd8c9b726,Universidad de La Frontera,Beca de Residencia UFRO,False,residencia,0.0,False
+7dab4aa9-2da1-48f5-b984-e14ffcd7ece3,Universidad de Las Américas,Beca CAE Complemento UDLA,False,complemento,0.0,False
+47d224f7-9731-4ca3-a691-a177f0b5966c,Universidad de Los Lagos,Beca Santander ULagos,False,santander,0.0,False
+29e88760-f0c1-427d-a27c-8a6496624a5a,Universidad de Magallanes,Beca de Residencia UMAG,False,residencia,0.0,False
+8dd7e072-983a-4b33-9c1f-caeb7d3b2f7d,Universidad de Playa Ancha,Beca de Residencia UPLA,True,residencia,0.0,False
+dab03438-369e-4df8-ab04-656eae47be98,Universidad de los Andes,Beca UANDES NEM,False,,0,False
+214dac55-77e8-440a-80db-37c3c18e15f5,Universidad de los Andes,Beca Hijo Funcionario UANDES,False,hijo funcionario,0.0,False
+93ebee9a-8f5e-4c87-bf62-a5c4b924afaf,Universidad del Desarrollo,Beca Socioeconomica UDD,False,socioeconomica,0.0,False
+2df0d353-0c2f-433b-8ddf-a9397e2aff6b,Universidad del Desarrollo,Beca Deportiva UDD,False,deportiva,0.0,False
+71116d23-3945-46cb-9394-46ef67db49fd,Universidad Técnica Federico Santa Maria,Beca Deportista en Formación Elite,False,deportista formacion elite,0.33,False
+f7dd45a3-baf6-4868-a346-93841e1cfd76,Pontificia Universidad Católica de Chile,Beca Hijos de Funcionarios,False,hijos funcionarios,0.5,False
+70532341-595c-417b-bd04-226946138bcb,Universidad Adolfo Ibáñez,Beca Hijo Funcionario UAI,True,hijo funcionario,0.5,False
+07ea6341-bf45-4a3d-b0dd-7335383d4ab0,Universidad Arturo Prat,Tarjeta de Alimentación UNAP,False,tarjeta alimentacion,0.5,False
+88ac6a26-91b8-4051-82dd-e61355adeff4,Universidad Católica de Temuco,Beca de Excelencia Académica UCT,False,excelencia academica,0.5,False
+5ccc92c6-1cf2-4343-9e30-4b1dbabb7168,Universidad Católica de Temuco,Cobro de Arancel Ajustado UC Temuco,True,cobro arancel ajustado temuco,0.5,False
+7d95bc16-d5ae-43cd-93de-ffb012951f37,Universidad Católica de Temuco,Beca Excelencia Académica UCT,False,excelencia academica,0.5,False
+d65ed352-1244-4441-8d4f-915d14a1b1a6,Universidad Católica de la Santísima Concepción,Beca Deportista Destacado UCSC,False,deportista destacado,0.5,False
+93ec1013-173d-4c9d-a9ed-4c40aff29e99,Universidad Central de Chile,Beca Familiar UCentral,False,familiar ucentral,0.5,False
+86b45159-0446-4d4f-8be0-4248f4ed3b76,Universidad Central de Chile,Beca Copago UCentral,True,copago ucentral,0.5,False
+a638d02b-a625-4cee-848d-d80051de3d86,Universidad Técnica Federico Santa Maria,Beca Deportista Destacado USM,False,deportista destacado,0.5,False
+057d6d1a-dbc6-4479-a2e1-1cdfebc8eec8,Universidad Viña del Mar,Beca Convenio Empresas UVM,False,convenio empresas,0.5,False
+dc6f8e70-8943-43f6-a9c1-2d78896987f1,Universidad de Chile,Beca Hijos de Funcionarios,False,hijos funcionarios,0.5,False
+9b56fbcc-017f-446e-8d83-4547deacfaa5,Universidad de La Frontera,Beca Excelencia Académica UFRO,False,excelencia academica,0.5,False
+da9f9f5b-9006-466f-824c-08df80484463,Universidad de Santiago de Chile,Beca de Apoyo Socioeconomico USACH,False,apoyo socioeconomico,0.5,False
+55ed985e-7701-4293-9526-e7ddabfa856b,Universidad de Tarapaca,Beca Excelencia Académica UTA,False,excelencia academica,0.5,False
+14fac1a4-44e1-40c1-b927-2b071b584fab,Universidad del Alba,Beca Fomento Regional,False,fomento regional,0.5,False
+23818e4d-dc3f-43bb-8b0e-5a3fbd600f38,Universidad del Desarrollo,Beca Puntaje PAES UDD,False,puntaje paes,0.5,False
+e2213b53-51f8-4b59-b02c-f90a5fc88c4b,Universidad de Santiago de Chile,"Beca de Excelencia Académica (BEA, MINEDUC)",False,excelencia academica mineduc,0.67,False
+5a06faae-7a6d-44a7-bb04-c259b8488977,Universidad de Talca,Beca al mas alto puntaje PAES,False,alto puntaje paes,0.67,False
+0db85f64-d53b-4dff-a8d1-a18392827cc8,Universidad del Desarrollo,Admisión directa Medicina UDD: hijos/as de funcionarios (sin beca acreditada),False,admision directa medicina hijos funcionarios acreditada,0.67,False
+6911b56a-30e5-4638-b9de-388952541ac7,Universidad Técnica Federico Santa Maria,Premio Puntaje Maximo PAES,False,premio puntaje maximo paes,0.75,False
+ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f,Universidad de Talca,Beca Mejores Puntajes Regionales PAES,False,mejores puntajes regionales paes,0.75,False
+7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995,Universidad de La Frontera,Becas de Mantención UFRO (familia de programas financiados por donatarios),False,mantencion familia programas financiados donatarios,0.8,False
+5981f08c-922c-40b5-85c9-7a9f6a510012,Pontificia Universidad Católica de Chile,Beca de Excelencia Académica,False,excelencia academica,1.0,True
+a8ee4d92-d507-4ac1-87d4-c2f3bfc44673,Pontificia Universidad Católica de Valparaíso,Beca de Apoyo Socioeconomico PUCV,False,apoyo socioeconomico,1.0,False
+0485398a-a487-4203-9441-724d97d05789,Pontificia Universidad Católica de Valparaíso,Beca Deportiva PUCV,True,deportiva,1.0,True
+f191dd70-1764-4fef-9a10-7073a1734980,Pontificia Universidad Católica de Valparaíso,Beca de Excelencia Académica PUCV,False,excelencia academica,1.0,False
+85a5e73c-b05f-4d22-83f5-4d5a7dc007d8,Pontificia Universidad Católica de Valparaíso,Beca de Alimentación PUCV,False,alimentacion,1.0,True
+94012252-50e7-46d9-a1be-42130fc46942,Pontificia Universidad Católica de Valparaíso,Beca de Residencia PUCV,False,residencia,1.0,True
+089eced8-f950-45fa-bfeb-74c31952e6d4,Universidad Adolfo Ibanez,Beca Puntaje Académico UAI,False,puntaje academico,1.0,False
+d80f5bb9-1beb-436d-aa41-b722f6d6364f,Universidad Adolfo Ibáñez,Beca Total UAI,False,total,1.0,True
+914b8c1b-8f90-4c85-bdd1-024cf76b54b7,Universidad Adolfo Ibáñez,Beca Mantención Regiones UAI,False,mantencion regiones,1.0,True
+86cad381-f81f-4b75-92f6-e8b5a17ba04e,Universidad Adolfo Ibáñez,Beca Puntaje Ponderado UAI,False,puntaje ponderado,1.0,True
+fe455bbb-f320-4d3c-88e9-c23dabbabad6,Universidad Alberto Hurtado,Beca Excelencia Académica UAH,False,excelencia academica,1.0,True
+bc02cf2f-a0e5-44a1-8c16-c372a1ea186b,Universidad Alberto Hurtado,Beca de Apoyo Socioeconomico UAH,False,apoyo socioeconomico,1.0,False
+e03e7695-ec19-494d-9062-9298222a564d,Universidad Alberto Hurtado,Beca Vocacion Social UAH,False,vocacion social,1.0,False
+b845e5ec-8735-4ab0-949f-bd10a8690b5a,Universidad Alberto Hurtado,Beca Deportiva UAH,False,deportiva,1.0,True
+763f0abc-41bb-4e5e-87ee-22f36512f900,Universidad Alberto Hurtado,Beca Copago Institucional UAH,False,copago institucional,1.0,False
+e50604ba-024c-46a2-a1a6-1e940d86ea7a,Universidad Arturo Prat,Beca Mérito Académico UNAP,False,merito academico,1.0,True
+3adc76b0-5f00-4243-ac2b-20d9547ced3a,Universidad Arturo Prat,Beca Deportiva UNAP,False,deportiva,1.0,True
+6df00ebf-d945-4d8d-8281-c5ce0c8d4e72,Universidad Arturo Prat,Beca Residencia UNAP,False,residencia,1.0,True
+29c288d8-3e4b-48d8-aa66-da6bcffd0a32,Universidad Arturo Prat,Beca de Apoyo Institucional UNAP,False,apoyo institucional,1.0,False
+2c40d3ea-34c8-4687-b02a-fdf3eb26418e,Universidad Austral de Chile,Hogar Estudiantil UACh,False,hogar estudiantil,1.0,False
+de87a267-ac67-492e-9bf9-de4454db55b1,Universidad Austral de Chile,Beca Deportiva UACh,False,deportiva,1.0,True
+f763f289-b70d-472a-bedd-141f216e0ed1,Universidad Autónoma de Chile,Beca Alumni UA,False,alumni,1.0,True
+3548bf9f-2b84-42e8-8ac0-b14272f80fd0,Universidad Autónoma de Chile,Beca Excelencia Académica UA,False,excelencia academica,1.0,True
+eea290f9-20ed-4b2a-ab5a-7f13ca27b668,Universidad Autónoma de Chile,Beca Deportiva UA,False,deportiva,1.0,True
+99323baf-0dcd-4d09-a0ed-0469d52f2aa2,Universidad Autónoma de Chile,Beca Copago UA,False,copago,1.0,True
+e9549296-13fb-469f-a7eb-bc2214bc13a0,Universidad Bernardo O'Higgins,Beca Deportiva UBO,False,deportiva,1.0,True
+e6ef0e92-595f-4789-b6ee-99a24e8005d6,Universidad Bernardo O'Higgins,Beca Convenio Empresas UBO,False,convenio empresas,1.0,False
+71d385bb-857d-4f10-9856-5156fd6fcdb1,Universidad Bernardo O'Higgins,Beca Copago Institucional UBO,True,copago institucional,1.0,False
+2c5426ce-4880-4f95-b5db-22f873d8877f,Universidad Bernardo O'Higgins,Beca Excelencia Académica UBO,False,excelencia academica,1.0,True
+0573fb91-8350-4e79-850c-322ffc876913,Universidad Católica Silva Henriquez,Beca Socioeconomica UCSH,False,socioeconomica,1.0,True
+b5ab1857-8377-4c27-8f35-ca62aabcce98,Universidad Católica Silva Henriquez,Beca Mérito Académico UCSH,False,merito academico,1.0,False
+a01d0d98-da82-4111-9030-344bedcc65ef,Universidad Católica Silva Henriquez,Beca Excelencia Académica UCSH,False,excelencia academica,1.0,True
+7249b8b3-e648-422c-870c-60c54181690f,Universidad Católica Silva Henriquez,Beca Familiar UCSH,True,familiar,1.0,True
+223844c4-9dcc-4e50-b350-a4f5d0a757cf,Universidad Católica Silva Henriquez,Beca Deportiva UCSH,False,deportiva,1.0,True
+d1bacbad-1430-44d1-931c-e88e081452a9,Universidad Católica de Temuco,Beca de Alimentación UCT,False,alimentacion,1.0,True
+3253c670-8387-4fbe-8d59-0a4e45708c0c,Universidad Católica de la Santisima Concepción,Beca de Alimentación UCSC,False,alimentacion,1.0,True
+af05b33d-c588-4d50-a86f-91046ce852f6,Universidad Católica de la Santísima Concepción,Beca Familia UCSC,False,familia,1.0,True
+c16d155f-4014-4769-b4cc-2a9f1a1052f8,Universidad Católica de la Santísima Concepción,Beca Excelencia Académica UCSC,True,excelencia academica,1.0,True
+d6cff74c-42a3-47ef-b300-bab09ccf0b76,Universidad Católica del Norte,Distincion Excelencia Académica UCN,False,distincion excelencia academica,1.0,True
+82c2c767-66b0-4366-9056-f33c4be2e707,Universidad Católica del Norte,Plan de Escolaridad Segura UCN,False,plan escolaridad segura,1.0,False
+25edd97c-70fc-4b4b-9237-7e64dc751d79,Universidad Católica del Norte,Alimentación UCN,False,alimentacion,1.0,True
+4928b026-41a3-4596-a6c7-cef68f579807,Universidad Central de Chile,Beca Deportiva UCentral,False,deportiva ucentral,1.0,False
+4643d856-726f-4ffd-87c0-b795f9d806f9,Universidad Central de Chile,Beca U. Central de primer ingreso,False,central primer ingreso,1.0,False
+6313c90b-4332-4718-acbf-613a6591c8ed,Universidad Diego Portales,Beca Bachillerato Internacional UDP,False,bachillerato internacional,1.0,True
+16cc9651-6c93-4894-a9f9-6d6b8f7a4a4e,Universidad Diego Portales,Beca Distincion Trayectorias Educativas UDP,False,distincion trayectorias educativas,1.0,False
+8cd18541-622b-49dc-8979-e2ad429488ac,Universidad Diego Portales,Beca de Cesantia UDP,False,cesantia,1.0,True
+3b92e7cd-b4ac-4627-9ecf-e6b44118acbc,Universidad Diego Portales,Beca Puntaje PAES UDP,False,puntaje paes,1.0,True
+3a50fa0b-6021-4e28-a5a3-600baf00a0d3,Universidad Diego Portales,Beca Deportista Destacado UDP,False,deportista destacado,1.0,True
+ad84055a-5cb0-4525-9f03-80f74554e69e,Universidad Diego Portales,Beca Convenio de Descuento UDP,False,convenio descuento,1.0,False
+e367096b-2790-45ea-904e-5e5373a90e08,Universidad Finis Terrae,Beca Deportiva UFT,False,deportiva,1.0,True
+27c77d21-e30e-4bc3-9f08-ceaa37a11068,Universidad Finis Terrae,Beca Socioeconomica UFT,False,socioeconomica,1.0,True
+8db019ff-fe62-4bfe-b2de-5376be1ae71d,Universidad Finis Terrae,Beca Familiar UFT,False,familiar,1.0,True
+51454f1c-5ff8-40a4-aacd-cbeff79838db,Universidad Finis Terrae,Beca Excelencia Académica UFT,True,excelencia academica,1.0,False
+0c372274-cdc0-498c-bf75-13bf07c0c9f2,Universidad Mayor,Beca Puntaje PAES UMayor,False,puntaje paes,1.0,False
+df838dc6-c288-460a-8fa1-8e8f01d1e35e,Universidad Mayor,Beca Familiar UMayor,False,familiar,1.0,True
+a1b8507f-d645-42d3-9c5c-8e773e5be571,Universidad Mayor,Beca Copago UMayor,False,copago,1.0,True
+1e9edc0f-6b95-47a1-bf41-19759949d0f7,Universidad San Sebastián,Beca Excelencia Académica USS,False,excelencia academica,1.0,True
+3e34cf23-7dbb-446f-ade9-16ca13b5f004,Universidad San Sebastián,Beca Titulados USS,False,titulados,1.0,True
+a26a15e6-89fc-4918-9035-58d4ae648aee,Universidad San Sebastián,Beca Deportiva USS,False,deportiva,1.0,True
+4f9fa436-5263-48d6-82a2-9f79895ae1ce,Universidad San Sebastián,Beca Hijo de Egresados USS,False,hijo egresados,1.0,False
+557600a2-493d-473c-8249-d54de32b5c69,Universidad San Sebastián,Beca Talento Líder USS,False,talento lider,1.0,True
+6c0662b5-f973-4078-97f0-4f4a3ea9a837,Universidad San Sebastián,Beca Familiar USS,False,familiar,1.0,True
+267502a0-fee7-49a1-8b2f-49d8e0ad3cd9,Universidad Técnica Federico Santa Maria,Premio a la Excelencia Primer Ano,False,premio excelencia primer,1.0,False
+a3ee81d1-9903-4d65-a988-a86402ae710a,Universidad Técnica Federico Santa Maria,Beca Propedéutico Ex Umbra in Solem,False,propedeutico umbra solem,1.0,False
+bc7e4182-acc9-49fa-a062-1f2c158c6616,Universidad Viña del Mar,Beca Copago UVM,False,copago,1.0,True
+f761a86e-2e8e-4a5f-80b2-0212c05522d6,Universidad Viña del Mar,Beca Convenios UVM,False,convenios,1.0,True
+34df6d9a-f687-4609-83ec-2de1a210d257,Universidad Viña del Mar,Beca Matrícula UVM,False,matricula,1.0,True
+7c8d64e0-054e-4045-92bb-4dbd5cfdbc34,Universidad Viña del Mar,Beca Deportiva UVM,False,deportiva,1.0,True
+bde44176-44ab-4658-bf1e-f785e009597f,Universidad de Chile,Beca Deportiva UChile,False,deportiva,1.0,True
+c8d21ab3-66b0-45ad-8d2b-17c764918549,Universidad de Chile,Beca Universidad de Chile,False,universidad chile,1.0,False
+6cba2ff3-7c1a-4938-b511-d04b384ac4a2,Universidad de Chile,Beca Andres Bello,False,andres bello,1.0,True
+6321fa90-534d-4031-acb2-39e78afb3c6c,Universidad de Chile,Beca de Residencia Universitaria,False,residencia universitaria,1.0,True
+5d1cb63f-a806-4a2e-92b3-50ad3c0cb92a,Universidad de Chile,Beca de Atencion Económica,False,atencion economica,1.0,True
+ff4ef933-fe40-48f6-a450-ddf0bd6f59a3,Universidad de Concepción,Beca de Residencia UdeC,False,residencia,1.0,True
+d2d2f486-7d6e-4ae6-85ff-8f19587f7c65,Universidad de Concepción,Beca Excelencia Académica UdeC,False,excelencia academica,1.0,False
+702970f1-94de-4951-b7af-b58923e0315b,Universidad de Concepción,Beca Interna UdeC,False,interna,1.0,True
+ef6a9e50-6bea-4d10-95c6-200f80b09c44,Universidad de La Frontera,Beca de Alimentación UFRO,False,alimentacion,1.0,True
+4c415177-cfe8-4201-997d-60c1733ec2ed,Universidad de Las Americas,Beca Familiar UDLA,False,familiar,1.0,True
+91f1a6fe-7d85-4079-8b30-c123669e2eab,Universidad de Las Americas,Beca Académica UDLA,False,academica,1.0,True
+6294c915-cdf0-42fd-9108-f26391938851,Universidad de Las Americas,Beca Copago UDLA,False,copago,1.0,True
+0dfe63d5-b147-45b6-9849-0cf42d5b3232,Universidad de Las Américas,Beca Deportiva UDLA,False,deportiva,1.0,True
+2bcd548a-5a13-41b9-8764-2a8bd1c07541,Universidad de Las Américas,Beca Rendimiento Académico UDLA,False,rendimiento academico,1.0,False
+2120c1b4-12d2-48d4-9ae2-460317c24da5,Universidad de Los Lagos,Beca de Apoyo ULagos,False,apoyo,1.0,True
+74742803-319e-4295-b5a4-c29eb9f43f8a,Universidad de Los Lagos,Beca de Alimentación ULagos,False,alimentacion,1.0,True
+f34f34e9-bb29-47a7-8dfb-6c1c470da438,Universidad de Los Lagos,Beca Excelencia Académica ULagos,False,excelencia academica,1.0,True
+73e995f5-9a74-40b3-980c-86433f6f2982,Universidad de Los Lagos,Aporte Excepcional de Transporte ULagos,False,aporte excepcional transporte,1.0,False
+44168295-0fb6-447c-a943-55cc2b33b918,Universidad de Los Lagos,Beca Interna ULagos,False,interna,1.0,True
+98c9d555-3d2d-4934-b772-de3c7829fc89,Universidad de Magallanes,Beca Deportistas Destacados UMAG,False,deportistas destacados,1.0,True
+3112dffa-bfb6-4917-884b-1bc63e2fe7c6,Universidad de Magallanes,Beca Mayor Puntaje PAES UMAG,False,mayor puntaje paes,1.0,True
+a0830043-203b-4bbf-8c1d-c3cdeaa28293,Universidad de Magallanes,Beca Pueblos Originarios Magallanes UMAG,False,pueblos originarios magallanes,1.0,False
+c8982c95-c281-4d09-9cf7-317a8de7b21a,Universidad de Magallanes,Beca Excelencia Académica UMAG,False,excelencia academica,1.0,True
+1a8ab1b1-7e39-4aa7-8330-1dcd511bd514,Universidad de Playa Ancha,Beca Deportiva UPLA,False,deportiva,1.0,True
+af85d9b4-2afa-46b3-a8ac-1abfa270ffc1,Universidad de Playa Ancha,Beca Excelencia Académica UPLA,True,excelencia academica,1.0,False
+eec985a2-f75c-4c54-b8ba-e3f883f21aaf,Universidad de Playa Ancha,Beca de Alimentación UPLA,True,alimentacion,1.0,True
+3bf8f23b-f3d9-460e-9698-2e11e06653fc,Universidad de Playa Ancha,Beca de Excelencia Académica UPLA,True,excelencia academica,1.0,False
+9f4f8894-f4aa-4457-91e8-a34cd5f35996,Universidad de Santiago de Chile,Beca Deportiva USACH,False,deportiva,1.0,True
+76c33271-0c0c-4272-bfd8-aaac404ceb66,Universidad de Talca,Beca Universidad de Talca,False,universidad talca,1.0,False
+ac5b1d28-04cc-4245-9a37-3291782ad8c7,Universidad de Talca,Beca de Arancel para Pedagogías,False,arancel pedagogias,1.0,False
+9becda5a-54bb-4614-ae45-2db48b39f295,Universidad de Talca,Beca Abate Molina,False,abate molina,1.0,True
+4af21b24-d546-4733-a831-92cd00d094cc,Universidad de Talca,Beca de Apoyo para Mujeres Ingenieras,False,apoyo mujeres ingenieras,1.0,False
+cafc1ede-8dc7-4422-b297-39354c45b603,Universidad de Talca,Beca de Excelencia Deportiva,False,excelencia deportiva,1.0,True
+15a3c480-52af-4a5b-b87d-54ec2d7225df,Universidad de Tarapacá,Beca de Alimentación UTA,False,alimentacion,1.0,True
+72c5f34c-9def-4bbd-83f2-03ed9f03bb16,Universidad de Tarapacá,Beca de Honor UTA,False,honor,1.0,True
+8f8b4b5f-1231-4ae9-9207-c6637a09f4de,Universidad de Tarapacá,Beca de Apoyo Estudiantil UTA,False,apoyo estudiantil,1.0,True
+e2b909f4-393c-4d10-b34e-060ddac7fdc8,Universidad de Tarapacá,Beca Integración Transfronteriza UTA,False,integracion transfronteriza,1.0,True
+09536ef4-7a7c-4fcf-9ec6-7ac005f88353,Universidad de Valparaíso,Beca de Honor Distincion Trayectorias Educativas,False,honor distincion trayectorias educativas,1.0,False
+83155f59-8a14-4f44-911b-9c9225a5d06a,Universidad de Valparaíso,Beca de Honor Primer Lugar de Matrícula,False,honor primer lugar matricula,1.0,False
+a0a0a8fa-b63a-4b53-8680-ffa7529fad96,Universidad de Valparaíso,Beca de Excelencia Deportiva UV,False,excelencia deportiva,1.0,False
+d12d90d3-2fdc-4d6b-b0f3-d9d776686d8f,Universidad de los Andes,Beca Ejercito UANDES,False,ejercito,1.0,True
+bc2eb567-a143-4bf6-9fdb-ef1e722e9df1,Universidad de los Andes,Beca UANDES Económica,False,economica,1.0,True
+929f4d5c-231e-4443-92c9-6ca2cb1cde87,Universidad de los Andes,Beca de Alimentación UANDES,False,alimentacion,1.0,True
+c0515fbf-4ff3-4781-9623-d4fb6bd5d554,Universidad de los Andes,Beca Profesores para Chile,False,profesores chile,1.0,False
+f4cea848-5ebe-4c19-b51f-d0b868496fdb,Universidad de los Andes,Beca UANDES por puntaje PAES,False,puntaje paes,1.0,False
+330cbb6d-1567-4336-aaaf-07aa70523abb,Universidad de los Andes,Beca Armada de Chile UANDES,False,armada chile,1.0,False
+3f0c550a-ea26-4661-91e5-b391c64cebc9,Universidad del Bio-Bio,Beca Excelencia Académica UBB,False,excelencia academica,1.0,True
+6e1979d4-9c61-4b08-a45b-6b6d6e2525ca,Universidad del Bío-Bío,Beca Deportiva UBB,False,deportiva,1.0,True
+ccffe04f-d144-4837-b452-b7dacf9c6bce,Universidad del Bío-Bío,Beca de Alimentación UBB,False,alimentacion,1.0,True
+10cdc994-9b07-4f5f-994d-e269c935b2cf,Universidad del Bío-Bío,Beca de Residencia UBB,False,residencia,1.0,True
+e13bb095-b015-44e3-8918-58345717512c,Universidad del Bío-Bío,Beca de Excelencia Académica UBB,False,excelencia academica,1.0,True
+c6af8cf1-d8ee-4803-8107-9253a30e2903,Universidad del Desarrollo,Beca Excelencia Académica UDD,False,excelencia academica,1.0,True
+bd0b68e3-6abc-411a-9e55-01f918483576,Universidad del Desarrollo,Beca Deportista Destacado UDD,False,deportista destacado,1.0,False
+59e502a2-ccd0-49f2-b2a3-4df4b0b0de1e,Universidad del Desarrollo,Beca Convenio Empresas UDD,False,convenio empresas,1.0,False
+9635ce70-13f6-427d-a012-6d470a51d2d0,Universidad del Desarrollo,Beca Alumni UDD,False,alumni,1.0,True
