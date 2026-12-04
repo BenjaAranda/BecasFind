@@ -26,11 +26,11 @@ class ScholarshipConcurrencyTest extends BaseTest {
 
     @Test void staleAdminFormReceivesConflictAndPreservesFirstWrite() {
         String token = adminToken();
-        var created = post("/api/becas", token, Map.of("nombre", "Conflicto administrativo", "idInstitucion", 1, "idTipoBeca", 1, "fechaCierrePostulacion", "2026-12-31", "estadoActiva", true), Map.class);
+        var created = post("/api/becas", token, Map.of("nombre", "Conflicto administrativo", "idInstitucion", 1, "idTipoBeca", 1, "fechaCierrePostulacion", "2099-12-31", "estadoActiva", true), Map.class);
         Map<?, ?> data = (Map<?, ?>) created.getBody().get("data");
         long id = ((Number)data.get("idBeca")).longValue();
         var request = new java.util.HashMap<String, Object>();
-        request.put("nombre", "Primera escritura conservada"); request.put("idInstitucion", 1); request.put("idTipoBeca", 1); request.put("estadoActiva", true); request.put("fechaCierrePostulacion", "2026-12-31"); request.put("version", data.get("version"));
+        request.put("nombre", "Primera escritura conservada"); request.put("idInstitucion", 1); request.put("idTipoBeca", 1); request.put("estadoActiva", true); request.put("fechaCierrePostulacion", "2099-12-31"); request.put("version", data.get("version"));
         assertEquals(200, put("/api/becas/" + id, token, request, Map.class).getStatusCode().value());
         request.put("nombre", "Escritura obsoleta rechazada");
         var conflict = put("/api/becas/" + id, token, request, Map.class);
