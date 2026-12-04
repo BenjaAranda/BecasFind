@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 
-API = 'https://155-181-41-231.sslip.io/api'
+API = os.environ['BECASFIND_API_URL'].rstrip('/') + '/api'  # URL pública de la API, sin guardarla en Git
 FRONTEND = 'https://becasfind-afeqpkmym-benjatlou13-1274.vercel.app'
 
 

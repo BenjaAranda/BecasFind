@@ -1,4 +1,5 @@
 """Read-only API flow checks against P12; keep login credentials only in memory."""
+import os
 import argparse
 import getpass
 import json
@@ -8,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
 
-BASE = 'https://155-181-41-231.sslip.io/api'
+BASE = os.environ['BECASFIND_API_URL'].rstrip('/') + '/api'  # URL pública de la API, sin guardarla en Git
 ORIGIN = 'https://becasfind-afeqpkmym-benjatlou13-1274.vercel.app'
 BUCH = 'c8d21ab3-66b0-45ad-8d2b-17c764918549'
 PARENT = 'dc6f8e70-8943-43f6-a9c1-2d78896987f1'

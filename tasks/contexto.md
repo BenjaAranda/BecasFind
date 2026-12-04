@@ -96,8 +96,8 @@ Tanda final de las 19 terminada el 29/10 por petición expresa: 19 dictámenes I
 ## Entorno y continuidad
 
 - Repositorio: `BenjaAranda/BecasFind`, rama `bugfix/security-and-recovery`; commits en español. No reescribir historial ni promover producción.
-- Oracle existente: `ubuntu@155.181.41.231`, directorio `/home/ubuntu/becasfind-p12`; clave privada `~/.ssh/becasfind`. Secretos solo en configuración privada; no imprimirlos ni pedirlos por chat.
-- API: https://155-181-41-231.sslip.io . Preview vigente del catálogo: https://becasfind-pf8timp72-benjatlou13-1274.vercel.app . Frontend `719646b`; backend `37ae1a1`. La preview anterior `afeqpkmym` es histórica y no contiene el catálogo completo por defecto. Origen CORS exacto y FRONTEND_URL de la preview vigente.
+- Oracle existente: `$BECASFIND_SSH` (usuario@servidor, fuera de Git), directorio `/home/ubuntu/becasfind-p12`; clave privada `~/.ssh/becasfind`. Secretos solo en configuración privada; no imprimirlos ni pedirlos por chat.
+- API: `$BECASFIND_API_URL` (URL pública de la API, fuera de Git) . Preview vigente del catálogo: https://becasfind-pf8timp72-benjatlou13-1274.vercel.app . Frontend `719646b`; backend `37ae1a1`. La preview anterior `afeqpkmym` es histórica y no contiene el catálogo completo por defecto. Origen CORS exacto y FRONTEND_URL de la preview vigente.
 - Gmail SMTP usa la configuración privada de Oracle. Cuenta dedicada STUDENT del usuario validada; contraseña de acceso en `~/.local/state/becasfind/cuenta-propia-validacion.json`, exclusivamente en Oracle. No modificar credenciales ADMIN. Contenedor anterior detenido `becasfind-api-pre-gmail` conservado para reversión.
 - Respaldos privados y restauraciones aisladas de 14 tablas comprobados antes de cambios. No tocar la base local, volúmenes ni originales.
 - No usar Firecrawl ni contactar instituciones. Solo fuentes públicas oficiales. No crear recursos de pago ni comprar dominio.

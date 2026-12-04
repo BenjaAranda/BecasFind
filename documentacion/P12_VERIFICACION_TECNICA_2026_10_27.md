@@ -55,7 +55,7 @@ pendiente y no se presenta como aprobada.
 Para copiarlo desde PowerShell en Windows:
 
 ```powershell
-scp -i "$HOME\.ssh\becasfind" "C:\Users\benja\Documents\BecasFind\infra\check-p12-smtp.py" ubuntu@155.181.41.231:~/becasfind-p12/infra/
+scp -i "$HOME\.ssh\becasfind" "C:\Users\benja\Documents\BecasFind\infra\check-p12-smtp.py" $env:BECASFIND_SSH:~/becasfind-p12/infra/
 ```
 
 En Ubuntu, primero `cd ~/becasfind-p12`. El éxito exige `conexion_tls: true` y salida 0.
