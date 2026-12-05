@@ -16,7 +16,7 @@ if (-not $Status) {
     if (-not $ApiBase) { throw 'Define BECASFIND_API_URL o pasa -ApiBase; la URL de la API no se guarda en el repositorio.' }
     $ApiBase = $ApiBase.TrimEnd('/')
 }
-$release = $Release
+$releaseSha = $Release
 $sshOptions = @('-T', '-o', 'ConnectTimeout=15', '-o', 'StrictHostKeyChecking=yes',
     '-o', 'IdentitiesOnly=yes', '-o', 'ServerAliveInterval=10', '-o', 'ServerAliveCountMax=3',
     '-i', $KeyPath, $Destination)
@@ -35,12 +35,12 @@ find "$HOME" -maxdepth 1 -type d -name 'becasfind-anual.*' -printf '%T@ %p\n' | 
     if ($LASTEXITCODE -ne 0) { throw 'La consulta de estado por SSH no se pudo completar.' }
     return
 }
-$qualityUri = "https://api.github.com/repos/BenjaAranda/BecasFind/actions/workflows/quality.yml/runs?head_sha=$release&per_page=5"
+$qualityUri = "https://api.github.com/repos/BenjaAranda/BecasFind/actions/workflows/quality.yml/runs?head_sha=$releaseSha&per_page=5"
 $deadline = [DateTime]::UtcNow.AddMinutes(20)
 Write-Host 'Esperando el resultado de Quality para este commit.'
 do {
     $runs = Invoke-RestMethod -TimeoutSec 20 -Uri $qualityUri
-    $run = $runs.workflow_runs | Where-Object { $_.head_sha -eq $release } | Select-Object -First 1
+    $run = $runs.workflow_runs | Where-Object { $_.head_sha -eq $releaseSha } | Select-Object -First 1
     if ($run.status -eq 'completed') {
         if ($run.conclusion -ne 'success') { throw "Quality indica $($run.conclusion). Oracle sigue sin cambios." }
         break
@@ -160,7 +160,7 @@ verify_api __API_BASE__/api
 printf 'ORACLE_LISTO release=%s\n' "$release"
 '@
 
-$remote = $remote.Replace('__RELEASE__', $release).Replace('__API_BASE__', $ApiBase) -replace "`r`n", "`n"
+$remote = $remote.Replace('__RELEASE__', $releaseSha).Replace('__API_BASE__', $ApiBase) -replace "`r`n", "`n"
 $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remote))
 $encoded | & ssh.exe @sshOptions $decodeAndRun
 if ($LASTEXITCODE -ne 0) { throw 'El despliegue de Oracle se detuvo. Revisa el primer error antes de repetir.' }
