@@ -27,7 +27,7 @@ public class CatalogoPublico {
 
     public com.becasfind.api.models.dtos.EstadoPostulacion estado(com.becasfind.api.models.entities.Beca beca) {
         if (enRevision.contains(beca.getPublicId())) return com.becasfind.api.models.dtos.EstadoPostulacion.EN_REVISION;
-        return com.becasfind.api.models.dtos.EstadoPostulacion.calcular(beca.getEstadoActiva(), beca.getFechaInicioPostulacion(), beca.getFechaCierrePostulacion());
+        return com.becasfind.api.models.dtos.EstadoPostulacion.calcular(beca.getEstadoActiva(), beca.getConvocatoriaAnual(), beca.getFechaInicioPostulacion(), beca.getFechaCierrePostulacion());
     }
 
     public Set<UUID> getPublicIds() {

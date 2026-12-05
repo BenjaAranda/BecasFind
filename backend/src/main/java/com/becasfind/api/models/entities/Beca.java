@@ -107,6 +107,15 @@ public class Beca {
     @Column(name = "estado_activa", nullable = false)
     private Boolean estadoActiva = true;
 
+    /** Programa que se convoca todos los años aunque hoy no tenga una postulación abierta. */
+    @org.hibernate.annotations.ColumnDefault("false")
+    @Column(name = "convocatoria_anual", nullable = false)
+    private Boolean convocatoriaAnual = false;
+
+    /** Aclaración pública sobre cuándo se postula cada año. */
+    @Column(name = "periodo_postulacion", length = 400)
+    private String periodoPostulacion;
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "becas_regiones",

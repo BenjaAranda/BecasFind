@@ -44,6 +44,10 @@ public class BecaDetailDTO {
 
     private EstadoPostulacion estadoPostulacion;
 
+    private Boolean convocatoriaAnual;
+
+    private String periodoPostulacion;
+
     private InstitucionDTO institucion;
 
     private TipoBecaDTO tipoBeca;
