@@ -44,4 +44,8 @@ public class BecaDTO {
     private Boolean estadoActiva;
 
     private EstadoPostulacion estadoPostulacion;
+
+    private Boolean convocatoriaAnual;
+
+    private String periodoPostulacion;
 }

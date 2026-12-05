@@ -119,6 +119,8 @@ public class FavoritoServiceImpl implements FavoritoService {
                     return BecaDTO.builder()
                             .estadoActiva(b.getEstadoActiva())
                             .estadoPostulacion(catalogoPublico.estado(b))
+                            .convocatoriaAnual(b.getConvocatoriaAnual())
+                            .periodoPostulacion(b.getPeriodoPostulacion())
                             .fechaInicioPostulacion(b.getFechaInicioPostulacion())
                             .idBeca(b.getIdBeca())
                             .publicId(b.getPublicId())

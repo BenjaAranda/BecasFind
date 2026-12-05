@@ -60,6 +60,8 @@ export default function BecaDetailPage() {
   if (!beca) return <div className="min-h-screen bg-[#f8fafc]"><PublicNavbar /><main className="max-w-2xl mx-auto px-6 py-16"><h1 className="font-sans font-semibold text-4xl text-[#0b3c75] mb-6">No pudimos abrir esta beca</h1><p role="alert" className="text-slate-600 mb-6">{error}</p><div className="flex flex-wrap gap-4"><button onClick={() => { setLoading(true); setRetry(value => value + 1); }} className="min-h-12 px-5 bg-[#0b3c75] text-white focus-visible:outline-2 focus-visible:outline-offset-4">Reintentar</button><button onClick={() => navigate('/explorar')} className="min-h-12 px-5 text-[#0b3c75] underline focus-visible:outline-2 focus-visible:outline-offset-4">Volver al buscador</button></div></main></div>;
 
   const isExpired = isClosingDateExpired(beca.fechaCierrePostulacion);
+  const estado = estadoPostulacion(beca);
+  const ultimoProceso = estado === 'CONVOCATORIA_ANUAL';
 
   return (
     <div className="min-h-screen bg-[#f8fafc]">
@@ -73,7 +75,8 @@ export default function BecaDetailPage() {
             <EstadoPostulacion beca={beca} />
           </div>
 
-          {estadoPostulacion(beca) !== 'ABIERTA' && <p role="note" className="mb-4 border-l-2 border-[#0b3c75] bg-[#eff6ff] p-3 text-sm text-[#0b3c75]">Esta ficha conserva la información documentada del programa. No acredita una postulación abierta hoy. Revisa el año, los requisitos y los plazos en la fuente oficial.</p>}
+          {estado === 'CONVOCATORIA_ANUAL' && <p role="note" className="mb-4 border-l-2 border-[#0b3c75] bg-[#eff6ff] p-3 text-sm text-[#0b3c75]">Esta beca se convoca todos los años, pero solo se postula en ciertos plazos del año.{beca.periodoPostulacion ? ` ${beca.periodoPostulacion}` : ''} Confirma el plazo del próximo proceso en la fuente oficial.</p>}
+          {estado !== 'ABIERTA' && estado !== 'CONVOCATORIA_ANUAL' && <p role="note" className="mb-4 border-l-2 border-[#0b3c75] bg-[#eff6ff] p-3 text-sm text-[#0b3c75]">Esta ficha conserva la información documentada del programa. No acredita una postulación abierta hoy. Revisa el año, los requisitos y los plazos en la fuente oficial.</p>}
           {beca.descripcionCorta && (
             <p className="text-slate-600 mb-4">{beca.descripcionCorta}</p>
           )}
@@ -107,7 +110,7 @@ export default function BecaDetailPage() {
               <div className="flex items-center gap-2 text-sm">
                 <Calendar className="w-4 h-4 text-blue-500 shrink-0" />
                 <div>
-                  <span className="text-slate-600">Inicio postulación:</span>
+                  <span className="text-slate-600">{ultimoProceso ? 'Inicio último proceso:' : 'Inicio postulación:'}</span>
                   <p className="font-medium text-[#0b3c75]">{formatDate(beca.fechaInicioPostulacion)}</p>
                 </div>
               </div>
@@ -115,7 +118,7 @@ export default function BecaDetailPage() {
             <div className="flex items-center gap-2 text-sm">
               <Clock className={`w-4 h-4 shrink-0 ${isExpired ? 'text-red-700' : 'text-orange-500'}`} />
               <div>
-                <span className="text-slate-600">Cierre postulación:</span>
+                <span className="text-slate-600">{ultimoProceso ? 'Cierre último proceso:' : 'Cierre postulación:'}</span>
                 <p className="font-medium text-[#0b3c75]">{formatDate(beca.fechaCierrePostulacion)}</p>
               </div>
             </div>

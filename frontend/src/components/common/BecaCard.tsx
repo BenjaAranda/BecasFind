@@ -1,3 +1,4 @@
+import { estadoPostulacion } from '../../utils/estadoPostulacion';
 import { type BecaSummary } from '../../types';
 import { Calendar, Building2, Tag, MapPin, Bookmark, ArrowUpRight } from 'lucide-react';
 import { formatCalendarDate } from '../../utils/dates';
@@ -65,7 +66,7 @@ export default function BecaCard({ beca, onClick, isFavorito, onToggleFavorito, 
 
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
-          <span className="truncate">Cierre: {formatCalendarDate(beca.fechaCierrePostulacion)}</span>
+          <span className="truncate">{beca.convocatoriaAnual && beca.estadoActiva && estadoPostulacion(beca) === 'CONVOCATORIA_ANUAL' ? (beca.fechaCierrePostulacion ? `Último cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}` : 'Se convoca todos los años') : `Cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}`}</span>
         </div>
       </div>
       <button onClick={() => onClick(beca.idBeca)} className="mt-5 min-h-11 flex justify-between items-center text-sm font-medium text-[#0b3c75] cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">Conocer esta beca <ArrowUpRight size={18} aria-hidden="true" /></button>
