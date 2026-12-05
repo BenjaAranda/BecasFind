@@ -102,8 +102,8 @@ El cierre de P04 es editorial y no libera automáticamente el catálogo para pub
 
 - [x] Conciliar plan, contexto y método con el cierre editorial; comprobar integridad de índices y `git diff --check`.
 - [x] P12: infraestructura, selección de 528 fichas, cinco convocatorias activas, correo real y recorridos comprobados. Control final de GitHub de esta entrega; evidencia en [P12_DESPLIEGUE.md](infra/P12_DESPLIEGUE.md).
-- [ ] P13, después de P12 y con autorización: completar operación y rollback del destino real, aprovechando las comprobaciones de respaldo/restauración y reinicio ya realizadas; repetirlas solo cuando un cambio o fallo lo justifique.
-- [ ] P14, después de P12/P13 y con autorización: promover/publicar el destino final y comprobar sus rutas, API y recorridos públicos/autenticados.
+- [x] P13, completada el 03/11/2026: [operación y reversión de la preview](infra/P13_OPERACION.md). Oracle, HTTPS, CORS, respaldo e inventario comprobados. Procedimiento de reversión documentado y evidencia previa de restauración y reinicio reutilizada.
+- [x] P14, completada el 03/11/2026: destino final publicado, catálogo y CORS externos aprobados, recuperación e inicio de sesión confirmados por el usuario con la cuenta de prueba STUDENT.
 
 P01–P11 quedan cerradas dentro de sus alcances registrados. El usuario autorizó explícitamente iniciar P12 el 24/10/2026. No contratar planes ni comprar dominio. P13/P14 se ejecutan después de P12 conforme al protocolo por fases.
 
@@ -142,7 +142,8 @@ La selección se cerró con límites explícitos: 466 fichas requieren nueva evi
 | P10 | Pipeline de calidad implementado y validado en entregas previas; no representa estado actual de CI. |
 | P11 | Completa en su alcance local; esquema y comprobaciones externas posteriores registrados en P12. |
 | P12 | Catálogo de 528 fichas en preview; siete abiertas y estados separados. Auditoría de vigencia y revisión de campos en curso; correcciones verificadas en 523 fichas. Evidencias y pendientes actuales en `tasks/contexto.md`. |
-| P13–P14 | Pendientes: operación y publicación después de P12 y su autorización por fase. |
+| P13 | Completada en preview: comprobación remota aprobada y procedimiento de reversión documentado. |
+| P14 | Completada. Producción en `becasfind.vercel.app`, deployment `dpl_6Nw1786hRHAXKdtfGEx8SCLM4D5x`, commit `719646b`. `/explorar` y `/reset-password` devolvieron HTTP 200. El 03/11 a las 19:42 de Santiago se verificaron CORS externo, 528 UUID, búsqueda, detalle y selector de 323 instituciones sin sesión. A las 19:43 se aplicó el dominio final a los enlaces de recuperación. El usuario confirmó entrega, cambio de contraseña e inicio de sesión con su cuenta de prueba STUDENT. |
 
 ## Decisiones vigentes
 
