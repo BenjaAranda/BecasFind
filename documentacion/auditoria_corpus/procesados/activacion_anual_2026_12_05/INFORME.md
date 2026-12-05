@@ -33,8 +33,10 @@ Nuevo estado `CONVOCATORIA_ANUAL`, etiqueta «Disponible todos los años». Una 
 
 ## Aplicación
 
-1. `infra/migrations/006_convocatoria_anual.sql` (columnas nuevas).
+1. `infra/migrations/007_convocatoria_anual.sql` (columnas nuevas).
 2. `aplicar_activacion.sql`: una transacción, guarda respaldo en `becas_respaldo_activacion_20261205` y se niega a correr dos veces o si no encuentra las 363 fichas.
 3. `revertir_activacion.sql` deja todo como estaba.
 
 Producción (Oracle) no se tocó: requiere autorización aparte.
+
+En Oracle se aplica con `infra/deploy-convocatoria-anual.ps1 -Release <commit de main>`: espera Quality, compila la imagen, verifica el respaldo, aplica 006 (regiones municipales, idempotente), 007 y la activación, prueba el candidato en la red privada y recién entonces reemplaza la API.

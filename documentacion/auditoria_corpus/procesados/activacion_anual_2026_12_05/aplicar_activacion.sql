@@ -1,5 +1,5 @@
 -- Activación de becas con postulación abierta o convocatoria anual · 5 de diciembre de 2026
--- Detalle y motivo por ficha: decisiones_512.csv. Requiere 006_convocatoria_anual.sql.
+-- Detalle y motivo por ficha: decisiones_512.csv. Requiere 007_convocatoria_anual.sql.
 -- Ejecutar una sola vez. Guarda respaldo de los campos tocados en becas_respaldo_activacion_20261205.
 BEGIN;
 
