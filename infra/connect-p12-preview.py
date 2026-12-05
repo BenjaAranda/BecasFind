@@ -21,7 +21,7 @@ def inspect():
     return json.loads(docker('inspect', NAME))[0]
 
 
-def main(new_image=None):
+def main(new_image=None, set_frontend_url=False):
     os.umask(0o077)
     envfile = Path.home() / '.config/becasfind/backend.env'
     original = envfile.read_bytes()
@@ -35,7 +35,8 @@ def main(new_image=None):
     origins = [item.strip() for item in values['CORS_ALLOWED_ORIGINS'].split(',') if item.strip()]
     if new_image:
         new_image = json.loads(docker('image', 'inspect', new_image))[0]['Id']
-    if ORIGIN in origins and (not new_image or new_image == current['Image']):
+    update_frontend_url = set_frontend_url and values.get('FRONTEND_URL') != ORIGIN
+    if ORIGIN in origins and not update_frontend_url and (not new_image or new_image == current['Image']):
         print(json.dumps({'cambio': False, 'origen_ya_configurado': True}))
         return
     if (not current['State']['Running'] or current['Mounts'] or host['Privileged']
@@ -61,6 +62,9 @@ def main(new_image=None):
     lines = original.decode('utf-8').splitlines()
     lines = [line for line in lines if not line.startswith('CORS_ALLOWED_ORIGINS=')]
     lines.append('CORS_ALLOWED_ORIGINS=' + ','.join(dict.fromkeys(origins + [ORIGIN])))
+    if update_frontend_url:
+        lines = [line for line in lines if not line.startswith('FRONTEND_URL=')]
+        lines.append('FRONTEND_URL=' + ORIGIN)
     staged.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     old_name = NAME + '-before-preview-' + stamp.lower()
     command = ['run', '-d', '--name', NAME, '--network', 'becasfind-private',
@@ -114,7 +118,7 @@ def main(new_image=None):
         raise
     report = {'verificado_utc': datetime.now(timezone.utc).isoformat(),
               'origen_agregado': ORIGIN, 'origenes_anteriores_conservados': True,
-              'frontend_url_conservada': True, 'api_y_cors_local': True,
+              'frontend_url_conservada': not update_frontend_url, 'api_y_cors_local': True,
               'contenedor_anterior': old_name, 'imagen_anterior': current['Image'],
               'imagen_actual': new_image or current['Image'], 'imagen_conservada': not bool(new_image),
               'env_anterior_sha256': hashlib.sha256(original).hexdigest(),
@@ -128,11 +132,12 @@ if __name__ == '__main__':
         parser = argparse.ArgumentParser()
         parser.add_argument('--origin', default=ORIGIN)
         parser.add_argument('--image')
+        parser.add_argument('--set-frontend-url', action='store_true')
         args = parser.parse_args()
         if not args.origin.startswith('https://') or '/' in args.origin.removeprefix('https://'):
             raise RuntimeError('El origen debe ser HTTPS y no incluir una ruta')
         ORIGIN = args.origin
-        main(args.image)
+        main(args.image, args.set_frontend_url)
     except Exception as error:
         # No volcar excepciones de Docker: podrían contener configuración privada.
         print(json.dumps({'ok': False, 'error': type(error).__name__,

@@ -14,7 +14,7 @@ spec.loader.exec_module(module)
 
 
 class PreviewTransitionTest(unittest.TestCase):
-    def exercise(self, fail_run=False, unexpected_mount=False, fail_health=False, new_image=None):
+    def exercise(self, fail_run=False, unexpected_mount=False, fail_health=False, new_image=None, set_frontend_url=False):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
             envfile = home / '.config/becasfind/backend.env'
@@ -59,13 +59,14 @@ class PreviewTransitionTest(unittest.TestCase):
                     patch.object(module.urllib.request, 'urlopen', return_value=response), contextlib.redirect_stdout(io.StringIO()):
                 if fail_run or unexpected_mount or fail_health:
                     with self.assertRaises(RuntimeError):
-                        module.main(new_image)
+                        module.main(new_image, set_frontend_url)
                     self.assertEqual(envfile.read_bytes(), original)
                 else:
-                    module.main(new_image)
+                    module.main(new_image, set_frontend_url)
                     updated = envfile.read_text()
                     self.assertIn('https://previous.example,' + module.ORIGIN, updated)
-                    self.assertIn('FRONTEND_URL=https://previous.example\n', updated)
+                    expected_frontend = module.ORIGIN if set_frontend_url else 'https://previous.example'
+                    self.assertIn(f'FRONTEND_URL={expected_frontend}\n', updated)
                     self.assertIn('DB_PASSWORD=private\n', updated)
             return calls
 
@@ -97,6 +98,10 @@ class PreviewTransitionTest(unittest.TestCase):
         calls = self.exercise(fail_health=True)
         self.assertIn(('rm', module.NAME), calls)
         self.assertEqual(calls[-1], ('start', module.NAME))
+
+    def test_recovery_origin_changes_only_when_requested(self):
+        self.exercise(set_frontend_url=True)
+        self.exercise(set_frontend_url=True, fail_health=True)
 
 
 if __name__ == '__main__':
