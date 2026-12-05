@@ -1,4 +1,5 @@
 """Comprueba catálogo público remoto sin iniciar sesión ni modificar registros."""
+import argparse
 import os
 import json
 import urllib.request
@@ -19,26 +20,35 @@ def request(path, body=None, method=None, headers=None):
         return response.status, json.loads(response.read() or b'null')
 
 def main():
+    global ORIGIN
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--production', action='store_true', help='Verifica el dominio final sin escribir el recibo histórico')
+    args = parser.parse_args()
+    if args.production:
+        ORIGIN = 'https://becasfind.vercel.app'
+    expected = set((ROOT/'backend/src/main/resources/catalogo-publico-uuid.txt').read_text().splitlines())
+    # La preview histórica conserva 528 fichas; producción sigue la lista pública vigente.
+    total = len(expected) if args.production else 528
     status, _ = request('/becas/catalogo/buscar', method='OPTIONS', headers={
         'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type'})
     assert status == 200
     rows = []
     for page in range(6):
         _, result = request('/becas/catalogo/buscar', {'page': page, 'size': 100})
-        assert result['data']['totalElements'] == 528
+        assert result['data']['totalElements'] == total
         rows.extend(result['data']['content'])
-    expected = set((ROOT/'backend/src/main/resources/catalogo-publico-uuid.txt').read_text().splitlines())
-    assert len(rows) == len({r['idBeca'] for r in rows}) == 528
+    assert len(rows) == len({r['idBeca'] for r in rows}) == total
     assert {r['idBeca'] for r in rows} == expected
     states = dict(Counter(r['estadoPostulacion'] for r in rows))
-    assert states['EN_REVISION'] == 199
+    if not args.production:
+        assert states['EN_REVISION'] == 199
     for state in states:
         item = next(row for row in rows if row['estadoPostulacion'] == state)
         _, result = request('/becas/catalogo/' + item['idBeca'])
         assert result['data']['estadoPostulacion'] == state
         assert result['data']['idBeca'] == item['idBeca']
     _, opened = request('/becas/buscar', {'size': 100})
-    assert opened['data']['totalElements'] == 7
+    assert opened['data']['totalElements'] == (states.get('ABIERTA', 0) if args.production else 7)
     assert all(r['estadoActiva'] and r['estadoPostulacion'] == 'ABIERTA' for r in opened['data']['content'])
     _, filtered = request('/becas/catalogo/buscar', {'query': 'Funcionarios', 'size': 100})
     assert filtered['data']['totalElements'] > 0
@@ -52,8 +62,9 @@ def main():
         'instituciones_en_selector': len(institution_names), 'selector_incluye_todo_el_catalogo': True,
         'preflight_y_cors': 'APROBADOS', 'detalles_por_estado': 'APROBADOS',
         'sin_sesion': True, 'sin_escrituras': True}
-    output = ROOT/'documentacion/P12_CATALOGO_PREVIEW_2026_10_28.json'
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
+    if not args.production:
+        output = ROOT/'documentacion/P12_CATALOGO_PREVIEW_2026_10_28.json'
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     print(json.dumps(report, ensure_ascii=False))
 
 if __name__ == '__main__':
