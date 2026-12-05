@@ -1,5 +1,9 @@
 # Contexto operativo de BecasFind
 
+## Reconsulta del catálogo completo — 3 de noviembre de 2026
+
+Producción conciliada por API sin sesión: 528 UUID, 11 abiertas, 133 cerradas, 282 con fechas por confirmar y 102 en revisión. Se reconsultaron las 102 por institución y modalidad. El acta de La Serena acredita que las fichas 33 y 297 representan la misma modalidad histórica SIPEE. La Universidad de Chile confirma el término en 2019 del convenio con Hualañé (362). Se conservan UUID y originales. El expediente y las dos colas están en `documentacion/auditoria_corpus/procesados/reconsulta_catalogo_2026_11_03/`. Las aclaraciones preparadas para 33, 297 y 362 no se aplicaron: la revisión del 4 de diciembre (`revision_catalogo_2026_12_04/`) descarta 297 y 362 del catálogo público y conserva 33.
+
 ## Aclaraciones públicas para 102 fichas — 3 de noviembre de 2026
 
 Las 102 fichas en revisión muestran una aclaración individual en su detalle. La API pública confirmó cada texto por UUID y preservó las 528 fichas. Informe y recibo: documentacion/auditoria_corpus/procesados/seguimiento_incertidumbres_31_2026_11_02/PUBLICACION_ACLARACIONES_102.md y verificacion_aclaraciones_102.json. La cola de evidencia sigue en incertidumbres_102.csv.
