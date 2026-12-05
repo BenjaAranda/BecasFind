@@ -114,6 +114,8 @@ CREATE TABLE IF NOT EXISTS becas (
     fecha_cierre_postulacion DATE,
     url_oficial VARCHAR(500),
     estado_activa BOOLEAN NOT NULL DEFAULT TRUE,
+    convocatoria_anual BOOLEAN NOT NULL DEFAULT FALSE,
+    periodo_postulacion VARCHAR(400),
     CONSTRAINT ck_beca_cobertura CHECK (
     cobertura_tipo IN ('MONETARIA','PORCENTUAL','NO_MONETARIA','DESCONOCIDA')
     AND (cobertura_importe IS NULL OR cobertura_importe >= 0)
