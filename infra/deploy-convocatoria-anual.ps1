@@ -155,7 +155,8 @@ PY
 verify_api http://127.0.0.1:18080/api
 sudo -n docker rm -f "$candidate" > /dev/null
 trap - EXIT
-python3 infra/connect-p12-preview.py --origin "$origin" --image "$image"
+publicas=$(grep -c . backend/src/main/resources/catalogo-publico-uuid.txt)
+python3 infra/connect-p12-preview.py --origin "$origin" --image "$image" --expected-total "$publicas"
 verify_api __API_BASE__/api
 printf 'ORACLE_LISTO release=%s\n' "$release"
 '@
