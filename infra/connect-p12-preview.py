@@ -21,7 +21,7 @@ def inspect():
     return json.loads(docker('inspect', NAME))[0]
 
 
-def main(new_image=None, set_frontend_url=False):
+def main(new_image=None, set_frontend_url=False, expected_total=528):
     os.umask(0o077)
     envfile = Path.home() / '.config/becasfind/backend.env'
     original = envfile.read_bytes()
@@ -96,8 +96,8 @@ def main(new_image=None, set_frontend_url=False):
                             catalog_request = urllib.request.Request('http://127.0.0.1:8080/api/becas/catalogo/buscar',
                                 data=b'{"size":100}', headers={'Content-Type': 'application/json', 'Origin': ORIGIN})
                             with urllib.request.urlopen(catalog_request, timeout=5) as catalog_response:
-                                if json.load(catalog_response)['data']['totalElements'] != 528:
-                                    raise RuntimeError('El catálogo no conserva las 528 fichas esperadas')
+                                if json.load(catalog_response)['data']['totalElements'] != expected_total:
+                                    raise RuntimeError(f'El catálogo no conserva las {expected_total} fichas esperadas')
                         break
             except OSError:
                 pass
@@ -133,11 +133,13 @@ if __name__ == '__main__':
         parser.add_argument('--origin', default=ORIGIN)
         parser.add_argument('--image')
         parser.add_argument('--set-frontend-url', action='store_true')
+        parser.add_argument('--expected-total', type=int, default=528,
+                            help='Fichas públicas que debe devolver la nueva imagen')
         args = parser.parse_args()
         if not args.origin.startswith('https://') or '/' in args.origin.removeprefix('https://'):
             raise RuntimeError('El origen debe ser HTTPS y no incluir una ruta')
         ORIGIN = args.origin
-        main(args.image, args.set_frontend_url)
+        main(args.image, args.set_frontend_url, args.expected_total)
     except Exception as error:
         # No volcar excepciones de Docker: podrían contener configuración privada.
         print(json.dumps({'ok': False, 'error': type(error).__name__,
