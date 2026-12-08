@@ -70,13 +70,15 @@ def verify_backup():
                                stdin=source, check=True, stdout=subprocess.DEVNULL, stderr=errors)
             original = fingerprints('becasfind')
             restored = fingerprints(restore_db)
-            if len(original) != 14 or original != restored:
-                raise RuntimeError('La restauración no coincide con las 14 tablas del destino. No se importara.')
+            # Las tablas de respaldo que crean los scripts de activación no cuentan entre las 14 del esquema.
+            esquema = [t for t in original if not re.fullmatch(r'becas_respaldo_activacion_\d{8}', t)]
+            if len(esquema) != 14 or original != restored:
+                raise RuntimeError('La restauración no coincide con las tablas del destino. No se importara.')
         finally:
             if created and re.fullmatch(r'becasfind_restore_[0-9a-f]{12}', restore_db):
                 subprocess.run(DOCKER + ['dropdb', '-U', 'postgres', restore_db],
                                check=True, stdout=subprocess.DEVNULL, stderr=errors)
-    print('Respaldo privado y restauración aislada verificados en las 14 tablas.')
+    print(f'Respaldo privado y restauración aislada verificados en {len(original)} tablas.')
     print('Respaldo conservado:', backup)
 
 
