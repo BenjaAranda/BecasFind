@@ -43,6 +43,7 @@ class BecaCoreRulesTest extends BaseTest {
     @Autowired RegionRepository regions;
     @Autowired PerfilEstudianteRepository profiles;
     @Autowired JdbcTemplate jdbc;
+    @Autowired com.becasfind.api.repositories.TipoInstitucionRepository institutionTypes;
     private final LocalDate today = LocalDate.now(ZoneId.of("America/Santiago"));
 
     @BeforeEach
@@ -122,32 +123,60 @@ class BecaCoreRulesTest extends BaseTest {
         assertEquals(Set.of("Nombre distinto"), names(search(null, null, null, "BENEFICIO ESPECIAL", null, 0, 100)));
     }
 
-    @Test
-    void recommendationsKeepUnknownRequirementsAndListOpenBeforeUpcoming() {
-        create("Otra institución compatible", today.plusDays(5), true, 80, "5.0", 2, 1L);
-        create("Nacional compatible", today, true, 60, "5.5", 3);
-        create("Sin límites publicados", today.plusDays(1), true, null, null, 1);
-        Beca upcoming = create("Próxima compatible", today.plusDays(3), true, null, null, 1);
-        upcoming.setFechaInicioPostulacion(today.plusDays(2));
-        becas.saveAndFlush(upcoming);
-        create("Fuera de región", today, true, 80, "5.0", 1, 2L);
-        create("NEM no compatible", today, true, 80, "6.0", 1);
-        create("RSH no compatible", today, true, 40, null, 1);
-        create("Cerrada", today.minusDays(1), true, null, null, 1);
+    private long institution(String name, String type) {
+        var institution = new com.becasfind.api.models.entities.Institucion();
+        institution.setNombre(name);
+        institution.setRut("T-" + name.hashCode());
+        institution.setTipoInstitucion(institutionTypes.findByNombreIgnoreCase(type).orElseThrow());
+        return institutions.saveAndFlush(institution).getIdInstitucion();
+    }
+
+    private void profile(Long institutionId) {
         var profile = new PerfilEstudiante();
         profile.setUsuario(users.findByEmail("estudiante@duoc.cl").orElseThrow());
         profile.setRshPorcentaje(60);
         profile.setNemPromedio(new BigDecimal("5.5"));
         profile.setRegion(regions.findById(1L).orElseThrow());
-        profile.setInstitucion(institutions.findById(1L).orElseThrow());
+        profile.setInstitucion(institutionId == null ? null : institutions.findById(institutionId).orElseThrow());
         profiles.saveAndFlush(profile);
-        var recommended = service.recomendarBecas("estudiante@duoc.cl", PageRequest.of(0, 100));
-        assertEquals(List.of("Nacional compatible", "Sin límites publicados", "Otra institución compatible",
-                "Próxima compatible"), recommended.stream().map(BecaDTO::getNombre).toList());
-        assertEquals(4, recommended.getTotalElements());
-        var secondPage = service.recomendarBecas("estudiante@duoc.cl", PageRequest.of(1, 2));
-        assertEquals(List.of("Otra institución compatible", "Próxima compatible"),
-                secondPage.stream().map(BecaDTO::getNombre).toList());
+    }
+
+    private List<String> recommended(int page, int size) {
+        return service.recomendarBecas("estudiante@duoc.cl", PageRequest.of(page, size)).stream().map(BecaDTO::getNombre).toList();
+    }
+
+    @Test
+    void recommendationsPutBestProfileFitFirstAndSkipOtherSchoolsInternalScholarships() {
+        long municipal = institution("Municipalidad de Prueba", "Municipal");
+        long foundation = institution("Fundación de Prueba", "Fundacion");
+        long duplicate = institution("Duoc  UC", "Universidad");
+        create("Propia sin límites", today.plusDays(5), true, null, null, 1);
+        create("Propia con RSH cumplido", today.plusDays(9), true, 80, null, 1);
+        create("Duplicado de la propia", today.plusDays(1), true, null, null, duplicate);
+        create("Estado nacional", today, true, null, null, 3);
+        create("Municipal de su región", today, true, null, null, municipal, 1L);
+        create("Fundación nacional", today, true, null, null, foundation);
+        create("Otra universidad", today, true, null, null, 2);
+        create("Municipal de otra región", today, true, null, null, municipal, 2L);
+        create("NEM no compatible", today, true, null, "6.0", 1);
+        create("RSH no compatible", today, true, 40, null, 1);
+        create("Cerrada", today.minusDays(1), true, null, null, 1);
+        profile(1L);
+        var expected = List.of("Propia con RSH cumplido", "Duplicado de la propia", "Propia sin límites",
+                "Estado nacional", "Municipal de su región", "Fundación nacional");
+        assertEquals(expected, recommended(0, 100));
+        assertEquals(expected.subList(2, 4), recommended(1, 2));
+    }
+
+    @Test
+    void withoutInstitutionOtherSchoolsScholarshipsStayLastAndOpenCallsLeadEachGroup() {
+        create("Universidad abierta", today, true, null, null, 2);
+        Beca upcoming = create("Estado próxima", today.plusDays(3), true, null, null, 3);
+        upcoming.setFechaInicioPostulacion(today.plusDays(2));
+        becas.saveAndFlush(upcoming);
+        create("Estado abierta", today.plusDays(10), true, null, null, 3);
+        profile(null);
+        assertEquals(List.of("Estado abierta", "Estado próxima", "Universidad abierta"), recommended(0, 100));
     }
 
     @Test

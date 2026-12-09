@@ -154,14 +154,58 @@ public final class BecaSpecifications {
         };
     }
 
+    /** Tipos de institución cuyas becas propias son solo para sus estudiantes. */
+    public static final java.util.List<String> TIPOS_EDUCACION_SUPERIOR =
+            java.util.List.of("Universidad", "Instituto Profesional", "Centro de Formación Técnica");
+
+    private static jakarta.persistence.criteria.Predicate isEducationalInstitution(
+            jakarta.persistence.criteria.Root<Beca> root) {
+        return root.get("institucion").get("tipoInstitucion").get("nombre").in(TIPOS_EDUCACION_SUPERIOR);
+    }
+
     /**
-     * Ordena por estado de postulación: abiertas, próximas, anuales y luego fechas por confirmar;
-     * dentro de cada grupo, por cierre más cercano.
+     * Las becas internas de una universidad, IP o CFT solo sirven a sus estudiantes: si el perfil
+     * indica dónde estudia la persona, se descartan las de otras casas de estudio.
      */
-    public static Specification<Beca> orderByApplicationStatus(Clock clock) {
+    public static Specification<Beca> excludesOtherEducationalInstitutions(java.util.Collection<Long> ownInstitutionIds) {
+        if (ownInstitutionIds == null || ownInstitutionIds.isEmpty()) return null;
+        return (root, query, cb) -> cb.or(cb.not(isEducationalInstitution(root)),
+                root.get("institucion").get("idInstitucion").in(ownInstitutionIds));
+    }
+
+    /**
+     * Orden de las recomendaciones, de mejor a peor calce con el perfil:
+     * 1) becas de la institución donde estudia; 2) beneficios del Estado, que aplican a todo el país;
+     * 3) becas de su región; 4) otras nacionales; 5) becas internas de otras casas de estudio
+     * (solo aparecen si el perfil no tiene institución). Dentro de cada grupo van primero las que
+     * publican un límite de RSH o NEM que el perfil cumple, luego por estado de postulación
+     * (abiertas, próximas, anuales, por confirmar) y cierre más cercano.
+     */
+    public static Specification<Beca> orderByProfileFit(Clock clock, java.util.Collection<Long> ownInstitutionIds,
+                                                        Long regionId, Integer rsh, Double nem) {
         LocalDate today = LocalDate.now(clock);
         return (root, query, cb) -> {
             if (query.getResultType() != Long.class && query.getResultType() != long.class) {
+                var institutionId = root.get("institucion").get("idInstitucion");
+                var own = ownInstitutionIds == null || ownInstitutionIds.isEmpty()
+                        ? cb.disjunction() : institutionId.in(ownInstitutionIds);
+                var regional = cb.disjunction();
+                if (regionId != null) {
+                    var sub = query.subquery(Long.class);
+                    var inner = sub.from(Beca.class);
+                    var region = inner.join("regiones");
+                    sub.select(inner.get("idBeca")).where(cb.equal(inner, root), cb.equal(region.get("idRegion"), regionId));
+                    regional = cb.exists(sub);
+                }
+                var fitRank = cb.<Integer>selectCase().when(own, 0).when(isStateBenefit().toPredicate(root, query, cb), 1)
+                        .when(regional, 2).when(isEducationalInstitution(root), 4).otherwise(3);
+
+                var requirement = root.join("requisitoPerfil", JoinType.LEFT);
+                var knownFit = cb.disjunction();
+                if (rsh != null) knownFit = cb.or(knownFit, cb.isNotNull(requirement.get("rshMaximoPorcentaje")));
+                if (nem != null) knownFit = cb.or(knownFit, cb.isNotNull(requirement.get("nemMinimo")));
+                var knownRank = cb.<Integer>selectCase().when(knownFit, 0).otherwise(1);
+
                 var start = root.<LocalDate>get("fechaInicioPostulacion");
                 var close = root.<LocalDate>get("fechaCierrePostulacion");
                 var active = cb.isTrue(root.get("estadoActiva"));
@@ -170,9 +214,10 @@ public final class BecaSpecifications {
                 var upcoming = cb.and(notExpired, cb.isNotNull(start), cb.greaterThan(start, today),
                         cb.greaterThanOrEqualTo(close, start));
                 var recurring = cb.and(active, cb.isTrue(root.get("convocatoriaAnual")));
-                var rank = cb.<Integer>selectCase().when(open, 0).when(upcoming, 1).when(recurring, 2).otherwise(3);
+                var statusRank = cb.<Integer>selectCase().when(open, 0).when(upcoming, 1).when(recurring, 2).otherwise(3);
                 var upcomingClose = cb.<LocalDate>selectCase().when(notExpired, close).otherwise(cb.nullLiteral(LocalDate.class));
-                query.orderBy(cb.asc(rank), cb.asc(upcomingClose), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
+                query.orderBy(cb.asc(fitRank), cb.asc(knownRank), cb.asc(statusRank), cb.asc(upcomingClose),
+                        cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
             }
             return cb.conjunction();
         };
