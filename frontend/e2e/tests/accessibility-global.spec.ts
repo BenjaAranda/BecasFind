@@ -19,7 +19,7 @@ for (const width of [360,390,768,1440,720]) {
       else if (path.endsWith('/perfil')) data=null;
       else if (path.endsWith('/regiones')) data=[{idRegion:1,nombre:'Ñuble',abreviatura:'NB'}];
       else if (path.endsWith('/tipos-beca')) data=[{idTipoBeca:1,nombre:'Arancel'}];
-      else if (path.endsWith('/instituciones')) data=[{idInstitucion:1,nombre:'Universidad de prueba'}];
+      else if (path.endsWith('/instituciones')) data=[{idInstitucion:1,nombre:'Universidad de prueba',tipoInstitucion:{idTipoInst:1,nombre:'Universidad'}}];
       return route.fulfill({json:{status:200,data}});
     });
     for (const path of routes) {

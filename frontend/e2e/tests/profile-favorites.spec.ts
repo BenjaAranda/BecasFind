@@ -10,7 +10,7 @@ async function prepare(page: Page) {
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
     const data = path.endsWith('/perfil') ? profile : path.endsWith('/regiones') ? [{ idRegion: 1, nombre: 'Ñuble' }]
-      : path.endsWith('/instituciones') ? [{ idInstitucion: 1, nombre: 'Institución de prueba' }] : path.endsWith('/favoritos') ? [beca]
+      : path.endsWith('/instituciones') ? [{ idInstitucion: 1, nombre: 'Institución de prueba', tipoInstitucion: { idTipoInst: 1, nombre: 'Universidad' } }] : path.endsWith('/favoritos') ? [beca]
         : path.endsWith('/recomendadas') ? { content: [], totalPages: 0, totalElements: 0 } : [];
     return route.fulfill({ json: { data } });
   });
@@ -27,7 +27,7 @@ test('perfil conserva RSH cero y vacía asociaciones explícitamente al guardar'
   await expect(page.getByLabel('RSH (%)')).toHaveValue('0');
   await expect(page.getByLabel('NEM Promedio')).toHaveValue('5.5');
   await page.getByLabel('Región', { exact: true }).selectOption('');
-  await page.getByLabel('Institución', { exact: true }).selectOption('');
+  await page.getByLabel('Institución donde estudias', { exact: true }).selectOption('');
   await page.getByLabel('Carrera de Interés').fill('   ');
   await page.getByRole('button', { name: 'Guardar Perfil' }).click();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');

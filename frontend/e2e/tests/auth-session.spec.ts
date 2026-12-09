@@ -120,10 +120,14 @@ test('sesión estudiantil abre perfil protegido y carga instituciones', async ({
   await mockApi(page);
   await store(page, token({ role: 'STUDENT', nombre: 'Estudiante' }));
   await page.route('**/api/instituciones', route => route.fulfill({ json: {
-    data: [{ idInstitucion: 1, nombre: 'Institución de prueba' }],
+    data: [
+      { idInstitucion: 1, nombre: 'Institución de prueba', tipoInstitucion: { idTipoInst: 1, nombre: 'Universidad' } },
+      { idInstitucion: 2, nombre: 'Municipalidad de prueba', tipoInstitucion: { idTipoInst: 8, nombre: 'Municipal' } },
+    ],
   } }));
   await page.route('**/api/perfil', route => route.fulfill({ json: { data: null } }));
   await page.goto('/perfil');
   await expect(page.getByRole('heading', { name: 'Mi Perfil Académico' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Institución de prueba' })).toHaveCount(1);
+  await expect(page.getByRole('option', { name: 'Municipalidad de prueba' })).toHaveCount(0);
 });
