@@ -64,7 +64,7 @@ class ProfilePersistenceTest extends BaseTest {
         assertEquals(false, ((Map<?, ?>) check.getBody().get("data")).get("favorito"));
     }
 
-    @Test void recommendationsMatchSearchUsingPersistedProfileCriteria() {
+    @Test void recommendationsCoverSearchUsingPersistedProfileCriteria() {
         String token = studentToken();
         assertEquals(200, put("/api/perfil", token, Map.of("rshPorcentaje", 60,
                 "nemPromedio", 5.5, "idRegion", 1), Map.class).getStatusCode().value());
@@ -75,8 +75,9 @@ class ProfilePersistenceTest extends BaseTest {
         assertEquals(200, search.getStatusCode().value());
         Map<?, ?> recommendedPage = (Map<?, ?>) recommendations.getBody().get("data");
         Map<?, ?> searchPage = (Map<?, ?>) search.getBody().get("data");
-        assertEquals(searchPage.get("content"), recommendedPage.get("content"));
-        assertEquals(searchPage.get("totalElements"), recommendedPage.get("totalElements"));
+        // La búsqueda exige el dato de RSH y NEM; la recomendación además conserva las fichas sin ese dato.
+        assertTrue(((Number) recommendedPage.get("totalElements")).longValue()
+                >= ((Number) searchPage.get("totalElements")).longValue());
         assertFalse(((List<?>) recommendedPage.get("content")).isEmpty());
     }
 }

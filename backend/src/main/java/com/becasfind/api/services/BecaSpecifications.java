@@ -120,6 +120,64 @@ public final class BecaSpecifications {
             root.get("institucion").get("tipoInstitucion").get("idTipoInst"), idTipoInstitucion);
     }
 
+    /**
+     * Recomendación por RSH: una beca sin límite de RSH publicado no se descarta,
+     * porque la falta del dato no significa que la persona quede fuera.
+     */
+    public static Specification<Beca> rshAllowsOrUnknown(Integer rsh) {
+        if (rsh == null) return null;
+        return (root, query, cb) -> {
+            var limit = root.join("requisitoPerfil", JoinType.LEFT).<Integer>get("rshMaximoPorcentaje");
+            return cb.or(cb.isNull(limit), cb.greaterThanOrEqualTo(limit, rsh));
+        };
+    }
+
+    /** Recomendación por NEM: una beca sin NEM mínimo publicado no se descarta. */
+    public static Specification<Beca> nemAllowsOrUnknown(Double nem) {
+        if (nem == null) return null;
+        return (root, query, cb) -> {
+            var minimum = root.join("requisitoPerfil", JoinType.LEFT).<BigDecimal>get("nemMinimo");
+            return cb.or(cb.isNull(minimum), cb.lessThanOrEqualTo(minimum, BigDecimal.valueOf(nem)));
+        };
+    }
+
+    /**
+     * Excluye las becas cerradas: cierre pasado y no es una convocatoria anual activa
+     * (la misma regla de {@code EstadoPostulacion.calcular}).
+     */
+    public static Specification<Beca> isNotClosed(Clock clock) {
+        LocalDate today = LocalDate.now(clock);
+        return (root, query, cb) -> {
+            var close = root.<LocalDate>get("fechaCierrePostulacion");
+            var recurring = cb.and(cb.isTrue(root.get("estadoActiva")), cb.isTrue(root.get("convocatoriaAnual")));
+            return cb.not(cb.and(cb.isNotNull(close), cb.lessThan(close, today), cb.not(recurring)));
+        };
+    }
+
+    /**
+     * Ordena por estado de postulación: abiertas, próximas, anuales y luego fechas por confirmar;
+     * dentro de cada grupo, por cierre más cercano.
+     */
+    public static Specification<Beca> orderByApplicationStatus(Clock clock) {
+        LocalDate today = LocalDate.now(clock);
+        return (root, query, cb) -> {
+            if (query.getResultType() != Long.class && query.getResultType() != long.class) {
+                var start = root.<LocalDate>get("fechaInicioPostulacion");
+                var close = root.<LocalDate>get("fechaCierrePostulacion");
+                var active = cb.isTrue(root.get("estadoActiva"));
+                var notExpired = cb.and(cb.isNotNull(close), cb.greaterThanOrEqualTo(close, today));
+                var open = cb.and(active, notExpired, cb.or(cb.isNull(start), cb.lessThanOrEqualTo(start, today)));
+                var upcoming = cb.and(notExpired, cb.isNotNull(start), cb.greaterThan(start, today),
+                        cb.greaterThanOrEqualTo(close, start));
+                var recurring = cb.and(active, cb.isTrue(root.get("convocatoriaAnual")));
+                var rank = cb.<Integer>selectCase().when(open, 0).when(upcoming, 1).when(recurring, 2).otherwise(3);
+                var upcomingClose = cb.<LocalDate>selectCase().when(notExpired, close).otherwise(cb.nullLiteral(LocalDate.class));
+                query.orderBy(cb.asc(rank), cb.asc(upcomingClose), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
+            }
+            return cb.conjunction();
+        };
+    }
+
     /** Monetary values compare only inside currency/period groups; unknown amounts remain last. */
     public static Specification<Beca> orderByCoverage(boolean descending) {
         return (root, query, cb) -> {

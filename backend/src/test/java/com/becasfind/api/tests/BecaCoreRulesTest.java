@@ -123,11 +123,17 @@ class BecaCoreRulesTest extends BaseTest {
     }
 
     @Test
-    void recommendationsReuseSearchWithoutInstitutionTypeIds() {
-        create("Otra institución compatible", today, true, 80, "5.0", 2, 1L);
+    void recommendationsKeepUnknownRequirementsAndListOpenBeforeUpcoming() {
+        create("Otra institución compatible", today.plusDays(5), true, 80, "5.0", 2, 1L);
         create("Nacional compatible", today, true, 60, "5.5", 3);
+        create("Sin límites publicados", today.plusDays(1), true, null, null, 1);
+        Beca upcoming = create("Próxima compatible", today.plusDays(3), true, null, null, 1);
+        upcoming.setFechaInicioPostulacion(today.plusDays(2));
+        becas.saveAndFlush(upcoming);
         create("Fuera de región", today, true, 80, "5.0", 1, 2L);
         create("NEM no compatible", today, true, 80, "6.0", 1);
+        create("RSH no compatible", today, true, 40, null, 1);
+        create("Cerrada", today.minusDays(1), true, null, null, 1);
         var profile = new PerfilEstudiante();
         profile.setUsuario(users.findByEmail("estudiante@duoc.cl").orElseThrow());
         profile.setRshPorcentaje(60);
@@ -136,8 +142,25 @@ class BecaCoreRulesTest extends BaseTest {
         profile.setInstitucion(institutions.findById(1L).orElseThrow());
         profiles.saveAndFlush(profile);
         var recommended = service.recomendarBecas("estudiante@duoc.cl", PageRequest.of(0, 100));
-        assertEquals(Set.of("Otra institución compatible", "Nacional compatible"), names(recommended));
-        assertEquals(names(search(60, 5.5, 1L, null, "fechaAsc", 0, 100)), names(recommended));
+        assertEquals(List.of("Nacional compatible", "Sin límites publicados", "Otra institución compatible",
+                "Próxima compatible"), recommended.stream().map(BecaDTO::getNombre).toList());
+        assertEquals(4, recommended.getTotalElements());
+        var secondPage = service.recomendarBecas("estudiante@duoc.cl", PageRequest.of(1, 2));
+        assertEquals(List.of("Otra institución compatible", "Próxima compatible"),
+                secondPage.stream().map(BecaDTO::getNombre).toList());
+    }
+
+    @Test
+    void annualCallsAreNotClosedButExpiredOneOffCallsAre() {
+        Beca annual = create("Anual", today.minusDays(30), true, null, null, 1);
+        annual.setConvocatoriaAnual(true);
+        becas.saveAndFlush(annual);
+        create("Cerrada", today.minusDays(1), true, null, null, 1);
+        create("Sin fecha", null, false, null, null, 1);
+        var clock = Clock.system(ZoneId.of("America/Santiago"));
+        var visible = becas.findAll(BecaSpecifications.isNotClosed(clock)).stream().map(Beca::getNombre).toList();
+        assertTrue(visible.containsAll(List.of("Anual", "Sin fecha")));
+        assertFalse(visible.contains("Cerrada"));
     }
 
     @Test

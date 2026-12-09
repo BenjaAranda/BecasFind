@@ -28,10 +28,12 @@ test('perfil conserva RSH cero y vacía asociaciones explícitamente al guardar'
   await expect(page.getByLabel('NEM Promedio')).toHaveValue('5.5');
   await page.getByLabel('Región', { exact: true }).selectOption('');
   await page.getByLabel('Institución donde estudias', { exact: true }).selectOption('');
-  await page.getByLabel('Carrera de Interés').fill('   ');
+  await expect(page.getByLabel('Carrera de Interés')).toHaveCount(0);
+  await expect(page.getByLabel('Estudiante de primer año')).toHaveCount(0);
   await page.getByRole('button', { name: 'Guardar Perfil' }).click();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
-  expect(saved).toMatchObject({ rshPorcentaje: 0, nemPromedio: 5.5, idRegion: null, idInstitucion: null, carreraInteres: null });
+  // Carrera y año están ocultos, pero lo que ya estaba guardado se conserva.
+  expect(saved).toMatchObject({ rshPorcentaje: 0, nemPromedio: 5.5, idRegion: null, idInstitucion: null, carreraInteres: 'Educación', esPrimerAnio: true, esCursoSuperior: false });
 });
 
 test('error de perfil bloquea edición y el reintento recupera datos existentes', async ({ page }) => {
@@ -43,7 +45,7 @@ test('error de perfil bloquea edición y el reintento recupera datos existentes'
   await expect(page.getByRole('button', { name: 'Guardar Perfil' })).toHaveCount(0);
   failed = false;
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByLabel('Carrera de Interés')).toHaveValue('Educación');
+  await expect(page.getByLabel('NEM Promedio')).toHaveValue('5.5');
 });
 
 test('fallo de catálogo también bloquea guardado y puede recuperarse', async ({ page }) => {
@@ -65,10 +67,10 @@ test('perfil nuevo se carga vacío y el fallo de guardado conserva cambios', asy
     : route.fulfill({ json: { data: null } }));
   await page.goto('/perfil');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('');
-  await page.getByLabel('Carrera de Interés').fill('Informática');
+  await page.getByLabel('RSH (%)').fill('45');
   await page.getByRole('button', { name: 'Guardar Perfil' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByLabel('Carrera de Interés')).toHaveValue('Informática');
+  await expect(page.getByLabel('RSH (%)')).toHaveValue('45');
   await page.getByRole('button', { name: 'Guardar Perfil' }).click();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
   await page.getByRole('link', { name: 'Ver recomendaciones con mi perfil guardado' }).click();
