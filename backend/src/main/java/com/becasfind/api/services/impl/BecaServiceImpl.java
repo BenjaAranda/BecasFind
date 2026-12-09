@@ -244,7 +244,18 @@ public class BecaServiceImpl implements BecaService {
         Integer rsh = perfil.getRshPorcentaje();
         Double nem = perfil.getNemPromedio() != null ? perfil.getNemPromedio().doubleValue() : null;
         Long regionId = perfil.getRegion() != null ? perfil.getRegion().getIdRegion() : null;
-        return buscarBecas(rsh, nem, regionId, null, null, null, null, "fechaAsc", pageable);
+        validateSearch(rsh, nem, regionId, null, null, null, null, pageable);
+        // Todo el catálogo público salvo las cerradas. La mayoría de las fichas no publica
+        // límites de RSH o NEM, así que un dato faltante no descarta la beca.
+        var clock = java.time.Clock.system(java.time.ZoneId.of("America/Santiago"));
+        Specification<Beca> spec = Specification.where(visibility(false, false))
+                .and(BecaSpecifications.isNotClosed(clock))
+                .and(BecaSpecifications.rshAllowsOrUnknown(rsh))
+                .and(BecaSpecifications.nemAllowsOrUnknown(nem))
+                .and(BecaSpecifications.hasRegion(regionId, true))
+                .and(BecaSpecifications.orderByApplicationStatus(clock));
+        return becaRepository.findAll(spec, PageRequest.of(pageable.getPageNumber(), pageable.getPageSize()))
+                .map(this::toBecaDTO);
     }
 
     @Override

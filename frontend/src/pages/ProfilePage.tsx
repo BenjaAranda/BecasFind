@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type FormEvent } from 'react';
+import { useState, useEffect, useMemo, useRef, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { perfilService } from '../services/perfilService';
 import { catalogoService } from '../services/becaService';
@@ -6,6 +6,7 @@ import { adminService } from '../services/adminService';
 import type { Region, Institucion } from '../types';
 import PublicNavbar from '../components/layout/PublicNavbar';
 import { Save, ArrowRight } from 'lucide-react';
+import { agruparInstitucionesEducacion, resolverInstitucionGuardada } from '../utils/instituciones';
 
 const initial = { rsh: '', nem: '', region: '', institution: '', career: '', firstYear: false, upperYear: false };
 const inputClass = 'w-full min-h-12 px-3 py-2 border border-[#94a3b8] rounded-sm bg-white text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b3c75]';
@@ -22,6 +23,8 @@ export default function ProfilePage() {
   const pending = useRef(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
+  const [institucionDescartada, setInstitucionDescartada] = useState('');
+  const gruposInstituciones = useMemo(() => agruparInstitucionesEducacion(institutions), [institutions]);
 
   useEffect(() => {
     let active = true;
@@ -31,8 +34,12 @@ export default function ProfilePage() {
         setRegions(regionResponse.data.data);
         setInstitutions(institutionResponse.data.data);
         const p = profileResponse.data.data;
+        const todas = institutionResponse.data.data;
+        const guardada = p?.institucion?.idInstitucion?.toString() ?? '';
+        const institucion = resolverInstitucionGuardada(guardada, todas, agruparInstitucionesEducacion(todas));
+        setInstitucionDescartada(institucion === null ? p?.institucion?.nombre ?? '' : '');
         setForm(p ? { rsh: p.rshPorcentaje?.toString() ?? '', nem: p.nemPromedio?.toString() ?? '',
-          region: p.region?.idRegion?.toString() ?? '', institution: p.institucion?.idInstitucion?.toString() ?? '',
+          region: p.region?.idRegion?.toString() ?? '', institution: institucion ?? '',
           career: p.carreraInteres ?? '', firstYear: !!p.esPrimerAnio, upperYear: !!p.esCursoSuperior } : initial);
         setLoadError('');
       }).catch(() => { if (active) setLoadError('No pudimos cargar tu perfil y sus opciones. Reintenta antes de editar para conservar tus datos.'); })
@@ -72,7 +79,7 @@ export default function ProfilePage() {
       <Link to="/explorar" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2">Volver al Buscador</Link>
       <p className="mt-6 mb-3 text-xs uppercase tracking-[0.2em] text-[#375b80]">Tu punto de partida</p>
       <h1 className="font-sans font-semibold text-4xl sm:text-5xl mb-4">Mi Perfil Académico</h1>
-      <p className="text-slate-600 leading-relaxed mb-8">Las recomendaciones usan tu RSH, promedio NEM y región. Los campos son opcionales; dejar uno vacío omite ese criterio.</p>
+      <p className="text-slate-600 leading-relaxed mb-8">Las recomendaciones usan tu RSH, promedio NEM y región. Los campos son opcionales; dejar uno vacío omite ese criterio. Si una beca no publica límite de RSH o NEM, igual aparece para que revises sus requisitos.</p>
       {loading ? <p role="status">Cargando tu perfil…</p> : loadError ? <div role="alert" className="border-l-2 border-red-700 bg-red-50 p-5 text-red-800"><p>{loadError}</p><button onClick={() => { setLoading(true); setRetry(value => value + 1); }} className="mt-3 min-h-11 underline focus-visible:outline-2">Reintentar</button></div> : <>
         {success && <p role="status" className="mb-5 p-4 bg-[#eff6ff] border border-[#cbd5e1]">{success}</p>}
         {error && <p role="alert" className="mb-5 border-l-2 border-red-700 bg-red-50 p-4 text-red-800">{error}</p>}
@@ -84,10 +91,10 @@ export default function ProfilePage() {
               <div><label htmlFor="profile-nem" className="block text-sm mb-2">NEM Promedio</label><input id="profile-nem" type="number" min="1" max="7" step="0.1" value={form.nem} onChange={e => change('nem', e.target.value)} className={inputClass} placeholder="Ej: 5.5" aria-describedby="nem-help" /><p id="nem-help" className="text-xs text-slate-600 mt-2">Promedio de enseñanza media. Actualmente se admite un decimal.</p></div>
               <div className="sm:col-span-2"><label htmlFor="profile-region" className="block text-sm mb-2">Región</label><select id="profile-region" value={form.region} onChange={e => change('region', e.target.value)} className={inputClass}><option value="">Sin especificar</option>{regions.map(r => <option key={r.idRegion} value={r.idRegion}>{r.nombre}</option>)}</select></div>
             </div>
-            <div className="border-t border-[#dbe3ed] pt-6"><h2 className="font-sans font-semibold text-2xl mb-3">Tu información académica</h2><p className="text-sm text-slate-600 mb-5">Puedes guardar estos datos como referencia. La recomendación actual no evalúa institución, carrera ni año de estudio.</p>
-              <div className="space-y-5"><div><label htmlFor="profile-institution" className="block text-sm mb-2">Institución</label><select id="profile-institution" value={form.institution} onChange={e => change('institution', e.target.value)} className={inputClass}><option value="">Sin especificar</option>{institutions.map(i => <option key={i.idInstitucion} value={i.idInstitucion}>{i.nombre}</option>)}</select></div>
-              <div><label htmlFor="profile-career" className="block text-sm mb-2">Carrera de Interés</label><input id="profile-career" maxLength={255} value={form.career} onChange={e => change('career', e.target.value)} className={inputClass} placeholder="Ej: Ingeniería en Informática" /></div>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3"><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={form.firstYear} onChange={e => change('firstYear', e.target.checked)} className="w-5 h-5 accent-[#0b3c75]" />Estudiante de primer año</label><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={form.upperYear} onChange={e => change('upperYear', e.target.checked)} className="w-5 h-5 accent-[#0b3c75]" />Estudiante de curso superior</label></div></div>
+            <div className="border-t border-[#dbe3ed] pt-6"><h2 className="font-sans font-semibold text-2xl mb-3">Tu información académica</h2><p className="text-sm text-slate-600 mb-5">Se guarda como referencia. Por ahora no cambia tus recomendaciones.</p>
+              <div className="space-y-5"><div><label htmlFor="profile-institution" className="block text-sm mb-2">Institución donde estudias</label><select id="profile-institution" value={form.institution} onChange={e => { setInstitucionDescartada(''); change('institution', e.target.value); }} className={inputClass} aria-describedby="institution-help"><option value="">Sin especificar</option>{gruposInstituciones.map(g => <optgroup key={g.tipo} label={g.tipo}>{g.instituciones.map(i => <option key={i.idInstitucion} value={i.idInstitucion}>{i.nombre}</option>)}</optgroup>)}</select><p id="institution-help" className="text-xs text-slate-600 mt-2">Universidades, institutos profesionales y centros de formación técnica.</p>{institucionDescartada && <p role="status" className="text-xs text-red-800 mt-2">Tenías guardada «{institucionDescartada}», que no es una casa de estudios. Elige dónde estudias y guarda tu perfil.</p>}</div>
+              {/* Carrera y año de estudio quedan ocultos hasta que las fichas tengan esos datos; los valores guardados se conservan al guardar. */}
+              </div>
             </div>
             <button type="submit" className={`${actionClass} inline-flex items-center gap-3`}><Save size={18} aria-hidden="true" />{saving ? 'Guardando...' : 'Guardar Perfil'}</button>
           </fieldset>
