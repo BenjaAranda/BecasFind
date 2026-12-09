@@ -61,7 +61,7 @@ test('CP-18: buscar texto envía el valor actual y muestra únicamente la respue
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: scholarships[0].nombre, exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
-  expect(bodies.at(-1)).toEqual({ query: 'alimentación Ñuble', sort: 'fechaAsc', page: 0, size: 12 });
+  expect(bodies.at(-1)).toEqual({ query: 'alimentación Ñuble', sort: 'relevancia', page: 0, size: 12 });
   expect(new URL(page.url()).searchParams.get('q')).toBe('alimentación Ñuble');
 });
 
@@ -76,7 +76,7 @@ test('CP-63: escribir varias veces envía exactamente una petición después de 
   expect(bodies).toEqual([]);
   await page.clock.runFor(1);
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
-  expect(bodies).toEqual([{ query: 'alimentación Ñuble', sort: 'fechaAsc', page: 0, size: 12 }]);
+  expect(bodies).toEqual([{ query: 'alimentación Ñuble', sort: 'relevancia', page: 0, size: 12 }]);
   await page.clock.runFor(1000);
   expect(bodies).toHaveLength(1);
 });
@@ -99,6 +99,6 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toBeVisible();
   await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
-  expect(bodies.at(-1)).toEqual({ sort: 'fechaAsc', page: 0, size: 12 });
+  expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
   await expect(page).toHaveURL(/\/explorar$/);
 });

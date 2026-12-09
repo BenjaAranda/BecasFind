@@ -23,7 +23,7 @@ export default function SearchPage() {
   const idTipoBeca = searchParams.get('tipo') || '';
   const idInstitucion = searchParams.get('inst') || '';
   const idTipoInstitucion = searchParams.get('cat') || '';
-  const sort = searchParams.get('sort') || 'fechaAsc';
+  const sort = searchParams.get('sort') || 'relevancia';
   const page = Math.max(0, Number.parseInt(searchParams.get('page') || '0') || 0);
   const requestedSize = Number(searchParams.get('size') || 12);
   const pageSize = [12, 50, 100].includes(requestedSize) ? requestedSize : 12;
@@ -67,7 +67,7 @@ export default function SearchPage() {
             incluirNacionales: params.has('region') ? false : undefined,
             soloEstatales: params.get('vista') === 'estatales' ? true : undefined,
             query: params.get('q') || undefined, idTipoBeca: number('tipo'), idInstitucion: number('inst'),
-            idTipoInstitucion: number('cat'), sort: params.get('sort') || 'fechaAsc', page: p, size }, controller.signal);
+            idTipoInstitucion: number('cat'), sort: params.get('sort') || 'relevancia', page: p, size }, controller.signal);
         if (!active) return;
         setBecas(response.data.data.content);
         setTotalElements(response.data.data.totalElements);

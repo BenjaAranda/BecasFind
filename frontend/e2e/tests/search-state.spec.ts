@@ -62,7 +62,7 @@ test('reiniciar limpia URL, controles y petición sin reutilizar filtros', async
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await expect(page).toHaveURL(/\/explorar$/);
-  await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'fechaAsc', page: 0, size: 12 });
+  await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
 });
 
 test('recomendaciones mantienen su endpoint al cambiar tamaño y página', async ({ page }) => {

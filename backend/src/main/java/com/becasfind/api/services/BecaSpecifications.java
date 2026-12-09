@@ -193,4 +193,60 @@ public final class BecaSpecifications {
             return cb.conjunction();
         };
     }
+
+    /** Beneficios estatales de mayor alcance, en orden; el resto queda después dentro de su institución. */
+    private static final java.util.List<String> BENEFICIOS_CLAVE = java.util.List.of(
+            "%gratuidad%", "%bicentenario%", "%juan g_mez millas%", "%nuevo milenio%",
+            "%alimentaci_n para la educaci_n superior%", "%mantenci_n%educaci_n superior%",
+            "%presidente de la rep_blica%", "%ind_gena%", "%integraci_n territorial%", "%residencia familiar%");
+
+    /**
+     * Orden «Más relevantes»: prioridad de la institución (ver {@link RelevanciaInstituciones}; el Estado al final),
+     * beneficios estatales clave, y luego el estado de la postulación (abiertas, próximas, anuales,
+     * por confirmar, cerradas). En municipalidades el estado pesa antes que el nombre, para que las
+     * convocatorias vigentes no queden enterradas en el orden alfabético de comunas.
+     *
+     * @param prioridades prioridad por id de institución; las que no aparecen cuentan como municipales.
+     */
+    public static Specification<Beca> orderByRelevance(java.util.Map<Long, Integer> prioridades, LocalDate today) {
+        return (root, query, cb) -> {
+            if (query.getResultType() != Long.class && query.getResultType() != long.class) {
+                var institution = root.get("institucion");
+                var institutionId = institution.<Long>get("idInstitucion");
+                var groups = new java.util.TreeMap<Integer, java.util.List<Long>>();
+                prioridades.forEach((id, rank) -> {
+                    if (rank != RelevanciaInstituciones.MUNICIPAL) groups.computeIfAbsent(rank, k -> new java.util.ArrayList<>()).add(id);
+                });
+                var institutionRank = cb.<Integer>selectCase();
+                groups.forEach((rank, ids) -> institutionRank.when(institutionId.in(ids), rank));
+                var rank = groups.isEmpty() ? cb.literal(RelevanciaInstituciones.MUNICIPAL)
+                        : institutionRank.otherwise(RelevanciaInstituciones.MUNICIPAL);
+
+                var start = root.<LocalDate>get("fechaInicioPostulacion");
+                var close = root.<LocalDate>get("fechaCierrePostulacion");
+                var active = cb.isTrue(root.get("estadoActiva"));
+                var annual = cb.and(active, cb.isTrue(root.get("convocatoriaAnual")));
+                var status = cb.<Integer>selectCase()
+                        .when(cb.and(active, cb.greaterThanOrEqualTo(close, today),
+                                cb.or(cb.isNull(start), cb.lessThanOrEqualTo(start, today))), 0)
+                        .when(cb.and(cb.greaterThan(start, today), cb.greaterThanOrEqualTo(close, start)), 1)
+                        .when(annual, 2)
+                        .when(cb.lessThan(close, today), 4)
+                        .otherwise(3);
+                var municipalStatus = cb.<Integer>selectCase()
+                        .when(cb.equal(rank, RelevanciaInstituciones.MUNICIPAL), status).otherwise(0);
+
+                var name = cb.lower(root.get("nombre"));
+                var benefit = cb.<Integer>selectCase();
+                for (int i = 0; i < BENEFICIOS_CLAVE.size(); i++) benefit.when(cb.like(name, BENEFICIOS_CLAVE.get(i)), i);
+                var benefitRank = cb.selectCase()
+                        .when(cb.equal(rank, RelevanciaInstituciones.ESTADO), benefit.otherwise(BENEFICIOS_CLAVE.size()))
+                        .otherwise(0);
+
+                query.orderBy(cb.asc(rank), cb.asc(municipalStatus), cb.asc(institution.get("nombre")),
+                        cb.asc(benefitRank), cb.asc(status), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
+            }
+            return cb.conjunction();
+        };
+    }
 }
