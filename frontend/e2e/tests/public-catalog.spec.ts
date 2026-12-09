@@ -25,9 +25,14 @@ for (const width of [360, 1280]) test(`catálogo público sin fechas a ${width}p
   await expect(page.getByText('Fechas por confirmar', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Guardar en favoritos' })).toHaveCount(0);
   await page.goBack();
-  await page.getByRole('button', { name: 'Postulaciones abiertas', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Postulaciones abiertas', exact: true })).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' })).toBeChecked();
   await expect(page).toHaveURL(/vista=abiertas/);
   await expect(page.getByRole('button', { name: scholarship.nombre, exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Estatales y JUNAEB', exact: true }).click();
+  await expect(page).toHaveURL(/vista=estatales/);
+  await expect(page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' })).toHaveCount(0);
   expect(calls).toContain('/api/becas/catalogo/buscar');
   expect(calls).toContain('/api/becas/buscar');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

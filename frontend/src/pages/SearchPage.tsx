@@ -31,6 +31,7 @@ export default function SearchPage() {
   const vista = searchParams.get('vista') || '';
   const catalogo = vista !== 'abiertas';
   const estatales = vista === 'estatales';
+  const soloAbiertas = !catalogo;
   const [becas, setBecas] = useState<BecaSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalElements, setTotalElements] = useState(0);
@@ -228,12 +229,17 @@ export default function SearchPage() {
 
           {tab === 'buscar' && <div className="mb-6">
             <div role="group" aria-label="Vista del buscador" className="flex flex-wrap gap-2">
-              <button aria-pressed={!catalogo} onClick={() => changeView('abiertas')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${!catalogo ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Postulaciones abiertas</button>
-              <button aria-pressed={catalogo && !estatales} onClick={() => changeView('')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${catalogo && !estatales ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Catálogo completo</button>
+              <button aria-pressed={!estatales} onClick={() => changeView(soloAbiertas ? 'abiertas' : '')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${!estatales ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Catálogo completo</button>
               <button aria-pressed={estatales} onClick={() => changeView('estatales')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${estatales ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Estatales y JUNAEB</button>
             </div>
+            {!estatales && <label className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-[#0b3c75] cursor-pointer">
+              <input type="checkbox" checked={soloAbiertas} onChange={event => changeView(event.target.checked ? 'abiertas' : '')}
+                className="h-5 w-5 accent-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2" />
+              Solo postulaciones abiertas
+            </label>}
             {estatales ? <p className="mt-3 text-sm text-slate-600">Beneficios de JUNAEB y otros organismos del Estado. Cada ficha muestra su estado y su fuente oficial.</p>
-              : catalogo && <p role="note" className="mt-3 text-sm text-slate-600">Consulta todas las fichas confirmadas y su fuente oficial. «Fechas por confirmar» no significa que la beca haya sido descartada. Solo «Postulación abierta» acredita un plazo vigente.</p>}
+              : soloAbiertas ? <p role="note" className="mt-1 text-sm text-slate-600">Solo se muestran becas con un plazo de postulación vigente.</p>
+              : <p role="note" className="mt-1 text-sm text-slate-600">Consulta todas las fichas confirmadas y su fuente oficial. «Fechas por confirmar» no significa que la beca haya sido descartada. Solo «Postulación abierta» acredita un plazo vigente.</p>}
           </div>}
 
           <div className="mb-4 flex items-center gap-2">
