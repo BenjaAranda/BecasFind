@@ -31,6 +31,7 @@ import com.becasfind.api.repositories.UsuarioRepository;
 import com.becasfind.api.services.BecaService;
 import com.becasfind.api.services.BecaSpecifications;
 import com.becasfind.api.services.CatalogoPublico;
+import com.becasfind.api.services.RelevanciaInstituciones;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.Tuple;
 import jakarta.persistence.criteria.JoinType;
@@ -44,6 +45,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -185,10 +188,19 @@ public class BecaServiceImpl implements BecaService {
                 .and(BecaSpecifications.hasTipoInstitucion(idTipoInstitucion));
 
         boolean monetary = "montoAsc".equals(sort) || "montoDesc".equals(sort);
+        boolean relevance = "relevancia".equals(sort);
         Pageable sorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
-                monetary ? Sort.unsorted() : parseSort(sort));
+                monetary || relevance ? Sort.unsorted() : parseSort(sort));
         if (monetary) spec = spec.and(BecaSpecifications.orderByCoverage("montoDesc".equals(sort)));
+        if (relevance) spec = spec.and(BecaSpecifications.orderByRelevance(prioridadesInstituciones(),
+                LocalDate.now(ZoneId.of("America/Santiago"))));
         return becaRepository.findAll(spec, sorted).map(this::toBecaDTO);
+    }
+
+    private Map<Long, Integer> prioridadesInstituciones() {
+        return institucionRepository.findAll().stream().collect(Collectors.toMap(Institucion::getIdInstitucion,
+                i -> RelevanciaInstituciones.prioridad(i.getNombre(),
+                        i.getTipoInstitucion() == null ? null : i.getTipoInstitucion().getNombre())));
     }
 
     private Sort parseSort(String sort) {
