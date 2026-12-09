@@ -38,7 +38,8 @@ class RelevanceOrderTest extends BaseTest {
         int duoc = RelevanciaInstituciones.prioridad("DUOC UC", "Universidad");
         int enac = RelevanciaInstituciones.prioridad("CFT ENAC", "Centro de Formación Técnica");
         assertTrue(RelevanciaInstituciones.UNIVERSIDAD_SIN_RANKING < duoc && duoc < enac
-                && enac < RelevanciaInstituciones.MUNICIPAL);
+                && enac < RelevanciaInstituciones.MUNICIPAL
+                && RelevanciaInstituciones.MUNICIPAL < RelevanciaInstituciones.ESTADO);
         assertNotEquals(RelevanciaInstituciones.prioridad("Universidad Santo Tomás", null),
                 RelevanciaInstituciones.prioridad("Santo Tomás", "Instituto Profesional"));
         assertEquals(RelevanciaInstituciones.MUNICIPAL, RelevanciaInstituciones.prioridad("Municipalidad de Timaukel", "Municipal"));
@@ -63,7 +64,7 @@ class RelevanceOrderTest extends BaseTest {
     }
 
     @Test @Transactional
-    void ordenRelevanciaPoneEstadoUniversidadesYMunicipiosEnEseOrden() {
+    void ordenRelevanciaPoneUniversidadesMunicipiosYEstadoEnEseOrden() {
         LocalDate far = LocalDate.of(2030, 12, 31), future = LocalDate.of(2030, 1, 1);
         long mineduc = institucion("Ministerio de Educación Relevancia", "Organismo Gubernamental");
         long uchile = institucion("Universidad de Chile", "Universidad");
@@ -80,9 +81,9 @@ class RelevanceOrderTest extends BaseTest {
 
         var ids = becas.buscarBecas(null, null, null, "Relevancia-", null, null, null, "relevancia",
                 PageRequest.of(0, 100)).map(b -> b.getIdBeca()).getContent();
-        assertEquals(List.of(gratuidad, bicentenario, chile, lagos, muniAbierta, muniCerrada), ids);
+        assertEquals(List.of(chile, lagos, muniAbierta, muniCerrada, gratuidad, bicentenario), ids);
         var page = becas.buscarBecas(null, null, null, "Relevancia-", null, null, null, "relevancia", PageRequest.of(1, 2));
-        assertEquals(List.of(chile, lagos), page.map(b -> b.getIdBeca()).getContent());
+        assertEquals(List.of(muniAbierta, muniCerrada), page.map(b -> b.getIdBeca()).getContent());
         assertEquals(6, page.getTotalElements());
     }
 }

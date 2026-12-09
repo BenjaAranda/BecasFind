@@ -143,7 +143,7 @@ public final class BecaSpecifications {
             "%presidente de la rep_blica%", "%ind_gena%", "%integraci_n territorial%", "%residencia familiar%");
 
     /**
-     * Orden «Más relevantes»: prioridad de la institución (ver {@link RelevanciaInstituciones}),
+     * Orden «Más relevantes»: prioridad de la institución (ver {@link RelevanciaInstituciones}; el Estado al final),
      * beneficios estatales clave, y luego el estado de la postulación (abiertas, próximas, anuales,
      * por confirmar, cerradas). En municipalidades el estado pesa antes que el nombre, para que las
      * convocatorias vigentes no queden enterradas en el orden alfabético de comunas.

@@ -7,15 +7,15 @@ import java.util.Locale;
 /**
  * Prioridad de cada institución en el orden «Más relevantes» del explorador (menor = más arriba).
  *
- * <p>Primero van los beneficios del Estado (MINEDUC y JUNAEB), que alcanzan a la mayor cantidad de
- * estudiantes. Luego las universidades, según los años de acreditación institucional de la CNA
+ * <p>Primero las universidades, según los años de acreditación institucional de la CNA
  * (excelencia 7, avanzada 6 y 5, 4, básica), después los institutos profesionales y CFT, otras
- * organizaciones y, al final, las municipalidades. Los nombres se comparan sin tildes ni mayúsculas
+ * organizaciones y las municipalidades. Los beneficios del Estado (MINEDUC y JUNAEB) van al final,
+ * porque ya tienen su propia vista «Estatales y JUNAEB». Los nombres se comparan sin tildes ni mayúsculas
  * para cubrir las variantes que trae el catálogo («Universidad de Las Americas», «UTFSM»...).</p>
  */
 public final class RelevanciaInstituciones {
 
-    public static final int ESTADO = 0;
+    public static final int ESTADO = 500;
     public static final int UNIVERSIDAD_SIN_RANKING = 150;
     public static final int TECNICO_PROFESIONAL_SIN_RANKING = 290;
     public static final int OTRA = 300;
