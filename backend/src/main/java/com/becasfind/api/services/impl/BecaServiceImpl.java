@@ -260,14 +260,36 @@ public class BecaServiceImpl implements BecaService {
         // Todo el catálogo público salvo las cerradas. La mayoría de las fichas no publica
         // límites de RSH o NEM, así que un dato faltante no descarta la beca.
         var clock = java.time.Clock.system(java.time.ZoneId.of("America/Santiago"));
+        var ownInstitutions = equivalentInstitutions(perfil.getInstitucion());
         Specification<Beca> spec = Specification.where(visibility(false, false))
                 .and(BecaSpecifications.isNotClosed(clock))
                 .and(BecaSpecifications.rshAllowsOrUnknown(rsh))
                 .and(BecaSpecifications.nemAllowsOrUnknown(nem))
                 .and(BecaSpecifications.hasRegion(regionId, true))
-                .and(BecaSpecifications.orderByApplicationStatus(clock));
+                .and(BecaSpecifications.excludesOtherEducationalInstitutions(ownInstitutions))
+                .and(BecaSpecifications.orderByProfileFit(clock, ownInstitutions, regionId, rsh, nem));
         return becaRepository.findAll(spec, PageRequest.of(pageable.getPageNumber(), pageable.getPageSize()))
                 .map(this::toBecaDTO);
+    }
+
+    /**
+     * La institución del perfil y sus duplicados que solo difieren en tildes o mayúsculas
+     * («Universidad del Bío-Bío» y «Universidad del Bio-Bio»), para no perder becas de la misma casa de estudios.
+     */
+    private java.util.Set<Long> equivalentInstitutions(Institucion institucion) {
+        if (institucion == null) return java.util.Set.of();
+        String key = normalizeInstitutionName(institucion.getNombre());
+        var ids = new java.util.HashSet<Long>();
+        ids.add(institucion.getIdInstitucion());
+        for (Institucion candidate : institucionRepository.findAll()) {
+            if (key.equals(normalizeInstitutionName(candidate.getNombre()))) ids.add(candidate.getIdInstitucion());
+        }
+        return ids;
+    }
+
+    private static String normalizeInstitutionName(String name) {
+        return java.text.Normalizer.normalize(name == null ? "" : name, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT).replaceAll("\\s+", " ").strip();
     }
 
     @Override

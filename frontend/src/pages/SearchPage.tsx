@@ -194,7 +194,7 @@ export default function SearchPage() {
                 <h3 className="font-semibold text-[#0b3c75]">Recomendadas para ti</h3>
               </div>
               <p className="text-sm text-slate-600 mb-4">
-                Basadas en tu RSH, NEM y región guardados, con las postulaciones abiertas primero. Incluye becas que no publican límite de RSH o NEM: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.
+                Ordenadas según tu perfil: primero las de tu institución, luego los beneficios del Estado y las de tu región, con las postulaciones abiertas primero en cada grupo. Incluye becas que no publican límite de RSH o NEM: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.
               </p>
               <button
                 onClick={() => navigate('/perfil')}
