@@ -48,6 +48,38 @@ class BecaSearchTest extends BaseTest {
         }
     }
 
+    @Test @DisplayName("CP-18c: Busqueda por texto tambien mira la institucion, en cualquier orden")
+    void searchByTextMatchesInstitutionAndWordOrder() {
+        Map<String, String> casos = Map.of(
+                "duoc", "Beca Nuevo Milenio",
+                "becas de Duoc UC", "Beca Excelencia",
+                "excelencia duoc", "Beca Excelencia",
+                "arancel pucv", "Beca PUCV Arancel",
+                "deportistas", "Beca Deportiva DUOC");
+        casos.forEach((query, esperada) -> assertTrue(nombres(query).contains(esperada), query + " -> " + esperada));
+    }
+
+    @Test @DisplayName("CP-18d: Una sigla corta no calza dentro de otras palabras")
+    void shortWordsMatchOnlyAtWordStart() {
+        assertTrue(nombres("uc").contains("Beca Deportiva DUOC"));
+        assertFalse(nombres("lio").contains("Beca Nuevo Milenio"), "«lio» no es el inicio de ninguna palabra");
+        assertTrue(nombres("excelencia junaeb").isEmpty(), "todas las palabras deben aparecer");
+    }
+
+    @Test @DisplayName("CP-18e: Con «Más relevantes», primero las becas que traen la busqueda en su nombre")
+    void relevanceRanksNameMatchesFirst() {
+        var res = post("/api/becas/buscar", userToken, Map.of("query", "duoc", "sort", "relevancia"), Map.class);
+        var content = (List<Map>) ((Map) res.getBody().get("data")).get("content");
+        assertEquals("Beca Deportiva DUOC", content.get(0).get("nombre"));
+    }
+
+    private List<String> nombres(String query) {
+        var res = post("/api/becas/buscar", userToken, Map.of("query", query), Map.class);
+        assertEquals(200, res.getStatusCodeValue(), query);
+        var content = (List<Map>) ((Map) res.getBody().get("data")).get("content");
+        return content.stream().map(b -> (String) b.get("nombre")).toList();
+    }
+
     @Test @DisplayName("CP-20b: NEM sin minimo publicado no descarta la beca")
     void searchByNemKeepsUnknownMinimum() {
         var res = post("/api/becas/buscar", userToken, Map.of("nem", 5.0), Map.class);

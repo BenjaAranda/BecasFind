@@ -15,9 +15,9 @@ const steps = [
 ];
 
 const shortcuts = [
-  { to: '/explorar?vista=abiertas', icon: CalendarCheck, title: 'Postulaciones abiertas', text: 'Solo becas con plazo vigente hoy.' },
   { to: '/explorar?vista=estatales', icon: Landmark, title: 'Estatales y JUNAEB', text: 'Beneficios del Estado y de JUNAEB.' },
-  { to: '/explorar?q=ind%C3%ADgena', icon: Search, title: 'Ejemplo: «indígena»', text: 'Búsqueda por palabra clave, con o sin tilde.' },
+  { to: '/explorar?vista=abiertas', icon: CalendarCheck, title: 'Postulaciones abiertas', text: 'Solo becas con plazo vigente hoy.' },
+  { to: '/explorar?q=universidad%20cat%C3%B3lica', icon: Search, title: 'Ejemplo: «universidad católica»', text: 'Busca por beca o institución, con o sin tilde.' },
 ];
 
 export default function LandingPage() {
@@ -64,7 +64,7 @@ export default function LandingPage() {
                 <div className="relative min-w-0 flex-1">
                   <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
                   <input id="landing-query" type="search" enterKeyHint="search" autoComplete="off" maxLength={200} value={query}
-                    onChange={event => setQuery(event.target.value)} placeholder="Nombre o palabra clave…" className={`${fieldInput} min-h-12 pl-10 text-base`} />
+                    onChange={event => setQuery(event.target.value)} placeholder="Beca, institución o palabra clave…" className={`${fieldInput} min-h-12 pl-10 text-base`} />
                 </div>
                 <button type="submit" className={`${buttonPrimary} min-h-12`}>Buscar</button>
               </div>
