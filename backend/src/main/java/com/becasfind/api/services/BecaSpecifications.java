@@ -3,12 +3,18 @@ package com.becasfind.api.services;
 import com.becasfind.api.models.entities.Beca;
 import org.springframework.data.jpa.domain.Specification;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.SetJoin;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public final class BecaSpecifications {
@@ -81,37 +87,52 @@ public final class BecaSpecifications {
     }
 
     /**
-     * BR-TEXT: Búsqueda por texto libre en nombre o descripción corta.
+     * BR-TEXT: cada palabra útil de la búsqueda debe aparecer en el nombre, la descripción corta, la institución
+     * o el tipo de beca, en cualquier orden y sin importar tildes ni mayúsculas («universidad catolica»,
+     * «becas pucv», «deportiva duoc uc»).
      */
     public static Specification<Beca> hasTextQuery(String queryText) {
         if (queryText == null || queryText.isBlank()) return null;
-        String literal = sinTildes(queryText.strip().toLowerCase(Locale.ROOT))
-                .replace("!", "!!").replace("%", "!%").replace("_", "!_");
-        String pattern = "%" + literal + "%";
+        var terminos = TextoBusqueda.terminos(queryText);
+        if (terminos.isEmpty()) return null;
 
-        return (root, cq, cb) -> cb.or(
-                cb.like(sinTildes(cb, cb.lower(root.get("nombre"))), pattern, '!'),
-                cb.like(sinTildes(cb, cb.lower(root.get("descripcionCorta"))), pattern, '!')
-        );
+        return (root, cq, cb) -> {
+            List<Expression<String>> campos = List.of(normalizado(cb, root.get("nombre")),
+                    normalizado(cb, root.get("descripcionCorta")),
+                    normalizado(cb, root.get("institucion").get("nombre")),
+                    normalizado(cb, root.get("tipoBeca").get("nombre")));
+            List<Predicate> todos = new ArrayList<>();
+            for (var alternativas : terminos) {
+                List<Predicate> alguno = new ArrayList<>();
+                for (var campo : campos) for (var alternativa : alternativas) alguno.add(contiene(cb, campo, alternativa));
+                todos.add(cb.or(alguno.toArray(Predicate[]::new)));
+            }
+            return cb.and(todos.toArray(Predicate[]::new));
+        };
     }
 
-    /** Vocales con tilde o diéresis y la ñ, en minúscula, y su equivalente sin marca. */
-    private static final String CON_TILDE = "áéíóúàèìòùäëïöüâêîôûñ";
-    private static final String SIN_TILDE = "aeiouaeiouaeiouaeioun";
-
-    /** «indígena» e «indigena» deben encontrar la misma ficha, esté escrita con o sin tilde. */
-    static String sinTildes(String text) {
-        StringBuilder out = new StringBuilder(text.length());
-        for (char c : text.toCharArray()) {
-            int i = CON_TILDE.indexOf(c);
-            out.append(i >= 0 ? SIN_TILDE.charAt(i) : c);
+    /** 0 si el nombre de la beca trae todas las palabras buscadas, 1 si alguna está solo en otro campo. */
+    static Expression<Integer> coincidenciaEnNombre(Root<Beca> root, CriteriaBuilder cb, String queryText) {
+        var terminos = queryText == null || queryText.isBlank() ? List.<List<TextoBusqueda.Alternativa>>of()
+                : TextoBusqueda.terminos(queryText);
+        if (terminos.isEmpty()) return cb.literal(0);
+        var nombre = normalizado(cb, root.get("nombre"));
+        List<Predicate> todos = new ArrayList<>();
+        for (var alternativas : terminos) {
+            todos.add(cb.or(alternativas.stream().map(a -> contiene(cb, nombre, a)).toArray(Predicate[]::new)));
         }
-        return out.toString();
+        return cb.<Integer>selectCase().when(cb.and(todos.toArray(Predicate[]::new)), 0).otherwise(1);
     }
 
-    private static jakarta.persistence.criteria.Expression<String> sinTildes(
-            jakarta.persistence.criteria.CriteriaBuilder cb, jakarta.persistence.criteria.Expression<String> text) {
-        return cb.function("translate", String.class, text, cb.literal(CON_TILDE), cb.literal(SIN_TILDE));
+    private static Predicate contiene(CriteriaBuilder cb, Expression<String> campo, TextoBusqueda.Alternativa alternativa) {
+        String literal = TextoBusqueda.escaparLike(alternativa.texto());
+        if (!alternativa.inicioDePalabra()) return cb.like(campo, "%" + literal + "%", '!');
+        return cb.or(cb.like(campo, literal + "%", '!'), cb.like(campo, "% " + literal + "%", '!'));
+    }
+
+    private static Expression<String> normalizado(CriteriaBuilder cb, Expression<String> text) {
+        return cb.function("translate", String.class, cb.lower(text),
+                cb.literal(TextoBusqueda.CON_TILDE), cb.literal(TextoBusqueda.SIN_TILDE));
     }
 
     /**
@@ -273,6 +294,12 @@ public final class BecaSpecifications {
      * @param prioridades prioridad por id de institución; las que no aparecen cuentan como municipales.
      */
     public static Specification<Beca> orderByRelevance(java.util.Map<Long, Integer> prioridades, LocalDate today) {
+        return orderByRelevance(prioridades, today, null);
+    }
+
+    /** Con texto buscado, primero las becas que lo traen en su nombre y después el resto del orden habitual. */
+    public static Specification<Beca> orderByRelevance(java.util.Map<Long, Integer> prioridades, LocalDate today,
+                                                       String queryText) {
         return (root, query, cb) -> {
             if (query.getResultType() != Long.class && query.getResultType() != long.class) {
                 var institution = root.get("institucion");
@@ -307,7 +334,7 @@ public final class BecaSpecifications {
                         .when(cb.equal(rank, RelevanciaInstituciones.ESTADO), benefit.otherwise(BENEFICIOS_CLAVE.size()))
                         .otherwise(0);
 
-                query.orderBy(cb.asc(rank), cb.asc(municipalStatus), cb.asc(institution.get("nombre")),
+                query.orderBy(cb.asc(coincidenciaEnNombre(root, cb, queryText)), cb.asc(rank), cb.asc(municipalStatus), cb.asc(institution.get("nombre")),
                         cb.asc(benefitRank), cb.asc(status), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
             }
             return cb.conjunction();

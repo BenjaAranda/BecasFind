@@ -201,7 +201,7 @@ public class BecaServiceImpl implements BecaService {
                 monetary || relevance ? Sort.unsorted() : parseSort(sort));
         if (monetary) spec = spec.and(BecaSpecifications.orderByCoverage("montoDesc".equals(sort)));
         if (relevance) spec = spec.and(BecaSpecifications.orderByRelevance(prioridadesInstituciones(),
-                LocalDate.now(ZoneId.of("America/Santiago"))));
+                LocalDate.now(ZoneId.of("America/Santiago")), query));
         return becaRepository.findAll(spec, sorted).map(this::toBecaDTO);
     }
 

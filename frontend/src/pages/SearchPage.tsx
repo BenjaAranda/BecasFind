@@ -22,7 +22,7 @@ function QueryField({ value, onCommit }: { value: string; onCommit: (v: string) 
   const [text, setText] = useState(value);
   return <input id="search-query" type="search" enterKeyHint="search" autoComplete="off" maxLength={200} value={text}
     onChange={event => { setText(event.target.value); onCommit(event.target.value); }}
-    placeholder="Nombre de la beca o palabra clave, p. ej. «indígena»…"
+    placeholder="Beca, institución o palabra clave, p. ej. «universidad católica»…"
     className={`${fieldInput} min-h-12 pl-10 text-base`} />;
 }
 
