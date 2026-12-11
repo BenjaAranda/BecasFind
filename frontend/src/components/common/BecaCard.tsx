@@ -24,7 +24,7 @@ function cierre(beca: BecaSummary) {
 
 export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
   return (
-    <article className="group relative flex h-full flex-col rounded-sm border border-hairline bg-white p-5 transition-colors hover:border-secondary focus-within:border-secondary">
+    <article className="group relative flex h-full flex-col rounded-xl border border-hairline bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-primary-tint hover:shadow-[0_6px_20px_-8px_rgb(11_60_117/0.18)] focus-within:border-secondary">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <EstadoPostulacion beca={beca} />
@@ -35,7 +35,7 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
             type="button"
             disabled={favoritoPending}
             onClick={() => onToggleFavorito(beca.idBeca)}
-            className={`relative z-10 -mr-2 -mt-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm transition-colors ${focusRing} ${isFavorito ? 'bg-primary-wash text-primary hover:bg-primary-tint-soft' : 'text-secondary hover:bg-primary-wash hover:text-primary'}`}
+            className={`relative z-10 -mr-2 -mt-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg transition-colors ${focusRing} ${isFavorito ? 'bg-primary-wash text-primary hover:bg-primary-tint-soft' : 'text-secondary hover:bg-primary-wash hover:text-primary'}`}
             aria-label={isFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos'}
             aria-pressed={!!isFavorito}
             aria-busy={favoritoPending}
@@ -46,10 +46,10 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
       </div>
 
       <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">
-        <Link to={href} className={`rounded-sm break-words decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline ${focusRing}`}>{beca.nombre}</Link>
+        <Link to={href} className={`rounded-lg break-words decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline ${focusRing}`}>{beca.nombre}</Link>
       </h3>
       <p className="mt-1 truncate text-sm text-body">
-        {beca.nombreInstitucion}{beca.nombreRegion ? <><span aria-hidden="true"> · </span><span className="sr-only">, </span>{beca.nombreRegion}</> : null}
+        {beca.nombreInstitucion}{beca.nombreRegion && beca.nombreRegion !== 'Nacional' ? <><span aria-hidden="true"> · </span><span className="sr-only">, </span>{beca.nombreRegion}</> : null}
       </p>
 
       {beca.descripcionCorta && (

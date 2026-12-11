@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
   return (
     <RecoveryLayout title="Recupera tu acceso" description="Escribe el correo que usaste al registrarte. Te enviaremos un enlace para elegir una nueva contraseña.">
       {sent ? (
-        <div role="status" className="rounded-sm border-l-2 border-open bg-open-wash p-5 text-open">
+        <div role="status" className="rounded-lg border-l-2 border-open bg-open-wash p-5 text-open">
           <CheckCircle2 className="mb-3" aria-hidden="true" />
           <p className="font-semibold mb-2">Revisa tu correo</p>
           <p className="text-sm leading-relaxed">Si el correo está registrado, recibirás un enlace que vence en 15 minutos. Revisa también la carpeta de spam.</p>

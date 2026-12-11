@@ -30,9 +30,9 @@ typography:
   body: "text-sm/base, leading-relaxed, color body o ink-deep"
   eyebrow: "text-xs, semibold, mayúsculas, tracking 0.16em, color secondary"
   numbers: "utilidad .tabular (cifras tabulares) en conteos, fechas y montos"
-radius: "rounded-sm (2px) en todo: tarjetas, botones, campos"
+radius: "rounded-lg (8px) en botones y campos, rounded-xl (12px) en tarjetas, rounded-full en estados y conmutadores"
 spacing: "escala Tailwind; tarjetas p-5/p-6, secciones py-10/py-16"
-shadows: "ninguna; la profundidad se da con bordes hairline"
+shadows: "muy leves: 0 1px 2px en tarjetas y botón principal; al pasar el cursor la tarjeta sube con una sombra difusa"
 ---
 
 # BecasFind · DESIGN.md
@@ -56,14 +56,15 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 
 ## Layout
 
-- Navbar fija de 64 px con enlace «Saltar al contenido». Cada página tiene un único `<main id="contenido" tabIndex={-1}>`.
-- `/explorar`: franja superior con título, búsqueda de texto siempre visible y vista (catálogo completo, estatales y JUNAEB, solo abiertas). Debajo, filtros en columna lateral (plegables en móvil) y resultados con conteo, orden, chips de filtros activos y paginación.
+- Navbar fija de 64 px con enlace «Saltar al contenido»; cada opción del menú lleva icono. Cada página tiene un único `<main id="contenido" tabIndex={-1}>`.
+- `/explorar`: franja superior con título, búsqueda de texto siempre visible y vista (catálogo completo, estatales y JUNAEB, solo abiertas). Debajo, filtros (región, tipo, institución, categoría; RSH y NEM no, viven en el perfil) en columna lateral (plegables en móvil) y resultados con conteo, orden, chips de filtros activos y paginación.
+- Recomendadas: sin filtros ni columna lateral. Arriba de los resultados, una sección «Crea tu perfil…» con el botón «Crear mi perfil», o, si ya hay perfil, un resumen (RSH, NEM, región, institución) con «Editar mi perfil».
 - Ficha de beca: cabecera con estado, título, acción «Ver convocatoria oficial», favorito y datos clave; cuerpo en dos columnas (descripción y documentos; requisitos al lado).
 - Sin desbordamiento horizontal desde 360 px ni a 720 px con zoom 200 %.
 
 ## Components
 
-- **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`. Alto mínimo 44 px. Foco visible con `focusRing`.
+- **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`, `buttonOnDark` (sobre azul). Alto mínimo 44 px. Foco visible con `focusRing`.
 - **Campos**: `fieldLabel`, `fieldInput`, `fieldHelp`. Los números decimales usan `type="text" inputMode="decimal"` y aceptan coma o punto.
 - **Tarjeta de beca** (`BecaCard`): el título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
 - **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha y favoritos.
@@ -80,6 +81,7 @@ Fechas por confirmar significa calendario no acreditado; Información en revisi�
 
 - **Sí**: usar tokens y clases de `styles.ts`; mantener paginación, cancelación de consultas, espera de búsqueda, carga, error con reintento y resultados vacíos; mantener campos de texto con estado local para no perder caracteres al actualizar la URL.
 - **Sí**: poner `usePageTitle` en cada página.
-- **No**: sombras, degradados, esquinas muy redondeadas ni paneles decorativos que repitan el titular.
+- **No**: sombras marcadas, degradados decorativos ni paneles que repitan el titular. El único degradado es el velo azul sobre la foto de la portada.
+- **Sí** (skill `apple-design`): respuesta inmediata al presionar (`active:scale-[0.97]`, desactivada con reduce motion), tracking negativo en titulares, navbar translúcida.
 - **No**: hex sueltos, `gray-*` (usa `slate-*` o tokens), ni «...» en textos.
 - **No**: afirmar que una coincidencia con el perfil garantiza la beca.

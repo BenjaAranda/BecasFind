@@ -86,9 +86,9 @@ export default function ProfilePage() {
       <h1 className="mb-3 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Mi perfil académico</h1>
       <p className="mb-8 leading-relaxed text-body">Las recomendaciones usan tu RSH, promedio NEM, región e institución. Los campos son opcionales; dejar uno vacío omite ese criterio. Si una beca no publica límite de RSH o NEM, igual aparece para que revises sus requisitos.</p>
       {loading ? <p role="status">Cargando tu perfil…</p> : loadError ? <div role="alert" className={noticeError}><p>{loadError}</p><button type="button" onClick={() => { setLoading(true); setRetry(value => value + 1); }} className={`${buttonLink} mt-1 text-danger`}>Reintentar</button></div> : <>
-        {success && <p role="status" className="mb-5 rounded-sm border-l-2 border-open bg-open-wash p-4 text-sm text-open">{success}</p>}
+        {success && <p role="status" className="mb-5 rounded-lg border-l-2 border-open bg-open-wash p-4 text-sm text-open">{success}</p>}
         {error && <p role="alert" className={`${noticeError} mb-5`}>{error}</p>}
-        <form onSubmit={handleSubmit} aria-busy={saving} className="rounded-sm border border-hairline bg-white p-5 sm:p-8">
+        <form onSubmit={handleSubmit} aria-busy={saving} className="rounded-xl border border-hairline bg-white p-5 sm:p-8">
           <fieldset disabled={saving} className="space-y-6 disabled:opacity-70">
             <legend className="mb-5 text-xl font-semibold text-primary">Datos para recomendar</legend>
             <div className="grid sm:grid-cols-2 gap-5">

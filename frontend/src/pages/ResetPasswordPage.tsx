@@ -64,7 +64,7 @@ export default function ResetPasswordPage() {
         </div>
       ) : !token || invalid ? (
         <div>
-          <p role="alert" className="mb-5 rounded-sm border-l-2 border-pending bg-pending-wash p-4 text-sm text-pending">{error || 'El enlace está incompleto o no es válido. Solicita uno nuevo para recuperar tu acceso.'}</p>
+          <p role="alert" className="mb-5 rounded-lg border-l-2 border-pending bg-pending-wash p-4 text-sm text-pending">{error || 'El enlace está incompleto o no es válido. Solicita uno nuevo para recuperar tu acceso.'}</p>
           <Link to="/forgot-password" className={buttonLink}>Solicitar un nuevo enlace</Link>
         </div>
       ) : (

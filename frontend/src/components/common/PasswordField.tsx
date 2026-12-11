@@ -14,9 +14,9 @@ export default function PasswordField({ id, label, value, onChange, disabled, ne
           onChange={event => onChange(event.target.value)} autoComplete={newPassword ? 'new-password' : 'current-password'}
           minLength={newPassword ? 8 : undefined} maxLength={72}
           aria-describedby={help ? `${id}-help` : undefined} placeholder={placeholder}
-          className="w-full min-h-12 px-3 pr-14 py-3 border border-field rounded-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:bg-slate-50" />
+          className="w-full min-h-12 px-3 pr-14 py-3 border border-field rounded-lg text-slate-900 placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:bg-slate-50" />
         <button type="button" disabled={disabled} aria-label={`${visible ? 'Ocultar' : 'Mostrar'} ${visibilityLabel}`} aria-pressed={visible}
-          onClick={() => setVisible(current => !current)} className="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-secondary hover:text-primary rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2">
+          onClick={() => setVisible(current => !current)} className="absolute inset-y-0 right-0 w-12 flex items-center justify-center text-secondary hover:text-primary rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2">
           {visible ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
         </button>
       </div>
