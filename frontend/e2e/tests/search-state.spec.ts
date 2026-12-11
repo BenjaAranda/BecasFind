@@ -60,7 +60,6 @@ test('reiniciar limpia URL, controles y petición sin reutilizar filtros', async
   await expect(page.getByRole('link', { name: 'Beca de prueba', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Reiniciar filtros' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
-  await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await expect(page).toHaveURL(/\/explorar$/);
   await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
 });
@@ -172,4 +171,35 @@ test('escribir con tilde no pierde caracteres mientras se actualiza la URL', asy
   await page.getByLabel('Buscar', { exact: true }).pressSequentially('indígena', { delay: 20 });
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('indígena');
   await expect(page).toHaveURL(/q=ind%C3%ADgena/);
+});
+
+test('el buscador no ofrece RSH ni NEM y no los envía aunque vengan en la URL', async ({ page }) => {
+  const bodies: Record<string, unknown>[] = [];
+  await page.route('**/api/becas/**buscar', route => { bodies.push(route.request().postDataJSON()); return route.fulfill({ json: response() }); });
+  await page.goto('/explorar?rsh=60&nem=5.5');
+  await expect(page.getByRole('link', { name: 'Beca de prueba', exact: true })).toBeVisible();
+  await expect(page.getByLabel('RSH (%)')).toHaveCount(0);
+  expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
+});
+
+test('recomendadas usan todo el ancho y permiten corregir RSH y NEM del perfil', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  let calls = 0;
+  const saved: Record<string, unknown>[] = [];
+  await page.route('**/api/becas/recomendadas?*', route => { calls++; return route.fulfill({ json: response('Recomendada') }); });
+  await page.route('**/api/perfil', route => {
+    if (route.request().method() === 'PUT') saved.push(route.request().postDataJSON());
+    return route.fulfill({ json: { data: { idPerfil: 1, rshPorcentaje: 60, nemPromedio: 5.5, region: null, institucion: null, carreraInteres: null, esPrimerAnio: false, esCursoSuperior: false } } });
+  });
+  await page.goto('/explorar?mode=recomendar');
+  const card = page.getByRole('link', { name: 'Recomendada', exact: true });
+  await expect(card).toBeVisible();
+  expect((await page.locator('article').first().boundingBox())!.width).toBeGreaterThan(300);
+  await expect(page.getByLabel('RSH (%)')).toHaveValue('60');
+  await expect(page.getByLabel('Promedio NEM')).toHaveValue('5,5');
+  await page.getByLabel('Promedio NEM').fill('6,1');
+  await page.getByRole('button', { name: 'Guardar y actualizar' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Perfil guardado' })).toBeVisible();
+  expect(saved.at(-1)).toMatchObject({ rshPorcentaje: 60, nemPromedio: 6.1 });
+  await expect.poll(() => calls).toBeGreaterThan(1);
 });

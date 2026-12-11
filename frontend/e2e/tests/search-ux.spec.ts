@@ -83,8 +83,6 @@ test('CP-63: escribir varias veces envía exactamente una petición después de 
 
 test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y URL', async ({ page }) => {
   const bodies = await prepare(page);
-  await page.getByLabel('RSH (%)').fill('60');
-  await page.getByLabel('Tu promedio NEM').fill('5.5');
   await page.getByLabel('Región', { exact: true }).selectOption('16');
   await page.getByLabel('Tipo de beca', { exact: true }).selectOption('1');
   await page.getByLabel('Institución', { exact: true }).selectOption('1');
@@ -92,12 +90,11 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   await page.getByLabel('Ordenar por').selectOption('fechaDesc');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
-  expect(bodies.at(-1)).toEqual({ rsh: 60, nem: 5.5, regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 12 });
+  expect(bodies.at(-1)).toEqual({ regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 12 });
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Reiniciar filtros', exact: true }).click();
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
-  await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
   expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
   await expect(page).toHaveURL(/\/explorar$/);

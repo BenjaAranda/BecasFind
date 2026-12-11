@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <AuthLayout title="Iniciar sesión" description="Vuelve a tus favoritas y continúa buscando oportunidades para estudiar."
-      footer={<p>¿Todavía no tienes cuenta? <Link to="/register" className={`font-semibold text-primary underline underline-offset-4 rounded-sm ${focusRing}`}>Regístrate</Link></p>}>
+      footer={<p>¿Todavía no tienes cuenta? <Link to="/register" className={`font-semibold text-primary underline underline-offset-4 rounded-lg ${focusRing}`}>Regístrate</Link></p>}>
       {error && <p role="alert" className={`${noticeError} mb-5`}>{error}</p>}
       <form onSubmit={handleSubmit} aria-busy={loading} className="space-y-5">
         <div>
@@ -48,7 +48,7 @@ export default function LoginPage() {
             className={`${fieldInput} min-h-12`} />
         </div>
         <PasswordField id="password" label="Contraseña" value={password} onChange={setPassword} disabled={loading} placeholder="Tu contraseña" />
-        <div className="text-right"><Link to="/forgot-password" className={`text-sm text-primary underline underline-offset-4 rounded-sm ${focusRing}`}>¿Olvidaste tu contraseña?</Link></div>
+        <div className="text-right"><Link to="/forgot-password" className={`text-sm text-primary underline underline-offset-4 rounded-lg ${focusRing}`}>¿Olvidaste tu contraseña?</Link></div>
         <button type="submit" disabled={loading} className={`${buttonPrimary} min-h-12 w-full justify-between`}>
           {loading ? 'Ingresando…' : 'Ingresar'}
           {loading ? <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}

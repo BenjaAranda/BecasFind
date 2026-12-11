@@ -71,7 +71,7 @@ export default function FavoritosPage() {
       <p className={`${eyebrow} mt-6 mb-2`}>Tu selección de oportunidades</p>
       <h1 className="mb-3 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Mis favoritos</h1>
       <p className="mb-8 max-w-xl leading-relaxed text-body">Vuelve a las becas que te interesan y compara sus condiciones. Guardarlas no realiza una postulación; revisa sus plazos y requisitos oficiales.</p>
-      {status && <div role="status" className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-sm border-l-2 border-primary bg-primary-wash px-4 py-2 text-sm text-primary">
+      {status && <div role="status" className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border-l-2 border-primary bg-primary-wash px-4 py-2 text-sm text-primary">
         <span>{status}</span>
         {removed && <button type="button" onClick={undo} disabled={pending.has(removed.beca.idBeca)} className={buttonLink}>Deshacer</button>}
       </div>}
@@ -81,7 +81,7 @@ export default function FavoritosPage() {
         : becas.length ? <>
           <p className="mb-4 text-sm text-body tabular">{becas.length} beca{becas.length === 1 ? '' : 's'} guardada{becas.length === 1 ? '' : 's'}</p>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{becas.map(b => <li key={b.idBeca}><BecaCard beca={b} href={`/becas/${b.idBeca}`} isFavorito onToggleFavorito={remove} favoritoPending={pending.has(b.idBeca)} /></li>)}</ul>
-        </> : <div className="rounded-sm border border-hairline bg-white p-8 text-center sm:p-12">
+        </> : <div className="rounded-xl border border-hairline bg-white p-8 text-center sm:p-12">
           <Bookmark size={32} aria-hidden="true" className="mx-auto mb-5 text-secondary" />
           <h2 className="mb-2 text-xl font-semibold text-primary">No tienes becas guardadas</h2>
           <p className="mb-5 text-sm text-body">Usa el botón de favoritos en las tarjetas para reunir tus opciones aquí.</p>

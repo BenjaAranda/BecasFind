@@ -43,12 +43,12 @@ function LoadingSkeleton() {
     <main id={MAIN_ID} tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 outline-none sm:px-6">
       <p role="status" className="sr-only">Cargando la beca…</p>
       <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
-        <div className="mb-6 h-5 w-20 rounded-sm bg-surface-muted" />
+        <div className="mb-6 h-5 w-20 rounded-lg bg-surface-muted" />
         <div className={`${card} p-6`}>
-          <div className="mb-4 h-5 w-40 rounded-sm bg-surface-muted" />
-          <div className="mb-3 h-9 w-3/4 rounded-sm bg-surface-muted" />
-          <div className="mb-6 h-4 w-1/2 rounded-sm bg-surface-muted" />
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map(i => <div key={i} className="h-10 rounded-sm bg-surface-muted" />)}</div>
+          <div className="mb-4 h-5 w-40 rounded-lg bg-surface-muted" />
+          <div className="mb-3 h-9 w-3/4 rounded-lg bg-surface-muted" />
+          <div className="mb-6 h-4 w-1/2 rounded-lg bg-surface-muted" />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">{[0, 1, 2, 3].map(i => <div key={i} className="h-10 rounded-lg bg-surface-muted" />)}</div>
         </div>
       </div>
     </main>
@@ -162,10 +162,10 @@ export default function BecaDetailPage() {
           {ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta beca se convoca todos los años, pero solo se postula en ciertos plazos del año.{beca.periodoPostulacion ? ` ${beca.periodoPostulacion}` : ''} Confirma el plazo del próximo proceso en la fuente oficial.</p>}
           {estado !== 'ABIERTA' && !ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta ficha conserva la información documentada del programa. No acredita una postulación abierta hoy. Revisa el año, los requisitos y los plazos en la fuente oficial.</p>}
 
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
             <Fact label="Institución">{beca.institucion?.nombre || 'Sin información'}</Fact>
             <Fact label="Monto">{beca.montoCobertura || 'No publicado'}</Fact>
-            <Fact label="Alcance">{beca.regiones.length > 0 ? beca.regiones.map(r => r.nombre).join(', ') : 'Nacional'}</Fact>
+            {beca.regiones.length > 0 && <Fact label={beca.regiones.length === 1 ? 'Región' : 'Regiones'}>{beca.regiones.map(r => r.nombre).join(', ')}</Fact>}
             {beca.fechaInicioPostulacion && <Fact label={ultimoProceso ? 'Inicio último proceso' : 'Inicio postulación'}><span className="tabular">{formatCalendarDate(beca.fechaInicioPostulacion)}</span></Fact>}
             <Fact label={ultimoProceso ? 'Cierre último proceso' : 'Cierre postulación'}><span className="tabular">{formatCalendarDate(beca.fechaCierrePostulacion)}</span></Fact>
           </dl>
@@ -185,10 +185,10 @@ export default function BecaDetailPage() {
 
           {requisitos && <Section title="Requisitos del perfil" icon={<ListChecks size={18} aria-hidden="true" />}>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-              {requisitos.rshMaximoPorcentaje != null && <div className="rounded-sm bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">RSH máximo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.rshMaximoPorcentaje}%</dd></div>}
-              {requisitos.nemMinimo != null && <div className="rounded-sm bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">NEM mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{formatNem(requisitos.nemMinimo)}</dd></div>}
-              {requisitos.paesMinimo != null && <div className="rounded-sm bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">PAES mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.paesMinimo}</dd></div>}
-              <div className="rounded-sm bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">Nivel</dt><dd className="text-sm font-semibold text-ink-deep">{nivel}</dd></div>
+              {requisitos.rshMaximoPorcentaje != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">RSH máximo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.rshMaximoPorcentaje}%</dd></div>}
+              {requisitos.nemMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">NEM mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{formatNem(requisitos.nemMinimo)}</dd></div>}
+              {requisitos.paesMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">PAES mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.paesMinimo}</dd></div>}
+              <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">Nivel</dt><dd className="text-sm font-semibold text-ink-deep">{nivel}</dd></div>
             </dl>
             <p className="mt-4 text-xs leading-relaxed text-body">Cumplir estos datos no garantiza la beca. La institución confirma los requisitos en su convocatoria.</p>
           </Section>}

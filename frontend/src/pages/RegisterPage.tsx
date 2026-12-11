@@ -58,7 +58,7 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout title="Crear cuenta" description="Organiza tus becas favoritas y encuentra opciones según tu perfil."
-      footer={<p>¿Ya tienes cuenta? <Link to="/login" className={`font-semibold text-primary underline underline-offset-4 rounded-sm ${focusRing}`}>Ingresa aquí</Link></p>}>
+      footer={<p>¿Ya tienes cuenta? <Link to="/login" className={`font-semibold text-primary underline underline-offset-4 rounded-lg ${focusRing}`}>Ingresa aquí</Link></p>}>
       {error && <p role="alert" className={`${noticeError} mb-5`}>{error}</p>}
       <form onSubmit={handleSubmit} aria-busy={loading} className="space-y-5">
         <div>

@@ -38,6 +38,9 @@
     font-feature-settings: "cv11", "ss01";
   }
   h1, h2, h3 { text-wrap: balance; }
+  /* Tracking según tamaño (apple-design): titulares más juntos, texto normal. */
+  h1 { letter-spacing: -0.022em; line-height: 1.1; }
+  h2 { letter-spacing: -0.012em; }
   p { text-wrap: pretty; }
   button, a, input, select, textarea, label { touch-action: manipulation; }
   :focus-visible { outline-color: var(--color-primary); }

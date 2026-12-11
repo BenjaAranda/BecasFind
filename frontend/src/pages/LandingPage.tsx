@@ -4,7 +4,9 @@ import { ArrowRight, Bookmark, Landmark, Search, SlidersHorizontal, CalendarChec
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { useAuth } from '../context/useAuth';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { buttonLink, buttonPrimary, eyebrow, fieldInput, focusRing } from '../components/ui/styles';
+import hero from '../assets/hero-estudio.webp';
+import heroSmall from '../assets/hero-estudio-600.webp';
+import { buttonOnDark, buttonPrimary, eyebrow, fieldInput, focusRing } from '../components/ui/styles';
 
 const steps = [
   { number: '01', icon: Search, title: 'Explora tus opciones', text: 'Busca por nombre, institución, tipo de beca o región. Compara la cobertura y las fechas de postulación.' },
@@ -34,23 +36,28 @@ export default function LandingPage() {
     <div className="min-h-screen bg-canvas-soft text-ink-deep">
       <PublicNavbar />
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
-        <section aria-labelledby="landing-title" className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-20">
-          <div>
-            <p className={`${eyebrow} mb-5`}>Becas y beneficios · Chile</p>
-            <h1 id="landing-title" className="text-4xl font-semibold leading-[1.05] tracking-tight text-primary sm:text-5xl lg:text-6xl">Más caminos para seguir <span className="text-secondary">estudiando.</span></h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-body sm:text-lg">Un lugar para explorar oportunidades educativas, comparar requisitos y organizar las becas que te interesan.</p>
+        <section aria-labelledby="landing-title" className="relative isolate overflow-hidden bg-primary">
+          {/* Foto de fondo con velo azul: el texto queda siempre sobre azul sólido a la izquierda. */}
+          <img src={heroSmall} srcSet={`${heroSmall} 600w, ${hero} 900w`} sizes="100vw" alt="" aria-hidden="true" fetchPriority="high"
+            className="absolute inset-0 -z-20 size-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(8_46_91/0.96)_0%,rgb(11_60_117/0.92)_45%,rgb(11_60_117/0.55)_100%)]" />
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
+          <div className="text-white">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-tint">Becas y beneficios · Chile</p>
+            <h1 id="landing-title" className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">Más caminos para seguir <span className="text-primary-tint">estudiando.</span></h1>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-primary-tint-soft sm:text-lg">Un lugar para explorar oportunidades educativas, comparar requisitos y organizar las becas que te interesan.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link to="/explorar" className={`${buttonPrimary} min-h-12 justify-between gap-6 px-5`}>
+              <Link to="/explorar" className={`${buttonOnDark} min-h-12 justify-between gap-6`}>
                 Explorar becas <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link to={isAuthenticated ? '/perfil' : '/login'} className={`${buttonLink} justify-center px-3`}>
+              <Link to={isAuthenticated ? '/perfil' : '/login'} className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium text-white underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {isAuthenticated ? 'Completar mi perfil' : 'Ya tengo cuenta'}
               </Link>
             </div>
-            <p className="mt-4 text-sm text-body">{isAuthenticated ? 'Tus favoritas y tu perfil acompañan tu búsqueda.' : 'Explora gratis y sin cuenta. Inicia sesión solo para guardar tu perfil y favoritas o acceder como administrador.'}</p>
+            <p className="mt-4 text-sm text-primary-tint-soft">{isAuthenticated ? 'Tus favoritas y tu perfil acompañan tu búsqueda.' : 'Explora gratis y sin cuenta. Inicia sesión solo para guardar tu perfil y favoritas o acceder como administrador.'}</p>
           </div>
 
-          <div className="rounded-sm border border-hairline bg-white p-5 sm:p-7">
+          <div className="rounded-2xl border border-white/60 bg-white/95 p-5 shadow-[0_24px_60px_-24px_rgb(8_46_91/0.55)] backdrop-blur-md supports-[backdrop-filter]:bg-white/90 sm:p-7">
             <form role="search" onSubmit={submit}>
               <label htmlFor="landing-query" className="mb-2 block text-sm font-semibold text-primary">¿Qué beca buscas?</label>
               <div className="flex gap-2">
@@ -64,7 +71,7 @@ export default function LandingPage() {
             </form>
             <p className="mb-2 mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Accesos rápidos</p>
             <div className="grid gap-2">
-              {shortcuts.map(({ to, icon: Icon, title, text }) => <Link key={to} to={to} className={`group flex items-center gap-3 rounded-sm border border-hairline px-3 py-3 transition-colors hover:border-secondary hover:bg-primary-wash ${focusRing}`}>
+              {shortcuts.map(({ to, icon: Icon, title, text }) => <Link key={to} to={to} className={`group flex items-center gap-3 rounded-lg border border-hairline px-3 py-3 transition-colors hover:border-secondary hover:bg-primary-wash ${focusRing}`}>
                 <Icon size={20} aria-hidden="true" className="shrink-0 text-secondary" />
                 <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-primary">{title}</span><span className="block text-xs text-body">{text}</span></span>
                 <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-secondary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
@@ -72,6 +79,7 @@ export default function LandingPage() {
             </div>
             <p className="mt-5 border-t border-hairline pt-4 text-xs leading-relaxed text-body">La recomendación es un punto de partida. La institución define los requisitos y decide la adjudicación.</p>
           </div>
+        </div>
         </section>
 
         <section aria-labelledby="steps-title" className="border-y border-hairline bg-white">
@@ -96,7 +104,7 @@ export default function LandingPage() {
       <footer className="border-t border-hairline bg-white">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-7 text-sm text-body sm:flex-row sm:px-8">
           <p>BecasFind · Oportunidades educativas en Chile</p>
-          <Link to="/explorar" className={`rounded-sm text-primary underline underline-offset-4 ${focusRing}`}>Ir al buscador</Link>
+          <Link to="/explorar" className={`rounded-lg text-primary underline underline-offset-4 ${focusRing}`}>Ir al buscador</Link>
         </div>
       </footer>
     </div>
