@@ -73,6 +73,16 @@ class BecaSearchTest extends BaseTest {
         assertEquals("Beca Deportiva DUOC", content.get(0).get("nombre"));
     }
 
+    @Test @DisplayName("CP-18f: «Más relevantes» sin texto, con y sin region, responde")
+    void relevanceWithoutTextWorks() {
+        for (Map<String, Object> body : List.<Map<String, Object>>of(Map.of("sort", "relevancia"),
+                Map.of("sort", "relevancia", "regionId", regionRM), Map.of("sort", "relevancia", "query", "  "))) {
+            var res = post("/api/becas/catalogo/buscar", null, body, Map.class);
+            assertEquals(200, res.getStatusCodeValue(), body.toString());
+            assertFalse(((List) ((Map) res.getBody().get("data")).get("content")).isEmpty(), body.toString());
+        }
+    }
+
     private List<String> nombres(String query) {
         var res = post("/api/becas/buscar", userToken, Map.of("query", query), Map.class);
         assertEquals(200, res.getStatusCodeValue(), query);
