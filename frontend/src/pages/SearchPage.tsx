@@ -250,18 +250,18 @@ export default function SearchPage() {
         </div>
       </div>
 
-      <main id={MAIN_ID} tabIndex={-1} className="mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8">
-        <aside aria-label={tab === 'buscar' ? 'Filtros' : 'Tu perfil'} className="lg:sticky lg:top-24 lg:self-start">
-          {tab === 'buscar' && <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-xl border border-hairline bg-white p-5 lg:block`}>
+      <main id={MAIN_ID} tabIndex={-1} className={`mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:gap-8 ${tab === 'buscar' ? 'lg:grid-cols-[16.5rem_minmax(0,1fr)]' : ''}`}>
+        {tab === 'recomendar' && <PerfilRecomendaciones />}
+        {tab === 'buscar' && <aside aria-label="Filtros" className="lg:sticky lg:top-24 lg:self-start">
+          <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-xl border border-hairline bg-white p-5 lg:block`}>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><SlidersHorizontal className="size-4" />Afina tu búsqueda</h2>
             <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
               regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
               onRegionChange={value => updateParam('region', value)}
               onTipoBecaChange={value => updateParam('tipo', value)} onInstitucionChange={value => updateParam('inst', value)} onTipoInstitucionChange={value => updateParam('cat', value)}
               onSearch={handleSearch} onReset={handleReset} onDone={() => setFiltersOpen(false)} />
-          </div>}
-          {tab === 'recomendar' && <PerfilRecomendaciones onSaved={() => { urgent.current = true; setRequestVersion(value => value + 1); }} />}
-        </aside>
+          </div>
+        </aside>}
 
         <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-24 outline-none">
           <div className="flex flex-wrap items-center justify-between gap-3">

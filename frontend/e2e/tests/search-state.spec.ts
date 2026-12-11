@@ -182,24 +182,28 @@ test('el buscador no ofrece RSH ni NEM y no los envía aunque vengan en la URL',
   expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
 });
 
-test('recomendadas usan todo el ancho y permiten corregir RSH y NEM del perfil', async ({ page }) => {
+test('recomendadas usan todo el ancho, sin filtros, y resumen el perfil', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  let calls = 0;
-  const saved: Record<string, unknown>[] = [];
-  await page.route('**/api/becas/recomendadas?*', route => { calls++; return route.fulfill({ json: response('Recomendada') }); });
-  await page.route('**/api/perfil', route => {
-    if (route.request().method() === 'PUT') saved.push(route.request().postDataJSON());
-    return route.fulfill({ json: { data: { idPerfil: 1, rshPorcentaje: 60, nemPromedio: 5.5, region: null, institucion: null, carreraInteres: null, esPrimerAnio: false, esCursoSuperior: false } } });
-  });
+  await page.route('**/api/becas/recomendadas?*', route => route.fulfill({ json: response('Recomendada') }));
+  await page.route('**/api/perfil', route => route.fulfill({ json: { data: { idPerfil: 1, rshPorcentaje: 60, nemPromedio: 5.5, region: { idRegion: 13, nombre: 'Metropolitana' }, institucion: null, carreraInteres: null, esPrimerAnio: false, esCursoSuperior: false } } }));
   await page.goto('/explorar?mode=recomendar');
-  const card = page.getByRole('link', { name: 'Recomendada', exact: true });
-  await expect(card).toBeVisible();
-  expect((await page.locator('article').first().boundingBox())!.width).toBeGreaterThan(300);
-  await expect(page.getByLabel('RSH (%)')).toHaveValue('60');
-  await expect(page.getByLabel('Promedio NEM')).toHaveValue('5,5');
-  await page.getByLabel('Promedio NEM').fill('6,1');
-  await page.getByRole('button', { name: 'Guardar y actualizar' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Perfil guardado' })).toBeVisible();
-  expect(saved.at(-1)).toMatchObject({ rshPorcentaje: 60, nemPromedio: 6.1 });
-  await expect.poll(() => calls).toBeGreaterThan(1);
+  await expect(page.getByRole('link', { name: 'Recomendada', exact: true })).toBeVisible();
+  expect((await page.locator('article').first().boundingBox())!.width).toBeGreaterThan(400);
+  await expect(page.getByRole('complementary', { name: 'Filtros' })).toHaveCount(0);
+  await expect(page.getByLabel('RSH (%)')).toHaveCount(0);
+  const resumen = page.getByRole('region', { name: 'Recomendadas según tu perfil' });
+  await expect(resumen).toContainText('RSH: 60%');
+  await expect(resumen).toContainText('NEM: 5,5');
+  await expect(resumen).toContainText('Región: Metropolitana');
+  await expect(resumen.getByRole('link', { name: 'Editar mi perfil' })).toHaveAttribute('href', '/perfil');
+});
+
+test('recomendadas sin perfil invitan a crearlo', async ({ page }) => {
+  await page.route('**/api/becas/recomendadas?*', route => route.fulfill({ json: response('Recomendada') }));
+  await page.route('**/api/perfil', route => route.fulfill({ json: { data: null } }));
+  await page.goto('/explorar?mode=recomendar');
+  const invitacion = page.getByRole('region', { name: 'Crea tu perfil para recibir recomendaciones' });
+  await expect(invitacion).toBeVisible();
+  await invitacion.getByRole('link', { name: 'Crear mi perfil' }).click();
+  await expect(page).toHaveURL(/\/perfil$/);
 });

@@ -58,7 +58,7 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 
 - Navbar fija de 64 px con enlace «Saltar al contenido»; cada opción del menú lleva icono. Cada página tiene un único `<main id="contenido" tabIndex={-1}>`.
 - `/explorar`: franja superior con título, búsqueda de texto siempre visible y vista (catálogo completo, estatales y JUNAEB, solo abiertas). Debajo, filtros (región, tipo, institución, categoría; RSH y NEM no, viven en el perfil) en columna lateral (plegables en móvil) y resultados con conteo, orden, chips de filtros activos y paginación.
-- Recomendadas: columna lateral «Tu perfil» con RSH y NEM editables.
+- Recomendadas: sin filtros ni columna lateral. Arriba de los resultados, una sección «Crea tu perfil…» con el botón «Crear mi perfil», o, si ya hay perfil, un resumen (RSH, NEM, región, institución) con «Editar mi perfil».
 - Ficha de beca: cabecera con estado, título, acción «Ver convocatoria oficial», favorito y datos clave; cuerpo en dos columnas (descripción y documentos; requisitos al lado).
 - Sin desbordamiento horizontal desde 360 px ni a 720 px con zoom 200 %.
 
