@@ -15,8 +15,8 @@ import { buttonLink, buttonPrimary, buttonSecondary, card, focusRing, noticeErro
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="min-w-0">
+function Fact({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
+  return <div className={`min-w-0 ${className}`}>
     <dt className="text-xs font-medium text-body">{label}</dt>
     <dd className="mt-0.5 break-words text-sm font-semibold text-ink-deep">{children}</dd>
   </div>;
@@ -162,10 +162,9 @@ export default function BecaDetailPage() {
           {ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta beca se convoca todos los años, pero solo se postula en ciertos plazos del año.{beca.periodoPostulacion ? ` ${beca.periodoPostulacion}` : ''} Confirma el plazo del próximo proceso en la fuente oficial.</p>}
           {estado !== 'ABIERTA' && !ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta ficha conserva la información documentada del programa. No acredita una postulación abierta hoy. Revisa el año, los requisitos y los plazos en la fuente oficial.</p>}
 
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-4">
             <Fact label="Institución">{beca.institucion?.nombre || 'Sin información'}</Fact>
-            <Fact label="Monto">{beca.montoCobertura || 'No publicado'}</Fact>
-            <Fact label="Alcance">{beca.regiones.length > 0 ? beca.regiones.map(r => r.nombre).join(', ') : 'Nacional'}</Fact>
+            <Fact label="Monto" className="col-span-2">{beca.montoCobertura || 'No publicado'}</Fact>
             {beca.fechaInicioPostulacion && <Fact label={ultimoProceso ? 'Inicio último proceso' : 'Inicio postulación'}><span className="tabular">{formatCalendarDate(beca.fechaInicioPostulacion)}</span></Fact>}
             <Fact label={ultimoProceso ? 'Cierre último proceso' : 'Cierre postulación'}><span className="tabular">{formatCalendarDate(beca.fechaCierrePostulacion)}</span></Fact>
           </dl>

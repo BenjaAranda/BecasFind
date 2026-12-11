@@ -81,7 +81,7 @@ export default function FavoritosPage() {
         : becas.length ? <>
           <p className="mb-4 text-sm text-body tabular">{becas.length} beca{becas.length === 1 ? '' : 's'} guardada{becas.length === 1 ? '' : 's'}</p>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{becas.map(b => <li key={b.idBeca}><BecaCard beca={b} href={`/becas/${b.idBeca}`} isFavorito onToggleFavorito={remove} favoritoPending={pending.has(b.idBeca)} /></li>)}</ul>
-        </> : <div className="rounded-sm border border-hairline bg-white p-8 text-center sm:p-12">
+        </> : <div className="rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-8 text-center sm:p-12">
           <Bookmark size={32} aria-hidden="true" className="mx-auto mb-5 text-secondary" />
           <h2 className="mb-2 text-xl font-semibold text-primary">No tienes becas guardadas</h2>
           <p className="mb-5 text-sm text-body">Usa el botón de favoritos en las tarjetas para reunir tus opciones aquí.</p>

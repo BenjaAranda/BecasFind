@@ -24,7 +24,7 @@ function cierre(beca: BecaSummary) {
 
 export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
   return (
-    <article className="group relative flex h-full flex-col rounded-sm border border-hairline bg-white p-5 transition-colors hover:border-secondary focus-within:border-secondary">
+    <article className="group relative flex h-full flex-col rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-5 transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_12px_32px_rgba(15,23,42,0.08)] focus-within:ring-2 focus-within:ring-primary/20 motion-reduce:transform-none">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <EstadoPostulacion beca={beca} />
@@ -49,7 +49,7 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
         <Link to={href} className={`rounded-sm break-words decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline ${focusRing}`}>{beca.nombre}</Link>
       </h3>
       <p className="mt-1 truncate text-sm text-body">
-        {beca.nombreInstitucion}{beca.nombreRegion ? <><span aria-hidden="true"> · </span><span className="sr-only">, </span>{beca.nombreRegion}</> : null}
+        {beca.nombreInstitucion}
       </p>
 
       {beca.descripcionCorta && (

@@ -1,14 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Sparkles, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, SlidersHorizontal, Sparkles, X, ChevronLeft, ChevronRight, UserRound, Pencil } from 'lucide-react';
 import { becaService, type SearchFilterOptions } from '../services/becaService';
 import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
-import type { BecaSummary } from '../types';
+import { perfilService } from '../services/perfilService';
+import type { BecaSummary, PerfilEstudiante } from '../types';
 import SearchFilters from '../components/common/SearchFilters';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
-import { buttonLink, buttonPrimary, buttonSecondary, eyebrow, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { buttonLink, buttonPrimary, buttonSecondary, card, eyebrow, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { formatCount } from '../utils/numbers';
 
@@ -36,8 +37,6 @@ export default function SearchPage() {
 
   // La URL conserva filtros, vista y página al volver desde un detalle.
   const paramsKey = searchParams.toString();
-  const rsh = searchParams.get('rsh') || '';
-  const nem = searchParams.get('nem') || '';
   const regionId = searchParams.get('region') || '';
   const query = searchParams.get('q') || '';
   const idTipoBeca = searchParams.get('tipo') || '';
@@ -65,6 +64,8 @@ export default function SearchPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [options, setOptions] = useState<SearchFilterOptions>();
   const [catalogError, setCatalogError] = useState('');
+  const [perfil, setPerfil] = useState<PerfilEstudiante | null>(null);
+  const [perfilError, setPerfilError] = useState('');
   // Cambia cuando la URL se modifica desde fuera de los campos (reiniciar, quitar un filtro, volver atrás).
   const [fieldsVersion, setFieldsVersion] = useState(0);
 
@@ -98,12 +99,12 @@ export default function SearchPage() {
       const size = [12, 50, 100].includes(sz) ? sz : 12;
       const number = (key: string) => params.get(key) ? Number(params.get(key)) : undefined;
       try {
-        if (['rsh', 'nem', 'region', 'tipo', 'inst', 'cat'].some(key => params.has(key) && !Number.isFinite(number(key)))) {
+        if (['region', 'tipo', 'inst', 'cat'].some(key => params.has(key) && !Number.isFinite(number(key)))) {
           throw new Error('Filtro numérico no válido');
         }
         const response = isAuthenticated && params.get('mode') === 'recomendar'
           ? await becaService.recomendar(p, size, controller.signal)
-          : await (params.get('vista') !== 'abiertas' ? becaService.searchCatalogo : becaService.search)({ rsh: number('rsh'), nem: number('nem'), regionId: number('region'),
+          : await (params.get('vista') !== 'abiertas' ? becaService.searchCatalogo : becaService.search)({ regionId: number('region'),
             incluirNacionales: params.has('region') ? false : undefined,
             soloEstatales: params.get('vista') === 'estatales' ? true : undefined,
             query: params.get('q') || undefined, idTipoBeca: number('tipo'), idInstitucion: number('inst'),
@@ -124,6 +125,15 @@ export default function SearchPage() {
     }, delay);
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [paramsKey, requestVersion, isAuthenticated]);
+
+  useEffect(() => {
+    if (tab !== 'recomendar') return;
+    let active = true;
+    perfilService.getPerfil()
+      .then(({ data }) => { if (active) { setPerfil(data.data); setPerfilError(''); } })
+      .catch(() => { if (active) setPerfilError('No pudimos cargar tu perfil.'); });
+    return () => { active = false; };
+  }, [tab]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -198,8 +208,6 @@ export default function SearchPage() {
   const optionName = (list: { id: number; nombre: string }[] | undefined, id: string) => list?.find(o => String(o.id) === id)?.nombre;
   const chips = tab === 'buscar' ? ([
     ['q', query, `Texto: ${query}`],
-    ['rsh', rsh, `RSH: ${rsh}%`],
-    ['nem', nem, `NEM: ${nem.replace('.', ',')}`],
     ['region', regionId, `Región: ${optionName(options?.regiones, regionId) ?? regionId}`],
     ['tipo', idTipoBeca, `Tipo: ${optionName(options?.tiposBeca, idTipoBeca) ?? idTipoBeca}`],
     ['inst', idInstitucion, `Institución: ${optionName(options?.instituciones, idInstitucion) ?? idInstitucion}`],
@@ -208,7 +216,7 @@ export default function SearchPage() {
   const advancedCount = chips.filter(([key]) => key !== 'q').length;
   const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
   const lastShown = Math.min(totalElements, (page + 1) * pageSize);
-  const pills = (pressed: boolean) => `inline-flex min-h-11 items-center rounded-sm border px-4 text-sm font-medium transition-colors ${focusRing} ${pressed ? 'border-primary bg-primary text-white' : 'border-field bg-white text-primary hover:border-primary hover:bg-primary-wash'}`;
+  const pills = (pressed: boolean) => `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition duration-150 active:scale-[0.97] motion-reduce:transform-none ${focusRing} ${pressed ? 'border-primary bg-primary text-white' : 'border-field bg-white text-primary hover:border-primary hover:bg-primary-wash'}`;
 
   return (
     <div className="min-h-screen bg-canvas-soft">
@@ -254,18 +262,28 @@ export default function SearchPage() {
       </div>
 
       <main id={MAIN_ID} tabIndex={-1} className="mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8">
-        <aside aria-label="Filtros" className={`${tab === 'buscar' ? '' : 'hidden'} lg:sticky lg:top-24 lg:self-start`}>
-          {tab === 'buscar' && <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-sm border border-hairline bg-white p-5 lg:block`}>
+        {/* El aside siempre ocupa su columna: si se ocultaba en «Recomendadas», las tarjetas caían en la columna angosta. */}
+        <aside aria-label={tab === 'buscar' ? 'Filtros' : 'Tu perfil'} className="lg:sticky lg:top-24 lg:self-start">
+          {tab === 'buscar' && <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-5 lg:block`}>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><SlidersHorizontal className="size-4" />Afina tu búsqueda</h2>
             <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
-              rsh={rsh} nem={nem} regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
-              onRshChange={value => updateParam('rsh', value)} onNemChange={value => updateParam('nem', value)} onRegionChange={value => updateParam('region', value)}
+              regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
+              onRegionChange={value => updateParam('region', value)}
               onTipoBecaChange={value => updateParam('tipo', value)} onInstitucionChange={value => updateParam('inst', value)} onTipoInstitucionChange={value => updateParam('cat', value)}
               onSearch={handleSearch} onReset={handleReset} onDone={() => setFiltersOpen(false)} />
           </div>}
-          {tab === 'recomendar' && <div className="rounded-sm border border-hairline bg-white p-5">
-            <p className="text-sm text-body">Incluye becas que no publican límite de RSH o NEM: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.</p>
-            <Link to="/perfil" className={`${buttonSecondary} mt-4 w-full`}>Configurar mi perfil</Link>
+          {tab === 'recomendar' && <div className={`${card} p-5`}>
+            <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><UserRound className="size-4" aria-hidden="true" />Tu perfil</h2>
+            {perfilError ? <p className="text-sm text-danger">{perfilError}</p> : <dl className="grid grid-cols-2 gap-3 text-sm">
+              {([['RSH', perfil?.rshPorcentaje != null ? `${perfil.rshPorcentaje}%` : null], ['NEM', perfil?.nemPromedio != null ? String(perfil.nemPromedio).replace('.', ',') : null],
+                ['Región', perfil?.region?.nombre], ['Institución', perfil?.institucion?.nombre]] as const).map(([label, value]) =>
+                <div key={label} className={label === 'Institución' || label === 'Región' ? 'col-span-2' : ''}>
+                  <dt className="text-xs text-body">{label}</dt>
+                  <dd className={`mt-0.5 font-medium ${value ? 'text-ink-deep' : 'text-body italic'}`}>{value || 'Sin completar'}</dd>
+                </div>)}
+            </dl>}
+            <p className="mt-4 border-t border-hairline pt-4 text-xs leading-relaxed text-body">Usamos tu RSH y NEM solo aquí. Incluye becas que no publican límite: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.</p>
+            <Link to="/perfil" className={`${buttonSecondary} mt-4 w-full`}><Pencil className="size-4" aria-hidden="true" />Editar mi perfil</Link>
           </div>}
         </aside>
 
@@ -290,7 +308,7 @@ export default function SearchPage() {
 
           {chips.length > 0 && <div aria-label="Filtros activos" className="mt-4 flex flex-wrap gap-2">
             {chips.map(([key, , label]) => <button key={key} type="button" onClick={() => clearParam(key)} aria-label={`Quitar filtro ${label}`}
-              className={`inline-flex min-h-9 max-w-full items-center gap-1.5 break-words rounded-sm border border-hairline-strong bg-primary-wash px-3 text-left text-sm text-primary hover:border-primary ${focusRing}`}>
+              className={`inline-flex min-h-9 max-w-full items-center gap-1.5 break-words rounded-full border border-hairline-strong bg-primary-wash px-3 text-left text-sm text-primary hover:border-primary ${focusRing}`}>
               {label} <X aria-hidden="true" className="size-3.5 shrink-0" />
             </button>)}
             {chips.length > 1 && <button type="button" onClick={handleReset} className={`${buttonLink} min-h-9 text-sm`}>Quitar todos</button>}
@@ -300,7 +318,7 @@ export default function SearchPage() {
             Agrupamos por moneda y periodicidad y ordenamos el importe dentro de cada grupo. No convertimos monedas ni anualizamos pagos. Los beneficios sin importe confirmado aparecen al final; los empates conservan un orden estable.
           </p>}
 
-          {tab === 'buscar' && <details className="group mt-4 rounded-sm border border-hairline bg-white text-sm open:pb-3">
+          {tab === 'buscar' && <details className="group mt-4 rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] text-sm open:pb-3">
             <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 font-medium text-primary ${focusRing}`}>
               {estatales ? 'Beneficios de JUNAEB y otros organismos del Estado' : soloAbiertas ? 'Solo se muestran becas con un plazo de postulación vigente' : 'Cómo leer los estados de cada beca'}
               <ChevronRight aria-hidden="true" className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
@@ -323,7 +341,7 @@ export default function SearchPage() {
             {loading ? (
               <div role="status" aria-label="Cargando becas" className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="h-48 animate-pulse rounded-sm border border-hairline bg-white p-5 motion-reduce:animate-none">
+                  <div key={i} className="h-48 animate-pulse rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-5 motion-reduce:animate-none">
                     <div className="mb-4 h-4 w-1/3 rounded-sm bg-surface-muted" />
                     <div className="mb-2 h-5 w-3/4 rounded-sm bg-hairline" />
                     <div className="mb-6 h-4 w-1/2 rounded-sm bg-surface-muted" />
@@ -364,7 +382,7 @@ export default function SearchPage() {
                 )}
               </>
             ) : !error && (
-              <div className="rounded-sm border border-hairline bg-white px-6 py-12 text-center">
+              <div className="rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] px-6 py-12 text-center">
                 <Search aria-hidden="true" className="mx-auto mb-3 size-10 text-field" />
                 <p className="text-lg font-medium text-primary">{tab === 'recomendar' ? 'No encontramos coincidencias con tu perfil' : 'No se encontraron becas con esos filtros'}</p>
                 <p className="mt-1 text-sm text-body">{tab === 'recomendar' ? 'Completa tu perfil o consulta las becas en el buscador.' : 'Prueba con menos filtros o con otra palabra.'}</p>

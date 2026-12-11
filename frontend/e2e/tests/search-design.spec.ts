@@ -25,14 +25,15 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await page.goto('/explorar?q=educación&rsh=60');
   // El buscador de texto queda siempre a la vista; solo los filtros se pliegan en móvil.
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
-  await expect(page.getByLabel('RSH (%)')).toBeHidden();
+  // RSH y NEM ya no son filtros del buscador: viven en el perfil y en «Recomendadas».
+  await expect(page.getByLabel('RSH (%)')).toHaveCount(0);
+  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Mostrar filtros' }).click();
+  await expect(page.getByLabel('Región', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
-  await expect(page.getByLabel('RSH (%)')).toHaveValue('60');
-  await expect(page).toHaveURL(/rsh=60/);
   await page.getByRole('button', { name: 'Ocultar filtros' }).click();
-  await expect(page.getByLabel('RSH (%)')).toBeHidden();
+  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
 });
 
 test('favorito es independiente de abrir la tarjeta y el título funciona con teclado', async ({ page }) => {

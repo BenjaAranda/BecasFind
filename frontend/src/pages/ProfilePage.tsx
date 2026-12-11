@@ -88,7 +88,7 @@ export default function ProfilePage() {
       {loading ? <p role="status">Cargando tu perfil…</p> : loadError ? <div role="alert" className={noticeError}><p>{loadError}</p><button type="button" onClick={() => { setLoading(true); setRetry(value => value + 1); }} className={`${buttonLink} mt-1 text-danger`}>Reintentar</button></div> : <>
         {success && <p role="status" className="mb-5 rounded-sm border-l-2 border-open bg-open-wash p-4 text-sm text-open">{success}</p>}
         {error && <p role="alert" className={`${noticeError} mb-5`}>{error}</p>}
-        <form onSubmit={handleSubmit} aria-busy={saving} className="rounded-sm border border-hairline bg-white p-5 sm:p-8">
+        <form onSubmit={handleSubmit} aria-busy={saving} className="rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-5 sm:p-8">
           <fieldset disabled={saving} className="space-y-6 disabled:opacity-70">
             <legend className="mb-5 text-xl font-semibold text-primary">Datos para recomendar</legend>
             <div className="grid sm:grid-cols-2 gap-5">

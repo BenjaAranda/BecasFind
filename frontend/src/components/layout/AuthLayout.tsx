@@ -23,7 +23,7 @@ export default function AuthLayout({ title, description, children, footer }: {
           <p className={`${eyebrow} mb-2`}>Tu espacio en BecasFind</p>
           <h1 id="auth-title" className="mb-2 text-3xl font-semibold tracking-tight text-primary">{title}</h1>
           <p className="mb-6 leading-relaxed text-body">{description}</p>
-          <div className="rounded-sm border border-hairline bg-white p-6 sm:p-8">{children}</div>
+          <div className="rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-6 sm:p-8">{children}</div>
           <div className="mt-6 text-sm leading-relaxed text-body">{footer}</div>
           <Link to="/" className={`mt-4 inline-flex min-h-11 items-center rounded-sm text-sm text-secondary underline underline-offset-4 ${focusRing}`}>Volver al inicio</Link>
         </section>
