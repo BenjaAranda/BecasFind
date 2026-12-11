@@ -73,7 +73,7 @@ jobs:
           mkdir -p ci-results
           createdb migration_check
           psql -d migration_check -v ON_ERROR_STOP=1 -f infra/verify-coverage-migration.sql
-          for test in BecaCoreRulesTest PublicScholarshipIdTest ProfilePersistenceTest CsvImportIntegrityTest CsvBatchTest ScholarshipConcurrencyTest SecurityResponseTest ReadPerformanceIT; do
+          for test in BecaCoreRulesTest BecaSearchTest RelevanceOrderTest PublicScholarshipIdTest ProfilePersistenceTest CsvImportIntegrityTest CsvBatchTest ScholarshipConcurrencyTest SecurityResponseTest ReadPerformanceIT; do
             createdb class_test
             psql -d class_test -v ON_ERROR_STOP=1 -f infra/ddl.sql
             psql -d class_test -v ON_ERROR_STOP=1 -c 'TRUNCATE roles,tipos_institucion,tipos_beca,regiones RESTART IDENTITY CASCADE'

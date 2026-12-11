@@ -111,11 +111,14 @@ public final class BecaSpecifications {
         };
     }
 
-    /** 0 si el nombre de la beca trae todas las palabras buscadas, 1 si alguna está solo en otro campo. */
+    /**
+     * 0 si el nombre de la beca trae todas las palabras buscadas, 1 si alguna está solo en otro campo; null sin
+     * texto. Nunca un literal: PostgreSQL lee «ORDER BY 0» como número de columna y falla.
+     */
     static Expression<Integer> coincidenciaEnNombre(Root<Beca> root, CriteriaBuilder cb, String queryText) {
         var terminos = queryText == null || queryText.isBlank() ? List.<List<TextoBusqueda.Alternativa>>of()
                 : TextoBusqueda.terminos(queryText);
-        if (terminos.isEmpty()) return cb.literal(0);
+        if (terminos.isEmpty()) return null;
         var nombre = normalizado(cb, root.get("nombre"));
         List<Predicate> todos = new ArrayList<>();
         for (var alternativas : terminos) {
@@ -334,8 +337,12 @@ public final class BecaSpecifications {
                         .when(cb.equal(rank, RelevanciaInstituciones.ESTADO), benefit.otherwise(BENEFICIOS_CLAVE.size()))
                         .otherwise(0);
 
-                query.orderBy(cb.asc(coincidenciaEnNombre(root, cb, queryText)), cb.asc(rank), cb.asc(municipalStatus), cb.asc(institution.get("nombre")),
-                        cb.asc(benefitRank), cb.asc(status), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca")));
+                var orden = new ArrayList<jakarta.persistence.criteria.Order>();
+                var enNombre = coincidenciaEnNombre(root, cb, queryText);
+                if (enNombre != null) orden.add(cb.asc(enNombre));
+                orden.addAll(List.of(cb.asc(rank), cb.asc(municipalStatus), cb.asc(institution.get("nombre")),
+                        cb.asc(benefitRank), cb.asc(status), cb.asc(root.get("nombre")), cb.asc(root.get("idBeca"))));
+                query.orderBy(orden);
             }
             return cb.conjunction();
         };
