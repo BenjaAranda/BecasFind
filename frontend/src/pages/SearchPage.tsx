@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, Sparkles, X, ChevronLeft, ChevronRight, UserRound, Pencil } from 'lucide-react';
+import { Search, SlidersHorizontal, Sparkles, X, ChevronLeft, ChevronRight, UserRound, UserPlus, Pencil } from 'lucide-react';
 import { becaService, type SearchFilterOptions } from '../services/becaService';
 import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
@@ -66,6 +66,7 @@ export default function SearchPage() {
   const [catalogError, setCatalogError] = useState('');
   const [perfil, setPerfil] = useState<PerfilEstudiante | null>(null);
   const [perfilError, setPerfilError] = useState('');
+  const perfilCompleto = !!perfil && (perfil.rshPorcentaje != null || perfil.nemPromedio != null || !!perfil.region || !!perfil.institucion);
   // Cambia cuando la URL se modifica desde fuera de los campos (reiniciar, quitar un filtro, volver atrás).
   const [fieldsVersion, setFieldsVersion] = useState(0);
 
@@ -261,33 +262,35 @@ export default function SearchPage() {
         </div>
       </div>
 
-      <main id={MAIN_ID} tabIndex={-1} className="mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8">
-        {/* El aside siempre ocupa su columna: si se ocultaba en «Recomendadas», las tarjetas caían en la columna angosta. */}
-        <aside aria-label={tab === 'buscar' ? 'Filtros' : 'Tu perfil'} className="lg:sticky lg:top-24 lg:self-start">
-          {tab === 'buscar' && <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] p-5 lg:block`}>
+      <main id={MAIN_ID} tabIndex={-1} className={`mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:gap-8 ${tab === 'buscar' ? 'lg:grid-cols-[16.5rem_minmax(0,1fr)]' : ''}`}>
+        {tab === 'buscar' && <aside aria-label="Filtros" className="lg:sticky lg:top-24 lg:self-start">
+          <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} ${card} p-5 lg:block`}>
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><SlidersHorizontal className="size-4" />Afina tu búsqueda</h2>
             <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
               regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
               onRegionChange={value => updateParam('region', value)}
               onTipoBecaChange={value => updateParam('tipo', value)} onInstitucionChange={value => updateParam('inst', value)} onTipoInstitucionChange={value => updateParam('cat', value)}
               onSearch={handleSearch} onReset={handleReset} onDone={() => setFiltersOpen(false)} />
-          </div>}
-          {tab === 'recomendar' && <div className={`${card} p-5`}>
-            <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><UserRound className="size-4" aria-hidden="true" />Tu perfil</h2>
-            {perfilError ? <p className="text-sm text-danger">{perfilError}</p> : <dl className="grid grid-cols-2 gap-3 text-sm">
-              {([['RSH', perfil?.rshPorcentaje != null ? `${perfil.rshPorcentaje}%` : null], ['NEM', perfil?.nemPromedio != null ? String(perfil.nemPromedio).replace('.', ',') : null],
-                ['Región', perfil?.region?.nombre], ['Institución', perfil?.institucion?.nombre]] as const).map(([label, value]) =>
-                <div key={label} className={label === 'Institución' || label === 'Región' ? 'col-span-2' : ''}>
-                  <dt className="text-xs text-body">{label}</dt>
-                  <dd className={`mt-0.5 font-medium ${value ? 'text-ink-deep' : 'text-body italic'}`}>{value || 'Sin completar'}</dd>
-                </div>)}
-            </dl>}
-            <p className="mt-4 border-t border-hairline pt-4 text-xs leading-relaxed text-body">Usamos tu RSH y NEM solo aquí. Incluye becas que no publican límite: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.</p>
-            <Link to="/perfil" className={`${buttonSecondary} mt-4 w-full`}><Pencil className="size-4" aria-hidden="true" />Editar mi perfil</Link>
-          </div>}
-        </aside>
+          </div>
+        </aside>}
 
         <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-24 outline-none">
+          {/* «Recomendadas» no tiene filtros: se basa en el perfil. Sin perfil, la sección invita a crearlo. */}
+          {tab === 'recomendar' && <section aria-labelledby="perfil-recomendaciones" className={`${card} mb-6 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6`}>
+            <div className="flex min-w-0 items-start gap-4">
+              <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-wash text-primary"><UserRound className="size-5" /></span>
+              <div className="min-w-0">
+                <h2 id="perfil-recomendaciones" className="text-lg font-semibold text-primary">{perfilCompleto ? 'Recomendadas según tu perfil' : 'Crea tu perfil para recibir recomendaciones'}</h2>
+                {perfilError ? <p className="mt-1 text-sm text-danger">{perfilError}</p> : perfilCompleto
+                  ? <p className="mt-1 text-sm text-body">{[perfil?.rshPorcentaje != null && `RSH ${perfil.rshPorcentaje}%`, perfil?.nemPromedio != null && `NEM ${String(perfil.nemPromedio).replace('.', ',')}`, perfil?.region?.nombre, perfil?.institucion?.nombre].filter(Boolean).join(' · ')}</p>
+                  : <p className="mt-1 max-w-xl text-sm text-body">Cuéntanos tu RSH, tu promedio NEM, tu región y dónde estudias. Con eso ordenamos primero las becas que mejor calzan contigo.</p>}
+                <p className="mt-2 text-xs text-body">Una recomendación no garantiza que puedas postular: revisa siempre los requisitos oficiales.</p>
+              </div>
+            </div>
+            <Link to="/perfil" className={`${perfilCompleto ? buttonSecondary : buttonPrimary} shrink-0`}>
+              {perfilCompleto ? <><Pencil className="size-4" aria-hidden="true" />Editar mi perfil</> : <><UserPlus className="size-4" aria-hidden="true" />Crear mi perfil</>}
+            </Link>
+          </section>}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold text-primary tabular" aria-live="polite">
               {loading ? 'Buscando becas…' : totalElements > 0 ? `${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Sin resultados'}
