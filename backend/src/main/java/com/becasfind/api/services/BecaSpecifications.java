@@ -3,8 +3,6 @@ package com.becasfind.api.services;
 import com.becasfind.api.models.entities.Beca;
 import org.springframework.data.jpa.domain.Specification;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.SetJoin;
 import java.math.BigDecimal;
@@ -85,34 +83,35 @@ public final class BecaSpecifications {
     /**
      * BR-TEXT: Búsqueda por texto libre en nombre o descripción corta.
      */
-    private static final String CON_TILDE = "áàäâéèëêíìïîóòöôúùüûñç";
-    private static final String SIN_TILDE = "aaaaeeeeiiiioooouuuunc";
+    public static Specification<Beca> hasTextQuery(String queryText) {
+        if (queryText == null || queryText.isBlank()) return null;
+        String literal = sinTildes(queryText.strip().toLowerCase(Locale.ROOT))
+                .replace("!", "!!").replace("%", "!%").replace("_", "!_");
+        String pattern = "%" + literal + "%";
 
-    /** Minúsculas sin tildes para comparar «indígena» con «Beca Indigena» y viceversa. */
-    static String normalizarBusqueda(String text) {
-        String lower = text.strip().toLowerCase(Locale.ROOT);
-        StringBuilder out = new StringBuilder(lower.length());
-        for (char c : lower.toCharArray()) {
+        return (root, cq, cb) -> cb.or(
+                cb.like(sinTildes(cb, cb.lower(root.get("nombre"))), pattern, '!'),
+                cb.like(sinTildes(cb, cb.lower(root.get("descripcionCorta"))), pattern, '!')
+        );
+    }
+
+    /** Vocales con tilde o diéresis y la ñ, en minúscula, y su equivalente sin marca. */
+    private static final String CON_TILDE = "áéíóúàèìòùäëïöüâêîôûñ";
+    private static final String SIN_TILDE = "aeiouaeiouaeiouaeioun";
+
+    /** «indígena» e «indigena» deben encontrar la misma ficha, esté escrita con o sin tilde. */
+    static String sinTildes(String text) {
+        StringBuilder out = new StringBuilder(text.length());
+        for (char c : text.toCharArray()) {
             int i = CON_TILDE.indexOf(c);
             out.append(i >= 0 ? SIN_TILDE.charAt(i) : c);
         }
         return out.toString();
     }
 
-    public static Specification<Beca> hasTextQuery(String queryText) {
-        if (queryText == null || queryText.isBlank()) return null;
-        String literal = normalizarBusqueda(queryText)
-                .replace("!", "!!").replace("%", "!%").replace("_", "!_");
-        String pattern = "%" + literal + "%";
-
-        return (root, cq, cb) -> cb.or(
-                cb.like(sinTildes(cb, root.get("nombre")), pattern, '!'),
-                cb.like(sinTildes(cb, root.get("descripcionCorta")), pattern, '!')
-        );
-    }
-
-    private static Expression<String> sinTildes(CriteriaBuilder cb, Expression<String> column) {
-        return cb.function("translate", String.class, cb.lower(column), cb.literal(CON_TILDE), cb.literal(SIN_TILDE));
+    private static jakarta.persistence.criteria.Expression<String> sinTildes(
+            jakarta.persistence.criteria.CriteriaBuilder cb, jakarta.persistence.criteria.Expression<String> text) {
+        return cb.function("translate", String.class, text, cb.literal(CON_TILDE), cb.literal(SIN_TILDE));
     }
 
     /**

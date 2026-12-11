@@ -89,14 +89,16 @@ class BecaCoreRulesTest extends BaseTest {
     }
 
     @Test
-    void rshUpperAndNemLowerLimitsAreInclusiveAndUnknownDoesNotAssertMatch() {
+    void rshUpperAndNemLowerLimitsAreInclusiveAndUnknownLimitIsNotExcluded() {
         create("Coincide", today, true, 60, "5.5", 1);
         create("Flexible", today, true, 100, "4.0", 1);
         create("RSH insuficiente", today, true, 40, "5.0", 1);
         create("NEM insuficiente", today, true, 80, "6.0", 1);
         create("RSH desconocido", today, true, null, "5.0", 1);
         create("NEM desconocido", today, true, 80, null, 1);
-        assertEquals(Set.of("Coincide", "Flexible"), names(search(60, 5.5, null, null, null, 0, 100)));
+        // Un límite publicado que no se cumple excluye; un límite no publicado no excluye (el buscador lo avisa).
+        assertEquals(Set.of("Coincide", "Flexible", "RSH desconocido", "NEM desconocido"),
+                names(search(60, 5.5, null, null, null, 0, 100)));
         assertEquals(6, search(null, null, null, null, null, 0, 100).getTotalElements());
     }
 

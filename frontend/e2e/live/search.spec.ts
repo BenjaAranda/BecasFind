@@ -22,14 +22,14 @@ test('búsqueda real combina RSH NEM región tipo y orden y muestra ausencia de 
   const rshRejected = page.waitForResponse(response => response.url() === `${api}/api/becas/buscar`
     && response.request().postDataJSON()?.rsh === 61);
   await page.getByLabel('RSH (%)').fill('61');
-  await page.getByRole('button', { name: 'Buscar Becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
   expect((await (await rshRejected).json()).data.content).toEqual([]);
   await expect(page.getByText('No se encontraron becas con esos filtros', { exact: true })).toBeVisible();
   const nemFiltered = page.waitForResponse(response => response.url() === `${api}/api/becas/buscar`
     && response.request().postDataJSON()?.nem === 5.4);
   await page.getByLabel('RSH (%)').fill('60');
   await page.getByLabel('Tu promedio NEM').fill('5.4');
-  await page.getByRole('button', { name: 'Buscar Becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
   expect((await (await nemFiltered).json()).data.content.map((beca: { nombre: string }) => beca.nombre)).toEqual(["Beca Nuevo Milenio"]);
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Beca Nuevo Milenio', exact: true })).toBeVisible();
@@ -37,7 +37,7 @@ test('búsqueda real combina RSH NEM región tipo y orden y muestra ausencia de 
   const empty = page.waitForResponse(response => response.url() === `${api}/api/becas/buscar`
     && response.request().postDataJSON()?.query === 'sin-coincidencias-prueba-9');
   await page.getByLabel('Buscar', { exact: true }).fill('sin-coincidencias-prueba-9');
-  await page.getByRole('button', { name: 'Buscar Becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
   const emptyResult = (await (await empty).json()).data;
   expect(emptyResult.totalElements).toBe(0);
   expect(emptyResult.content).toEqual([]);

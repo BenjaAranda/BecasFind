@@ -61,9 +61,9 @@ export default function SearchFilters({
       <fieldset className="space-y-4">
         <legend className="mb-3 text-sm font-semibold text-primary">Tu situación</legend>
         <DecimalField id="search-rsh" label="RSH (%)" value={rsh} placeholder="Ej.: 60" onCommit={onRshChange}
-          help="Muestra becas cuyo tope de RSH es igual o mayor a tu porcentaje." />
+          help="Muestra becas que aceptan tu porcentaje o que no publican un tope." />
         <DecimalField id="search-nem" label="Tu promedio NEM" value={nem} placeholder="Ej.: 5,5" onCommit={onNemChange}
-          help="Muestra becas cuyo NEM mínimo es igual o menor a tu promedio." />
+          help="Muestra becas cuyo mínimo cumples o que no publican un mínimo." />
       </fieldset>
       <fieldset className="space-y-4 border-t border-hairline pt-5">
         <legend className="sr-only">Beca e institución</legend>

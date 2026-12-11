@@ -212,6 +212,7 @@ export default function SearchPage() {
 
   return (
     <div className="min-h-screen bg-canvas-soft">
+      <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar a los resultados</a>
       <PublicNavbar />
 
       <div className="border-b border-hairline bg-white">
@@ -268,7 +269,7 @@ export default function SearchPage() {
           </div>}
         </aside>
 
-        <section id="resultados" aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-24">
+        <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-24 outline-none">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-semibold text-primary tabular" aria-live="polite">
               {loading ? 'Buscando becas…' : totalElements > 0 ? `${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Sin resultados'}

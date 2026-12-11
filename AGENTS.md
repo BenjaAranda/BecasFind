@@ -270,6 +270,8 @@ Si parámetro query = "texto" → WHERE LOWER(b.nombre) LIKE '%texto%' OR LOWER(
 ```
 Soporte inicial con LIKE. Si el volumen supera 10k becas, migrar a índice FULLTEXT con MATCH/AGAINST.
 
+Actualización autorizada el 10 de diciembre de 2026 por «arregla y aplica los cambios» tras la revisión de producción: BR-TEXT ignora tildes, diéresis y ñ en ambos lados («indígena» encuentra «Beca Indigena»). En el buscador, BR-RSH y BR-NEM excluyen solo las becas cuyo límite publicado no se cumple; una beca sin límite publicado sigue apareciendo y la interfaz lo avisa (con NEM 5,5 antes quedaba 1 de 512 fichas). El filtro de institución incluye sus duplicados que solo difieren en tildes y el selector muestra una sola opción. No se modificaron datos de la base.
+
 ### BR-ORDENAMIENTO (Sorting Dinámico)
 ```
 El frontend envía sort ∈ {fechaAsc, fechaDesc, montoAsc, montoDesc}
