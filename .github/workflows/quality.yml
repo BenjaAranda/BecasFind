@@ -22,6 +22,22 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      # Maven Central responde 429 a los runners de GitHub al bajar maven-jar-plugin (que no queda en la caché
+      # porque solo `verify` lo usa). El espejo oficial de Central en Google Cloud entrega los mismos artefactos.
+      - name: Espejo de Maven Central
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'XML'
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>google-maven-central</id>
+                <mirrorOf>central</mirrorOf>
+                <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+              </mirror>
+            </mirrors>
+          </settings>
+          XML
       - run: mvn -B -ntp -f backend/pom.xml verify
       - name: Historical corpus preparation safeguards
         run: python3 infra/test-prepare-processed-corpus.py
