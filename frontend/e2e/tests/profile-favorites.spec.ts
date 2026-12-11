@@ -111,7 +111,7 @@ test('fallo al cargar favoritos no se presenta como lista vacía', async ({ page
   await expect(page.getByRole('alert')).toContainText('No pudimos cargar');
   await expect(page.getByText('No tienes becas guardadas')).toHaveCount(0);
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByRole('button', { name: beca.nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: beca.nombre, exact: true })).toBeVisible();
 });
 
 test('quitar favorito fallido conserva tarjeta y reintento exitoso muestra estado vacío', async ({ page }) => {
@@ -121,7 +121,7 @@ test('quitar favorito fallido conserva tarjeta y reintento exitoso muestra estad
   await page.goto('/favoritos');
   await page.getByRole('button', { name: 'Quitar de favoritos' }).click();
   await expect(page.getByRole('alert')).toContainText('Sigue guardada');
-  await expect(page.getByRole('button', { name: beca.nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: beca.nombre, exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Quitar de favoritos' }).click();
   await expect(page.getByRole('heading', { name: 'No tienes becas guardadas' })).toBeVisible();
   await expect(page.getByRole('status')).toContainText('Beca quitada');

@@ -15,6 +15,7 @@ import {
   FileCheck,
   AlertCircle,
   Clock,
+  ExternalLink,
 } from 'lucide-react';
 
 export default function BecaDetailPage() {
@@ -33,7 +34,7 @@ export default function BecaDetailPage() {
     const request = id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
       ? (catalogo ? becaService.detalleCatalogo(id, controller.signal) : becaService.findById(id, controller.signal))
       : Promise.reject(new Error('Identificador inválido'));
-    request.then(({ data }) => { if (active) { setBeca(data.data); setError(''); } })
+    request.then(({ data }) => { if (active) { setBeca(data.data); setError(''); document.title = `${data.data.nombre} · BecasFind`; } })
       .catch(() => { if (active) { setBeca(null); setError('No pudimos abrir esta beca. El enlace puede no estar disponible o hubo un problema de conexión.'); } })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; controller.abort(); };
@@ -69,9 +70,9 @@ export default function BecaDetailPage() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <button onClick={goBack} className="inline-flex items-center gap-2 min-h-11 text-sm text-[#0b3c75] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={16} aria-hidden="true" />Volver</button>
-        <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6">
+        <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-6">
           <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-            <h1 className="font-sans font-semibold text-3xl sm:text-5xl leading-tight break-words text-[#0b3c75]">{beca.nombre}</h1>
+            <h1 className="font-sans font-semibold text-3xl sm:text-4xl leading-tight break-words text-[#0b3c75]">{beca.nombre}</h1>
             <EstadoPostulacion beca={beca} />
           </div>
 
@@ -123,20 +124,37 @@ export default function BecaDetailPage() {
               </div>
             </div>
           </div>
+
+          {beca.urlOficial && (
+            <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+              <a
+                href={beca.urlOficial}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 bg-[#0b3c75] hover:bg-[#082e5b] text-white font-medium rounded-md shadow-sm transition"
+              >
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                Ver convocatoria oficial
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only">(se abre en una pestaña nueva)</span>
+              </a>
+              <p className="text-xs text-slate-500">Confirma requisitos y plazos en la fuente oficial antes de postular.</p>
+            </div>
+          )}
         </div>
 
         {beca.descripcionLarga && (
-          <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6">
-            <h2 className="font-sans font-semibold text-2xl text-[#0b3c75] mb-3">Descripción Completa</h2>
+          <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-6">
+            <h2 className="font-sans font-semibold text-2xl text-[#0b3c75] mb-3">Descripción completa</h2>
             <p className="text-slate-600 leading-relaxed whitespace-pre-line break-words">{beca.descripcionLarga}</p>
           </div>
         )}
 
         {beca.requisitoPerfil && (
-          <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6">
+          <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-6">
             <h2 className="font-sans font-semibold text-2xl text-[#0b3c75] mb-4 flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-amber-700" />
-              Requisitos del Perfil
+              Requisitos del perfil
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {beca.requisitoPerfil.rshMaximoPorcentaje != null && (
@@ -171,10 +189,10 @@ export default function BecaDetailPage() {
         )}
 
         {beca.documentosRequeridos.length > 0 ? (
-          <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6">
+          <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-6">
             <h2 className="font-sans font-semibold text-2xl text-[#0b3c75] mb-4 flex items-center gap-2">
               <FileCheck className="w-5 h-5 text-green-500" />
-              Documentos Requeridos
+              Documentos requeridos
             </h2>
             <ul className="space-y-2">
               {beca.documentosRequeridos.map((doc) => (
@@ -189,10 +207,10 @@ export default function BecaDetailPage() {
             </ul>
           </div>
         ) : beca.descripcionLarga && /\[(OBLIGATORIO|OPCIONAL)\]/i.test(beca.descripcionLarga) ? (
-          <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6">
+          <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-6">
             <h2 className="font-sans font-semibold text-2xl text-[#0b3c75] mb-4 flex items-center gap-2">
               <FileCheck className="w-5 h-5 text-green-500" />
-              Documentos Requeridos
+              Documentos requeridos
             </h2>
             <ul className="space-y-2">
               {beca.descripcionLarga.match(/\[(OBLIGATORIO|OPCIONAL)\]\s*([^;[\r\n]+)/gi)?.map((item, i) => {
@@ -212,19 +230,6 @@ export default function BecaDetailPage() {
           </div>
         ) : null}
 
-        {beca.urlOficial && (
-          <div className="text-center">
-            <a
-              href={beca.urlOficial}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-12 px-6 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 bg-[#0b3c75] hover:bg-[#082e5b] text-white font-medium rounded-sm transition"
-            >
-              <Globe className="w-4 h-4" />
-              Ver convocatoria oficial
-            </a>
-          </div>
-        )}
       </main>
     </div>
   );

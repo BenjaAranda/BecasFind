@@ -161,9 +161,16 @@ public class BecaServiceImpl implements BecaService {
         }
         var names = java.text.Collator.getInstance(Locale.forLanguageTag("es-CL"));
         Comparator<Opcion> alphabetic = Comparator.comparing(Opcion::nombre, names).thenComparing(Opcion::id);
+        // «Universidad Adolfo Ibanez» y «Universidad Adolfo Ibáñez» son la misma casa de estudios: se muestra
+        // una sola opción, con el nombre acentuado, y la búsqueda incluye las becas de ambas.
+        Map<String, Opcion> sinDuplicados = new java.util.LinkedHashMap<>();
+        for (Opcion option : instituciones.values()) {
+            sinDuplicados.merge(normalizeInstitutionName(option.nombre()), option,
+                    (a, b) -> acentos(b.nombre()) > acentos(a.nombre()) ? b : a);
+        }
         return new FiltrosBecaDTO(regiones.values().stream().sorted(alphabetic).toList(),
                 tipos.values().stream().sorted(alphabetic).toList(),
-                instituciones.values().stream().sorted(Comparator.<Opcion>comparingInt(option -> prioridad.get(option.id()))
+                sinDuplicados.values().stream().sorted(Comparator.<Opcion>comparingInt(option -> prioridad.get(option.id()))
                         .thenComparing(alphabetic)).toList(), categorias.values().stream().sorted(alphabetic).toList());
     }
 
@@ -179,12 +186,13 @@ public class BecaServiceImpl implements BecaService {
         validateSearch(rsh, nem, regionId, query, idTipoBeca, idInstitucion, idTipoInstitucion, pageable);
         Specification<Beca> spec = Specification
                 .where(visibility)
-                .and(BecaSpecifications.hasRshMax(rsh))
-                .and(BecaSpecifications.hasNemMin(nem))
+                // Una ficha sin límite de RSH o NEM publicado no se descarta: casi ninguna lo publica.
+                .and(BecaSpecifications.rshAllowsOrUnknown(rsh))
+                .and(BecaSpecifications.nemAllowsOrUnknown(nem))
                 .and(BecaSpecifications.hasRegion(regionId, includeNational))
                 .and(BecaSpecifications.hasTextQuery(query))
                 .and(BecaSpecifications.hasTipoBeca(idTipoBeca))
-                .and(BecaSpecifications.hasInstitucion(idInstitucion))
+                .and(institucionOEquivalentes(idInstitucion))
                 .and(BecaSpecifications.hasTipoInstitucion(idTipoInstitucion));
 
         boolean monetary = "montoAsc".equals(sort) || "montoDesc".equals(sort);
@@ -285,6 +293,18 @@ public class BecaServiceImpl implements BecaService {
             if (key.equals(normalizeInstitutionName(candidate.getNombre()))) ids.add(candidate.getIdInstitucion());
         }
         return ids;
+    }
+
+    private static long acentos(String name) {
+        return name.chars().filter(c -> c > 127).count();
+    }
+
+    /** El filtro por institución incluye sus duplicados que solo difieren en tildes. */
+    private Specification<Beca> institucionOEquivalentes(Long idInstitucion) {
+        if (idInstitucion == null) return null;
+        java.util.Set<Long> ids = institucionRepository.findById(idInstitucion).map(this::equivalentInstitutions)
+                .orElse(java.util.Set.of(idInstitucion));
+        return (root, query, cb) -> root.get("institucion").get("idInstitucion").in(ids);
     }
 
     private static String normalizeInstitutionName(String name) {

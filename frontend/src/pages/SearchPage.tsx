@@ -150,21 +150,27 @@ export default function SearchPage() {
     }
   };
 
+  const viewButton = (active: boolean) => `min-h-10 px-4 text-sm rounded-md cursor-pointer transition focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? 'bg-[#0b3c75] text-white font-medium shadow-sm' : 'text-[#0b3c75] hover:bg-[#eff6ff]'}`;
+
   return (
-    <div className="min-h-screen bg-[#f8fafc]">
+    <div className="min-h-screen bg-[#f6f8fb]">
+      <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0b3c75] focus:px-4 focus:py-3 focus:text-white focus:shadow-lg">Saltar a los resultados</a>
       <PublicNavbar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8 border-b border-[#dbe3ed]">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#375b80] mb-3">Oportunidades para estudiar</p>
-        <h1 className="font-sans font-semibold text-4xl sm:text-5xl text-[#0b3c75] leading-tight">Tu próximo paso empieza aquí.</h1>
-        <p className="mt-4 max-w-2xl text-slate-600 leading-relaxed">Explora becas y beneficios. Compara sus requisitos y consulta la convocatoria oficial antes de postular.</p>
-      </div>
-      {!isAuthenticated && <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 text-sm text-[#0b3c75]">
-        <p>Explora gratis y sin cuenta. Inicia sesión como estudiante para guardar tu perfil y favoritos, o como administrador para gestionar BecasFind.</p>
-        <Link to="/login" className="inline-block mt-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Iniciar sesión para guardar mis datos o administrar</Link>
-      </div>}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col lg:flex-row gap-8">
-        <aside className="lg:w-72 shrink-0">
+      <header className="bg-white border-b border-[#dbe3ed]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-2 sm:gap-4">
+          <div>
+            <p className="hidden sm:block text-xs uppercase tracking-[0.2em] text-[#375b80] mb-2">Oportunidades para estudiar</p>
+            <h1 className="font-sans font-semibold text-2xl sm:text-4xl text-[#0b3c75] leading-tight">Tu próximo paso empieza aquí.</h1>
+            <p className="hidden sm:block mt-2 max-w-2xl text-slate-600 leading-relaxed">Explora becas y beneficios, compara sus requisitos y consulta la convocatoria oficial antes de postular.</p>
+          </div>
+          {!isAuthenticated && <p className="text-sm text-slate-600 lg:max-w-xs lg:text-right">
+            Gratis y sin cuenta. <Link to="/login" className="text-[#0b3c75] font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Inicia sesión</Link> para guardar tu perfil y favoritos.
+          </p>}
+        </div>
+      </header>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+        <aside className="lg:w-80 shrink-0 lg:sticky lg:top-4 lg:self-start">
           {tab === 'buscar' ? (
             <>
               <SearchFilters
@@ -177,18 +183,18 @@ export default function SearchPage() {
                 onSearch={handleSearch}
                 onReset={handleReset}
               />
-              <div className="mt-4 p-4 bg-[#eff6ff] rounded-sm border border-[#cbd5e1]">
+              <div className="hidden lg:block mt-4 p-4 bg-[#eff6ff] rounded-lg border border-[#cbd5e1]">
                 <p className="text-xs text-[#0b3c75] font-medium mb-1">¿Cómo funciona?</p>
                 <ul className="text-xs text-[#0b3c75] space-y-1">
-                  <li>• RSH: ingresas tu %, ves becas que acepten ≥ ese valor</li>
-                  <li>• NEM: ingresas tu promedio, ves becas con mínimo ≤ tu nota</li>
+                  <li>• RSH: ves becas que aceptan tu porcentaje o no publican un límite</li>
+                  <li>• NEM: ves becas cuyo mínimo cumples o que no publican un mínimo</li>
                   <li>• Región: muestra fichas asociadas a la región seleccionada</li>
                   <li>• {catalogo ? 'El catálogo incluye fichas con fechas por confirmar y convocatorias cerradas' : 'Solo se muestran postulaciones abiertas'}</li>
                 </ul>
               </div>
             </>
           ) : (
-            <div className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-5">
+            <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-5">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-5 h-5 text-amber-500" />
                 <h3 className="font-semibold text-[#0b3c75]">Recomendadas para ti</h3>
@@ -198,7 +204,7 @@ export default function SearchPage() {
               </p>
               <button
                 onClick={() => navigate('/perfil')}
-                className="w-full py-2 text-sm bg-amber-50 text-amber-700 rounded-sm hover:bg-amber-100 cursor-pointer"
+                className="w-full py-2 text-sm bg-amber-50 text-amber-700 rounded-md hover:bg-amber-100 cursor-pointer"
               >
                 Configurar mi perfil
               </button>
@@ -210,47 +216,38 @@ export default function SearchPage() {
           {tab === 'buscar' && sort.startsWith('monto') && <p id="coverage-order-note" role="note" className="mb-4 border-l-2 border-[#0b3c75] bg-[#eff6ff] p-3 text-sm text-[#0b3c75]">
             Agrupamos por moneda y periodicidad y ordenamos el importe dentro de cada grupo. No convertimos monedas ni anualizamos pagos. Los beneficios sin importe confirmado aparecen al final; los empates conservan un orden estable.
           </p>}
-          <div className="flex items-center gap-1 mb-6 bg-white rounded-sm p-1 border border-[#dbe3ed]">
-            <button
-              aria-pressed={tab === 'buscar'} onClick={() => updateParam('mode', '', true)}
-              className={`flex-1 min-h-12 py-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 text-sm rounded-md transition cursor-pointer ${tab === 'buscar' ? 'bg-[#0b3c75] text-white font-medium' : 'text-slate-600 hover:bg-gray-100'}`}
-            >
-              <Search className="w-4 h-4 inline mr-1" />
-              Buscador
-            </button>
-            <button
-              aria-pressed={tab === 'recomendar'} onClick={() => isAuthenticated ? updateParam('mode', 'recomendar', true) : navigate('/login')}
-              className={`flex-1 min-h-12 py-2 px-3 focus-visible:outline-2 focus-visible:outline-offset-2 text-sm rounded-md transition cursor-pointer ${tab === 'recomendar' ? 'bg-[#0b3c75] text-white font-medium' : 'text-slate-600 hover:bg-gray-100'}`}
-            >
-              <Sparkles className="w-4 h-4 inline mr-1" />
-              Recomendadas
-            </button>
-          </div>
-
-          {tab === 'buscar' && <div className="mb-6">
-            <div role="group" aria-label="Vista del buscador" className="flex flex-wrap gap-2">
-              <button aria-pressed={!estatales} onClick={() => changeView(soloAbiertas ? 'abiertas' : '')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${!estatales ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Catálogo completo</button>
-              <button aria-pressed={estatales} onClick={() => changeView('estatales')} className={`min-h-11 px-4 border border-[#375b80] rounded-sm cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${estatales ? 'bg-[#0b3c75] text-white' : 'bg-white text-[#0b3c75]'}`}>Estatales y JUNAEB</button>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 mb-4">
+            <div className="inline-flex gap-1 bg-white rounded-lg p-1 border border-[#dbe3ed] shadow-sm">
+              <button aria-pressed={tab === 'buscar'} onClick={() => updateParam('mode', '', true)} className={viewButton(tab === 'buscar')}>
+                <Search className="w-4 h-4 inline mr-1" aria-hidden="true" />
+                Buscador
+              </button>
+              <button aria-pressed={tab === 'recomendar'} onClick={() => isAuthenticated ? updateParam('mode', 'recomendar', true) : navigate('/login')} className={viewButton(tab === 'recomendar')}>
+                <Sparkles className="w-4 h-4 inline mr-1" aria-hidden="true" />
+                Recomendadas
+              </button>
             </div>
-            {!estatales && <label className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-[#0b3c75] cursor-pointer">
+            {tab === 'buscar' && <div role="group" aria-label="Vista del buscador" className="inline-flex gap-1 bg-white rounded-lg p-1 border border-[#dbe3ed] shadow-sm">
+              <button aria-pressed={!estatales} onClick={() => changeView(soloAbiertas ? 'abiertas' : '')} className={viewButton(!estatales)}>Catálogo completo</button>
+              <button aria-pressed={estatales} onClick={() => changeView('estatales')} className={viewButton(estatales)}>Estatales y JUNAEB</button>
+            </div>}
+            {tab === 'buscar' && !estatales && <label className="inline-flex min-h-11 items-center gap-2 text-sm text-[#0b3c75] cursor-pointer">
               <input type="checkbox" checked={soloAbiertas} onChange={event => changeView(event.target.checked ? 'abiertas' : '')}
                 className="h-5 w-5 accent-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2" />
               Solo postulaciones abiertas
             </label>}
-            {estatales ? <p className="mt-3 text-sm text-slate-600">Beneficios de JUNAEB y otros organismos del Estado. Cada ficha muestra su estado y su fuente oficial.</p>
-              : soloAbiertas ? <p role="note" className="mt-1 text-sm text-slate-600">Solo se muestran becas con un plazo de postulación vigente.</p>
-              : <p role="note" className="mt-1 text-sm text-slate-600">Consulta todas las fichas confirmadas y su fuente oficial. «Fechas por confirmar» no significa que la beca haya sido descartada. Solo «Postulación abierta» acredita un plazo vigente.</p>}
-          </div>}
-
-          <div className="mb-4 flex items-center gap-2">
-            <Search className="w-5 h-5 text-[#0b3c75]" />
-            <h2 className="text-xl font-medium text-[#0b3c75]">
-              {totalElements > 0 ? `${totalElements} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Encuentra tu beca ideal'}
-            </h2>
           </div>
 
+          <div className="mb-4">
+            <h2 id="resultados" tabIndex={-1} className="flex items-center gap-2 text-xl font-semibold text-[#0b3c75] scroll-mt-4 focus:outline-none">
+              {totalElements > 0 ? `${totalElements} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Encuentra tu beca ideal'}
+            </h2>
+            {tab === 'buscar' && (estatales ? <p className="mt-1 text-sm text-slate-600">Beneficios de JUNAEB y otros organismos del Estado. Cada ficha muestra su estado y su fuente oficial.</p>
+              : soloAbiertas ? <p role="note" className="mt-1 text-sm text-slate-600">Solo se muestran becas con un plazo de postulación vigente.</p>
+              : <p role="note" className="mt-1 text-sm text-slate-600">«Fechas por confirmar» no significa que la beca haya sido descartada. Solo «Postulación abierta» acredita un plazo vigente.</p>)}
+          </div>
           {tab === 'buscar' && (query || rsh || nem) && <div aria-label="Filtros activos" className="flex flex-wrap gap-2 mb-5">
-            {[['q', query, `Texto: ${query}`], ['rsh', rsh, `RSH: ${rsh}%`], ['nem', nem, `NEM: ${nem}`]].filter(([, value]) => value).map(([key, , label]) => <button key={key} onClick={() => updateParam(key, '', true)} aria-label={`Quitar filtro ${label}`} className="min-h-11 max-w-full break-words text-left px-3 py-2 bg-[#eff6ff] border border-[#cbd5e1] text-sm text-[#0b3c75] focus-visible:outline-2 focus-visible:outline-offset-2">{label} <span aria-hidden="true">×</span></button>)}
+            {[['q', query, `Texto: ${query}`], ['rsh', rsh, `RSH: ${rsh}%`], ['nem', nem, `NEM: ${nem}`]].filter(([, value]) => value).map(([key, , label]) => <button key={key} onClick={() => updateParam(key, '', true)} aria-label={`Quitar filtro ${label}`} className="min-h-11 max-w-full break-words text-left px-4 py-2 rounded-full bg-[#eff6ff] border border-[#cbd5e1] hover:border-[#375b80] text-sm cursor-pointer text-[#0b3c75] focus-visible:outline-2 focus-visible:outline-offset-2">{label} <span aria-hidden="true">×</span></button>)}
           </div>}
 
           {error && <div role="alert" className="mb-4 rounded-sm border border-red-200 bg-red-50 p-4 text-red-800">
@@ -258,9 +255,9 @@ export default function SearchPage() {
           </div>}
           {favoriteError && <p role="alert" className="mb-4 border-l-2 border-red-700 bg-red-50 p-4 text-red-800">{favoriteError}</p>}
           {loading ? (
-            <div role="status" aria-label="Cargando becas" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-4">
+            <div role="status" aria-label="Cargando becas" className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-white rounded-sm p-5 animate-pulse motion-reduce:animate-none">
+                <div key={i} className="bg-white rounded-lg border border-[#dbe3ed] p-5 animate-pulse motion-reduce:animate-none">
                   <div className="h-5 bg-gray-200 rounded w-3/4 mb-3" />
                   <div className="h-4 bg-gray-100 rounded w-full mb-2" />
                   <div className="h-4 bg-gray-100 rounded w-2/3 mb-4" />
@@ -273,12 +270,11 @@ export default function SearchPage() {
             </div>
           ) : becas.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {becas.map((beca) => (
                   <BecaCard
                     key={beca.idBeca}
                     beca={beca}
-                    onClick={(id) => navigate(`/becas/${id}`)}
                     isFavorito={favIds.has(beca.idBeca)}
                     favoritoPending={pendingFavorites.has(beca.idBeca)}
                     onToggleFavorito={isAuthenticated ? handleToggleFavorito : undefined}

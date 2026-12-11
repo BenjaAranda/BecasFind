@@ -39,6 +39,23 @@ class BecaSearchTest extends BaseTest {
         assertNotNull(data.get("totalElements"));
     }
 
+    @Test @DisplayName("CP-18b: Busqueda por texto ignora tildes y mayusculas")
+    void searchByTextIgnoresAccents() {
+        for (String query : List.of("deportiva duoc", "DEPORTÍVA DUÓC")) {
+            var res = post("/api/becas/buscar", userToken, Map.of("query", query), Map.class);
+            var content = (List<Map>) ((Map) res.getBody().get("data")).get("content");
+            assertTrue(content.stream().anyMatch(b -> "Beca Deportiva DUOC".equals(b.get("nombre"))), query);
+        }
+    }
+
+    @Test @DisplayName("CP-20b: NEM sin minimo publicado no descarta la beca")
+    void searchByNemKeepsUnknownMinimum() {
+        var res = post("/api/becas/buscar", userToken, Map.of("nem", 5.0), Map.class);
+        var names = ((List<Map>) ((Map) res.getBody().get("data")).get("content")).stream().map(b -> b.get("nombre")).toList();
+        assertTrue(names.contains("Beca Deportiva DUOC"), names.toString());
+        assertFalse(names.contains("Beca Excelencia"), names.toString());
+    }
+
     @Test @DisplayName("CP-19: Filtro RSH - limite superior")
     void searchByRsh() {
         var res = post("/api/becas/buscar", userToken, Map.of("rsh",60), Map.class);

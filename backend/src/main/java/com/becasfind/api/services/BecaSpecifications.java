@@ -85,14 +85,33 @@ public final class BecaSpecifications {
      */
     public static Specification<Beca> hasTextQuery(String queryText) {
         if (queryText == null || queryText.isBlank()) return null;
-        String literal = queryText.strip().toLowerCase(Locale.ROOT)
+        String literal = sinTildes(queryText.strip().toLowerCase(Locale.ROOT))
                 .replace("!", "!!").replace("%", "!%").replace("_", "!_");
         String pattern = "%" + literal + "%";
 
         return (root, cq, cb) -> cb.or(
-                cb.like(cb.lower(root.get("nombre")), pattern, '!'),
-                cb.like(cb.lower(root.get("descripcionCorta")), pattern, '!')
+                cb.like(sinTildes(cb, cb.lower(root.get("nombre"))), pattern, '!'),
+                cb.like(sinTildes(cb, cb.lower(root.get("descripcionCorta"))), pattern, '!')
         );
+    }
+
+    /** Vocales con tilde o diéresis y la ñ, en minúscula, y su equivalente sin marca. */
+    private static final String CON_TILDE = "áéíóúàèìòùäëïöüâêîôûñ";
+    private static final String SIN_TILDE = "aeiouaeiouaeiouaeioun";
+
+    /** «indígena» e «indigena» deben encontrar la misma ficha, esté escrita con o sin tilde. */
+    static String sinTildes(String text) {
+        StringBuilder out = new StringBuilder(text.length());
+        for (char c : text.toCharArray()) {
+            int i = CON_TILDE.indexOf(c);
+            out.append(i >= 0 ? SIN_TILDE.charAt(i) : c);
+        }
+        return out.toString();
+    }
+
+    private static jakarta.persistence.criteria.Expression<String> sinTildes(
+            jakarta.persistence.criteria.CriteriaBuilder cb, jakarta.persistence.criteria.Expression<String> text) {
+        return cb.function("translate", String.class, text, cb.literal(CON_TILDE), cb.literal(SIN_TILDE));
     }
 
     /**

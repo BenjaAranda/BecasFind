@@ -49,7 +49,7 @@ async function prepare(page: Page) {
   });
   await page.goto('/explorar');
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
   bodies.length = 0;
   return bodies;
 }
@@ -57,10 +57,10 @@ async function prepare(page: Page) {
 test('CP-18: buscar texto envía el valor actual y muestra únicamente la respuesta filtrada', async ({ page }) => {
   const bodies = await prepare(page);
   await page.getByLabel('Buscar', { exact: true }).fill('alimentación Ñuble');
-  await page.getByRole('button', { name: 'Buscar Becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: scholarships[0].nombre, exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: scholarships[0].nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
   expect(bodies.at(-1)).toEqual({ query: 'alimentación Ñuble', sort: 'relevancia', page: 0, size: 12 });
   expect(new URL(page.url()).searchParams.get('q')).toBe('alimentación Ñuble');
 });
@@ -86,17 +86,17 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   await page.getByLabel('RSH (%)').fill('60');
   await page.getByLabel('Tu promedio NEM').fill('5.5');
   await page.getByLabel('Región', { exact: true }).selectOption('16');
-  await page.getByLabel('Tipo de Beca', { exact: true }).selectOption('1');
+  await page.getByLabel('Tipo de beca', { exact: true }).selectOption('1');
   await page.getByLabel('Institución', { exact: true }).selectOption('1');
   await page.getByLabel('Categoría', { exact: true }).selectOption('1');
   await page.getByLabel('Ordenar por').selectOption('fechaDesc');
-  await page.getByRole('button', { name: 'Buscar Becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   expect(bodies.at(-1)).toEqual({ rsh: 60, nem: 5.5, regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 12 });
-  await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Reiniciar filtros', exact: true }).click();
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: scholarships[1].nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
   await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
   expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });

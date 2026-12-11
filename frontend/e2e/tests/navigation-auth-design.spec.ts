@@ -69,7 +69,7 @@ test('administración móvil navega y vuelve al buscador sin desbordamiento', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: join(tmpdir(), 'becasfind-admin-mobile.png'), fullPage: true });
   await page.getByRole('button', { name: 'Abrir navegación administrativa' }).click();
-  await page.getByRole('link', { name: 'Volver al Buscador' }).click();
+  await page.getByRole('link', { name: 'Volver al buscador' }).click();
   await expect(page).toHaveURL(/\/explorar$/);
 });
 
