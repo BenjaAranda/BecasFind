@@ -123,30 +123,30 @@ export default function AdminBecasPage() {
     <div className="p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#16324f]">Gestión de Becas</h1>
-          <p className="text-sm text-gray-600 mt-1">{totalElements} becas en total</p>
+          <h1 className="text-2xl font-bold text-ink-deep">Gestión de Becas</h1>
+          <p className="text-sm text-slate-600 mt-1">{totalElements} becas en total</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
             <input
               type="text"
               placeholder="Buscar beca..."
               value={searchText}
               maxLength={200} aria-label="Buscar beca" onChange={e => { setSearchText(e.target.value); setPage(0); }}
-              className="pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none w-48"
+              className="pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none w-48"
             />
           </div>
           <button
             onClick={() => { setShowImport(true); setImportResult(null); setImportFile(null); }}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]"
+            className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"
           >
             <Upload className="w-4 h-4" />
             Importar CSV
           </button>
           <button
             onClick={() => { setEditId(null); setEditData(null); setShowForm(true); }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#16324f] text-white text-sm font-medium rounded-lg hover:bg-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]"
+            className="flex items-center gap-2 px-4 py-2 bg-ink-deep text-white text-sm font-medium rounded-lg hover:bg-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"
           >
             <Plus className="w-4 h-4" />
             Nueva Beca
@@ -158,30 +158,30 @@ export default function AdminBecasPage() {
       {loading ? (
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-16 bg-gray-100 rounded-lg animate-pulse" />
+            <div key={i} className="h-16 bg-slate-100 rounded-lg animate-pulse" />
           ))}
         </div>
       ) : (
-        <div className="bg-[#ffffff] rounded-xl shadow-sm border border-gray-100 overflow-x-auto">
+        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
-              <tr className="bg-gray-50 text-left">
-                <th className="px-4 py-3 font-medium text-gray-600">Nombre</th>
-                <th className="px-4 py-3 font-medium text-gray-600 hidden md:table-cell">Institución</th>
-                <th className="px-4 py-3 font-medium text-gray-600 hidden lg:table-cell">Cierre</th>
-                <th className="px-4 py-3 font-medium text-gray-600">Estado</th>
-                <th className="px-4 py-3 font-medium text-gray-600 w-24">Acciones</th>
+              <tr className="bg-slate-50 text-left">
+                <th className="px-4 py-3 font-medium text-slate-600">Nombre</th>
+                <th className="px-4 py-3 font-medium text-slate-600 hidden md:table-cell">Institución</th>
+                <th className="px-4 py-3 font-medium text-slate-600 hidden lg:table-cell">Cierre</th>
+                <th className="px-4 py-3 font-medium text-slate-600">Estado</th>
+                <th className="px-4 py-3 font-medium text-slate-600 w-24">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {displayed.map(beca => (
-                <tr key={beca.idBeca} className="hover:bg-gray-50">
+                <tr key={beca.idBeca} className="hover:bg-slate-50">
                   <td className="px-4 py-3">
-                    <span className="font-medium text-[#16324f]">{beca.nombre}</span>
-                    <span className="block text-xs text-gray-600">{beca.nombreTipoBeca}</span>
+                    <span className="font-medium text-ink-deep">{beca.nombre}</span>
+                    <span className="block text-xs text-slate-600">{beca.nombreTipoBeca}</span>
                   </td>
-                  <td className="px-4 py-3 text-gray-600 hidden md:table-cell">{beca.nombreInstitucion}</td>
-                  <td className="px-4 py-3 text-gray-600 hidden lg:table-cell">{formatDate(beca.fechaCierrePostulacion)}</td>
+                  <td className="px-4 py-3 text-slate-600 hidden md:table-cell">{beca.nombreInstitucion}</td>
+                  <td className="px-4 py-3 text-slate-600 hidden lg:table-cell">{formatDate(beca.fechaCierrePostulacion)}</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs font-medium px-2 py-1 rounded-full ${beca.estadoActiva && beca.fechaCierrePostulacion !== null && beca.fechaCierrePostulacion >= todayInChile ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                       {!beca.estadoActiva ? 'Inactiva' : !beca.fechaCierrePostulacion ? 'Fecha por confirmar' : beca.fechaCierrePostulacion >= todayInChile ? 'Vigente' : 'Vencida'}
@@ -189,13 +189,13 @@ export default function AdminBecasPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
-                      {beca.estadoActiva && beca.fechaCierrePostulacion && <a href={`/becas/${beca.publicId}`} aria-label={`Ver detalle de ${beca.nombre}`} target="_blank" rel="noopener noreferrer" className="p-1.5 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                      {beca.estadoActiva && beca.fechaCierrePostulacion && <a href={`/becas/${beca.publicId}`} aria-label={`Ver detalle de ${beca.nombre}`} target="_blank" rel="noopener noreferrer" className="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                         <ExternalLink className="w-4 h-4" />
                       </a>}
-                      <button disabled={editing} aria-label={`Editar ${beca.nombre}`} onClick={() => handleEdit(beca.idBeca)} className="p-1.5 text-gray-600 hover:text-amber-600 hover:bg-amber-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                      <button disabled={editing} aria-label={`Editar ${beca.nombre}`} onClick={() => handleEdit(beca.idBeca)} className="p-1.5 text-slate-600 hover:text-amber-600 hover:bg-amber-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                         <Edit className="w-4 h-4" />
                       </button>
-                      <button aria-label={`Eliminar ${beca.nombre}`} onClick={() => { setDeleteError(''); setConfirmDeleteId(beca.idBeca); }} className="p-1.5 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                      <button aria-label={`Eliminar ${beca.nombre}`} onClick={() => { setDeleteError(''); setConfirmDeleteId(beca.idBeca); }} className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -203,7 +203,7 @@ export default function AdminBecasPage() {
                 </tr>
               ))}
               {displayed.length === 0 && (
-                <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-600">No hay becas registradas</td></tr>
+                <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-600">No hay becas registradas</td></tr>
               )}
             </tbody>
           </table>
@@ -213,7 +213,7 @@ export default function AdminBecasPage() {
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-1 mt-4">
           <button disabled={page === 0} onClick={() => setPage(page - 1)}
-            className="px-2.5 py-1 text-sm rounded border border-gray-300 disabled:opacity-40 hover:bg-gray-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">«</button>
+            className="px-2.5 py-1 text-sm rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">«</button>
           {Array.from({ length: Math.min(totalPages, 6) }, (_, i) => {
             let p: number;
             if (totalPages <= 6) { p = i; }
@@ -223,13 +223,13 @@ export default function AdminBecasPage() {
             return (
               <button key={p} disabled={p === page}
                 onClick={() => setPage(p)}
-                className={`w-7 h-7 text-xs rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c] ${p === page ? 'bg-[#16324f] text-white font-medium' : 'border border-gray-300 hover:bg-gray-100'}`}>
+                className={`w-7 h-7 text-xs rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid ${p === page ? 'bg-ink-deep text-white font-medium' : 'border border-slate-300 hover:bg-slate-100'}`}>
                 {p + 1}
               </button>
             );
           })}
           <button disabled={page >= totalPages - 1} onClick={() => setPage(page + 1)}
-            className="px-2.5 py-1 text-sm rounded border border-gray-300 disabled:opacity-40 hover:bg-gray-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">»</button>
+            className="px-2.5 py-1 text-sm rounded border border-slate-300 disabled:opacity-40 hover:bg-slate-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">»</button>
         </div>
       )}
 
@@ -239,11 +239,11 @@ export default function AdminBecasPage() {
         <AdminDialog title="Confirmar eliminación" busy={deleting} onClose={() => setConfirmDeleteId(null)}>
           <div className="p-6">
             <h3 className="text-lg font-semibold mb-2">Confirmar eliminación</h3>
-            <p className="text-sm text-gray-600 mb-4">¿Estás seguro de eliminar esta beca? Esta acción no se puede deshacer.</p>
+            <p className="text-sm text-slate-600 mb-4">¿Estás seguro de eliminar esta beca? Esta acción no se puede deshacer.</p>
             {deleteError && <p role="alert" className="mb-3 text-red-700">{deleteError}</p>}
             <div className="flex justify-end gap-3">
-              <button disabled={deleting} onClick={() => setConfirmDeleteId(null)} className="px-4 py-2 text-sm border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">Cancelar</button>
-              <button disabled={deleting} onClick={handleDelete} className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">{deleting ? 'Eliminando…' : 'Eliminar'}</button>
+              <button disabled={deleting} onClick={() => setConfirmDeleteId(null)} className="px-4 py-2 text-sm border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
+              <button disabled={deleting} onClick={handleDelete} className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">{deleting ? 'Eliminando…' : 'Eliminar'}</button>
             </div>
           </div>
         </AdminDialog>
@@ -254,7 +254,7 @@ export default function AdminBecasPage() {
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold">Importar Becas desde CSV</h3>
-              <button disabled={importLoading} aria-label="Cerrar importación" onClick={() => setShowImport(false)} className="p-1 hover:bg-gray-100 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]"><X className="w-5 h-5" /></button>
+              <button disabled={importLoading} aria-label="Cerrar importación" onClick={() => setShowImport(false)} className="p-1 hover:bg-slate-100 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"><X className="w-5 h-5" /></button>
             </div>
 
             {importResult ? (
@@ -265,11 +265,11 @@ export default function AdminBecasPage() {
                     <p className="text-xs text-green-600">Creadas</p>
                   </div>
                   <div className="p-3 bg-blue-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-[#0b3c75]">{importResult.actualizadas}</p>
+                    <p className="text-2xl font-bold text-primary">{importResult.actualizadas}</p>
                     <p className="text-xs text-blue-600">Actualizadas</p>
                   </div>
                   <div className="p-3 bg-slate-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-[#0b3c75]">{importResult.omitidas ?? 0}</p>
+                    <p className="text-2xl font-bold text-primary">{importResult.omitidas ?? 0}</p>
                     <p className="text-xs text-slate-600">Existentes conservadas</p>
                   </div>
                   <div className="p-3 bg-red-50 rounded-lg text-center">
@@ -285,21 +285,21 @@ export default function AdminBecasPage() {
                   </div>
                 )}
                 <button onClick={() => { setShowImport(false); setPage(0); reload(); }}
-                  className="w-full py-2 bg-[#16324f] text-white text-sm rounded-lg hover:bg-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                  className="w-full py-2 bg-ink-deep text-white text-sm rounded-lg hover:bg-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                   Cerrar
                 </button>
               </div>
             ) : (
               <>
-                <p className="text-sm text-gray-600 mb-4">
+                <p className="text-sm text-slate-600 mb-4">
                   Selecciona un archivo CSV con las becas a importar. El sistema detectará duplicados y los actualizará automáticamente.
                 </p>
                 <input aria-label="Archivo CSV de becas" disabled={importLoading} type="file" accept=".csv" ref={fileInputRef}
                   onChange={e => setImportFile(e.target.files?.[0] || null)}
-                  className="w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-50 file:text-[#0b3c75] file:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c] hover:file:bg-[#eff6ff]" />
+                  className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-50 file:text-primary file:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid hover:file:bg-primary-wash" />
                 <div className="flex justify-end gap-3 mt-4">
                   <button disabled={importLoading} onClick={() => setShowImport(false)}
-                    className="px-4 py-2 text-sm border rounded-lg hover:bg-gray-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">Cancelar</button>
+                    className="px-4 py-2 text-sm border rounded-lg hover:bg-slate-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
                   <button
                     disabled={!importFile || importLoading}
                     onClick={async () => {
@@ -318,7 +318,7 @@ export default function AdminBecasPage() {
                       }
                       finally { setImportLoading(false); }
                     }}
-                    className="px-4 py-2 text-sm bg-[#16324f] text-white rounded-lg hover:bg-[#0b3c75] disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                    className="px-4 py-2 text-sm bg-ink-deep text-white rounded-lg hover:bg-primary disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                     {importLoading ? 'Importando...' : 'Importar'}
                   </button>
                 </div>

@@ -43,7 +43,7 @@ for (const [name, jwt] of [
     page.on('request', request => { if (request.url().includes('/administracion')) administrativeRequests++; });
     await page.goto('/admin/becas');
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Iniciar Sesión' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem('token'))).toBeNull();
     expect(administrativeRequests).toBe(0);
   });
@@ -109,7 +109,7 @@ test('registro guarda sesión estudiantil y no permite administración', async (
   const passwords = page.locator('input[type="password"]');
   await passwords.nth(0).fill('secure-pass-123');
   await passwords.nth(1).fill('secure-pass-123');
-  await page.getByRole('button', { name: 'Crear Cuenta', exact: true }).click();
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/explorar$/);
   expect(await page.evaluate(() => localStorage.getItem('token'))).toBe(jwt);
   await page.goto('/admin/becas');
@@ -127,7 +127,7 @@ test('sesión estudiantil abre perfil protegido y carga instituciones', async ({
   } }));
   await page.route('**/api/perfil', route => route.fulfill({ json: { data: null } }));
   await page.goto('/perfil');
-  await expect(page.getByRole('heading', { name: 'Mi Perfil Académico' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mi perfil académico' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Institución de prueba' })).toHaveCount(1);
   await expect(page.getByRole('option', { name: 'Municipalidad de prueba' })).toHaveCount(0);
 });

@@ -28,7 +28,7 @@ async function login(page: Page) {
 
 async function expectStudent(page: Page) {
   await expect(page).toHaveURL(/\/explorar$/);
-  await expect(page.getByRole('heading', { name: 'Tu próximo paso empieza aquí.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Becas para estudiar en Chile' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Resultados de búsqueda' })).toHaveAttribute('aria-busy', 'false');
   await expect(page.getByText('Estudiante de prueba', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Salir', exact: true })).toBeVisible();

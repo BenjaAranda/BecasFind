@@ -13,13 +13,13 @@ for(const width of [360,1280]) test(`visita sin sesión a ${width}px busca y abr
  await page.goto('/');
  await page.getByRole('link',{name:'Explorar becas',exact:true}).last().click();
  await expect(page).toHaveURL(/\/explorar$/);
- await expect(page.getByRole('button',{name:'Beca pública',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Beca pública',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Guardar en favoritos'})).toHaveCount(0);
- await page.getByRole('button',{name:'Beca pública',exact:true}).click();
+ await page.getByRole('link',{name:'Beca pública',exact:true}).click();
  await expect(page).toHaveURL('/becas/'+id);
  await expect(page.getByRole('heading',{name:'Beca pública',exact:true})).toBeVisible();
  await page.goto('/explorar?mode=recomendar');
- await expect(page.getByRole('button',{name:'Beca pública',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Beca pública',exact:true})).toBeVisible();
  expect(privateCalls).toEqual([]);
  expect(await page.evaluate(()=>localStorage.getItem('token'))).toBeNull();
  await page.getByRole('button',{name:'Recomendadas',exact:true}).click();

@@ -1,75 +1,70 @@
+import { Link } from 'react-router-dom';
+import { Bookmark, CalendarDays } from 'lucide-react';
 import { estadoPostulacion } from '../../utils/estadoPostulacion';
 import { type BecaSummary } from '../../types';
-import { Calendar, Building2, Tag, MapPin, Bookmark, ArrowUpRight } from 'lucide-react';
 import { formatCalendarDate } from '../../utils/dates';
 import EstadoPostulacion from './EstadoPostulacion';
+import { focusRing } from '../ui/styles';
 
 interface BecaCardProps {
   beca: BecaSummary;
-  onClick: (id: string) => void;
+  /** Ruta de la ficha. El título es un enlace real: Ctrl+clic abre otra pestaña. */
+  href: string;
   isFavorito?: boolean;
   onToggleFavorito?: (id: string) => void;
   favoritoPending?: boolean;
 }
 
-export default function BecaCard({ beca, onClick, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
+function cierre(beca: BecaSummary) {
+  if (beca.convocatoriaAnual && beca.estadoActiva && estadoPostulacion(beca) === 'CONVOCATORIA_ANUAL') {
+    return beca.fechaCierrePostulacion ? `Último cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}` : 'Se convoca todos los años';
+  }
+  return `Cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}`;
+}
 
+export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
   return (
-    <div
-      className="bg-white rounded-sm shadow-none border border-[#dbe3ed] p-6 hover:border-[#375b80] transition h-full flex flex-col"
-    >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium px-2 py-1 bg-[#eff6ff] text-[#0b3c75] rounded-full break-words min-w-0">
-          {beca.nombreTipoBeca}
-        </span>
+    <article className="group relative flex h-full flex-col rounded-sm border border-hairline bg-white p-5 transition-colors hover:border-secondary focus-within:border-secondary">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <EstadoPostulacion beca={beca} />
+          <span className="min-w-0 break-words text-xs font-medium text-secondary">{beca.nombreTipoBeca}</span>
+        </div>
         {onToggleFavorito && (
           <button
+            type="button"
             disabled={favoritoPending}
-            onClick={(e) => { e.stopPropagation(); e.preventDefault(); onToggleFavorito(beca.idBeca); }}
-            className={`min-h-11 min-w-11 flex items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 transition cursor-pointer shrink-0 ${isFavorito ? 'text-[#0b3c75] bg-[#eff6ff] hover:bg-blue-100' : 'text-[#375b80] hover:text-[#0b3c75] hover:bg-[#eff6ff]'}`}
+            onClick={() => onToggleFavorito(beca.idBeca)}
+            className={`relative z-10 -mr-2 -mt-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm transition-colors ${focusRing} ${isFavorito ? 'bg-primary-wash text-primary hover:bg-primary-tint-soft' : 'text-secondary hover:bg-primary-wash hover:text-primary'}`}
             aria-label={isFavorito ? 'Quitar de favoritos' : 'Guardar en favoritos'}
             aria-pressed={!!isFavorito}
             aria-busy={favoritoPending}
           >
-            <Bookmark className={`w-4 h-4 ${isFavorito ? 'fill-current' : ''}`} />
+            <Bookmark className={`size-4 ${isFavorito ? 'fill-current' : ''}`} />
           </button>
         )}
       </div>
 
-      <h3 className="font-sans font-semibold text-2xl text-[#0b3c75] leading-tight mb-3 break-words">
-        <button onClick={event => { event.stopPropagation(); onClick(beca.idBeca); }} className="text-left cursor-pointer hover:underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">{beca.nombre}</button>
+      <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">
+        <Link to={href} className={`rounded-sm break-words decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline ${focusRing}`}>{beca.nombre}</Link>
       </h3>
-
-      <div className="mb-3"><EstadoPostulacion beca={beca} /></div>
+      <p className="mt-1 truncate text-sm text-body">
+        {beca.nombreInstitucion}{beca.nombreRegion ? <><span aria-hidden="true"> · </span><span className="sr-only">, </span>{beca.nombreRegion}</> : null}
+      </p>
 
       {beca.descripcionCorta && (
-        <p className="text-sm leading-relaxed text-slate-600 mb-5 line-clamp-3">{beca.descripcionCorta}</p>
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-body">{beca.descripcionCorta}</p>
       )}
 
-      <div className="space-y-3 text-sm text-slate-600 mt-auto pt-5 border-t border-[#dbe3ed]">
-        <div className="flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-slate-500 shrink-0" />
-          <span className="truncate">{beca.nombreInstitucion}</span>
-        </div>
-
-        {beca.montoCobertura && (
-          <div className="flex items-start gap-2">
-            <Tag className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-            <span className="font-semibold text-[#0b3c75] break-words">{beca.montoCobertura}</span>
-          </div>
-        )}
-
-        <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-slate-500 shrink-0" />
-          <span className="truncate">{beca.nombreRegion}</span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
-          <span className="truncate">{beca.convocatoriaAnual && beca.estadoActiva && estadoPostulacion(beca) === 'CONVOCATORIA_ANUAL' ? (beca.fechaCierrePostulacion ? `Último cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}` : 'Se convoca todos los años') : `Cierre: ${formatCalendarDate(beca.fechaCierrePostulacion)}`}</span>
-        </div>
-      </div>
-      <button onClick={() => onClick(beca.idBeca)} className="mt-5 min-h-11 flex justify-between items-center text-sm font-medium text-[#0b3c75] cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">Conocer esta beca <ArrowUpRight size={18} aria-hidden="true" /></button>
-    </div>
+      <div className="mt-auto pt-4"><div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-t border-hairline pt-3 text-sm">
+        {beca.montoCobertura
+          ? <span className="min-w-0 break-words font-semibold text-primary">{beca.montoCobertura}</span>
+          : <span className="text-body">Monto no publicado</span>}
+        <span className="inline-flex items-center gap-1.5 text-body tabular">
+          <CalendarDays className="size-4 shrink-0 text-secondary" />
+          {cierre(beca)}
+        </span>
+      </div></div>
+    </article>
   );
 }

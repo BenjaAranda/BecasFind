@@ -1,17 +1,85 @@
-# Diseño de BecasFind
+---
+name: BecasFind
+description: Portal público de becas para estudiantes en Chile. Institucional, sobrio y legible.
+colors:
+  primary: "#0b3c75"          # marca, títulos, botón principal
+  primary-hover: "#082e5b"
+  primary-mid: "#164e8c"
+  secondary: "#375b80"        # texto de apoyo, iconos, etiquetas
+  primary-wash: "#eff6ff"     # avisos informativos, estado activo
+  primary-tint: "#bfdbfe"
+  primary-tint-soft: "#dbeafe"
+  ink-deep: "#16324f"         # texto principal
+  body: "#475569"             # texto secundario
+  hairline: "#dbe3ed"         # bordes de tarjetas
+  hairline-strong: "#cbd5e1"
+  field: "#94a3b8"            # borde de campos
+  canvas: "#ffffff"
+  canvas-soft: "#f8fafc"      # fondo de página
+  surface-muted: "#f1f5f9"
+  open: "#166534"             # postulación abierta
+  open-wash: "#f0fdf4"
+  pending: "#92400e"          # fechas por confirmar, revisión
+  pending-wash: "#fffbeb"
+  danger: "#991b1b"           # errores, cerrada
+  danger-wash: "#fef2f2"
+typography:
+  family: "Inter Variable (autoalojada con @fontsource-variable/inter), system-ui de respaldo"
+  h1: "text-3xl/4xl, semibold, tracking-tight, color primary"
+  h2: "text-lg/xl, semibold, color primary"
+  body: "text-sm/base, leading-relaxed, color body o ink-deep"
+  eyebrow: "text-xs, semibold, mayúsculas, tracking 0.16em, color secondary"
+  numbers: "utilidad .tabular (cifras tabulares) en conteos, fechas y montos"
+radius: "rounded-sm (2px) en todo: tarjetas, botones, campos"
+spacing: "escala Tailwind; tarjetas p-5/p-6, secciones py-10/py-16"
+shadows: "ninguna; la profundidad se da con bordes hairline"
+---
 
-Portal público de becas para estudiantes en Chile. La identidad autorizada es institucional: azul y blanco, tipografía sans-serif, bordes discretos y controles sobrios. No se presenta como un organismo gubernamental.
+# BecasFind · DESIGN.md
 
-## Continuidad visual
+## Overview
 
-Los componentes existentes de `frontend/src/components` y las utilidades Tailwind de `frontend/src/index.css` son la referencia de ejecución. Azul principal #0b3c75, secundario #375b80, bordes #dbe3ed y fondos blancos o #f8fafc. No se modifican los valores por esta entrega. Las etiquetas comparten un único componente `EstadoPostulacion` para tarjetas, detalle y favoritos.
+Portal público de becas para estudiantes en Chile. La identidad es institucional: azul y blanco, tipografía sans-serif, bordes discretos y controles sobrios. No se presenta como un organismo gubernamental. El contenido manda: el estudiante llega a buscar, comparar y abrir la convocatoria oficial, así que la búsqueda y los datos clave (estado, monto, cierre) van primero.
 
-## Catálogo público
+Los tokens viven en `frontend/src/index.css` (`@theme`) y las clases compartidas por rol en `frontend/src/components/ui/styles.ts`. Usa siempre el token o la clase compartida; no escribas hex sueltos en componentes.
 
-`/explorar` abre el catálogo completo. `vista=abiertas` limita los resultados a la regla de vigencia existente. Filtros, página y vista quedan en la URL; volver desde detalle conserva la búsqueda. La lectura no requiere sesión; guardar favoritos sí.
+## Colors
+
+- **primary** para marca, títulos y la acción principal. **secondary** para texto de apoyo e iconos.
+- **ink-deep** para texto principal y **body** para texto secundario, sobre **canvas** o **canvas-soft**.
+- Estados: **open** (abierta), **pending** (fechas por confirmar, en revisión), **danger** (errores y convocatoria cerrada). Cada uno con su fondo `-wash`.
+- El contraste mínimo es AA (4,5:1 para texto). Lo verifica `e2e/helpers/contrast.ts` en todas las rutas.
+
+## Typography
+
+Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold con `tracking-tight`; texto en `leading-relaxed`. Cifras con `.tabular`. Textos en español de Chile, con mayúscula solo al inicio («Mi perfil académico», no «Mi Perfil Académico»), puntos suspensivos «…» y decimales con coma («5,5»).
+
+## Layout
+
+- Navbar fija de 64 px con enlace «Saltar al contenido». Cada página tiene un único `<main id="contenido" tabIndex={-1}>`.
+- `/explorar`: franja superior con título, búsqueda de texto siempre visible y vista (catálogo completo, estatales y JUNAEB, solo abiertas). Debajo, filtros en columna lateral (plegables en móvil) y resultados con conteo, orden, chips de filtros activos y paginación.
+- Ficha de beca: cabecera con estado, título, acción «Ver convocatoria oficial», favorito y datos clave; cuerpo en dos columnas (descripción y documentos; requisitos al lado).
+- Sin desbordamiento horizontal desde 360 px ni a 720 px con zoom 200 %.
+
+## Components
+
+- **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`. Alto mínimo 44 px. Foco visible con `focusRing`.
+- **Campos**: `fieldLabel`, `fieldInput`, `fieldHelp`. Los números decimales usan `type="text" inputMode="decimal"` y aceptan coma o punto.
+- **Tarjeta de beca** (`BecaCard`): el título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
+- **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha y favoritos.
+- **Avisos**: `noticeInfo` y `noticeError`. Un error de carga nunca aparece junto al estado vacío.
+- **Favoritos**: quitar uno ofrece «Deshacer».
+
+## Catálogo y estados
+
+`/explorar` abre el catálogo completo. `vista=abiertas` limita a la regla de vigencia existente. Filtros, página y vista quedan en la URL; volver desde la ficha conserva la búsqueda. La lectura no requiere sesión; guardar favoritos sí. La búsqueda de texto no distingue tildes ni mayúsculas.
 
 Fechas por confirmar significa calendario no acreditado; Información en revisión señala investigación inconclusa. Ninguna significa descarte. La apertura no se deduce de la probabilidad ni se inventan fechas. Convocatoria cerrada muestra sus fechas para identificar su alcance histórico.
 
-## Interacción
+## Do's and Don'ts
 
-Se conservan paginación, cancelación de consultas anteriores, espera de búsqueda y mensajes de carga, error con reintento y ausencia de resultados. La navegación de tarjeta usa su botón de título; los favoritos son un control separado. Mantener foco visible, contraste y contenido legible en pantallas estrechas.
+- **Sí**: usar tokens y clases de `styles.ts`; mantener paginación, cancelación de consultas, espera de búsqueda, carga, error con reintento y resultados vacíos; mantener campos de texto con estado local para no perder caracteres al actualizar la URL.
+- **Sí**: poner `usePageTitle` en cada página.
+- **No**: sombras, degradados, esquinas muy redondeadas ni paneles decorativos que repitan el titular.
+- **No**: hex sueltos, `gray-*` (usa `slate-*` o tokens), ni «...» en textos.
+- **No**: afirmar que una coincidencia con el perfil garantiza la beca.

@@ -23,15 +23,16 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explorar?q=educación&rsh=60');
-  await expect(page.getByLabel('Buscar', { exact: true })).toBeHidden();
-  await page.getByRole('button', { name: 'Mostrar filtros' }).click();
+  // El buscador de texto queda siempre a la vista; solo los filtros se pliegan en móvil.
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
+  await expect(page.getByLabel('RSH (%)')).toBeHidden();
+  await page.getByRole('button', { name: 'Mostrar filtros' }).click();
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('60');
   await expect(page).toHaveURL(/rsh=60/);
   await page.getByRole('button', { name: 'Ocultar filtros' }).click();
-  await expect(page.getByLabel('Buscar', { exact: true })).toBeHidden();
+  await expect(page.getByLabel('RSH (%)')).toBeHidden();
 });
 
 test('favorito es independiente de abrir la tarjeta y el título funciona con teclado', async ({ page }) => {
@@ -41,7 +42,7 @@ test('favorito es independiente de abrir la tarjeta y el título funciona con te
   await save.click();
   await expect(page.getByRole('button', { name: 'Quitar de favoritos' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/\/explorar$/);
-  const title = page.getByRole('button', { name: summary.nombre, exact: true });
+  const title = page.getByRole('link', { name: summary.nombre, exact: true });
   await title.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/becas\/00000000-0000-4000-8000-000000000001$/);
@@ -84,7 +85,7 @@ test('detalle muestra documentos solo opcionales y Escape cierra el menú sin sa
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/becas/00000000-0000-4000-8000-000000000001');
-  await expect(page.getByRole('heading', { name: 'Documentos Requeridos' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Documentos requeridos' })).toBeVisible();
   await expect(page.getByRole('listitem')).toHaveCount(2);
   await expect(page.getByRole('listitem').first()).toContainText('Carta de motivación');
   await expect(page.getByRole('listitem').first()).not.toContainText('Certificado de matrícula');

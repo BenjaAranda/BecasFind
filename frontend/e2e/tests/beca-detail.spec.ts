@@ -14,7 +14,7 @@ test('CP-61: detalle muestra documentos obligatorios y opcionales', async ({ pag
   await page.route('**/api/becas/**00000000-0000-4000-8000-000000000001', route => route.fulfill({ json: { data: beca } }));
   await page.goto('/becas/00000000-0000-4000-8000-000000000001');
   await expect(page.getByRole('heading', { name: beca.nombre, exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Documentos Requeridos' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Documentos requeridos' })).toBeVisible();
   const required = page.getByRole('listitem').filter({ hasText: 'Certificado de matrícula' });
   await expect(required).toContainText('(Obligatorio)');
   const optional = page.getByRole('listitem').filter({ hasText: 'Carta de motivación' });

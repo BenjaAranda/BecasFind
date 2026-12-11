@@ -29,14 +29,14 @@ test('registro valida coincidencia y controla visibilidad de cada contraseña', 
   let writes = 0;
   page.on('request', request => { if (request.url().includes('/auth/register')) writes++; });
   await page.goto('/register');
-  await page.getByLabel('Nombre Completo').fill('María González');
+  await page.getByLabel('Nombre completo').fill('María González');
   await page.getByLabel('Correo electrónico').fill('maria@example.com');
   await page.getByLabel('Contraseña', { exact: true }).fill('clave-segura');
-  await page.getByLabel('Confirmar Contraseña', { exact: true }).fill('otra-segura');
+  await page.getByLabel('Confirmar contraseña', { exact: true }).fill('otra-segura');
   await page.getByRole('button', { name: 'Mostrar confirmación de contraseña' }).click();
-  await expect(page.getByLabel('Confirmar Contraseña', { exact: true })).toHaveAttribute('type', 'text');
+  await expect(page.getByLabel('Confirmar contraseña', { exact: true })).toHaveAttribute('type', 'text');
   await expect(page.getByLabel('Contraseña', { exact: true })).toHaveAttribute('type', 'password');
-  await page.getByRole('button', { name: 'Crear Cuenta', exact: true }).click();
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Las contraseñas no coinciden');
   expect(writes).toBe(0);
 });
@@ -53,7 +53,7 @@ test('menú público móvil cierra con Escape y al navegar', async ({ page }) =>
   await toggle.click();
   await page.getByRole('navigation').getByRole('link', { name: 'Ingresar', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole('heading', { name: 'Iniciar Sesión' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
 });
 
 test('administración móvil navega y vuelve al buscador sin desbordamiento', async ({ page }) => {
@@ -69,7 +69,7 @@ test('administración móvil navega y vuelve al buscador sin desbordamiento', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: join(tmpdir(), 'becasfind-admin-mobile.png'), fullPage: true });
   await page.getByRole('button', { name: 'Abrir navegación administrativa' }).click();
-  await page.getByRole('link', { name: 'Volver al Buscador' }).click();
+  await page.getByRole('link', { name: 'Volver al buscador' }).click();
   await expect(page).toHaveURL(/\/explorar$/);
 });
 

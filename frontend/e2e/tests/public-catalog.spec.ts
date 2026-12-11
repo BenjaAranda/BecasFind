@@ -20,7 +20,7 @@ for (const width of [360, 1280]) test(`catálogo público sin fechas a ${width}p
   await page.goto('/explorar');
   await expect(page.getByRole('button', { name: 'Catálogo completo', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Fechas por confirmar', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: scholarship.nombre, exact: true }).click();
+  await page.getByRole('link', { name: scholarship.nombre, exact: true }).click();
   await expect(page.getByRole('heading', { name: scholarship.nombre, exact: true })).toBeVisible();
   await expect(page.getByText('Fechas por confirmar', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Guardar en favoritos' })).toHaveCount(0);
@@ -29,7 +29,7 @@ for (const width of [360, 1280]) test(`catálogo público sin fechas a ${width}p
   await page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' }).click();
   await expect(page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' })).toBeChecked();
   await expect(page).toHaveURL(/vista=abiertas/);
-  await expect(page.getByRole('button', { name: scholarship.nombre, exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: scholarship.nombre, exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Estatales y JUNAEB', exact: true }).click();
   await expect(page).toHaveURL(/vista=estatales/);
   await expect(page.getByRole('checkbox', { name: 'Solo postulaciones abiertas' })).toHaveCount(0);

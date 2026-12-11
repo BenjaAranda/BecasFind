@@ -39,6 +39,15 @@ class BecaSearchTest extends BaseTest {
         assertNotNull(data.get("totalElements"));
     }
 
+    @Test @DisplayName("CP-18b: Busqueda por texto ignora tildes y mayusculas")
+    void searchIgnoresAccents() {
+        for (String q : List.of("milenio", "MÍLENIO", "Nuevo Milénio")) {
+            var res = post("/api/becas/buscar", userToken, Map.of("query", q), Map.class);
+            var content = (List<Map>)((Map)res.getBody().get("data")).get("content");
+            assertTrue(content.stream().anyMatch(b -> "Beca Nuevo Milenio".equals(b.get("nombre"))), q);
+        }
+    }
+
     @Test @DisplayName("CP-19: Filtro RSH - limite superior")
     void searchByRsh() {
         var res = post("/api/becas/buscar", userToken, Map.of("rsh",60), Map.class);

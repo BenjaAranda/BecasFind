@@ -6,6 +6,7 @@ import api from '../services/api';
 import RecoveryLayout from '../components/common/RecoveryLayout';
 import PasswordField from '../components/common/PasswordField';
 import { authFormError } from '../utils/authFormError';
+import { buttonLink, buttonPrimary, noticeError } from '../components/ui/styles';
 
 export default function ResetPasswordPage() {
   const [token] = useState(() => {
@@ -57,23 +58,23 @@ export default function ResetPasswordPage() {
     <RecoveryLayout title={done ? 'Ya puedes volver' : 'Elige tu nueva contraseña'}
       description={done ? 'Tu contraseña se actualizó correctamente. Inicia sesión con ella para continuar.' : 'Usa al menos 8 caracteres. Este enlace funciona una sola vez y vence en 15 minutos.'}>
       {done ? (
-        <div role="status" className="text-green-900">
+        <div role="status" className="text-open">
           <CheckCircle2 aria-hidden="true" className="mb-4" />
-          <Link to="/login" className="inline-block bg-[#0b3c75] text-white rounded-md px-5 py-3 font-semibold">Iniciar sesión</Link>
+          <Link to="/login" className={buttonPrimary}>Iniciar sesión</Link>
         </div>
       ) : !token || invalid ? (
         <div>
-          <p role="alert" className="bg-amber-50 border border-amber-200 text-amber-900 p-4 mb-5">{error || 'El enlace está incompleto o no es válido. Solicita uno nuevo para recuperar tu acceso.'}</p>
-          <Link to="/forgot-password" className="font-semibold text-[#0b3c75] underline underline-offset-4">Solicitar un nuevo enlace</Link>
+          <p role="alert" className="mb-5 rounded-sm border-l-2 border-pending bg-pending-wash p-4 text-sm text-pending">{error || 'El enlace está incompleto o no es válido. Solicita uno nuevo para recuperar tu acceso.'}</p>
+          <Link to="/forgot-password" className={buttonLink}>Solicitar un nuevo enlace</Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
-          {error && <p role="alert" className="bg-red-50 border border-red-200 text-red-800 p-3 text-sm">{error}</p>}
+          {error && <p role="alert" className={noticeError}>{error}</p>}
           <PasswordField id="new-password" label="Nueva contraseña" value={password} onChange={setPassword}
             disabled={loading} newPassword help="Usa entre 8 y 72 caracteres. Con tildes o símbolos, el máximo puede ser menor." />
           <PasswordField id="confirm-password" label="Confirmar contraseña" value={confirmation} onChange={setConfirmation}
             disabled={loading} newPassword visibilityLabel="confirmación de contraseña" />
-          <button type="submit" disabled={loading} className="w-full flex items-center justify-center gap-2 bg-[#0b3c75] text-white rounded-md py-3 font-semibold hover:bg-[#082e5b] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer disabled:cursor-wait">
+          <button type="submit" disabled={loading} className={`${buttonPrimary} min-h-12 w-full`}>
             <KeyRound size={18} aria-hidden="true" />{loading ? 'Guardando contraseña…' : 'Guardar nueva contraseña'}
           </button>
         </form>

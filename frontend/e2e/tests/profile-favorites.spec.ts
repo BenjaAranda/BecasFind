@@ -25,12 +25,12 @@ test('perfil conserva RSH cero y vacía asociaciones explícitamente al guardar'
   });
   await page.goto('/perfil');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('0');
-  await expect(page.getByLabel('NEM Promedio')).toHaveValue('5.5');
+  await expect(page.getByLabel('NEM promedio')).toHaveValue('5,5');
   await page.getByLabel('Región', { exact: true }).selectOption('');
   await page.getByLabel('Institución donde estudias', { exact: true }).selectOption('');
   await expect(page.getByLabel('Carrera de Interés')).toHaveCount(0);
   await expect(page.getByLabel('Estudiante de primer año')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Guardar Perfil' }).click();
+  await page.getByRole('button', { name: 'Guardar perfil' }).click();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
   // Carrera y año están ocultos, pero lo que ya estaba guardado se conserva.
   expect(saved).toMatchObject({ rshPorcentaje: 0, nemPromedio: 5.5, idRegion: null, idInstitucion: null, carreraInteres: 'Educación', esPrimerAnio: true, esCursoSuperior: false });
@@ -42,10 +42,10 @@ test('error de perfil bloquea edición y el reintento recupera datos existentes'
   await page.route('**/api/perfil', route => failed ? route.fulfill({ status: 500, json: {} }) : route.fulfill({ json: { data: profile } }));
   await page.goto('/perfil');
   await expect(page.getByRole('alert')).toContainText('No pudimos cargar');
-  await expect(page.getByRole('button', { name: 'Guardar Perfil' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Guardar perfil' })).toHaveCount(0);
   failed = false;
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByLabel('NEM Promedio')).toHaveValue('5.5');
+  await expect(page.getByLabel('NEM promedio')).toHaveValue('5,5');
 });
 
 test('fallo de catálogo también bloquea guardado y puede recuperarse', async ({ page }) => {
@@ -68,10 +68,10 @@ test('perfil nuevo se carga vacío y el fallo de guardado conserva cambios', asy
   await page.goto('/perfil');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('');
   await page.getByLabel('RSH (%)').fill('45');
-  await page.getByRole('button', { name: 'Guardar Perfil' }).click();
+  await page.getByRole('button', { name: 'Guardar perfil' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page.getByLabel('RSH (%)')).toHaveValue('45');
-  await page.getByRole('button', { name: 'Guardar Perfil' }).click();
+  await page.getByRole('button', { name: 'Guardar perfil' }).click();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
   await page.getByRole('link', { name: 'Ver recomendaciones con mi perfil guardado' }).click();
   await expect(page).toHaveURL(/mode=recomendar/);
@@ -87,9 +87,9 @@ test('perfil bloquea controles y envío mientras guarda', async ({ page }) => {
     await route.fulfill({ json: { data: profile } });
   });
   await page.goto('/perfil');
-  await page.getByRole('button', { name: 'Guardar Perfil' }).click();
+  await page.getByRole('button', { name: 'Guardar perfil' }).click();
   await expect(page.getByLabel('RSH (%)')).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Guardando...' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Guardando…' })).toBeDisabled();
   expect(writes).toBe(1);
   release();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
@@ -111,7 +111,7 @@ test('fallo al cargar favoritos no se presenta como lista vacía', async ({ page
   await expect(page.getByRole('alert')).toContainText('No pudimos cargar');
   await expect(page.getByText('No tienes becas guardadas')).toHaveCount(0);
   await page.getByRole('button', { name: 'Reintentar' }).click();
-  await expect(page.getByRole('button', { name: beca.nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: beca.nombre, exact: true })).toBeVisible();
 });
 
 test('quitar favorito fallido conserva tarjeta y reintento exitoso muestra estado vacío', async ({ page }) => {
@@ -121,7 +121,7 @@ test('quitar favorito fallido conserva tarjeta y reintento exitoso muestra estad
   await page.goto('/favoritos');
   await page.getByRole('button', { name: 'Quitar de favoritos' }).click();
   await expect(page.getByRole('alert')).toContainText('Sigue guardada');
-  await expect(page.getByRole('button', { name: beca.nombre, exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: beca.nombre, exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Quitar de favoritos' }).click();
   await expect(page.getByRole('heading', { name: 'No tienes becas guardadas' })).toBeVisible();
   await expect(page.getByRole('status')).toContainText('Beca quitada');

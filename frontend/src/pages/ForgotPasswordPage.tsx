@@ -4,6 +4,7 @@ import { Mail, CheckCircle2 } from 'lucide-react';
 import api from '../services/api';
 import RecoveryLayout from '../components/common/RecoveryLayout';
 import { authFormError } from '../utils/authFormError';
+import { buttonLink, buttonPrimary, fieldInput, fieldLabel, noticeError } from '../components/ui/styles';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -32,22 +33,22 @@ export default function ForgotPasswordPage() {
   return (
     <RecoveryLayout title="Recupera tu acceso" description="Escribe el correo que usaste al registrarte. Te enviaremos un enlace para elegir una nueva contraseña.">
       {sent ? (
-        <div role="status" className="bg-[#eff6ff] border border-green-200 p-5 text-green-900">
+        <div role="status" className="rounded-sm border-l-2 border-open bg-open-wash p-5 text-open">
           <CheckCircle2 className="mb-3" aria-hidden="true" />
           <p className="font-semibold mb-2">Revisa tu correo</p>
           <p className="text-sm leading-relaxed">Si el correo está registrado, recibirás un enlace que vence en 15 minutos. Revisa también la carpeta de spam.</p>
-          <button type="button" onClick={() => setSent(false)} className="mt-4 text-sm underline underline-offset-4 cursor-pointer">Solicitar otro enlace</button>
+          <button type="button" onClick={() => setSent(false)} className={`${buttonLink} mt-2`}>Solicitar otro enlace</button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading}>
-          {error && <p role="alert" className="bg-red-50 border border-red-200 text-red-800 p-3 text-sm">{error}</p>}
+          {error && <p role="alert" className={noticeError}>{error}</p>}
           <div>
-            <label htmlFor="recovery-email" className="block text-sm font-semibold mb-2">Correo electrónico</label>
+            <label htmlFor="recovery-email" className={fieldLabel}>Correo electrónico</label>
             <input id="recovery-email" type="email" autoComplete="email" maxLength={254} required value={email}
               onChange={event => setEmail(event.target.value)} disabled={loading}
-              className="w-full border border-slate-300 rounded-md px-4 py-3 focus:outline-2 focus:outline-[#0b3c75] focus:outline-offset-2" placeholder="tu@correo.cl" />
+              className={`${fieldInput} min-h-12`} placeholder="tu@correo.cl" />
           </div>
-          <button type="submit" disabled={loading} className="w-full flex items-center justify-center gap-2 bg-[#0b3c75] text-white rounded-md py-3 font-semibold hover:bg-[#082e5b] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer disabled:cursor-wait">
+          <button type="submit" disabled={loading} className={`${buttonPrimary} min-h-12 w-full`}>
             <Mail size={18} aria-hidden="true" />{loading ? 'Enviando solicitud…' : 'Enviar enlace de recuperación'}
           </button>
         </form>
