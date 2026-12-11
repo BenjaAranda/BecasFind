@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+/* Tokens de DESIGN.md. Los componentes usan estas clases (bg-primary, border-hairline…), no hex sueltos. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary: #0b3c75;
+  --color-primary-hover: #082e5b;
+  --color-primary-mid: #164e8c;
+  --color-secondary: #375b80;
+  --color-primary-wash: #eff6ff;
+  --color-primary-tint: #bfdbfe;
+  --color-primary-tint-soft: #dbeafe;
+  --color-hairline: #dbe3ed;
+  --color-hairline-strong: #cbd5e1;
+  --color-field: #94a3b8;
+  --color-canvas-soft: #f8fafc;
+  --color-surface-muted: #f1f5f9;
+  --color-ink-deep: #16324f;
+  --color-body: #475569;
+
+  --color-open: #166534;
+  --color-open-wash: #f0fdf4;
+  --color-pending: #92400e;
+  --color-pending-wash: #fffbeb;
+  --color-danger: #991b1b;
+  --color-danger-wash: #fef2f2;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas-soft font-sans text-ink-deep antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, input, select, textarea, label { touch-action: manipulation; }
+  :focus-visible { outline-color: var(--color-primary); }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }

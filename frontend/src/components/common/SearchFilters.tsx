@@ -1,155 +1,80 @@
-import { useState, useEffect } from 'react';
-import { becaService, type SearchFilterOptions } from '../../services/becaService';
-import { Search, SlidersHorizontal } from 'lucide-react';
-import DraftInput from './DraftInput';
+import { useState } from 'react';
+import type { SearchFilterOptions } from '../../services/becaService';
+import { normalizeDecimalInput } from '../../utils/numbers';
+import { buttonPrimary, buttonSecondary, fieldHelp, fieldInput, fieldLabel } from '../ui/styles';
 
 interface SearchFiltersProps {
-  vista: string;
+  options?: SearchFilterOptions;
+  catalogError?: string;
   rsh: string;
   nem: string;
   regionId: string;
-  query: string;
   idTipoBeca: string;
   idInstitucion: string;
   idTipoInstitucion: string;
-  sort: string;
   onRshChange: (v: string) => void;
   onNemChange: (v: string) => void;
   onRegionChange: (v: string) => void;
-  onQueryChange: (v: string) => void;
   onTipoBecaChange: (v: string) => void;
   onInstitucionChange: (v: string) => void;
   onTipoInstitucionChange: (v: string) => void;
-  onSortChange: (v: string) => void;
   onSearch: () => void;
-  onUseProfile?: () => void;
-  onReset?: () => void;
+  onReset: () => void;
+  /** Cerrar el panel en pantallas pequeñas después de aplicar. */
+  onDone?: () => void;
 }
 
-const field = 'w-full min-h-11 px-3 py-2 border border-[#94a3b8] rounded-md text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0b3c75] focus:border-[#0b3c75] outline-none';
-const label = 'block text-sm font-medium text-slate-700 mb-1';
+/**
+ * Campo de texto con estado propio: lo escrito no depende del ciclo de la URL (así no se pierden letras
+ * como la «í»). El padre lo vuelve a montar con otra `key` cuando la URL cambia desde fuera.
+ */
+function DecimalField({ id, label, help, value, placeholder, onCommit }: {
+  id: string; label: string; help: string; value: string; placeholder: string; onCommit: (v: string) => void;
+}) {
+  const [text, setText] = useState(value);
+  return <div>
+    <label htmlFor={id} className={fieldLabel}>{label}</label>
+    <input id={id} type="text" inputMode="decimal" autoComplete="off" spellCheck={false} maxLength={5} value={text}
+      onChange={event => { setText(event.target.value); onCommit(normalizeDecimalInput(event.target.value)); }}
+      placeholder={placeholder} aria-describedby={`${id}-help`} className={fieldInput} />
+    <p id={`${id}-help`} className={fieldHelp}>{help}</p>
+  </div>;
+}
 
 export default function SearchFilters({
-  vista, rsh, nem, regionId, query, idTipoBeca, idInstitucion, idTipoInstitucion, sort,
-  onRshChange, onNemChange, onRegionChange, onQueryChange,
-  onTipoBecaChange, onInstitucionChange, onTipoInstitucionChange, onSortChange,
-  onSearch, onUseProfile, onReset,
+  options, catalogError, rsh, nem, regionId, idTipoBeca, idInstitucion, idTipoInstitucion,
+  onRshChange, onNemChange, onRegionChange, onTipoBecaChange, onInstitucionChange, onTipoInstitucionChange,
+  onSearch, onReset, onDone,
 }: SearchFiltersProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [options, setOptions] = useState<SearchFilterOptions>();
-  const [catalogError, setCatalogError] = useState('');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    becaService.searchFilters(vista, controller.signal)
-      .then(({ data }) => setOptions(data.data))
-      .catch(() => {
-        if (!controller.signal.aborted) setCatalogError('No pudimos cargar las opciones de los filtros. Recarga la página para volver a intentarlo.');
-      });
-    return () => controller.abort();
-  }, [vista]);
-
-  const activeFilters = [rsh, nem, regionId, idTipoBeca, idInstitucion, idTipoInstitucion].filter(Boolean).length;
+  const select = (id: string, label: string, value: string, onChange: (v: string) => void, all: string, items?: { id: number; nombre: string }[], rename?: (n: string) => string) =>
+    <div>
+      <label htmlFor={id} className={fieldLabel}>{label}</label>
+      <select id={id} value={value} onChange={e => onChange(e.target.value)} className={`${fieldInput} pr-8`}>
+        <option value="">{all}</option>
+        {items?.map(item => <option key={item.id} value={item.id}>{rename ? rename(item.nombre) : item.nombre}</option>)}
+      </select>
+    </div>;
 
   return (
-    <form aria-label="Filtros de búsqueda" className="bg-white rounded-lg border border-[#dbe3ed] p-4 sm:p-5 shadow-sm"
-      onSubmit={event => { event.preventDefault(); onSearch(); }}>
-      <div>
-        <label htmlFor="search-query" className={label}>Buscar</label>
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
-          <DraftInput
-            type="search"
-            id="search-query" maxLength={200} value={query}
-            onValueChange={onQueryChange}
-            placeholder="Nombre o descripción de la beca"
-            className={`${field} pl-9`}
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between gap-2 mt-4 lg:mt-5 lg:mb-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0b3c75]">
-          <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-          Filtros{activeFilters > 0 && <span className="rounded-full bg-[#0b3c75] px-2 py-0.5 text-xs normal-case tracking-normal text-white">{activeFilters}</span>}
-        </h2>
-        <button type="button" aria-expanded={expanded} aria-controls="search-filter-fields" onClick={() => setExpanded(value => !value)} className="lg:hidden min-h-11 px-2 text-sm text-[#0b3c75] underline underline-offset-4 focus-visible:outline-2 cursor-pointer">{expanded ? 'Ocultar filtros' : 'Mostrar filtros'}</button>
-      </div>
-
-      <div id="search-filter-fields" className={`${expanded ? 'block' : 'hidden'} lg:block space-y-4 mt-3 lg:mt-0`}>
-        {catalogError && <p role="alert" className="text-sm text-red-700">{catalogError}</p>}
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="search-rsh" className={label}>RSH (%)</label>
-            <DraftInput type="number" min="0" max="100" inputMode="numeric" id="search-rsh" value={rsh} onValueChange={onRshChange}
-              placeholder="Ej: 60" className={field} />
-          </div>
-          <div>
-            <label htmlFor="search-nem" className={label}>Tu promedio NEM</label>
-            <DraftInput type="number" min="1.0" max="7.0" step="0.1" inputMode="decimal" id="search-nem" value={nem} onValueChange={onNemChange}
-              placeholder="Ej: 5.5" className={field} />
-          </div>
-        </div>
-        <p className="text-xs text-slate-500 -mt-2">Las becas que no publican un límite de RSH o NEM siguen apareciendo.</p>
-        <div>
-          <label htmlFor="search-region" className={label}>Región</label>
-          <select id="search-region" value={regionId} onChange={e => onRegionChange(e.target.value)} className={field}>
-            <option value="">Todas</option>
-            {options?.regiones?.map(r => <option key={r.id} value={r.id}>{r.nombre}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="search-type" className={label}>Tipo de beca</label>
-          <select id="search-type" value={idTipoBeca} onChange={e => onTipoBecaChange(e.target.value)} className={field}>
-            <option value="">Todos</option>
-            {options?.tiposBeca?.map(t => <option key={t.id} value={t.id}>{t.nombre}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="search-institution" className={label}>Institución</label>
-          <select id="search-institution" value={idInstitucion} onChange={e => onInstitucionChange(e.target.value)} className={field}>
-            <option value="">Todas</option>
-            {options?.instituciones?.map(i => <option key={i.id} value={i.id}>{i.nombre}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="search-category" className={label}>Categoría</label>
-          <select id="search-category" value={idTipoInstitucion} onChange={e => onTipoInstitucionChange(e.target.value)} className={field}>
-            <option value="">Todas</option>
-            {options?.categorias?.map(t => <option key={t.id} value={t.id}>{t.nombre === 'Municipal' ? 'Municipalidades' : t.nombre}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="search-sort" className={label}>Ordenar por</label>
-          <select id="search-sort" value={sort} onChange={e => onSortChange(e.target.value)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
-            className={field}>
-            <option value="relevancia">Más relevantes</option>
-            <option value="fechaAsc">Más próximas a vencer</option>
-            <option value="fechaDesc">Mayor plazo</option>
-            <option value="montoAsc">Menor importe dentro de cada grupo</option>
-            <option value="montoDesc">Mayor importe dentro de cada grupo</option>
-          </select>
-        </div>
-
-        {onUseProfile && (
-          <button type="button" onClick={onUseProfile} className="w-full text-sm text-[#0b3c75] min-h-11 py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2">
-            Usar mi perfil
-          </button>
-        )}
-
-        <div className="flex gap-2 pt-1">
-          {onReset && (
-            <button type="button" onClick={onReset}
-              className="flex-1 min-h-11 text-sm text-slate-700 border border-[#cbd5e1] rounded-md hover:bg-slate-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2">
-              Reiniciar filtros
-            </button>
-          )}
-          <button type="submit"
-            className="flex-1 min-h-11 flex items-center justify-center gap-2 bg-[#0b3c75] hover:bg-[#082e5b] text-white font-medium px-4 rounded-md transition cursor-pointer text-sm focus-visible:outline-2 focus-visible:outline-offset-2">
-            <Search className="w-4 h-4" aria-hidden="true" />
-            Buscar becas
-          </button>
-        </div>
+    <form aria-label="Filtros de búsqueda" className="space-y-5" onSubmit={event => { event.preventDefault(); onSearch(); onDone?.(); }}>
+      {catalogError && <p role="alert" className="text-sm text-danger">{catalogError}</p>}
+      <fieldset className="space-y-4">
+        <legend className="mb-3 text-sm font-semibold text-primary">Tu situación</legend>
+        <DecimalField id="search-rsh" label="RSH (%)" value={rsh} placeholder="Ej.: 60" onCommit={onRshChange}
+          help="Muestra becas que aceptan tu porcentaje o que no publican un tope." />
+        <DecimalField id="search-nem" label="Tu promedio NEM" value={nem} placeholder="Ej.: 5,5" onCommit={onNemChange}
+          help="Muestra becas cuyo mínimo cumples o que no publican un mínimo." />
+      </fieldset>
+      <fieldset className="space-y-4 border-t border-hairline pt-5">
+        <legend className="sr-only">Beca e institución</legend>
+        {select('search-region', 'Región', regionId, onRegionChange, 'Todas', options?.regiones)}
+        {select('search-type', 'Tipo de beca', idTipoBeca, onTipoBecaChange, 'Todos', options?.tiposBeca)}
+        {select('search-institution', 'Institución', idInstitucion, onInstitucionChange, 'Todas', options?.instituciones)}
+        {select('search-category', 'Categoría', idTipoInstitucion, onTipoInstitucionChange, 'Todas', options?.categorias, n => n === 'Municipal' ? 'Municipalidades' : n)}
+      </fieldset>
+      <div className="flex flex-col gap-2 border-t border-hairline pt-5">
+        <button type="submit" className={buttonPrimary}>Aplicar filtros</button>
+        <button type="button" onClick={onReset} className={buttonSecondary}>Reiniciar filtros</button>
       </div>
     </form>
   );

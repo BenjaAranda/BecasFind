@@ -4,15 +4,18 @@ import { perfilService } from '../services/perfilService';
 import { catalogoService } from '../services/becaService';
 import { adminService } from '../services/adminService';
 import type { Region, Institucion } from '../types';
-import PublicNavbar from '../components/layout/PublicNavbar';
+import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { normalizeDecimalInput } from '../utils/numbers';
+import { buttonLink, buttonPrimary, eyebrow, fieldInput, fieldHelp, fieldLabel, noticeError } from '../components/ui/styles';
 import { Save, ArrowRight } from 'lucide-react';
 import { agruparInstitucionesEducacion, resolverInstitucionGuardada } from '../utils/instituciones';
 
 const initial = { rsh: '', nem: '', region: '', institution: '', career: '', firstYear: false, upperYear: false };
-const inputClass = 'w-full min-h-12 px-3 py-2 border border-[#94a3b8] rounded-sm bg-white text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b3c75]';
-const actionClass = 'min-h-12 px-5 py-3 bg-[#0b3c75] text-white rounded-sm hover:bg-[#082e5b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b3c75] disabled:opacity-50';
+const inputClass = `${fieldInput} min-h-12`;
 
 export default function ProfilePage() {
+  usePageTitle('Mi perfil');
   const [form, setForm] = useState(initial);
   const [regions, setRegions] = useState<Region[]>([]);
   const [institutions, setInstitutions] = useState<Institucion[]>([]);
@@ -38,7 +41,7 @@ export default function ProfilePage() {
         const guardada = p?.institucion?.idInstitucion?.toString() ?? '';
         const institucion = resolverInstitucionGuardada(guardada, todas, agruparInstitucionesEducacion(todas));
         setInstitucionDescartada(institucion === null ? p?.institucion?.nombre ?? '' : '');
-        setForm(p ? { rsh: p.rshPorcentaje?.toString() ?? '', nem: p.nemPromedio?.toString() ?? '',
+        setForm(p ? { rsh: p.rshPorcentaje?.toString() ?? '', nem: p.nemPromedio?.toString().replace('.', ',') ?? '',
           region: p.region?.idRegion?.toString() ?? '', institution: institucion ?? '',
           career: p.carreraInteres ?? '', firstYear: !!p.esPrimerAnio, upperYear: !!p.esCursoSuperior } : initial);
         setLoadError('');
@@ -56,8 +59,10 @@ export default function ProfilePage() {
     event.preventDefault();
     if (pending.current || loading || loadError) return;
     setError(''); setSuccess('');
-    const rsh = form.rsh === '' ? null : Number(form.rsh);
-    const nem = form.nem === '' ? null : Number(form.nem);
+    const rshText = form.rsh.trim();
+    const nemText = normalizeDecimalInput(form.nem);
+    const rsh = rshText === '' ? null : Number(rshText);
+    const nem = nemText === '' ? null : Number(nemText);
     if (rsh !== null && (!Number.isInteger(rsh) || rsh < 0 || rsh > 100)) { setError('El RSH debe ser un porcentaje entero entre 0 y 100.'); return; }
     if (nem !== null && (!Number.isFinite(nem) || nem < 1 || nem > 7 || Math.abs(nem * 10 - Math.round(nem * 10)) > 0.000001)) { setError('El NEM debe estar entre 1 y 7, con un máximo de un decimal.'); return; }
     if (form.career.trim().length > 255) { setError('La carrera debe tener como máximo 255 caracteres.'); return; }
@@ -73,35 +78,35 @@ export default function ProfilePage() {
     } finally { pending.current = false; setSaving(false); }
   };
 
-  return <div className="min-h-screen bg-[#f8fafc] text-[#0b3c75]">
+  return <div className="min-h-screen bg-canvas-soft text-ink-deep">
     <PublicNavbar />
-    <main className="max-w-3xl mx-auto px-5 sm:px-8 py-10">
-      <Link to="/explorar" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 focus-visible:outline-2">Volver al Buscador</Link>
-      <p className="mt-6 mb-3 text-xs uppercase tracking-[0.2em] text-[#375b80]">Tu punto de partida</p>
-      <h1 className="font-sans font-semibold text-4xl sm:text-5xl mb-4">Mi Perfil Académico</h1>
-      <p className="text-slate-600 leading-relaxed mb-8">Las recomendaciones usan tu RSH, promedio NEM, región e institución. Los campos son opcionales; dejar uno vacío omite ese criterio. Si una beca no publica límite de RSH o NEM, igual aparece para que revises sus requisitos.</p>
-      {loading ? <p role="status">Cargando tu perfil…</p> : loadError ? <div role="alert" className="border-l-2 border-red-700 bg-red-50 p-5 text-red-800"><p>{loadError}</p><button onClick={() => { setLoading(true); setRetry(value => value + 1); }} className="mt-3 min-h-11 underline focus-visible:outline-2">Reintentar</button></div> : <>
-        {success && <p role="status" className="mb-5 p-4 bg-[#eff6ff] border border-[#cbd5e1]">{success}</p>}
-        {error && <p role="alert" className="mb-5 border-l-2 border-red-700 bg-red-50 p-4 text-red-800">{error}</p>}
-        <form onSubmit={handleSubmit} aria-busy={saving} className="bg-white border border-[#dbe3ed] p-5 sm:p-8">
+    <main id={MAIN_ID} tabIndex={-1} className="mx-auto max-w-3xl px-5 py-10 outline-none sm:px-8">
+      <Link to="/explorar" className={buttonLink}>Volver al buscador</Link>
+      <p className={`${eyebrow} mt-6 mb-2`}>Tu punto de partida</p>
+      <h1 className="mb-3 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Mi perfil académico</h1>
+      <p className="mb-8 leading-relaxed text-body">Las recomendaciones usan tu RSH, promedio NEM, región e institución. Los campos son opcionales; dejar uno vacío omite ese criterio. Si una beca no publica límite de RSH o NEM, igual aparece para que revises sus requisitos.</p>
+      {loading ? <p role="status">Cargando tu perfil…</p> : loadError ? <div role="alert" className={noticeError}><p>{loadError}</p><button type="button" onClick={() => { setLoading(true); setRetry(value => value + 1); }} className={`${buttonLink} mt-1 text-danger`}>Reintentar</button></div> : <>
+        {success && <p role="status" className="mb-5 rounded-sm border-l-2 border-open bg-open-wash p-4 text-sm text-open">{success}</p>}
+        {error && <p role="alert" className={`${noticeError} mb-5`}>{error}</p>}
+        <form onSubmit={handleSubmit} aria-busy={saving} className="rounded-sm border border-hairline bg-white p-5 sm:p-8">
           <fieldset disabled={saving} className="space-y-6 disabled:opacity-70">
-            <legend className="font-sans font-semibold text-2xl mb-5">Datos para recomendar</legend>
+            <legend className="mb-5 text-xl font-semibold text-primary">Datos para recomendar</legend>
             <div className="grid sm:grid-cols-2 gap-5">
-              <div><label htmlFor="profile-rsh" className="block text-sm mb-2">RSH (%)</label><input id="profile-rsh" type="number" min="0" max="100" step="1" value={form.rsh} onChange={e => change('rsh', e.target.value)} className={inputClass} placeholder="Ej: 60" aria-describedby="rsh-help" /><p id="rsh-help" className="text-xs text-slate-600 mt-2">Porcentaje de tu Registro Social de Hogares.</p></div>
-              <div><label htmlFor="profile-nem" className="block text-sm mb-2">NEM Promedio</label><input id="profile-nem" type="number" min="1" max="7" step="0.1" value={form.nem} onChange={e => change('nem', e.target.value)} className={inputClass} placeholder="Ej: 5.5" aria-describedby="nem-help" /><p id="nem-help" className="text-xs text-slate-600 mt-2">Promedio de enseñanza media. Actualmente se admite un decimal.</p></div>
-              <div className="sm:col-span-2"><label htmlFor="profile-region" className="block text-sm mb-2">Región</label><select id="profile-region" value={form.region} onChange={e => change('region', e.target.value)} className={inputClass}><option value="">Sin especificar</option>{regions.map(r => <option key={r.idRegion} value={r.idRegion}>{r.nombre}</option>)}</select></div>
+              <div><label htmlFor="profile-rsh" className={fieldLabel}>RSH (%)</label><input id="profile-rsh" type="text" inputMode="numeric" autoComplete="off" maxLength={3} value={form.rsh} onChange={e => change('rsh', e.target.value)} className={inputClass} placeholder="Ej: 60" aria-describedby="rsh-help" /><p id="rsh-help" className={fieldHelp}>Porcentaje de tu Registro Social de Hogares.</p></div>
+              <div><label htmlFor="profile-nem" className={fieldLabel}>NEM promedio</label><input id="profile-nem" type="text" inputMode="decimal" autoComplete="off" maxLength={4} value={form.nem} onChange={e => change('nem', e.target.value)} className={inputClass} placeholder="Ej: 5,5" aria-describedby="nem-help" /><p id="nem-help" className={fieldHelp}>Promedio de enseñanza media. Escríbelo con coma o punto y un decimal, p. ej. 5,5.</p></div>
+              <div className="sm:col-span-2"><label htmlFor="profile-region" className={fieldLabel}>Región</label><select id="profile-region" value={form.region} onChange={e => change('region', e.target.value)} className={inputClass}><option value="">Sin especificar</option>{regions.map(r => <option key={r.idRegion} value={r.idRegion}>{r.nombre}</option>)}</select></div>
             </div>
-            <div className="border-t border-[#dbe3ed] pt-6"><h2 className="font-sans font-semibold text-2xl mb-3">Tu información académica</h2><p className="text-sm text-slate-600 mb-5">Te recomendamos primero las becas de tu institución y dejamos fuera las becas internas de otras casas de estudio.</p>
-              <div className="space-y-5"><div><label htmlFor="profile-institution" className="block text-sm mb-2">Institución donde estudias</label><select id="profile-institution" value={form.institution} onChange={e => { setInstitucionDescartada(''); change('institution', e.target.value); }} className={inputClass} aria-describedby="institution-help"><option value="">Sin especificar</option>{gruposInstituciones.map(g => <optgroup key={g.tipo} label={g.tipo}>{g.instituciones.map(i => <option key={i.idInstitucion} value={i.idInstitucion}>{i.nombre}</option>)}</optgroup>)}</select><p id="institution-help" className="text-xs text-slate-600 mt-2">Universidades, institutos profesionales y centros de formación técnica.</p>{institucionDescartada && <p role="status" className="text-xs text-red-800 mt-2">Tenías guardada «{institucionDescartada}», que no es una casa de estudios. Elige dónde estudias y guarda tu perfil.</p>}</div>
+            <div className="border-t border-hairline pt-6"><h2 className="mb-2 text-xl font-semibold text-primary">Tu información académica</h2><p className="text-sm text-body mb-5">Te recomendamos primero las becas de tu institución y dejamos fuera las becas internas de otras casas de estudio.</p>
+              <div className="space-y-5"><div><label htmlFor="profile-institution" className={fieldLabel}>Institución donde estudias</label><select id="profile-institution" value={form.institution} onChange={e => { setInstitucionDescartada(''); change('institution', e.target.value); }} className={inputClass} aria-describedby="institution-help"><option value="">Sin especificar</option>{gruposInstituciones.map(g => <optgroup key={g.tipo} label={g.tipo}>{g.instituciones.map(i => <option key={i.idInstitucion} value={i.idInstitucion}>{i.nombre}</option>)}</optgroup>)}</select><p id="institution-help" className={fieldHelp}>Universidades, institutos profesionales y centros de formación técnica.</p>{institucionDescartada && <p role="status" className="text-xs text-red-800 mt-2">Tenías guardada «{institucionDescartada}», que no es una casa de estudios. Elige dónde estudias y guarda tu perfil.</p>}</div>
               {/* Carrera y año de estudio quedan ocultos hasta que las fichas tengan esos datos; los valores guardados se conservan al guardar. */}
               </div>
             </div>
-            <button type="submit" className={`${actionClass} inline-flex items-center gap-3`}><Save size={18} aria-hidden="true" />{saving ? 'Guardando...' : 'Guardar Perfil'}</button>
+            <button type="submit" className={`${buttonPrimary} min-h-12`}><Save size={18} aria-hidden="true" />{saving ? 'Guardando…' : 'Guardar perfil'}</button>
           </fieldset>
         </form>
-        <Link to="/explorar?mode=recomendar" className="mt-6 inline-flex min-h-12 items-center gap-4 underline underline-offset-4 focus-visible:outline-2">Ver recomendaciones con mi perfil guardado <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link to="/explorar?mode=recomendar" className={`${buttonLink} mt-6`}>Ver recomendaciones con mi perfil guardado <ArrowRight size={18} aria-hidden="true" /></Link>
       </>}
-      <p className="mt-5 text-sm text-slate-600">Una coincidencia no garantiza elegibilidad ni adjudicación. Consulta siempre los requisitos oficiales.</p>
+      <p className="mt-5 text-sm text-body">Una coincidencia no garantiza elegibilidad ni adjudicación. Consulta siempre los requisitos oficiales.</p>
     </main>
   </div>;
 }

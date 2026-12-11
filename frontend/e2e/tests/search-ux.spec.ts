@@ -57,7 +57,7 @@ async function prepare(page: Page) {
 test('CP-18: buscar texto envía el valor actual y muestra únicamente la respuesta filtrada', async ({ page }) => {
   const bodies = await prepare(page);
   await page.getByLabel('Buscar', { exact: true }).fill('alimentación Ñuble');
-  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[0].nombre, exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
@@ -90,7 +90,7 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   await page.getByLabel('Institución', { exact: true }).selectOption('1');
   await page.getByLabel('Categoría', { exact: true }).selectOption('1');
   await page.getByLabel('Ordenar por').selectOption('fechaDesc');
-  await page.getByRole('button', { name: 'Buscar becas', exact: true }).click();
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   expect(bodies.at(-1)).toEqual({ rsh: 60, nem: 5.5, regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 12 });
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);

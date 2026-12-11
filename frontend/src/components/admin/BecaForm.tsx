@@ -129,63 +129,63 @@ export default function BecaForm({ onClose, onSave, editId, initialData }: BecaF
     <AdminDialog title={editId ? 'Editar beca' : 'Nueva beca'} busy={loading} onClose={onClose} wide>
         <div className="flex items-center justify-between p-4 border-b">
           <h2 className="text-lg font-semibold">{editId ? 'Editar Beca' : 'Nueva Beca'}</h2>
-          <button aria-label="Cerrar formulario" disabled={loading} onClick={onClose} className="p-1 hover:bg-gray-100 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]"><X className="w-5 h-5" /></button>
+          <button aria-label="Cerrar formulario" disabled={loading} onClick={onClose} className="p-1 hover:bg-slate-100 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"><X className="w-5 h-5" /></button>
         </div>
 
         {error && <div role="alert" className="mx-4 mt-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg">{error}</div>}
 
-        {!catalogLoading && (!tiposBeca.length || !instituciones.length) && <button type="button" onClick={() => { setCatalogLoading(true); setError(''); setCatalogVersion(v => v + 1); }} className="m-4 text-[#0b3c75] underline">Reintentar catálogos</button>}
+        {!catalogLoading && (!tiposBeca.length || !instituciones.length) && <button type="button" onClick={() => { setCatalogLoading(true); setError(''); setCatalogVersion(v => v + 1); }} className="m-4 text-primary underline">Reintentar catálogos</button>}
         {catalogLoading && <p role="status" className="m-4 text-sm">Cargando catálogos…</p>}
         <form onSubmit={handleSubmit} className="p-4 space-y-4 max-h-[70vh] overflow-y-auto">
           <fieldset disabled={loading} className="space-y-4 min-w-0">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label htmlFor="beca-field-1" className="block text-sm font-medium text-gray-700 mb-1">Nombre *</label>
-              <input id="beca-field-1" required value={nombre} onChange={e => setNombre(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-1" className="block text-sm font-medium text-slate-700 mb-1">Nombre *</label>
+              <input id="beca-field-1" required value={nombre} onChange={e => setNombre(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
             <div>
-              <label htmlFor="beca-field-2" className="block text-sm font-medium text-gray-700 mb-1">Tipo Beca *</label>
-              <select id="beca-field-2" required value={idTipoBeca} onChange={e => setIdTipoBeca(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm bg-[#ffffff] focus:ring-2 focus:ring-[#164e8c] outline-none">
+              <label htmlFor="beca-field-2" className="block text-sm font-medium text-slate-700 mb-1">Tipo Beca *</label>
+              <select id="beca-field-2" required value={idTipoBeca} onChange={e => setIdTipoBeca(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-primary-mid outline-none">
                 <option value="">Seleccionar</option>
                 {tiposBeca.map(t => <option key={t.idTipoBeca} value={t.idTipoBeca}>{t.nombre}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="beca-field-3" className="block text-sm font-medium text-gray-700 mb-1">Institución *</label>
-              <select id="beca-field-3" required value={idInstitucion} onChange={e => setIdInstitucion(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm bg-[#ffffff] focus:ring-2 focus:ring-[#164e8c] outline-none">
+              <label htmlFor="beca-field-3" className="block text-sm font-medium text-slate-700 mb-1">Institución *</label>
+              <select id="beca-field-3" required value={idInstitucion} onChange={e => setIdInstitucion(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm bg-white focus:ring-2 focus:ring-primary-mid outline-none">
                 <option value="">Seleccionar</option>
                 {instituciones.map(i => <option key={i.idInstitucion} value={i.idInstitucion}>{i.nombre}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="beca-field-4" className="block text-sm font-medium text-gray-700 mb-1">Monto Cobertura</label>
-              <input id="beca-field-4" value={montoCobertura} onChange={e => setMontoCobertura(e.target.value)} placeholder="Ej: $600.000 anual" className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-4" className="block text-sm font-medium text-slate-700 mb-1">Monto Cobertura</label>
+              <input id="beca-field-4" value={montoCobertura} onChange={e => setMontoCobertura(e.target.value)} placeholder="Ej: $600.000 anual" className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
             <div>
-              <label htmlFor="beca-field-5" className="block text-sm font-medium text-gray-700 mb-1">URL Oficial</label>
-              <input id="beca-field-5" type="url" value={urlOficial} onChange={e => setUrlOficial(e.target.value)} placeholder="https://..." className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-5" className="block text-sm font-medium text-slate-700 mb-1">URL Oficial</label>
+              <input id="beca-field-5" type="url" value={urlOficial} onChange={e => setUrlOficial(e.target.value)} placeholder="https://..." className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
             <div>
-              <label htmlFor="beca-field-6" className="block text-sm font-medium text-gray-700 mb-1">Inicio Postulación</label>
-              <input id="beca-field-6" type="date" value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-6" className="block text-sm font-medium text-slate-700 mb-1">Inicio Postulación</label>
+              <input id="beca-field-6" type="date" value={fechaInicio} onChange={e => setFechaInicio(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
             <div>
-              <label htmlFor="beca-field-7" className="block text-sm font-medium text-gray-700 mb-1">Cierre Postulación</label>
-              <input id="beca-field-7" type="date" aria-describedby="closing-date-help" value={fechaCierre} onChange={e => setFechaCierre(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-7" className="block text-sm font-medium text-slate-700 mb-1">Cierre Postulación</label>
+              <input id="beca-field-7" type="date" aria-describedby="closing-date-help" value={fechaCierre} onChange={e => setFechaCierre(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
-            <p id="closing-date-help" className="sm:col-span-2 text-sm text-gray-600">Si el cierre no está confirmado, déjalo vacío. La beca no aparecerá en la búsqueda vigente.</p>
+            <p id="closing-date-help" className="sm:col-span-2 text-sm text-slate-600">Si el cierre no está confirmado, déjalo vacío. La beca no aparecerá en la búsqueda vigente.</p>
             <div className="sm:col-span-2">
-              <label htmlFor="beca-field-8" className="block text-sm font-medium text-gray-700 mb-1">Descripción Corta</label>
-              <textarea id="beca-field-8" value={descripcionCorta} onChange={e => setDescripcionCorta(e.target.value)} rows={2} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="beca-field-9" className="block text-sm font-medium text-gray-700 mb-1">Descripción Larga</label>
-              <textarea id="beca-field-9" value={descripcionLarga} onChange={e => setDescripcionLarga(e.target.value)} rows={3} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+              <label htmlFor="beca-field-8" className="block text-sm font-medium text-slate-700 mb-1">Descripción Corta</label>
+              <textarea id="beca-field-8" value={descripcionCorta} onChange={e => setDescripcionCorta(e.target.value)} rows={2} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
             </div>
             <div className="sm:col-span-2">
-              <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+              <label htmlFor="beca-field-9" className="block text-sm font-medium text-slate-700 mb-1">Descripción Larga</label>
+              <textarea id="beca-field-9" value={descripcionLarga} onChange={e => setDescripcionLarga(e.target.value)} rows={3} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                 <input type="checkbox" checked={estadoActiva} onChange={e => setEstadoActiva(e.target.checked)} className="w-4 h-4" />
-                <span className="text-sm text-gray-700">Beca activa</span>
+                <span className="text-sm text-slate-700">Beca activa</span>
               </label>
             </div>
           </div>
@@ -193,43 +193,43 @@ export default function BecaForm({ onClose, onSave, editId, initialData }: BecaF
           <CoberturaFields value={cobertura} onChange={setCobertura} />
 
           <div className="border-t pt-4">
-            <h3 className="text-sm font-semibold text-[#16324f] mb-2">Requisitos del Perfil</h3>
+            <h3 className="text-sm font-semibold text-ink-deep mb-2">Requisitos del Perfil</h3>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label htmlFor="beca-field-10" className="block text-xs text-gray-600 mb-1">RSH Máximo (%)</label>
-                <input id="beca-field-10" type="number" min="0" max="100" value={rshMaximo} onChange={e => setRshMaximo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+                <label htmlFor="beca-field-10" className="block text-xs text-slate-600 mb-1">RSH Máximo (%)</label>
+                <input id="beca-field-10" type="number" min="0" max="100" value={rshMaximo} onChange={e => setRshMaximo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
               </div>
               <div>
-                <label htmlFor="beca-field-11" className="block text-xs text-gray-600 mb-1">NEM Mínimo</label>
-                <input id="beca-field-11" type="number" min="1" max="7" step="0.01" value={nemMinimo} onChange={e => setNemMinimo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+                <label htmlFor="beca-field-11" className="block text-xs text-slate-600 mb-1">NEM Mínimo</label>
+                <input id="beca-field-11" type="number" min="1" max="7" step="0.01" value={nemMinimo} onChange={e => setNemMinimo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
               </div>
               <div>
-                <label htmlFor="beca-field-12" className="block text-xs text-gray-600 mb-1">PAES Mínimo</label>
-                <input id="beca-field-12" type="number" min="0" max="1000" value={paesMinimo} onChange={e => setPaesMinimo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none" />
+                <label htmlFor="beca-field-12" className="block text-xs text-slate-600 mb-1">PAES Mínimo</label>
+                <input id="beca-field-12" type="number" min="0" max="1000" value={paesMinimo} onChange={e => setPaesMinimo(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none" />
               </div>
               <div className="col-span-3 flex gap-4">
-                <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                   <input type="checkbox" checked={esPrimerAnio} onChange={e => setEsPrimerAnio(e.target.checked)} className="w-4 h-4" />
-                  <span className="text-xs text-gray-700">Para primer año</span>
+                  <span className="text-xs text-slate-700">Para primer año</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                <label className="flex items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                   <input type="checkbox" checked={esCursoSuperior} onChange={e => setEsCursoSuperior(e.target.checked)} className="w-4 h-4" />
-                  <span className="text-xs text-gray-700">Para curso superior</span>
+                  <span className="text-xs text-slate-700">Para curso superior</span>
                 </label>
               </div>
             </div>
           </div>
 
           <div className="border-t pt-4">
-            <h3 className="text-sm font-semibold text-[#16324f] mb-2">Regiones</h3>
-            <p className="text-xs text-gray-500 mb-2">Sin regiones seleccionadas: cobertura nacional.</p>
+            <h3 className="text-sm font-semibold text-ink-deep mb-2">Regiones</h3>
+            <p className="text-xs text-slate-500 mb-2">Sin regiones seleccionadas: cobertura nacional.</p>
             <div className="flex flex-wrap gap-2">
               {regiones.map(r => (
                 <button
                   key={r.idRegion}
                   type="button"
                   aria-pressed={regionesIds.includes(r.idRegion)} onClick={() => toggleRegion(r.idRegion)}
-                  className={`px-3 py-1 text-xs rounded-full border transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c] ${regionesIds.includes(r.idRegion) ? 'bg-[#eff6ff] border-blue-400 text-[#0b3c75]' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}
+                  className={`px-3 py-1 text-xs rounded-full border transition cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid ${regionesIds.includes(r.idRegion) ? 'bg-primary-wash border-blue-400 text-primary' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}`}
                 >
                   {r.nombre}
                 </button>
@@ -239,8 +239,8 @@ export default function BecaForm({ onClose, onSave, editId, initialData }: BecaF
 
           <div className="border-t pt-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-semibold text-[#16324f]">Documentos Requeridos</h3>
-              <button type="button" onClick={addDocumento} className="flex items-center gap-1 text-xs text-blue-600 hover:text-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+              <h3 className="text-sm font-semibold text-ink-deep">Documentos Requeridos</h3>
+              <button type="button" onClick={addDocumento} className="flex items-center gap-1 text-xs text-blue-600 hover:text-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                 <Plus className="w-3 h-3" /> Agregar
               </button>
             </div>
@@ -250,13 +250,13 @@ export default function BecaForm({ onClose, onSave, editId, initialData }: BecaF
                   required aria-label={`Nombre del documento ${i + 1}`} value={doc.nombreDocumento}
                   onChange={e => updateDocumento(i, 'nombreDocumento', e.target.value)}
                   placeholder="Nombre del documento"
-                  className="flex-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#164e8c] outline-none"
+                  className="flex-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-primary-mid outline-none"
                 />
-                <label className="flex items-center gap-1 text-xs text-gray-600 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                <label className="flex items-center gap-1 text-xs text-slate-600 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                   <input type="checkbox" checked={doc.esObligatorio} onChange={e => updateDocumento(i, 'esObligatorio', e.target.checked)} className="w-3.5 h-3.5" />
                   Obligatorio
                 </label>
-                <button type="button" aria-label={`Eliminar documento ${i + 1}`} onClick={() => removeDocumento(i)} className="p-1 text-red-500 hover:bg-red-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+                <button type="button" aria-label={`Eliminar documento ${i + 1}`} onClick={() => removeDocumento(i)} className="p-1 text-red-500 hover:bg-red-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -264,8 +264,8 @@ export default function BecaForm({ onClose, onSave, editId, initialData }: BecaF
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t">
-            <button type="button" disabled={loading} onClick={onClose} className="px-4 py-2 text-sm border rounded-lg hover:bg-gray-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">Cancelar</button>
-            <button type="submit" disabled={loading || catalogLoading || !tiposBeca.length || !instituciones.length} className="px-4 py-2 text-sm bg-[#16324f] text-white rounded-lg hover:bg-[#0b3c75] disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#164e8c]">
+            <button type="button" disabled={loading} onClick={onClose} className="px-4 py-2 text-sm border rounded-lg hover:bg-slate-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
+            <button type="submit" disabled={loading || catalogLoading || !tiposBeca.length || !instituciones.length} className="px-4 py-2 text-sm bg-ink-deep text-white rounded-lg hover:bg-primary disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
               {loading ? 'Guardando...' : editId ? 'Actualizar' : 'Crear Beca'}
             </button>
           </div>

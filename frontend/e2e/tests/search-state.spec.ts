@@ -44,7 +44,7 @@ test('buscar inmediatamente usa el texto actual y cancela la búsqueda pendiente
   await expect(page.getByRole('link', { name: 'Beca de prueba', exact: true })).toBeVisible();
   queries.length = 0;
   await page.getByLabel('Buscar', { exact: true }).fill('texto nuevo');
-  await page.getByRole('button', { name: 'Buscar becas' }).click();
+  await page.getByRole('button', { name: 'Buscar' }).click();
   await expect.poll(() => queries).toEqual(['texto nuevo']);
   await page.waitForTimeout(500);
   expect(queries).toEqual(['texto nuevo']);
@@ -113,7 +113,7 @@ test('una respuesta anterior lenta no reemplaza la búsqueda nueva', async ({ pa
   await page.goto('/explorar?q=vieja');
   await expect.poll(() => started).toBe(true);
   await page.getByLabel('Buscar', { exact: true }).fill('nueva');
-  await page.getByRole('button', { name: 'Buscar becas' }).click();
+  await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByRole('link', { name: 'Resultado nuevo', exact: true })).toBeVisible();
   await page.waitForTimeout(1000);
   await expect(page.getByRole('link', { name: 'Resultado anterior', exact: true })).toHaveCount(0);
@@ -137,7 +137,7 @@ test('fecha de cierre no cambia de día y permanece vigente hoy en Chile', async
   await expect(page.getByText('Cierre: 1 de enero de 2030', { exact: true })).toBeVisible();
   await expect(page.getByText('Convocatoria cerrada', { exact: true })).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2030-01-02T12:00:00Z'));
-  await page.getByRole('button', { name: 'Buscar becas' }).click();
+  await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByText('Convocatoria cerrada', { exact: true })).toBeVisible();
 });
 
@@ -164,4 +164,12 @@ test('selector de tamaño permanece disponible aunque quede una sola página', a
   await expect(page.getByLabel('Resultados por página')).toHaveValue('100');
   await page.getByLabel('Resultados por página').selectOption('12');
   await expect(page.getByLabel('Página siguiente')).toBeEnabled();
+});
+
+test('escribir con tilde no pierde caracteres mientras se actualiza la URL', async ({ page }) => {
+  await page.route('**/api/**', route => new Promise(resolve => setTimeout(resolve, 120)).then(() => route.fulfill({ json: route.request().url().includes('buscar') ? response() : { data: [] } })));
+  await page.goto('/explorar');
+  await page.getByLabel('Buscar', { exact: true }).pressSequentially('indígena', { delay: 20 });
+  await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('indígena');
+  await expect(page).toHaveURL(/q=ind%C3%ADgena/);
 });

@@ -2,6 +2,10 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
 import { GraduationCap, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { focusRing } from '../ui/styles';
+
+/** Cada página pública pone id="contenido" y tabIndex={-1} en su <main>. */
+export const MAIN_ID = 'contenido';
 
 export default function PublicNavbar() {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
@@ -17,33 +21,36 @@ export default function PublicNavbar() {
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [open]);
-  const linkClass = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center px-3 text-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b3c75] ${isActive ? 'bg-[#eff6ff] text-[#0b3c75] font-semibold' : 'text-slate-600 hover:bg-[#f1f5f9] hover:text-[#0b3c75]'}`;
+  const linkClass = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center rounded-sm px-3 text-sm transition-colors ${focusRing} ${isActive ? 'bg-primary-wash font-semibold text-primary' : 'text-body hover:bg-surface-muted hover:text-primary'}`;
   return (
-    <header className="sticky top-0 z-30 border-t-4 border-t-blue-800 border-b border-[#dbe3ed] bg-white text-[#0b3c75]">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="h-18 flex items-center justify-between gap-4">
-          <Link to="/" onClick={close} className="inline-flex items-center gap-2.5 rounded font-semibold text-xl focus-visible:outline-2 focus-visible:outline-offset-4">
-            <GraduationCap size={28} aria-hidden="true" /> BecasFind
-          </Link>
-          <button ref={toggle} type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="public-navigation"
-            onClick={() => setOpen(current => !current)} className="lg:hidden flex items-center justify-center min-h-11 min-w-11 rounded-sm border border-[#cbd5e1] focus-visible:outline-2 focus-visible:outline-offset-2">
-            {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
-          </button>
-          <nav id="public-navigation" aria-label="Navegación principal" className={`${open ? 'flex' : 'hidden'} absolute top-18 left-0 right-0 border-b border-[#dbe3ed] bg-white p-4 flex-col gap-1 shadow-sm lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
-            <NavLink to="/explorar" onClick={close} className={linkClass}>Explorar Becas</NavLink>
-            {isAuthenticated ? <>
-              <NavLink to="/favoritos" onClick={close} className={linkClass}>Favoritos</NavLink>
-              <NavLink to="/perfil" onClick={close} className={linkClass}>Mi Perfil</NavLink>
-              {isAdmin && <NavLink to="/admin" onClick={close} className={linkClass}>Admin</NavLink>}
-              <span className="max-w-32 truncate px-3 py-2 text-xs text-[#375b80]" title={user?.nombreCompleto}>{user?.nombreCompleto}</span>
-              <button onClick={() => { close(); logout(); navigate('/'); }} className="min-h-11 px-3 text-left text-sm text-red-800 rounded-sm hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2">Salir</button>
-            </> : <>
-              <NavLink to="/login" onClick={close} className={linkClass}>Ingresar</NavLink>
-              <NavLink to="/register" onClick={close} className="inline-flex min-h-11 items-center justify-center px-4 text-sm font-medium rounded-sm bg-[#0b3c75] text-white hover:bg-[#082e5b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b3c75]">Registrarse</NavLink>
-            </>}
-          </nav>
+    <>
+      <a href={`#${MAIN_ID}`} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
+      <header className="sticky top-0 z-30 border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex h-16 items-center justify-between gap-4">
+            <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-sm text-lg font-semibold tracking-tight ${focusRing}`}>
+              <GraduationCap size={26} aria-hidden="true" /> BecasFind
+            </Link>
+            <button ref={toggle} type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="public-navigation"
+              onClick={() => setOpen(current => !current)} className={`flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-hairline-strong lg:hidden ${focusRing}`}>
+              {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+            </button>
+            <nav id="public-navigation" aria-label="Navegación principal" className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-16 flex-col gap-1 border-b border-hairline bg-white p-4 shadow-sm lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
+              <NavLink to="/explorar" onClick={close} className={linkClass}>Explorar becas</NavLink>
+              {isAuthenticated ? <>
+                <NavLink to="/favoritos" onClick={close} className={linkClass}>Favoritos</NavLink>
+                <NavLink to="/perfil" onClick={close} className={linkClass}>Mi perfil</NavLink>
+                {isAdmin && <NavLink to="/admin" onClick={close} className={linkClass}>Admin</NavLink>}
+                <span className="max-w-40 truncate px-3 py-2 text-xs text-secondary" title={user?.nombreCompleto}>{user?.nombreCompleto}</span>
+                <button onClick={() => { close(); logout(); navigate('/'); }} className={`min-h-11 rounded-sm px-3 text-left text-sm text-danger transition-colors hover:bg-danger-wash ${focusRing}`}>Salir</button>
+              </> : <>
+                <NavLink to="/login" onClick={close} className={linkClass}>Ingresar</NavLink>
+                <NavLink to="/register" onClick={close} className={`inline-flex min-h-11 items-center justify-center rounded-sm bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover lg:ml-2 ${focusRing}`}>Registrarse</NavLink>
+              </>}
+            </nav>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

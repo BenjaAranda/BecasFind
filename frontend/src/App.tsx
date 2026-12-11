@@ -14,13 +14,11 @@ import AdminBecasPage from './pages/admin/AdminBecasPage';
 import AdminUsuariosPage from './pages/admin/AdminUsuariosPage';
 import ProfilePage from './pages/ProfilePage';
 import FavoritosPage from './pages/FavoritosPage';
-import RouteTitle from './components/router/RouteTitle';
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <RouteTitle />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />

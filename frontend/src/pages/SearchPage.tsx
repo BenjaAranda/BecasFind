@@ -1,20 +1,40 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { becaService } from '../services/becaService';
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, Sparkles, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { becaService, type SearchFilterOptions } from '../services/becaService';
 import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
 import type { BecaSummary } from '../types';
 import SearchFilters from '../components/common/SearchFilters';
 import BecaCard from '../components/common/BecaCard';
-import { Search, Sparkles } from 'lucide-react';
-import PublicNavbar from '../components/layout/PublicNavbar';
+import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
+import { buttonLink, buttonPrimary, buttonSecondary, eyebrow, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { formatCount } from '../utils/numbers';
+
+const sortOptions = [
+  ['relevancia', 'Más relevantes'], ['fechaAsc', 'Más próximas a vencer'], ['fechaDesc', 'Mayor plazo'],
+  ['montoAsc', 'Menor importe dentro de cada grupo'], ['montoDesc', 'Mayor importe dentro de cada grupo'],
+] as const;
+
+/** Texto de búsqueda con estado propio; la URL se actualiza al escribir pero nunca reescribe lo que se está tecleando. */
+function QueryField({ value, onCommit }: { value: string; onCommit: (v: string) => void }) {
+  const [text, setText] = useState(value);
+  return <input id="search-query" type="search" enterKeyHint="search" autoComplete="off" maxLength={200} value={text}
+    onChange={event => { setText(event.target.value); onCommit(event.target.value); }}
+    placeholder="Nombre de la beca o palabra clave, p. ej. «indígena»…"
+    className={`${fieldInput} min-h-12 pl-10 text-base`} />;
+}
 
 export default function SearchPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const navigationType = useNavigationType();
   const { isAuthenticated } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
+  usePageTitle('Explorar becas');
 
-  // La URL conserva filtros, pestaña y página al volver desde un detalle.
+  // La URL conserva filtros, vista y página al volver desde un detalle.
   const paramsKey = searchParams.toString();
   const rsh = searchParams.get('rsh') || '';
   const nem = searchParams.get('nem') || '';
@@ -29,9 +49,8 @@ export default function SearchPage() {
   const pageSize = [12, 50, 100].includes(requestedSize) ? requestedSize : 12;
   const tab = isAuthenticated && searchParams.get('mode') === 'recomendar' ? 'recomendar' : 'buscar';
   const vista = searchParams.get('vista') || '';
-  const catalogo = vista !== 'abiertas';
   const estatales = vista === 'estatales';
-  const soloAbiertas = !catalogo;
+  const soloAbiertas = vista === 'abiertas';
   const [becas, setBecas] = useState<BecaSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalElements, setTotalElements] = useState(0);
@@ -43,6 +62,27 @@ export default function SearchPage() {
   const pendingFavoriteIds = useRef(new Set<string>());
   const [pendingFavorites, setPendingFavorites] = useState<Set<string>>(new Set());
   const [favoriteError, setFavoriteError] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [options, setOptions] = useState<SearchFilterOptions>();
+  const [catalogError, setCatalogError] = useState('');
+  // Cambia cuando la URL se modifica desde fuera de los campos (reiniciar, quitar un filtro, volver atrás).
+  const [fieldsVersion, setFieldsVersion] = useState(0);
+
+  // La navegación llega en una transición: los campos se recrean cuando la URL nueva ya está aplicada.
+  const [remountPending, setRemountPending] = useState(false);
+  const [seenLocationKey, setSeenLocationKey] = useState(location.key);
+  if (seenLocationKey !== location.key) {
+    setSeenLocationKey(location.key);
+    if (navigationType === 'POP' || remountPending) { setFieldsVersion(value => value + 1); setRemountPending(false); }
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    becaService.searchFilters(vista, controller.signal)
+      .then(({ data }) => { setOptions(data.data); setCatalogError(''); })
+      .catch(() => { if (!controller.signal.aborted) setCatalogError('No pudimos cargar las opciones de los filtros. Recarga la página para volver a intentarlo.'); });
+    return () => controller.abort();
+  }, [vista]);
 
   useEffect(() => {
     const params = new URLSearchParams(paramsKey);
@@ -103,6 +143,7 @@ export default function SearchPage() {
       return next;
     }, { replace: true });
   };
+  const clearParam = (key: string) => { setRemountPending(true); updateParam(key, '', true); };
   const changeView = (nextView: string) => {
     if (vista === nextView) return;
     urgent.current = true;
@@ -115,9 +156,13 @@ export default function SearchPage() {
   };
 
   const handleSearch = () => { urgent.current = true; setRequestVersion(value => value + 1); };
-  const handlePageChange = (p: number) => updateParam('page', String(p), true);
+  const handlePageChange = (p: number) => {
+    updateParam('page', String(p), true);
+    document.getElementById('resultados')?.scrollIntoView({ block: 'start' });
+  };
   const handleReset = () => {
     urgent.current = true;
+    setRemountPending(true);
     setSearchParams(new URLSearchParams(), { replace: true });
     setRequestVersion(value => value + 1);
   };
@@ -150,179 +195,183 @@ export default function SearchPage() {
     }
   };
 
-  const viewButton = (active: boolean) => `min-h-10 px-4 text-sm rounded-md cursor-pointer transition focus-visible:outline-2 focus-visible:outline-offset-2 ${active ? 'bg-[#0b3c75] text-white font-medium shadow-sm' : 'text-[#0b3c75] hover:bg-[#eff6ff]'}`;
+  const optionName = (list: { id: number; nombre: string }[] | undefined, id: string) => list?.find(o => String(o.id) === id)?.nombre;
+  const chips = tab === 'buscar' ? ([
+    ['q', query, `Texto: ${query}`],
+    ['rsh', rsh, `RSH: ${rsh}%`],
+    ['nem', nem, `NEM: ${nem.replace('.', ',')}`],
+    ['region', regionId, `Región: ${optionName(options?.regiones, regionId) ?? regionId}`],
+    ['tipo', idTipoBeca, `Tipo: ${optionName(options?.tiposBeca, idTipoBeca) ?? idTipoBeca}`],
+    ['inst', idInstitucion, `Institución: ${optionName(options?.instituciones, idInstitucion) ?? idInstitucion}`],
+    ['cat', idTipoInstitucion, `Categoría: ${optionName(options?.categorias, idTipoInstitucion) ?? idTipoInstitucion}`],
+  ] as const).filter(([, value]) => value) : [];
+  const advancedCount = chips.filter(([key]) => key !== 'q').length;
+  const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
+  const lastShown = Math.min(totalElements, (page + 1) * pageSize);
+  const pills = (pressed: boolean) => `inline-flex min-h-11 items-center rounded-sm border px-4 text-sm font-medium transition-colors ${focusRing} ${pressed ? 'border-primary bg-primary text-white' : 'border-field bg-white text-primary hover:border-primary hover:bg-primary-wash'}`;
 
   return (
-    <div className="min-h-screen bg-[#f6f8fb]">
-      <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0b3c75] focus:px-4 focus:py-3 focus:text-white focus:shadow-lg">Saltar a los resultados</a>
+    <div className="min-h-screen bg-canvas-soft">
+      <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar a los resultados</a>
       <PublicNavbar />
 
-      <header className="bg-white border-b border-[#dbe3ed]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-2 sm:gap-4">
-          <div>
-            <p className="hidden sm:block text-xs uppercase tracking-[0.2em] text-[#375b80] mb-2">Oportunidades para estudiar</p>
-            <h1 className="font-sans font-semibold text-2xl sm:text-4xl text-[#0b3c75] leading-tight">Tu próximo paso empieza aquí.</h1>
-            <p className="hidden sm:block mt-2 max-w-2xl text-slate-600 leading-relaxed">Explora becas y beneficios, compara sus requisitos y consulta la convocatoria oficial antes de postular.</p>
-          </div>
-          {!isAuthenticated && <p className="text-sm text-slate-600 lg:max-w-xs lg:text-right">
-            Gratis y sin cuenta. <Link to="/login" className="text-[#0b3c75] font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">Inicia sesión</Link> para guardar tu perfil y favoritos.
-          </p>}
-        </div>
-      </header>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
-        <aside className="lg:w-80 shrink-0 lg:sticky lg:top-4 lg:self-start">
-          {tab === 'buscar' ? (
-            <>
-              <SearchFilters
-                key={vista} vista={vista}
-                rsh={rsh} nem={nem} regionId={regionId}
-                query={query} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion} sort={sort}
-                onRshChange={value => updateParam('rsh', value)} onNemChange={value => updateParam('nem', value)} onRegionChange={value => updateParam('region', value)}
-                onQueryChange={value => updateParam('q', value)} onTipoBecaChange={value => updateParam('tipo', value)}
-                onInstitucionChange={value => updateParam('inst', value)} onTipoInstitucionChange={value => updateParam('cat', value)} onSortChange={value => updateParam('sort', value)}
-                onSearch={handleSearch}
-                onReset={handleReset}
-              />
-              <div className="hidden lg:block mt-4 p-4 bg-[#eff6ff] rounded-lg border border-[#cbd5e1]">
-                <p className="text-xs text-[#0b3c75] font-medium mb-1">¿Cómo funciona?</p>
-                <ul className="text-xs text-[#0b3c75] space-y-1">
-                  <li>• RSH: ves becas que aceptan tu porcentaje o no publican un límite</li>
-                  <li>• NEM: ves becas cuyo mínimo cumples o que no publican un mínimo</li>
-                  <li>• Región: muestra fichas asociadas a la región seleccionada</li>
-                  <li>• {catalogo ? 'El catálogo incluye fichas con fechas por confirmar y convocatorias cerradas' : 'Solo se muestran postulaciones abiertas'}</li>
-                </ul>
+      <div className="border-b border-hairline bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-5 pt-6 sm:px-6 sm:pt-8">
+          <p className={eyebrow}>Catálogo de becas</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Becas para estudiar en Chile</h1>
+          {tab === 'buscar' ? <>
+            <form role="search" aria-label="Buscar becas" className="mt-5 flex max-w-3xl gap-2" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
+              <div className="relative min-w-0 flex-1">
+                <label htmlFor="search-query" className="sr-only">Buscar</label>
+                <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-secondary" />
+                <QueryField key={fieldsVersion} value={query} onCommit={value => updateParam('q', value)} />
               </div>
-            </>
-          ) : (
-            <div className="bg-white rounded-lg shadow-sm border border-[#dbe3ed] p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="w-5 h-5 text-amber-500" />
-                <h3 className="font-semibold text-[#0b3c75]">Recomendadas para ti</h3>
+              <button type="submit" className={`${buttonPrimary} min-h-12 px-5`}>Buscar</button>
+            </form>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div role="group" aria-label="Vista del buscador" className="flex flex-wrap gap-2">
+                <button type="button" aria-pressed={!estatales} onClick={() => changeView(soloAbiertas ? 'abiertas' : '')} className={pills(!estatales)}>Catálogo completo</button>
+                <button type="button" aria-pressed={estatales} onClick={() => changeView('estatales')} className={pills(estatales)}>Estatales y JUNAEB</button>
               </div>
-              <p className="text-sm text-slate-600 mb-4">
-                Ordenadas según tu perfil: primero las de tu institución, luego los beneficios del Estado y las de tu región, con las postulaciones abiertas primero en cada grupo. Incluye becas que no publican límite de RSH o NEM: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.
-              </p>
-              <button
-                onClick={() => navigate('/perfil')}
-                className="w-full py-2 text-sm bg-amber-50 text-amber-700 rounded-md hover:bg-amber-100 cursor-pointer"
-              >
-                Configurar mi perfil
-              </button>
+              {!estatales && <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-primary">
+                <input type="checkbox" checked={soloAbiertas} onChange={event => changeView(event.target.checked ? 'abiertas' : '')}
+                  className={`size-5 cursor-pointer accent-primary ${focusRing}`} />
+                Solo postulaciones abiertas
+              </label>}
             </div>
-          )}
+          </> : <p className="mt-3 max-w-2xl text-body">Ordenadas según tu perfil: primero las de tu institución, luego los beneficios del Estado y las de tu región, con las postulaciones abiertas primero en cada grupo.</p>}
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-hairline pt-4 text-sm">
+            <span className="text-body">Modo:</span>
+            <button type="button" aria-pressed={tab === 'buscar'} onClick={() => updateParam('mode', '', true)} className={`${pills(tab === 'buscar')} min-h-9 px-3`}>
+              <Search className="mr-1.5 size-4" />Buscador
+            </button>
+            <button type="button" aria-pressed={tab === 'recomendar'} onClick={() => isAuthenticated ? updateParam('mode', 'recomendar', true) : navigate('/login')} className={`${pills(tab === 'recomendar')} min-h-9 px-3`}>
+              <Sparkles className="mr-1.5 size-4" />Recomendadas
+            </button>
+            {!isAuthenticated && <span className="text-body">Gratis y sin cuenta. <Link to="/login" className="font-medium text-primary underline underline-offset-4">Inicia sesión</Link> para guardar favoritas y ver recomendaciones.</span>}
+          </div>
+        </div>
+      </div>
+
+      <main id={MAIN_ID} tabIndex={-1} className="mx-auto grid max-w-7xl gap-6 px-4 py-6 focus:outline-none sm:px-6 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-8">
+        <aside aria-label="Filtros" className={`${tab === 'buscar' ? '' : 'hidden'} lg:sticky lg:top-24 lg:self-start`}>
+          {tab === 'buscar' && <div id="search-filter-fields" className={`${filtersOpen ? 'block' : 'hidden'} rounded-sm border border-hairline bg-white p-5 lg:block`}>
+            <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-primary"><SlidersHorizontal className="size-4" />Afina tu búsqueda</h2>
+            <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
+              rsh={rsh} nem={nem} regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
+              onRshChange={value => updateParam('rsh', value)} onNemChange={value => updateParam('nem', value)} onRegionChange={value => updateParam('region', value)}
+              onTipoBecaChange={value => updateParam('tipo', value)} onInstitucionChange={value => updateParam('inst', value)} onTipoInstitucionChange={value => updateParam('cat', value)}
+              onSearch={handleSearch} onReset={handleReset} onDone={() => setFiltersOpen(false)} />
+          </div>}
+          {tab === 'recomendar' && <div className="rounded-sm border border-hairline bg-white p-5">
+            <p className="text-sm text-body">Incluye becas que no publican límite de RSH o NEM: revisa los requisitos oficiales, porque una recomendación no garantiza que puedas postular.</p>
+            <Link to="/perfil" className={`${buttonSecondary} mt-4 w-full`}>Configurar mi perfil</Link>
+          </div>}
         </aside>
 
-        <section aria-label="Resultados de búsqueda" aria-busy={loading} className="flex-1 min-w-0">
-          {tab === 'buscar' && sort.startsWith('monto') && <p id="coverage-order-note" role="note" className="mb-4 border-l-2 border-[#0b3c75] bg-[#eff6ff] p-3 text-sm text-[#0b3c75]">
+        <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-24 outline-none">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold text-primary tabular" aria-live="polite">
+              {loading ? 'Buscando becas…' : totalElements > 0 ? `${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Sin resultados'}
+            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              {tab === 'buscar' && <button type="button" aria-expanded={filtersOpen} aria-controls="search-filter-fields" onClick={() => setFiltersOpen(value => !value)} className={`${buttonSecondary} lg:hidden`}>
+                <SlidersHorizontal className="size-4" />{filtersOpen ? 'Ocultar filtros' : 'Mostrar filtros'}{advancedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white">{advancedCount}</span>}
+              </button>}
+              {tab === 'buscar' && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 lg:flex-nowrap">
+                <label htmlFor="search-sort" className="text-sm text-body">Ordenar por</label>
+                <select id="search-sort" value={sort} onChange={e => updateParam('sort', e.target.value, true)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
+                  className={`${fieldInput} max-w-full min-w-0 pr-8 lg:w-auto`}>
+                  {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </div>}
+            </div>
+          </div>
+
+          {chips.length > 0 && <div aria-label="Filtros activos" className="mt-4 flex flex-wrap gap-2">
+            {chips.map(([key, , label]) => <button key={key} type="button" onClick={() => clearParam(key)} aria-label={`Quitar filtro ${label}`}
+              className={`inline-flex min-h-9 max-w-full items-center gap-1.5 break-words rounded-sm border border-hairline-strong bg-primary-wash px-3 text-left text-sm text-primary hover:border-primary ${focusRing}`}>
+              {label} <X aria-hidden="true" className="size-3.5 shrink-0" />
+            </button>)}
+            {chips.length > 1 && <button type="button" onClick={handleReset} className={`${buttonLink} min-h-9 text-sm`}>Quitar todos</button>}
+          </div>}
+
+          {tab === 'buscar' && sort.startsWith('monto') && <p id="coverage-order-note" role="note" className={`${noticeInfo} mt-4`}>
             Agrupamos por moneda y periodicidad y ordenamos el importe dentro de cada grupo. No convertimos monedas ni anualizamos pagos. Los beneficios sin importe confirmado aparecen al final; los empates conservan un orden estable.
           </p>}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 mb-4">
-            <div className="inline-flex gap-1 bg-white rounded-lg p-1 border border-[#dbe3ed] shadow-sm">
-              <button aria-pressed={tab === 'buscar'} onClick={() => updateParam('mode', '', true)} className={viewButton(tab === 'buscar')}>
-                <Search className="w-4 h-4 inline mr-1" aria-hidden="true" />
-                Buscador
-              </button>
-              <button aria-pressed={tab === 'recomendar'} onClick={() => isAuthenticated ? updateParam('mode', 'recomendar', true) : navigate('/login')} className={viewButton(tab === 'recomendar')}>
-                <Sparkles className="w-4 h-4 inline mr-1" aria-hidden="true" />
-                Recomendadas
-              </button>
-            </div>
-            {tab === 'buscar' && <div role="group" aria-label="Vista del buscador" className="inline-flex gap-1 bg-white rounded-lg p-1 border border-[#dbe3ed] shadow-sm">
-              <button aria-pressed={!estatales} onClick={() => changeView(soloAbiertas ? 'abiertas' : '')} className={viewButton(!estatales)}>Catálogo completo</button>
-              <button aria-pressed={estatales} onClick={() => changeView('estatales')} className={viewButton(estatales)}>Estatales y JUNAEB</button>
-            </div>}
-            {tab === 'buscar' && !estatales && <label className="inline-flex min-h-11 items-center gap-2 text-sm text-[#0b3c75] cursor-pointer">
-              <input type="checkbox" checked={soloAbiertas} onChange={event => changeView(event.target.checked ? 'abiertas' : '')}
-                className="h-5 w-5 accent-[#0b3c75] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2" />
-              Solo postulaciones abiertas
-            </label>}
-          </div>
 
-          <div className="mb-4">
-            <h2 id="resultados" tabIndex={-1} className="flex items-center gap-2 text-xl font-semibold text-[#0b3c75] scroll-mt-4 focus:outline-none">
-              {totalElements > 0 ? `${totalElements} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Encuentra tu beca ideal'}
-            </h2>
-            {tab === 'buscar' && (estatales ? <p className="mt-1 text-sm text-slate-600">Beneficios de JUNAEB y otros organismos del Estado. Cada ficha muestra su estado y su fuente oficial.</p>
-              : soloAbiertas ? <p role="note" className="mt-1 text-sm text-slate-600">Solo se muestran becas con un plazo de postulación vigente.</p>
-              : <p role="note" className="mt-1 text-sm text-slate-600">«Fechas por confirmar» no significa que la beca haya sido descartada. Solo «Postulación abierta» acredita un plazo vigente.</p>)}
-          </div>
-          {tab === 'buscar' && (query || rsh || nem) && <div aria-label="Filtros activos" className="flex flex-wrap gap-2 mb-5">
-            {[['q', query, `Texto: ${query}`], ['rsh', rsh, `RSH: ${rsh}%`], ['nem', nem, `NEM: ${nem}`]].filter(([, value]) => value).map(([key, , label]) => <button key={key} onClick={() => updateParam(key, '', true)} aria-label={`Quitar filtro ${label}`} className="min-h-11 max-w-full break-words text-left px-4 py-2 rounded-full bg-[#eff6ff] border border-[#cbd5e1] hover:border-[#375b80] text-sm cursor-pointer text-[#0b3c75] focus-visible:outline-2 focus-visible:outline-offset-2">{label} <span aria-hidden="true">×</span></button>)}
-          </div>}
+          {tab === 'buscar' && <details className="group mt-4 rounded-sm border border-hairline bg-white text-sm open:pb-3">
+            <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 font-medium text-primary ${focusRing}`}>
+              {estatales ? 'Beneficios de JUNAEB y otros organismos del Estado' : soloAbiertas ? 'Solo se muestran becas con un plazo de postulación vigente' : 'Cómo leer los estados de cada beca'}
+              <ChevronRight aria-hidden="true" className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
+            </summary>
+            <ul className="space-y-1.5 px-4 text-body">
+              <li><strong className="font-medium text-ink-deep">Postulación abierta:</strong> plazo vigente acreditado en la fuente oficial.</li>
+              <li><strong className="font-medium text-ink-deep">Disponible todos los años:</strong> se convoca cada año, pero solo se postula en ciertos plazos.</li>
+              <li><strong className="font-medium text-ink-deep">Fechas por confirmar:</strong> el calendario no está acreditado; no significa que la beca se haya descartado.</li>
+              <li><strong className="font-medium text-ink-deep">Convocatoria cerrada:</strong> muestra sus fechas para identificar el proceso anterior.</li>
+              <li>Cada ficha muestra su fuente oficial. Revisa siempre los requisitos ahí antes de postular.</li>
+            </ul>
+          </details>}
 
-          {error && <div role="alert" className="mb-4 rounded-sm border border-red-200 bg-red-50 p-4 text-red-800">
-            <p>{error}</p><button onClick={handleSearch} className="mt-2 underline cursor-pointer">Reintentar</button>
+          {error && <div role="alert" className={`${noticeError} mt-4`}>
+            <p>{error}</p><button type="button" onClick={handleSearch} className={`${buttonLink} text-danger`}>Reintentar</button>
           </div>}
-          {favoriteError && <p role="alert" className="mb-4 border-l-2 border-red-700 bg-red-50 p-4 text-red-800">{favoriteError}</p>}
-          {loading ? (
-            <div role="status" aria-label="Cargando becas" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-white rounded-lg border border-[#dbe3ed] p-5 animate-pulse motion-reduce:animate-none">
-                  <div className="h-5 bg-gray-200 rounded w-3/4 mb-3" />
-                  <div className="h-4 bg-gray-100 rounded w-full mb-2" />
-                  <div className="h-4 bg-gray-100 rounded w-2/3 mb-4" />
-                  <div className="space-y-2">
-                    <div className="h-3 bg-gray-100 rounded w-1/2" />
-                    <div className="h-3 bg-gray-100 rounded w-1/3" />
+          {favoriteError && <p role="alert" className={`${noticeError} mt-4`}>{favoriteError}</p>}
+
+          <div className="mt-4">
+            {loading ? (
+              <div role="status" aria-label="Cargando becas" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="h-48 animate-pulse rounded-sm border border-hairline bg-white p-5 motion-reduce:animate-none">
+                    <div className="mb-4 h-4 w-1/3 rounded-sm bg-surface-muted" />
+                    <div className="mb-2 h-5 w-3/4 rounded-sm bg-hairline" />
+                    <div className="mb-6 h-4 w-1/2 rounded-sm bg-surface-muted" />
+                    <div className="h-4 w-full rounded-sm bg-surface-muted" />
                   </div>
-                </div>
-              ))}
-            </div>
-          ) : becas.length > 0 ? (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {becas.map((beca) => (
-                  <BecaCard
-                    key={beca.idBeca}
-                    beca={beca}
-                    isFavorito={favIds.has(beca.idBeca)}
-                    favoritoPending={pendingFavorites.has(beca.idBeca)}
-                    onToggleFavorito={isAuthenticated ? handleToggleFavorito : undefined}
-                  />
                 ))}
               </div>
-              {totalPages > 0 && (
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-6">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-slate-600">Filas:</span>
-                    <select value={pageSize} onChange={e => updateParam('size', e.target.value, true)} aria-label="Resultados por página"
-                      className="text-xs border rounded px-2 py-1 bg-white">
-                      <option value={12}>12</option>
-                      <option value={50}>50</option>
-                      <option value={100}>100</option>
-                    </select>
-                  </div>
-                  <div className="flex items-center gap-1 flex-wrap justify-center">
-                    <button disabled={page === 0} aria-label="Página anterior" onClick={() => handlePageChange(page - 1)}
-                      className="min-w-9 min-h-11 px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 rounded border border-[#94a3b8] disabled:opacity-40 hover:bg-gray-100 cursor-pointer">«</button>
-                    {Array.from({ length: Math.min(totalPages, 8) }, (_, i) => {
-                      let p: number;
-                      if (totalPages <= 8) { p = i; }
-                      else if (page < 4) { p = i; }
-                      else if (page > totalPages - 5) { p = totalPages - 8 + i; }
-                      else { p = page - 3 + i; }
-                      return (
-                        <button key={p} disabled={p === page}
-                          onClick={() => handlePageChange(p)} aria-current={p === page ? 'page' : undefined} aria-label={`Página ${p + 1}`}
-                          className={`min-w-9 min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 rounded cursor-pointer ${p === page ? 'bg-[#0b3c75] text-white font-medium' : 'border border-[#94a3b8] hover:bg-gray-100'}`}>
-                          {p + 1}
-                        </button>
-                      );
-                    })}
-                    <button disabled={page >= totalPages - 1} aria-label="Página siguiente" onClick={() => handlePageChange(page + 1)}
-                      className="min-w-9 min-h-11 px-2 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 rounded border border-[#94a3b8] disabled:opacity-40 hover:bg-gray-100 cursor-pointer">»</button>
-                  </div>
-                  <span className="text-xs text-slate-600">{totalElements} resultados</span>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-12">
-              <Search className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-slate-600 text-lg">{tab === 'recomendar' ? 'No encontramos coincidencias con tu perfil' : 'No se encontraron becas con esos filtros'}</p>
-              <p className="text-slate-500 text-sm mt-1">{tab === 'recomendar' ? 'Completa tu perfil o consulta las becas en el buscador' : 'Intenta ajustar los parámetros de búsqueda'}</p>
-            </div>
-          )}
+            ) : becas.length > 0 ? (
+              <>
+                <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {becas.map((beca) => (
+                    <li key={beca.idBeca}>
+                      <BecaCard beca={beca} href={`/becas/${beca.idBeca}`} isFavorito={favIds.has(beca.idBeca)}
+                        favoritoPending={pendingFavorites.has(beca.idBeca)} onToggleFavorito={isAuthenticated ? handleToggleFavorito : undefined} />
+                    </li>
+                  ))}
+                </ul>
+                {totalPages > 0 && (
+                  <nav aria-label="Paginación" className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+                    <p className="text-sm text-body tabular">{formatCount(firstShown)}–{formatCount(lastShown)} de {formatCount(totalElements)} · Página {page + 1} de {totalPages}</p>
+                    <div className="flex items-center gap-2">
+                      <button type="button" disabled={page === 0} aria-label="Página anterior" onClick={() => handlePageChange(page - 1)} className={`${buttonSecondary} px-3 disabled:cursor-not-allowed`}>
+                        <ChevronLeft className="size-4" /><span className="hidden sm:inline">Anterior</span>
+                      </button>
+                      <button type="button" disabled={page >= totalPages - 1} aria-label="Página siguiente" onClick={() => handlePageChange(page + 1)} className={`${buttonSecondary} px-3 disabled:cursor-not-allowed`}>
+                        <span className="hidden sm:inline">Siguiente</span><ChevronRight className="size-4" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+                      <label htmlFor="page-size" className="text-sm text-body">Resultados por página</label>
+                      <select id="page-size" value={pageSize} onChange={e => updateParam('size', e.target.value, true)} className={`${fieldInput} w-20 pr-8`}>
+                        <option value={12}>12</option>
+                        <option value={50}>50</option>
+                        <option value={100}>100</option>
+                      </select>
+                    </div>
+                  </nav>
+                )}
+              </>
+            ) : !error && (
+              <div className="rounded-sm border border-hairline bg-white px-6 py-12 text-center">
+                <Search aria-hidden="true" className="mx-auto mb-3 size-10 text-field" />
+                <p className="text-lg font-medium text-primary">{tab === 'recomendar' ? 'No encontramos coincidencias con tu perfil' : 'No se encontraron becas con esos filtros'}</p>
+                <p className="mt-1 text-sm text-body">{tab === 'recomendar' ? 'Completa tu perfil o consulta las becas en el buscador.' : 'Prueba con menos filtros o con otra palabra.'}</p>
+                {tab === 'buscar' && chips.length > 0 && <button type="button" onClick={handleReset} className={`${buttonSecondary} mt-4`}>Quitar todos los filtros</button>}
+              </div>
+            )}
+          </div>
         </section>
       </main>
     </div>

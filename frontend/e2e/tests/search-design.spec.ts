@@ -23,11 +23,10 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explorar?q=educación&rsh=60');
-  // El buscador de texto queda siempre visible; el resto de los filtros se despliega.
-  await expect(page.getByLabel('Buscar', { exact: true })).toBeVisible();
+  // El buscador de texto queda siempre a la vista; solo los filtros se pliegan en móvil.
+  await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
   await expect(page.getByLabel('RSH (%)')).toBeHidden();
   await page.getByRole('button', { name: 'Mostrar filtros' }).click();
-  await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
   await expect(page.getByLabel('RSH (%)')).toHaveValue('60');
