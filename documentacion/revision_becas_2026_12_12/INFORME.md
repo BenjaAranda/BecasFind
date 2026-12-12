@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción. Los lotes 1 a 5 están probados en una base local y esperan la confirmación escrita de Benja. El lote 5 revisa las 149 fichas inactivas: solo cambia una fecha (Lampa), y quedan 75 fichas en PDF sin leer.
+**Estado:** nada se ha aplicado a producción todavía. Los lotes 1 a 5 están probados en una base local. Benja aprobó las decisiones del lote 5 (16:37 UTC) y activó SSH en su PC: él corre los SQL desde su PC, en el orden 2, 3, 4 y 5. El lote 5 cambia 4 fichas y deja 12 PDF por leer.
 
 ## Resumen
 
@@ -230,35 +230,52 @@ Las otras 45 quedan sin cambios: la página no da RSH, NEM ni documentos, es una
 
 **Archivos del lote 4:** `aplicar_lote4.sql` (termina en COMMIT), `simular_lote4.sql` (termina en ROLLBACK), `revertir_lote4.sql`, `cambios_lote4.csv`, `scripts/lote4.py` y `scripts/lote4_datos.json`. No se ha ejecutado en producción. Aplica el mismo caveat de PostgreSQL 17 que el lote 3.
 
-## Lote 5 (149 fichas inactivas: revisión de vigencia)
+## Lote 5 (149 fichas inactivas y decisiones de Benja)
 
-Revisa las 149 fichas inactivas de la base (`estado_activa = false`) contra sus páginas oficiales o sus noticias de convocatoria. Resultado: una ficha recibe fechas, y ninguna se activa. Script: `scripts/lote5.py`. Cada URL, con su decisión y su nota, está en `verificacion_inactivas_lote5.csv` (134 URLs, 149 fichas). El único cambio está en `cambios_lote5.csv`.
+Revisa las 149 fichas inactivas (`estado_activa = false`) contra sus páginas oficiales y noticias, y aplica las decisiones de Benja del 12/12 a las 16:37 UTC. Script: `scripts/lote5.py` (versión 2). Cada URL, con su decisión y su nota, está en `verificacion_inactivas_lote5.csv`. Los cambios exactos están en `cambios_lote5.csv`.
 
-**Resultado por fichas:**
-- **1 cambia:** Beca de Arancel Municipal para la Educación Superior de Lampa (8e7ebac6). Recibe cierre 28/07/2026 y el periodo «Postulación hasta el 28 de julio de 2026.». Sigue inactiva porque el cierre ya pasó. La otra ficha de Lampa (b1d62d46) no cambia.
-- **6 ya coinciden** con la página: Muniteodoro (2, cierre 31/05/2026), Providencia (1, 26/01 al 13/02/2026), San Joaquín (2, 16 al 22/03/2026) y Contulmo (1, 02/03 al 13/03/2026).
-- **56 sin cambio:** la página no trae fechas ni convocatoria 2026 o 2027, o es una noticia de años anteriores (2005, 2014, 2021, 2024 o sin año). Incluye Guaitecas, cuya página responde 404.
-- **2 anuales pendientes:** Andacollo (postulación desde el primer día hábil de abril hasta el último día hábil de mayo, sin fecha de publicación) y Coquimbo (aporte anual con cierre el 28 de febrero, sin año). No se activan hasta confirmar que siguen vigentes.
-- **1 dudosa:** Medicina UDD, admisión directa (ficha 0db85f64). La ficha es para hijos de funcionarios, y la página es la vía general de Medicina UDD 2027. No se cambia.
-- **2 sin acceso:** Talcahuano (el proxy rechazó la navegación) y Chaitén (404).
-- **4 PDF o descargas no legibles:** Paredones, catastro de la UdeC (2024), Municoelemu y Rioverde.
-- **75 fichas en PDF sin leer** (67 enlaces). Son la brecha principal del lote.
-- **1 sin URL:** Panquehue (7197d2ad). No cambia.
+**Cambios (4 fichas):**
+- **Lampa, Beca de Arancel Municipal (8e7ebac6), inactiva:** cierre 28/07/2026 y periodo «Postulación hasta el 28 de julio de 2026.». Sigue inactiva porque el cierre ya pasó.
+- **Laborancia UACh (4c9c4533), activa:** periodo «Postulación del 3 al 21 de agosto de 2026.». Reemplaza «Último proceso conocido… Suele abrirse cada año en fechas parecidas», porque esa última frase no viene de la fuente. Las fechas ya estaban bien.
+- **Andacollo, Beca Ignacio Domeyko (711ab725), y Coquimbo, Beca de Mantención Municipal (27af4caf):** activas como convocatoria anual, por decisión de Benja («disponible todos los años»). Periodo según la página: Andacollo, desde el primer día hábil de abril hasta el último día hábil de mayo; Coquimbo, hasta el 28 de febrero. No tienen fechas de un año concreto porque las páginas no lo dan. La noticia de Coquimbo no trae año.
 
-**Lo que no se cubrió:**
-- Los 67 enlaces a PDF (75 fichas). El navegador no extrae texto de un PDF, y no se descargan archivos sin permiso. Si Benja quiere cubrirlos, hay que abrir cada uno en el visor y leer las capturas.
-- Ninguna ficha inactiva se activó. Las páginas legibles no confirman una convocatoria 2026 o 2027.
+**Sin cambio por decisión de Benja:** Medicina UDD, admisión directa (0db85f64). La ficha es admisión directa para hijos de funcionarios y la página es la vía general de Medicina 2027.
 
-**Prueba (PostgreSQL 16, base con las 512 fichas y los lotes 2 a 4 probados):**
-- Simulacro: termina en ROLLBACK, y la ficha no cambia.
-- Aplicación: la ficha pasa a cierre 28/07/2026 con su periodo.
+**Resultado por URL y por ficha:**
+
+| Decisión | URL | Fichas |
+|---|---|---|
+| Cambio aplicado | 3 | 4 |
+| Ya coincide con la fuente | 6 | 8 |
+| Sin cambio | 57 | 64 |
+| PDF sin cambio por nombre (documento de 2025 o anterior, o cuenta pública) | 50 | 54 |
+| PDF pendiente de lectura | 12 | 12 |
+| PDF no legible en el navegador | 4 | 4 |
+| No accesible (proxy o 404) | 2 | 2 |
+| Sin URL (Panquehue) | 0 | 1 |
+| **Total** | | **149** |
+
+Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1), y dos PDF que sí se leyeron: Melipilla (0f07eea8, 16/03 al 17/04/2026) y Puerto Saavedra (4d8e556f, 30/04 al 15/05/2026). Sin cambio: páginas generales, noticias de años anteriores, o páginas sin fechas 2026 ni 2027. Guaitecas responde 404 y se registró como sin cambio.
+
+**PDF: qué se leyó.** Benja dijo «lee los PDF si hace falta». Se hizo esta separación:
+- **Leídos en lo necesario:** Melipilla y Puerto Saavedra (calendario de la convocatoria 2026), y Carahue (requisitos 2025, sin 2026 ni 2027 en la portada y el reglamento).
+- **Solo portada:** cuenta pública de Combarbala (273 páginas) y compilado de redes sociales de becas de UCSC (86 páginas, diciembre de 2024). No convocan.
+- **Descartados por el nombre sin abrirlos (50 enlaces, 54 fichas):** documentos con año 2025 o anterior en el archivo, y cuentas públicas. No acreditan convocatoria 2026 ni 2027. Si Benja quiere alguno, se puede abrir.
+- **Pendientes (12 enlaces, 12 fichas):** Ranquil (documento 2025 de becas de Ñuble e Itata), Chimbarongo, Colina, Torres del Paine, Parral, Catemu, Concón, Retiro, Osorno, María Elena, Calle Larga (Pedro Aguirre Cerda) y Las Cabras. Ninguno cambia sin leerse.
+
+**Prueba (PostgreSQL 16, base con las 512 fichas):**
+- Simulacro: termina en ROLLBACK y no cambia nada.
+- Aplicación: cambia las 4 fichas. Las activas pasan de 363 a 365.
 - Guardia: una segunda aplicación se detiene con «El lote 5 ya fue aplicado».
-- Reversión: restaura las fechas anteriores (vacías).
+- Reversión: restaura el estado anterior (vuelve a 363 activas).
 
 **Archivos del lote 5:** `aplicar_lote5.sql` (termina en COMMIT), `simular_lote5.sql` (termina en ROLLBACK), `revertir_lote5.sql`, `cambios_lote5.csv`, `verificacion_inactivas_lote5.csv` y `scripts/lote5.py`. No se ha ejecutado en producción.
 
-**Decisiones pendientes de Benja (lote 5):**
-1. Leer los 67 PDF (75 fichas) con capturas, o dejarlas inactivas tal como están.
-2. Medicina UDD, admisión directa: cambiar o no.
-3. Andacollo y Coquimbo: activar solo cuando se confirme la convocatoria 2026 o 2027.
-4. Laborancia (4c9c4533): cambiar el periodo «Último proceso conocido» por «Postulación del 3 al 21 de agosto de 2026». Es opcional.
+**Orden de aplicación en producción (lo corre Benja desde su PC):** lote 2, después lote 3, lote 4 y lote 5. El lote 4 necesita que el lote 2 esté aplicado antes. Antes de empezar, respaldo completo de la base.
+
+**Decisiones que siguen abiertas:**
+- Leer los 12 PDF pendientes en un lote 5b, o dejarlos así.
+- Petorca (75e2f5b1): identidad dudosa, sin cargar.
+- Ovalle (55a8c454): la página es de otro concejo, sin cargar.
+- Algarrobo: posible ficha duplicada, sin cambiar.
+- Teodoro: dos umbrales de NEM, sin cargar.
