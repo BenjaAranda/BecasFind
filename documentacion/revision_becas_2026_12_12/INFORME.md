@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción todavía. Los lotes 1 a 5 están probados en una base local. Benja aprobó las decisiones del lote 5 (16:37 UTC) y activó SSH en su PC: él corre los SQL desde su PC, en el orden 2, 3, 4 y 5. El lote 5 cambia 4 fichas y deja 12 PDF por leer.
+**Estado:** nada se ha aplicado a producción todavía. Los lotes 1 a 5 están probados en una base local. Benja corre los SQL desde su PC, en el orden 2, 3, 4 y 5. El lote 5 cambia 4 fichas. De los 12 PDF que quedaban, 11 se leyeron y ninguno cambia nada; queda 1 (Ranquil) sin leer por limitación del visor.
 
 ## Resumen
 
@@ -232,7 +232,7 @@ Las otras 45 quedan sin cambios: la página no da RSH, NEM ni documentos, es una
 
 ## Lote 5 (149 fichas inactivas y decisiones de Benja)
 
-Revisa las 149 fichas inactivas (`estado_activa = false`) contra sus páginas oficiales y noticias, y aplica las decisiones de Benja del 12/12 a las 16:37 UTC. Script: `scripts/lote5.py` (versión 2). Cada URL, con su decisión y su nota, está en `verificacion_inactivas_lote5.csv`. Los cambios exactos están en `cambios_lote5.csv`.
+Revisa las 149 fichas inactivas (`estado_activa = false`) contra sus páginas oficiales, noticias y PDF, y aplica las decisiones de Benja del 12/12 a las 16:37 UTC. Script: `scripts/lote5.py` (versión 2). Cada URL, con su decisión y su nota, está en `verificacion_inactivas_lote5.csv`. Los cambios exactos están en `cambios_lote5.csv`.
 
 **Cambios (4 fichas):**
 - **Lampa, Beca de Arancel Municipal (8e7ebac6), inactiva:** cierre 28/07/2026 y periodo «Postulación hasta el 28 de julio de 2026.». Sigue inactiva porque el cierre ya pasó.
@@ -247,21 +247,25 @@ Revisa las 149 fichas inactivas (`estado_activa = false`) contra sus páginas of
 |---|---|---|
 | Cambio aplicado | 3 | 4 |
 | Ya coincide con la fuente | 6 | 8 |
-| Sin cambio | 57 | 64 |
+| Sin cambio | 64 | 71 |
+| Identidad dudosa (Torres del Paine y Catemu) | 2 | 2 |
 | PDF sin cambio por nombre (documento de 2025 o anterior, o cuenta pública) | 50 | 54 |
-| PDF pendiente de lectura | 12 | 12 |
+| PDF pendiente de lectura (Ranquil) | 1 | 1 |
 | PDF no legible en el navegador | 4 | 4 |
-| No accesible (proxy o 404) | 2 | 2 |
+| No accesible (proxy, 404 o certificado) | 4 | 4 |
 | Sin URL (Panquehue) | 0 | 1 |
 | **Total** | | **149** |
 
-Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1), y dos PDF que sí se leyeron: Melipilla (0f07eea8, 16/03 al 17/04/2026) y Puerto Saavedra (4d8e556f, 30/04 al 15/05/2026). Sin cambio: páginas generales, noticias de años anteriores, o páginas sin fechas 2026 ni 2027. Guaitecas responde 404 y se registró como sin cambio.
+Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1), y dos PDF leídos: Melipilla (0f07eea8, 16/03 al 17/04/2026) y Puerto Saavedra (4d8e556f, 30/04 al 15/05/2026). Sin cambio: páginas generales, noticias de años anteriores, o páginas sin fechas 2026 ni 2027. Guaitecas responde 404 y se registró como sin cambio.
 
-**PDF: qué se leyó.** Benja dijo «lee los PDF si hace falta». Se hizo esta separación:
-- **Leídos en lo necesario:** Melipilla y Puerto Saavedra (calendario de la convocatoria 2026), y Carahue (requisitos 2025, sin 2026 ni 2027 en la portada y el reglamento).
-- **Solo portada:** cuenta pública de Combarbala (273 páginas) y compilado de redes sociales de becas de UCSC (86 páginas, diciembre de 2024). No convocan.
-- **Descartados por el nombre sin abrirlos (50 enlaces, 54 fichas):** documentos con año 2025 o anterior en el archivo, y cuentas públicas. No acreditan convocatoria 2026 ni 2027. Si Benja quiere alguno, se puede abrir.
-- **Pendientes (12 enlaces, 12 fichas):** Ranquil (documento 2025 de becas de Ñuble e Itata), Chimbarongo, Colina, Torres del Paine, Parral, Catemu, Concón, Retiro, Osorno, María Elena, Calle Larga (Pedro Aguirre Cerda) y Las Cabras. Ninguno cambia sin leerse.
+**PDF: qué se leyó.** Benja dijo «lee los PDF si hace falta». Resultado de las lecturas:
+- **Coinciden con la ficha:** Melipilla y Puerto Saavedra (calendario de la convocatoria 2026).
+- **No convocan 2026 ni 2027:** Carahue (requisitos 2025), Chimbarongo (formulario sin fecha), Colina (decreto de 2024), Parral (acto de presupuesto 2014), Concón (decreto de 2015), Retiro (auditoría de 2022), Osorno (acta de enero de 2024) y María Elena (cuenta pública 2015).
+- **Identidad dudosa, sin cambio:** Torres del Paine (el PDF es la beca para hijos de trabajadores comunales, con postulación del 21/02 al 22/04 y sin año) y Catemu (el PDF es el reglamento de una residencia, no la beca).
+- **Solo portada:** cuenta pública de Combarbala (273 páginas) y compilado de redes sociales de UCSC (86 páginas, diciembre de 2024). No convocan.
+- **Parcial, sin leer:** Ranquil. La guía 2025 de becas de Ñuble e Itata tiene la sección, pero el visor del navegador no dejó leer las fechas.
+- **No accesibles:** Calle Larga (el proxy rechazó la navegación) y Las Cabras (el navegador rechaza su certificado TLS). No se desactivó ninguna verificación.
+- **Descartados por el nombre sin abrirlos (50 enlaces, 54 fichas):** documentos con año 2025 o anterior en el archivo, y cuentas públicas. No acreditan convocatoria 2026 ni 2027.
 
 **Prueba (PostgreSQL 16, base con las 512 fichas):**
 - Simulacro: termina en ROLLBACK y no cambia nada.
@@ -274,7 +278,8 @@ Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1)
 **Orden de aplicación en producción (lo corre Benja desde su PC):** lote 2, después lote 3, lote 4 y lote 5. El lote 4 necesita que el lote 2 esté aplicado antes. Antes de empezar, respaldo completo de la base.
 
 **Decisiones que siguen abiertas:**
-- Leer los 12 PDF pendientes en un lote 5b, o dejarlos así.
+- Ranquil: leer de nuevo (si el visor lo permite) o dejarla inactiva.
+- Calle Larga y Las Cabras: Benja puede revisarlas si tiene acceso desde su red.
 - Petorca (75e2f5b1): identidad dudosa, sin cargar.
 - Ovalle (55a8c454): la página es de otro concejo, sin cargar.
 - Algarrobo: posible ficha duplicada, sin cambiar.
