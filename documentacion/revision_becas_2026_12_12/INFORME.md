@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción. El lote propuesto (13 fichas) está probado en una base local, pero espera la confirmación escrita de Benja.
+**Estado:** nada se ha aplicado a producción. Los lotes 1, 2 y 3 están probados en una base local y esperan la confirmación escrita de Benja. Benja pidió terminar todos los lotes antes de publicar; los lotes 4 y 5 están descritos al final de este informe.
 
 ## Resumen
 
@@ -131,3 +131,59 @@ Benja pidió corregir nombres, borrar duplicados, corregir fechas y descripcione
 **Prueba:** PostgreSQL 16 local, base UTF-8, con las 512 fichas. Simulacro sin errores, aplicación, guardia de doble aplicación y reversión, que deja fichas, requisitos y documentos idénticos al estado anterior (solo sube el número de versión).
 
 **Pendiente:** aplicar en producción. La clave SSH la escribe Benja, así que la aplicación la corre él desde su PC.
+
+## Verificación en navegador (201 páginas, 225 fichas)
+
+Se abrieron en el navegador de Benja las 201 páginas oficiales de las fichas activas que aún no estaban verificadas. Cubren 225 fichas. El resultado está en `verificacion_navegador_2026_12_12.csv`, una fila por URL.
+
+| Grupo | Fichas | Qué significa |
+|---|---|---|
+| Página oficial 2026 o general vigente | 85 | La página muestra la beca, su calendario o sus requisitos. Base para los lotes 3 y 4 |
+| Noticia de 2026 o sin fecha visible | 11 | Fuente oficial, pero no define el calendario por sí sola |
+| PDF que el navegador no pudo leer | 46 | Sin verificar. Hay que abrir el PDF por otra vía |
+| Fuente de 2025 o anterior | 38 | Desactualizada. No sirve para el calendario 2026 |
+| Sin abrir, error o sin contenido útil | 45 | Incluye 404, 503, redirección a la portada, acceso denegado y el portal de Mineduc fuera de servicio |
+
+Notas:
+- Dos sitios negaron el acceso (dcr.uct.cl y muniaysen.gob.cl). No se reintentó.
+- Quillota redirigió a su portada, y BCN no cargó el texto de la norma.
+- Los datos de RSH, NEM y documentos de cada página se anotaron tal como aparecen en el extracto. Donde la página remite a un PDF o a un enlace, la anotación dice «no extraído».
+
+## Lote 3 (27 fichas, solo fechas y periodos)
+
+Corrige fecha de inicio, fecha de cierre o texto del periodo, pero solo cuando la página oficial lo dice de forma explícita. No toca nombres, descripciones, requisitos ni documentos. Script: `scripts/lote3.py`. Cada cambio, con su fuente, está en `cambios_lote3.csv`.
+
+Ejemplos:
+- Beca Municipal de Educación Superior de Rinconada: postulación presencial en DIDECO del 13 al 20 de mayo de 2026.
+- Beca Andrés Bello (UChile): admisión 2027, postulación del 4 al 28 de enero de 2027.
+- Beca Universidad de Chile (BUCH): admisión 2027, postulación del 21 de septiembre al 30 de octubre de 2026.
+- Beca Municipal de Punitaqui: postulación del 2 de marzo al 29 de mayo de 2026.
+
+**Fichas que no entran (10)**, porque el nombre o las fechas no coinciden con la página oficial:
+
+| Ficha (id corto) | Motivo |
+|---|---|
+| Cerro Sombrero (6fc9b420) | La página citada es de la beca Primavera |
+| Petorca (75e2f5b1) | El nombre dice «Mantención»; la página es de Educación Superior. Las fechas de la base (14 al 21 de octubre) no aparecen |
+| San Rosendo (23278ac1) | Nombre «Devolución de Matrícula»; la página dice «Beca de Apoyo en Gastos Estudiantiles» |
+| Bulnes (8ad49966) | Nombre «Transporte»; la página dice «Beca de Estudios 2026» |
+| Cañete (1d6ba3fc) | El nombre dice 2025 |
+| UACh Laborancia (4c9c4533) | Las fechas de la base son las de alimentación; la página no muestra fechas |
+| Sagrada Familia (9b4b7934) | Base del 10 al 31 de julio; el artículo dice 13 de julio |
+| Cunco (66adbcf6) | Base del 6 al 30 de abril; la página se publicó el 30 de marzo |
+| Imda (c7a19c94) | Base del 19 al 23 de octubre; la página no muestra fechas |
+| UANDES NEM (dab03438) | Base del 11 de agosto al 11 de septiembre; la página no muestra fechas |
+
+Decisión para Benja: si conoce la fuente correcta de alguna de estas diez, se agrega en una tanda nueva. Si no, quedan como están.
+
+**Prueba (PostgreSQL 16 local, base con las 512 fichas):**
+- Simulacro: termina en ROLLBACK y no cambia nada.
+- Aplicación: cambian 27 fichas, cada una con una versión nueva.
+- Guardia: una segunda aplicación se detiene con «ya fue aplicado».
+- Reversión: deja fechas y periodos idénticos al estado previo.
+
+**Orden con el lote 2:** los dos lotes tocan las mismas 27 filas, pero en columnas distintas (el lote 2 cambia nombre y descripción; el lote 3, fechas y periodo). Se pueden aplicar en cualquier orden. Si se revierten los dos, revertir primero el lote 3. Si se revierte el lote 2 con el lote 3 aplicado, se deshacen también las fechas del lote 3.
+
+**Archivos del lote 3:** `aplicar_lote3.sql` (termina en COMMIT), `simular_lote3.sql` (termina en ROLLBACK), `revertir_lote3.sql`, `cambios_lote3.csv` y `scripts/lote3.py`. No se ha ejecutado en producción.
+
+**Caveat de motor:** producción usa PostgreSQL 17 y las pruebas se hicieron en PostgreSQL 16. Antes de aplicar conviene repetir el simulacro en el mismo motor.
