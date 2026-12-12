@@ -10,7 +10,7 @@ test('búsqueda real combina RSH NEM región tipo y orden y muestra ausencia de 
   const response = await search;
   expect(response.status()).toBe(200);
   expect(response.request().postDataJSON()).toEqual({ query: 'arancel', rsh: 60, nem: 5.5,
-    regionId: 2, idTipoBeca: 1, sort: 'fechaDesc', page: 0, size: 12 });
+    regionId: 2, idTipoBeca: 1, sort: 'fechaDesc', page: 0, size: 25 });
   const result = (await response.json()).data;
   expect(result.totalElements).toBe(2);
   expect(result.content.map((beca: { nombre: string }) => beca.nombre)).toEqual(["Beca Nuevo Milenio", "Beca PUCV Arancel"]);

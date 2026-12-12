@@ -61,7 +61,7 @@ test('reiniciar limpia URL, controles y petición sin reutilizar filtros', async
   await page.getByRole('button', { name: 'Reiniciar filtros' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
   await expect(page).toHaveURL(/\/explorar$/);
-  await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
+  await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
 });
 
 test('recomendaciones mantienen su endpoint al cambiar tamaño y página', async ({ page }) => {
@@ -152,8 +152,8 @@ test('selector de tamaño permanece disponible aunque quede una sola página', a
   await page.route('**/api/becas/**buscar', route => {
     const size = route.request().postDataJSON().size;
     const result = response();
-    result.data.totalElements = 24;
-    result.data.totalPages = Math.ceil(24 / size);
+    result.data.totalElements = 60;
+    result.data.totalPages = Math.ceil(60 / size);
     return route.fulfill({ json: result });
   });
   await page.goto('/explorar');
@@ -161,7 +161,7 @@ test('selector de tamaño permanece disponible aunque quede una sola página', a
   await page.getByLabel('Resultados por página').selectOption('100');
   await expect(page.getByLabel('Página siguiente')).toBeDisabled();
   await expect(page.getByLabel('Resultados por página')).toHaveValue('100');
-  await page.getByLabel('Resultados por página').selectOption('12');
+  await page.getByLabel('Resultados por página').selectOption('25');
   await expect(page.getByLabel('Página siguiente')).toBeEnabled();
 });
 
@@ -179,7 +179,7 @@ test('el buscador no ofrece RSH ni NEM y no los envía aunque vengan en la URL',
   await page.goto('/explorar?rsh=60&nem=5.5');
   await expect(page.getByRole('link', { name: 'Beca de prueba', exact: true })).toBeVisible();
   await expect(page.getByLabel('RSH (%)')).toHaveCount(0);
-  expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 12 });
+  expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
 });
 
 test('recomendadas usan todo el ancho, sin filtros, y resumen el perfil', async ({ page }) => {

@@ -6,6 +6,7 @@ import { useAuth } from '../context/useAuth';
 import { usePageTitle } from '../hooks/usePageTitle';
 import hero from '../assets/hero-estudio.webp';
 import heroSmall from '../assets/hero-estudio-600.webp';
+import ChileFlag from '../components/common/ChileFlag';
 import { buttonOnDark, buttonPrimary, eyebrow, fieldInput, focusRing } from '../components/ui/styles';
 
 const steps = [
@@ -40,12 +41,20 @@ export default function LandingPage() {
           {/* Foto de fondo con velo azul: el texto queda siempre sobre azul sólido a la izquierda. */}
           <img src={heroSmall} srcSet={`${heroSmall} 600w, ${hero} 900w`} sizes="100vw" alt="" aria-hidden="true" fetchPriority="high"
             className="absolute inset-0 -z-20 size-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(8_46_91/0.96)_0%,rgb(11_60_117/0.92)_45%,rgb(11_60_117/0.55)_100%)]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(16_66_130/0.95)_0%,rgb(26_95_180/0.9)_48%,rgb(26_95_180/0.5)_100%)]" />
+          {/* Estrella de la bandera como marca de agua. */}
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute -left-24 -top-20 -z-10 size-[26rem] text-white/[0.06] sm:size-[34rem]">
+            <polygon fill="currentColor" points="50,0 61.23,34.55 97.55,34.55 68.16,55.9 79.39,90.45 50,69.1 20.61,90.45 31.84,55.9 2.45,34.55 38.77,34.55" />
+          </svg>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
           <div className="text-white">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-tint">Becas y beneficios · Chile</p>
-            <h1 id="landing-title" className="text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">Más caminos para seguir <span className="text-primary-tint">estudiando.</span></h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-primary-tint-soft sm:text-lg">Un lugar para explorar oportunidades educativas, comparar requisitos y organizar las becas que te interesan.</p>
+            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4 text-sm font-medium text-white ring-1 ring-white/25 backdrop-blur-sm">
+              <ChileFlag className="h-5 w-[1.875rem] rounded-[3px] shadow-[0_1px_3px_rgb(0_0_0/0.3)]" />
+              Becas y beneficios para estudiar en Chile
+            </p>
+            <h1 id="landing-title" translate="no" className="text-6xl font-bold leading-none tracking-[-0.045em] drop-shadow-[0_2px_12px_rgb(8_40_90/0.35)] sm:text-7xl lg:text-8xl">BecasFind</h1>
+            <p className="mt-4 text-2xl font-semibold leading-snug tracking-[-0.015em] text-white sm:text-3xl">Más caminos para seguir estudiando.</p>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-primary-tint-soft sm:text-lg">Un lugar para explorar oportunidades educativas, comparar requisitos y organizar las becas que te interesan.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/explorar" className={`${buttonOnDark} min-h-12 justify-between gap-6`}>
                 Explorar becas <ArrowRight size={18} aria-hidden="true" />
@@ -80,6 +89,7 @@ export default function LandingPage() {
             <p className="mt-5 border-t border-hairline pt-4 text-xs leading-relaxed text-body">La recomendación es un punto de partida. La institución define los requisitos y decide la adjudicación.</p>
           </div>
         </div>
+          <div aria-hidden="true" className="grid h-1.5 grid-cols-3"><span className="bg-chile-blue" /><span className="bg-white" /><span className="bg-chile-red" /></div>
         </section>
 
         <section aria-labelledby="steps-title" className="border-y border-hairline bg-white">

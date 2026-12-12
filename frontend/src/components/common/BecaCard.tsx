@@ -24,7 +24,7 @@ function cierre(beca: BecaSummary) {
 
 export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-hairline bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-primary-tint hover:shadow-[0_6px_20px_-8px_rgb(11_60_117/0.18)] focus-within:border-secondary">
+    <article className="group relative flex h-full flex-col rounded-xl border border-hairline bg-white p-5 shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-[border-color,box-shadow] duration-200 ease-out hover:border-primary-tint hover:shadow-[0_6px_20px_-8px_rgb(26_95_180/0.18)] focus-within:border-secondary">
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <EstadoPostulacion beca={beca} />

@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(url => url.pathname === '/api/becas/catalogo/filtros', route => route.fulfill({
     json: { data: { regiones: [], tiposBeca: [], instituciones: [], categorias: [] } },
   }));
-  await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: { content: [beca], totalElements: 1, totalPages: 1, number: 0, size: 12 } } }));
+  await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: { content: [beca], totalElements: 1, totalPages: 1, number: 0, size: 25 } } }));
   await page.route(url => url.pathname === `/api/becas/catalogo/${beca.idBeca}`, route => route.fulfill({
     json: { data: { ...beca, institucion: { nombre: 'JUNAEB' }, tipoBeca: { nombre: 'Mantención' }, regiones: [], documentosRequeridos: [] } },
   }));

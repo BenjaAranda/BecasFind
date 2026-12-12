@@ -4,10 +4,10 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
 
-  --color-primary: #0b3c75;
-  --color-primary-hover: #082e5b;
-  --color-primary-mid: #164e8c;
-  --color-secondary: #375b80;
+  --color-primary: #1a5fb4;
+  --color-primary-hover: #154f98;
+  --color-primary-mid: #2b70c6;
+  --color-secondary: #3b6ea5;
   --color-primary-wash: #eff6ff;
   --color-primary-tint: #bfdbfe;
   --color-primary-tint-soft: #dbeafe;
@@ -16,7 +16,7 @@
   --color-field: #94a3b8;
   --color-canvas-soft: #f8fafc;
   --color-surface-muted: #f1f5f9;
-  --color-ink-deep: #16324f;
+  --color-ink-deep: #17375c;
   --color-body: #475569;
 
   --color-open: #166534;
@@ -25,6 +25,10 @@
   --color-pending-wash: #fffbeb;
   --color-danger: #991b1b;
   --color-danger-wash: #fef2f2;
+
+  /* Bandera de Chile: solo para la bandera y el acento tricolor de la portada. */
+  --color-chile-blue: #0039a6;
+  --color-chile-red: #d52b1e;
 }
 
 @layer base {
