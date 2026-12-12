@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción. Los lotes 1, 2, 3 y 4 están probados en una base local y esperan la confirmación escrita de Benja. Benja pidió terminar todos los lotes antes de publicar; el lote 5 se describe al final de este informe cuando termine.
+**Estado:** nada se ha aplicado a producción. Los lotes 1 a 5 están probados en una base local y esperan la confirmación escrita de Benja. El lote 5 revisa las 149 fichas inactivas: solo cambia una fecha (Lampa), y quedan 75 fichas en PDF sin leer.
 
 ## Resumen
 
@@ -229,3 +229,36 @@ Las otras 45 quedan sin cambios: la página no da RSH, NEM ni documentos, es una
 **Orden:** los nombres de la guardia coinciden con la base con el lote 2 aplicado. Aplicar el lote 2 antes que el lote 4.
 
 **Archivos del lote 4:** `aplicar_lote4.sql` (termina en COMMIT), `simular_lote4.sql` (termina en ROLLBACK), `revertir_lote4.sql`, `cambios_lote4.csv`, `scripts/lote4.py` y `scripts/lote4_datos.json`. No se ha ejecutado en producción. Aplica el mismo caveat de PostgreSQL 17 que el lote 3.
+
+## Lote 5 (149 fichas inactivas: revisión de vigencia)
+
+Revisa las 149 fichas inactivas de la base (`estado_activa = false`) contra sus páginas oficiales o sus noticias de convocatoria. Resultado: una ficha recibe fechas, y ninguna se activa. Script: `scripts/lote5.py`. Cada URL, con su decisión y su nota, está en `verificacion_inactivas_lote5.csv` (134 URLs, 149 fichas). El único cambio está en `cambios_lote5.csv`.
+
+**Resultado por fichas:**
+- **1 cambia:** Beca de Arancel Municipal para la Educación Superior de Lampa (8e7ebac6). Recibe cierre 28/07/2026 y el periodo «Postulación hasta el 28 de julio de 2026.». Sigue inactiva porque el cierre ya pasó. La otra ficha de Lampa (b1d62d46) no cambia.
+- **6 ya coinciden** con la página: Muniteodoro (2, cierre 31/05/2026), Providencia (1, 26/01 al 13/02/2026), San Joaquín (2, 16 al 22/03/2026) y Contulmo (1, 02/03 al 13/03/2026).
+- **56 sin cambio:** la página no trae fechas ni convocatoria 2026 o 2027, o es una noticia de años anteriores (2005, 2014, 2021, 2024 o sin año). Incluye Guaitecas, cuya página responde 404.
+- **2 anuales pendientes:** Andacollo (postulación desde el primer día hábil de abril hasta el último día hábil de mayo, sin fecha de publicación) y Coquimbo (aporte anual con cierre el 28 de febrero, sin año). No se activan hasta confirmar que siguen vigentes.
+- **1 dudosa:** Medicina UDD, admisión directa (ficha 0db85f64). La ficha es para hijos de funcionarios, y la página es la vía general de Medicina UDD 2027. No se cambia.
+- **2 sin acceso:** Talcahuano (el proxy rechazó la navegación) y Chaitén (404).
+- **4 PDF o descargas no legibles:** Paredones, catastro de la UdeC (2024), Municoelemu y Rioverde.
+- **75 fichas en PDF sin leer** (67 enlaces). Son la brecha principal del lote.
+- **1 sin URL:** Panquehue (7197d2ad). No cambia.
+
+**Lo que no se cubrió:**
+- Los 67 enlaces a PDF (75 fichas). El navegador no extrae texto de un PDF, y no se descargan archivos sin permiso. Si Benja quiere cubrirlos, hay que abrir cada uno en el visor y leer las capturas.
+- Ninguna ficha inactiva se activó. Las páginas legibles no confirman una convocatoria 2026 o 2027.
+
+**Prueba (PostgreSQL 16, base con las 512 fichas y los lotes 2 a 4 probados):**
+- Simulacro: termina en ROLLBACK, y la ficha no cambia.
+- Aplicación: la ficha pasa a cierre 28/07/2026 con su periodo.
+- Guardia: una segunda aplicación se detiene con «El lote 5 ya fue aplicado».
+- Reversión: restaura las fechas anteriores (vacías).
+
+**Archivos del lote 5:** `aplicar_lote5.sql` (termina en COMMIT), `simular_lote5.sql` (termina en ROLLBACK), `revertir_lote5.sql`, `cambios_lote5.csv`, `verificacion_inactivas_lote5.csv` y `scripts/lote5.py`. No se ha ejecutado en producción.
+
+**Decisiones pendientes de Benja (lote 5):**
+1. Leer los 67 PDF (75 fichas) con capturas, o dejarlas inactivas tal como están.
+2. Medicina UDD, admisión directa: cambiar o no.
+3. Andacollo y Coquimbo: activar solo cuando se confirme la convocatoria 2026 o 2027.
+4. Laborancia (4c9c4533): cambiar el periodo «Último proceso conocido» por «Postulación del 3 al 21 de agosto de 2026». Es opcional.
