@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Bookmark, ExternalLink, FileCheck, ListChecks } from 'lucide-react';
+import { ArrowLeft, Bookmark, CalendarDays, ChevronRight, ExternalLink, FileText, Gift, History, ListChecks, ShieldAlert, ShieldCheck, TriangleAlert, UserCheck } from 'lucide-react';
+import { ordenarDescripcion } from '../utils/descripcionBeca';
 import EstadoPostulacion from '../components/common/EstadoPostulacion';
 import { estadoPostulacion } from '../utils/estadoPostulacion';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
@@ -29,12 +30,35 @@ function Section({ title, icon, children }: { title: string; icon?: ReactNode; c
   </section>;
 }
 
-function DocumentItem({ nombre, obligatorio }: { nombre: string; obligatorio: boolean }) {
-  return <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-b border-hairline py-2.5 text-sm text-ink-deep last:border-0">
-    <span aria-hidden="true" className={`size-1.5 shrink-0 translate-y-[-2px] rounded-full ${obligatorio ? 'bg-danger' : 'bg-pending'}`} />
-    {nombre}
-    <span className={`text-xs font-medium ${obligatorio ? 'text-danger' : 'text-pending'}`}>({obligatorio ? 'Obligatorio' : 'Opcional'})</span>
+function DocumentItem({ nombre, obligatorio }: { nombre: string; obligatorio: boolean | null }) {
+  return <li className="flex items-start gap-2.5 border-b border-hairline py-2.5 text-sm text-ink-deep last:border-0">
+    <FileText size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-secondary" />
+    <span className="min-w-0 flex-1 break-words">{nombre}{obligatorio != null && <span className={`ml-2 text-xs font-medium ${obligatorio ? 'text-danger' : 'text-pending'}`}>({obligatorio ? 'Obligatorio' : 'Opcional'})</span>}</span>
   </li>;
+}
+
+function Subsection({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
+  return <section className="border-t border-hairline pt-5 first:border-0 first:pt-0">
+    <h3 className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink-deep">
+      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary">{icon}</span>{title}
+    </h3>
+    {children}
+  </section>;
+}
+
+function Points({ items }: { items: string[] }) {
+  return <ul className="grid gap-2">
+    {items.map((item, i) => <li key={i} className="flex items-start gap-2.5 break-words text-sm leading-relaxed text-body">
+      <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-secondary" />{item}
+    </li>)}
+  </ul>;
+}
+
+const URL_EN_TEXTO = /(https?:\/\/[^\s;]+)/g;
+function TextoConEnlaces({ texto }: { texto: string }) {
+  return <>{texto.split(URL_EN_TEXTO).map((parte, i) => i % 2 === 1
+    ? <a key={i} href={parte} target="_blank" rel="noopener noreferrer" className={`break-all text-primary underline underline-offset-2 ${focusRing}`}>{parte}</a>
+    : parte)}</>;
 }
 
 function LoadingSkeleton() {
@@ -127,12 +151,10 @@ export default function BecaDetailPage() {
   const estado = estadoPostulacion(beca);
   const ultimoProceso = estado === 'CONVOCATORIA_ANUAL';
   const requisitos = beca.requisitoPerfil;
-  const documentosEnTexto = beca.documentosRequeridos.length === 0 && beca.descripcionLarga && /\[(OBLIGATORIO|OPCIONAL)\]/i.test(beca.descripcionLarga)
-    ? (beca.descripcionLarga.match(/\[(OBLIGATORIO|OPCIONAL)\]\s*([^;[\r\n]+)/gi) ?? []).map(item => ({
-      obligatorio: item.toUpperCase().includes('OBLIGATORIO'),
-      nombre: item.replace(/\[(OBLIGATORIO|OPCIONAL)\]\s*/i, '').trim(),
-    }))
-    : [];
+  const descripcion = ordenarDescripcion(beca.descripcionLarga);
+  const documentos = beca.documentosRequeridos.length > 0
+    ? beca.documentosRequeridos.map(doc => ({ nombre: doc.nombreDocumento, obligatorio: doc.esObligatorio as boolean | null }))
+    : descripcion.documentos;
   const nivel = requisitos ? [requisitos.esParaPrimerAnio && 'Primer año', requisitos.esParaCursoSuperior && 'Curso superior'].filter(Boolean).join(' / ') || 'Sin restricción' : '';
 
   return (
@@ -173,17 +195,45 @@ export default function BecaDetailPage() {
 
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="grid gap-5">
-            {beca.descripcionLarga && <Section title="Descripción completa">
-              <p className="whitespace-pre-line break-words leading-relaxed text-body">{beca.descripcionLarga}</p>
+            {beca.descripcionLarga && <Section title="Descripción">
+              {descripcion.estructurada ? <div className="grid gap-5">
+                {descripcion.beneficio && <Subsection title="Beneficio" icon={<Gift size={18} />}>
+                  <p className="break-words text-sm leading-relaxed text-body">{descripcion.beneficio}</p>
+                </Subsection>}
+                {descripcion.requisitos.length > 0 && <Subsection title="Requisitos" icon={<ListChecks size={18} />}>
+                  <Points items={descripcion.requisitos} />
+                </Subsection>}
+                <Subsection title="Documentos requeridos" icon={<FileText size={18} />}>
+                  {documentos.length > 0
+                    ? <ul>{documentos.map((doc, i) => <DocumentItem key={i} nombre={doc.nombre} obligatorio={doc.obligatorio} />)}</ul>
+                    : <p className="text-sm leading-relaxed text-body">La ficha no detalla los documentos. Revísalos en las bases de la convocatoria oficial.</p>}
+                </Subsection>
+                {descripcion.calendario.length > 0 && <Subsection title="Calendario" icon={<CalendarDays size={18} />}>
+                  <Points items={descripcion.calendario} />
+                </Subsection>}
+                {descripcion.restricciones.length > 0 && <Subsection title="Restricciones y aclaraciones" icon={<TriangleAlert size={18} />}>
+                  <Points items={descripcion.restricciones} />
+                </Subsection>}
+                {descripcion.revision.length > 0 && <details className="group border-t border-hairline pt-4">
+                  <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-medium text-primary ${focusRing}`}>
+                    <History size={16} aria-hidden="true" />Notas de la revisión documental
+                    <ChevronRight size={16} aria-hidden="true" className="text-body transition-transform group-open:rotate-90 motion-reduce:transition-none" />
+                  </summary>
+                  <dl className="mt-2 grid gap-3 text-xs leading-relaxed text-body">
+                    {descripcion.revision.map((nota, i) => <div key={i}>
+                      <dt className="font-semibold text-ink-deep">{nota.titulo}</dt>
+                      {nota.texto && <dd className="whitespace-pre-line break-words"><TextoConEnlaces texto={nota.texto} /></dd>}
+                    </div>)}
+                  </dl>
+                </details>}
+              </div> : <p className="whitespace-pre-line break-words leading-relaxed text-body">{beca.descripcionLarga}</p>}
             </Section>}
-            {beca.documentosRequeridos.length > 0 ? <Section title="Documentos requeridos" icon={<FileCheck size={18} aria-hidden="true" />}>
-              <ul>{beca.documentosRequeridos.map(doc => <DocumentItem key={doc.idDocumento} nombre={doc.nombreDocumento} obligatorio={doc.esObligatorio} />)}</ul>
-            </Section> : documentosEnTexto.length > 0 ? <Section title="Documentos requeridos" icon={<FileCheck size={18} aria-hidden="true" />}>
-              <ul>{documentosEnTexto.map((doc, i) => <DocumentItem key={i} nombre={doc.nombre} obligatorio={doc.obligatorio} />)}</ul>
-            </Section> : null}
+            {!descripcion.estructurada && documentos.length > 0 && <Section title="Documentos requeridos" icon={<FileText size={18} aria-hidden="true" />}>
+              <ul>{documentos.map((doc, i) => <DocumentItem key={i} nombre={doc.nombre} obligatorio={doc.obligatorio} />)}</ul>
+            </Section>}
           </div>
 
-          {requisitos && <Section title="Requisitos del perfil" icon={<ListChecks size={18} aria-hidden="true" />}>
+          {requisitos && <Section title="Requisitos del perfil" icon={<UserCheck size={18} aria-hidden="true" />}>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-1">
               {requisitos.rshMaximoPorcentaje != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">RSH máximo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.rshMaximoPorcentaje}%</dd></div>}
               {requisitos.nemMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">NEM mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{formatNem(requisitos.nemMinimo)}</dd></div>}
@@ -194,7 +244,18 @@ export default function BecaDetailPage() {
           </Section>}
         </div>
 
-        {beca.urlOficial && <p className="mt-6 text-sm text-body">¿Todo claro? <a href={beca.urlOficial} target="_blank" rel="noopener noreferrer" className={`font-medium text-primary underline underline-offset-4 ${focusRing}`}>Revisa las bases en el sitio oficial<span className="sr-only"> (se abre en otra pestaña)</span></a>.</p>}
+        <aside aria-labelledby="verifica-bases" className={`${card} mt-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6`}>
+          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary"><ShieldCheck size={20} /></span>
+          <div className="min-w-0 flex-1">
+            <h2 id="verifica-bases" className="font-semibold text-ink-deep">Se recomienda verificar las bases oficiales</h2>
+            <p className="mt-1 text-sm leading-relaxed text-body">Esta ficha resume la información publicada. Antes de postular, confirma requisitos, documentos y plazos en la convocatoria oficial{beca.institucion?.nombre ? ` de ${beca.institucion.nombre}` : ''}.</p>
+          </div>
+          {beca.urlOficial
+            ? <a href={beca.urlOficial} target="_blank" rel="noopener noreferrer" className={`${buttonSecondary} shrink-0`}>
+              Ir a la convocatoria oficial<ExternalLink size={16} aria-hidden="true" /><span className="sr-only"> (se abre en otra pestaña)</span>
+            </a>
+            : <p className="flex shrink-0 items-center gap-2 text-sm text-body"><ShieldAlert size={16} aria-hidden="true" />Sin enlace oficial publicado</p>}
+        </aside>
       </main>
     </div>
   );

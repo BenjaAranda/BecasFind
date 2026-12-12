@@ -31,3 +31,22 @@ test('CP-62: detalle identifica una beca vencida', async ({ page }) => {
   await expect(page.getByText('Vigente', { exact: true })).toHaveCount(0);
   await expect(page.getByText('1 de marzo de 2024', { exact: true })).toBeVisible();
 });
+
+test('detalle ordena la descripción en secciones y recomienda revisar las bases', async ({ page }) => {
+  await page.route('**/api/becas/**00000000-0000-4000-8000-000000000007', route => route.fulfill({ json: { data: {
+    ...beca, idBeca: '00000000-0000-4000-8000-000000000007', documentosRequeridos: [],
+    descripcionLarga: 'ALCANCE VERIFICADO: reglas 2026\nBENEFICIO: Ocho cuotas mensuales.\nREQUISITOS PRINCIPALES: Pregrado regular; afiliación de salud.\nLÍMITES: Incompatible con otras becas. Sin activación ni sobrescritura de base.\nDOCUMENTOS REQUERIDOS:\n[OBLIGATORIO] Cédula de identidad.\n[OPCIONAL] Carta de motivación.',
+  } } }));
+  await page.goto('/becas/00000000-0000-4000-8000-000000000007');
+  await expect(page.getByRole('heading', { name: 'Descripción', exact: true })).toBeVisible();
+  await expect(page.getByText('Descripción completa')).toHaveCount(0);
+  for (const name of ['Beneficio', 'Requisitos', 'Documentos requeridos', 'Restricciones y aclaraciones']) {
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('listitem').filter({ hasText: 'Afiliación de salud' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Cédula de identidad' })).toContainText('(Obligatorio)');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Carta de motivación' })).toContainText('(Opcional)');
+  await expect(page.getByText('Sin activación')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Se recomienda verificar las bases oficiales' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Ir a la convocatoria oficial/ })).toHaveAttribute('href', beca.urlOficial);
+});
