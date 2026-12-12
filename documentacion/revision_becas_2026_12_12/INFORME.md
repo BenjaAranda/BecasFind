@@ -105,3 +105,27 @@ Notas técnicas:
 - `aplicar_revision_BORRADOR.sql`: lote de 13 fichas. Termina en ROLLBACK. No aplicado.
 - `revertir_revision_BORRADOR.sql`: restaura desde las tablas de respaldo.
 - `scripts/`: especificación de los cambios (`spec.py`) y generador (`generar.py`). El generador lee el catálogo exportado, que no está en el repositorio.
+
+## Lote 2 (aprobado por Benja el 12/12/2026 a las 02:17 UTC)
+
+Benja pidió corregir nombres, borrar duplicados, corregir fechas y descripciones cortas, aclarar la UChile y seguir. Esto cambia el lote anterior:
+
+- **Lote 1 incluido.** Las 13 fichas verificadas, más Hijos de Funcionarios (UChile), que queda como convocatoria anual con asignación automática en la matrícula.
+- **Nombres.** 45 fichas cambian de nombre: tildes en palabras comunes (Educación, Atención, Ejército, Indígena, Socioeconómica) y en topónimos (Maipú, Tomé, Copiapó, Peñaflor, etc.). La UNAB «Socioeconomica» pasa a «Beca Cursos Superiores UNAB». La BIT pasa a «Beca de Integración Territorial (BIT)».
+- **Duplicados desactivados (no borrados).** «Beca Copago UNAB» (misma beca que Cursos Superiores). «Beca de Mantención Educación Superior» (ficha 111, duplicada de BMES). La BMES queda inactiva porque ya no es postulable. Desactivar mantiene las relaciones y permite revertir.
+- **Fechas.** Juan Gómez Millas: cierre 6 de noviembre de 2026 a las 14:00, según Ventanilla Única (actualizada el 5/11). Es la fuente oficial más reciente entre las dos que dieron fechas distintas.
+- **Descripción corta (512 fichas).** Se deriva de la línea BENEFICIO de cada ficha, cortada en una oración completa cuando pasa de 200 caracteres. Son 8 fichas sin línea BENEFICIO; a esas se les pone «Beneficio no especificado en la ficha.», salvo UANDES Económica y UNAB Deportiva, que tienen texto manual desde la fuente oficial. Detalle en `descripciones_cortas_512.csv`.
+- **Límites de columna.** El monto de Hijos de Funcionarios se acortó a 255 caracteres (la columna lo exige).
+
+**Resultado en la base de prueba:** 360 fichas activas y 360 anuales (antes 363; se desactivan 3). Las 512 fichas siguen en el catálogo.
+
+**Archivos del lote 2:**
+- `simular_lote2.sql`: termina en ROLLBACK.
+- `aplicar_lote2.sql`: termina en COMMIT. No se ha ejecutado en producción.
+- `revertir_lote2.sql`: restaura desde las tablas de respaldo completas.
+- `cambios_lote2.csv`: 87 cambios de campo, antes y después.
+- `descripciones_cortas_512.csv`: descripción corta anterior y nueva de las 512 fichas.
+
+**Prueba:** PostgreSQL 16 local, base UTF-8, con las 512 fichas. Simulacro sin errores, aplicación, guardia de doble aplicación y reversión, que deja fichas, requisitos y documentos idénticos al estado anterior (solo sube el número de versión).
+
+**Pendiente:** aplicar en producción. La clave SSH la escribe Benja, así que la aplicación la corre él desde su PC.
