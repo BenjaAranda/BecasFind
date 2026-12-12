@@ -13,6 +13,9 @@ import { buttonLink, buttonPrimary, buttonSecondary, eyebrow, fieldInput, focusR
 import { usePageTitle } from '../hooks/usePageTitle';
 import { formatCount } from '../utils/numbers';
 
+const PAGE_SIZES = [25, 50, 100];
+const DEFAULT_PAGE_SIZE = 25;
+
 const sortOptions = [
   ['relevancia', 'Más relevantes'], ['fechaAsc', 'Más próximas a vencer'], ['fechaDesc', 'Mayor plazo'],
   ['montoAsc', 'Menor importe dentro de cada grupo'], ['montoDesc', 'Mayor importe dentro de cada grupo'],
@@ -44,8 +47,8 @@ export default function SearchPage() {
   const idTipoInstitucion = searchParams.get('cat') || '';
   const sort = searchParams.get('sort') || 'relevancia';
   const page = Math.max(0, Number.parseInt(searchParams.get('page') || '0') || 0);
-  const requestedSize = Number(searchParams.get('size') || 12);
-  const pageSize = [12, 50, 100].includes(requestedSize) ? requestedSize : 12;
+  const requestedSize = Number(searchParams.get('size') || DEFAULT_PAGE_SIZE);
+  const pageSize = PAGE_SIZES.includes(requestedSize) ? requestedSize : DEFAULT_PAGE_SIZE;
   const tab = isAuthenticated && searchParams.get('mode') === 'recomendar' ? 'recomendar' : 'buscar';
   const vista = searchParams.get('vista') || '';
   const estatales = vista === 'estatales';
@@ -93,8 +96,8 @@ export default function SearchPage() {
       setLoading(true);
       setError('');
       const p = Math.max(0, Number.parseInt(params.get('page') || '0') || 0);
-      const sz = Number(params.get('size') || 12);
-      const size = [12, 50, 100].includes(sz) ? sz : 12;
+      const sz = Number(params.get('size') || DEFAULT_PAGE_SIZE);
+      const size = PAGE_SIZES.includes(sz) ? sz : DEFAULT_PAGE_SIZE;
       const number = (key: string) => params.get(key) ? Number(params.get(key)) : undefined;
       try {
         if (['region', 'tipo', 'inst', 'cat'].some(key => params.has(key) && !Number.isFinite(number(key)))) {
@@ -205,7 +208,7 @@ export default function SearchPage() {
   const advancedCount = chips.filter(([key]) => key !== 'q').length;
   const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
   const lastShown = Math.min(totalElements, (page + 1) * pageSize);
-  const pills = (pressed: boolean) => `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 ${focusRing} ${pressed ? 'border-primary bg-primary text-white shadow-[0_1px_2px_rgb(11_60_117/0.25)]' : 'border-hairline-strong bg-white text-primary hover:border-primary/40 hover:bg-primary-wash'}`;
+  const pills = (pressed: boolean) => `inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100 ${focusRing} ${pressed ? 'border-primary bg-primary text-white shadow-[0_1px_2px_rgb(26_95_180/0.25)]' : 'border-hairline-strong bg-white text-primary hover:border-primary/40 hover:bg-primary-wash'}`;
 
   return (
     <div className="min-h-screen bg-canvas-soft">
@@ -349,9 +352,7 @@ export default function SearchPage() {
                     <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
                       <label htmlFor="page-size" className="text-sm text-body">Resultados por página</label>
                       <select id="page-size" value={pageSize} onChange={e => updateParam('size', e.target.value, true)} className={`${fieldInput} w-20 pr-8`}>
-                        <option value={12}>12</option>
-                        <option value={50}>50</option>
-                        <option value={100}>100</option>
+                        {PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
                       </select>
                     </div>
                   </nav>

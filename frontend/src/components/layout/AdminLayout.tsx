@@ -23,7 +23,7 @@ export default function AdminLayout() {
       <aside className="bg-primary text-white shrink-0 lg:w-60 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col">
         <div className="p-5 border-b border-white/15 flex items-center justify-between gap-4">
           <div><Link to="/" className="inline-flex items-center gap-2 rounded font-semibold text-lg focus-visible:outline-2 focus-visible:outline-offset-4"><GraduationCap size={27} aria-hidden="true" /> BecasFind</Link>
-            <p className="text-xs text-primary-tint mt-1">Panel de Administración</p></div>
+            <p className="text-xs text-primary-tint-soft mt-1">Panel de Administración</p></div>
           <button ref={toggle} type="button" aria-label={open ? 'Cerrar navegación administrativa' : 'Abrir navegación administrativa'} aria-expanded={open} aria-controls="admin-navigation"
             onClick={() => setOpen(current => !current)} className="lg:hidden min-h-11 min-w-11 flex items-center justify-center rounded-sm border border-white/30 focus-visible:outline-2 focus-visible:outline-offset-2">
             {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
@@ -31,7 +31,7 @@ export default function AdminLayout() {
         </div>
         <div id="admin-navigation" className={`${open ? 'flex' : 'hidden'} flex-col lg:flex lg:flex-1`}>
           <nav aria-label="Administración" className="flex-1 p-4 space-y-2">
-            <p className="px-3 mb-4 text-[10px] uppercase tracking-[0.18em] text-primary-tint">Gestionar contenido</p>
+            <p className="px-3 mb-4 text-[10px] uppercase tracking-[0.18em] text-primary-tint-soft">Gestionar contenido</p>
             <NavLink to="/admin/becas" onClick={() => setOpen(false)} className={linkClass}><LayoutGrid size={17} aria-hidden="true" /> Becas</NavLink>
             <NavLink to="/admin/usuarios" onClick={() => setOpen(false)} className={linkClass}><Users size={17} aria-hidden="true" /> Usuarios</NavLink>
           </nav>

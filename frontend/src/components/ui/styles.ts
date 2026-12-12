@@ -4,7 +4,7 @@ export const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2
 
 const press = 'transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.97] motion-reduce:transition-colors motion-reduce:active:scale-100';
 
-export const buttonPrimary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-[0_1px_2px_rgb(11_60_117/0.25)] hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60 ${press} ${focusRing}`;
+export const buttonPrimary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-[0_1px_2px_rgb(26_95_180/0.25)] hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60 ${press} ${focusRing}`;
 export const buttonSecondary = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-hairline-strong bg-white px-4 text-sm font-medium text-primary hover:border-primary/40 hover:bg-primary-wash disabled:opacity-60 ${press} ${focusRing}`;
 export const buttonLink = `inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-primary underline decoration-1 underline-offset-4 hover:decoration-2 ${focusRing}`;
 

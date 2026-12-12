@@ -2,14 +2,14 @@
 name: BecasFind
 description: Portal público de becas para estudiantes en Chile. Institucional, sobrio y legible.
 colors:
-  primary: "#0b3c75"          # marca, títulos, botón principal
-  primary-hover: "#082e5b"
-  primary-mid: "#164e8c"
-  secondary: "#375b80"        # texto de apoyo, iconos, etiquetas
+  primary: "#1a5fb4"          # marca, títulos, botón principal
+  primary-hover: "#154f98"
+  primary-mid: "#2b70c6"
+  secondary: "#3b6ea5"        # texto de apoyo, iconos, etiquetas
   primary-wash: "#eff6ff"     # avisos informativos, estado activo
   primary-tint: "#bfdbfe"
   primary-tint-soft: "#dbeafe"
-  ink-deep: "#16324f"         # texto principal
+  ink-deep: "#17375c"         # texto principal
   body: "#475569"             # texto secundario
   hairline: "#dbe3ed"         # bordes de tarjetas
   hairline-strong: "#cbd5e1"
@@ -23,6 +23,8 @@ colors:
   pending-wash: "#fffbeb"
   danger: "#991b1b"           # errores, cerrada
   danger-wash: "#fef2f2"
+  chile-blue: "#0039a6"       # solo bandera y franja tricolor de la portada
+  chile-red: "#d52b1e"
 typography:
   family: "Inter Variable (autoalojada con @fontsource-variable/inter), system-ui de respaldo"
   h1: "text-3xl/4xl, semibold, tracking-tight, color primary"

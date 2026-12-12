@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 
 test('portada anónima explica acceso y ofrece registro y login', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('estudiando');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('BecasFind');
+  await expect(page.getByText('Más caminos para seguir estudiando.')).toBeVisible();
   await expect(page.getByText('Explora gratis y sin cuenta. Inicia sesión solo para guardar tu perfil y favoritas o acceder como administrador.')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('cientos de becas');
   await expect(page.locator('main')).not.toContainText('realmente puedes obtener');

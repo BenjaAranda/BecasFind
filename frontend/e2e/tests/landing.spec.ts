@@ -5,7 +5,8 @@ test('CP-60: Landing Page muestra hero, features y footer', async ({ page }) => 
   await page.goto('/');
   
   // Hero section
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('estudiando');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('BecasFind');
+  await expect(page.getByText('Más caminos para seguir estudiando.')).toBeVisible();
   
   // Feature cards
   await expect(page.getByRole('heading', { name: 'Explora tus opciones', exact: true })).toBeVisible();
