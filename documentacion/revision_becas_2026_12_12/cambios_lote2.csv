@@ -52,6 +52,9 @@ d3f2c97f-4976-42ea-873e-e02075222ed1,Beca de Integración Territorial (BIT) — 
 d3f2c97f-4976-42ea-873e-e02075222ed1,Beca de Integración Territorial (BIT) — Juan Fernández,url,https://www.junaeb.cl/beca-integracion-territorial-bit-educacion-superior/,https://www.junaeb.cl/becas-junaeb/beca-integracion-territorial-bit-educacion-superior/
 d3f2c97f-4976-42ea-873e-e02075222ed1,Beca de Integración Territorial (BIT) — Juan Fernández,monto,"18,7 UTM anuales en 10 cuotas para mantención y 3,73 UTM para traslado en 2 cuotas, según Ayuda Mineduc para Juan Fernández. No convertir UTM a pesos.","Equivale a 18,7 UTM al año, pagado en 10 cuotas, más una asignación de traslado en 2 cuotas según la zona de residencia (tabla oficial: Isla de Pascua 18,65 UTM; Juan Fernández 3,73 UTM; Los Lagos, Aysén y Magallanes 5,79 UTM). No convertir UTM a pesos."
 d3f2c97f-4976-42ea-873e-e02075222ed1,Beca de Integración Territorial (BIT) — Juan Fernández,periodo,"Se postula cada año en el Portal de Becas Junaeb (proceso 2027: del 1 de diciembre de 2026 al 29 de enero de 2027, a las 12:00).","Se postula o renueva cada año en el Portal de Becas Junaeb. Proceso 2027: del 1 de diciembre de 2026 al 29 de enero de 2027, a las 12:00 horas."
+436dd866-ffd8-48a5-90b6-18cde836cd74,Beca Municipal de Educación Superior,periodo,La municipalidad abre esta beca cada año; las fechas del próximo proceso se publican en su sitio oficial.,Duplicado de la beca municipal de Molina (ficha 0ae3b7e4). Desactivada el 12/12/2026.
+436dd866-ffd8-48a5-90b6-18cde836cd74,Beca Municipal de Educación Superior,estado_activa,True,False
+436dd866-ffd8-48a5-90b6-18cde836cd74,Beca Municipal de Educación Superior,convocatoria_anual,True,False
 245e6918-ab24-47e1-b9b3-589f068d919e,Beca Municipal de Educación Superior Copiapo,nombre,Beca Municipal de Educación Superior Copiapo,Beca Municipal de Educación Superior Copiapó
 890fd860-4849-4926-b966-f5bff508a257,Beca Municipal Educación Superior San Ramon,nombre,Beca Municipal Educación Superior San Ramon,Beca Municipal Educación Superior San Ramón
 27c77d21-e30e-4bc3-9f08-ceaa37a11068,Beca Socioeconomica UFT,nombre,Beca Socioeconomica UFT,Beca Socioeconómica UFT
@@ -74,6 +77,8 @@ a878f54c-7336-4e07-9200-11dbd1eefb8a,Beca Municipal Educación Superior San Jose
 825e30aa-51eb-4d0a-aba5-7a25a3ea508e,Beca Municipal de Educación Superior Vicuna,nombre,Beca Municipal de Educación Superior Vicuna,Beca Municipal de Educación Superior Vicuña
 bc02cf2f-a0e5-44a1-8c16-c372a1ea186b,Beca de Apoyo Socioeconomico UAH,nombre,Beca de Apoyo Socioeconomico UAH,Beca de Apoyo Socioeconómico UAH
 521ecc43-cd7d-41b7-9268-01e834c4fa44,Beca Municipal de Asistencialidad Chaiten,nombre,Beca Municipal de Asistencialidad Chaiten,Beca Municipal de Asistencialidad Chaitén
+0ae3b7e4-d5e4-463d-bc04-89aaa0f8fc4b,Beca Municipal de Educación Superior Molina,url,,https://web.molina.cl/?p=81376
+0ae3b7e4-d5e4-463d-bc04-89aaa0f8fc4b,Beca Municipal de Educación Superior Molina,periodo,La municipalidad abre esta beca cada año; las fechas del próximo proceso se publican en su sitio oficial.,Resultados de la Beca Municipal de Educación Superior 2026 publicados por la municipalidad (7/05/2026). Calendario 2026 no confirmado en la fuente oficial.
 02db0f19-ae9b-4ee3-bb70-fc882db88331,Beca Municipal de Educación Superior Pucon,nombre,Beca Municipal de Educación Superior Pucon,Beca Municipal de Educación Superior Pucón
 93a1499e-6648-4815-ad49-7c3b5446670b,Beca Municipal Educación Superior Chanaral,nombre,Beca Municipal Educación Superior Chanaral,Beca Municipal Educación Superior Chañaral
 c580abd3-aac0-466c-9f6b-c0c8b96c5c45,Beca Municipal Educación Superior Concon,nombre,Beca Municipal Educación Superior Concon,Beca Municipal Educación Superior Concón

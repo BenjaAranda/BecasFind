@@ -113,11 +113,13 @@ Benja pidió corregir nombres, borrar duplicados, corregir fechas y descripcione
 - **Lote 1 incluido.** Las 13 fichas verificadas, más Hijos de Funcionarios (UChile), que queda como convocatoria anual con asignación automática en la matrícula.
 - **Nombres.** 45 fichas cambian de nombre: tildes en palabras comunes (Educación, Atención, Ejército, Indígena, Socioeconómica) y en topónimos (Maipú, Tomé, Copiapó, Peñaflor, etc.). La UNAB «Socioeconomica» pasa a «Beca Cursos Superiores UNAB». La BIT pasa a «Beca de Integración Territorial (BIT)».
 - **Duplicados desactivados (no borrados).** «Beca Copago UNAB» (misma beca que Cursos Superiores). «Beca de Mantención Educación Superior» (ficha 111, duplicada de BMES). La BMES queda inactiva porque ya no es postulable. Desactivar mantiene las relaciones y permite revertir.
+- **Molina.** Hay dos fichas municipales para la misma beca. Se desactiva la genérica (436dd866). La otra (0ae3b7e4) recibe el enlace oficial del municipio (resultados 2026 publicados el 7/05/2026). El calendario 2026 no está confirmado.
+- **Calendario contradictorio (60 fichas).** No son contradicciones reales: son becas de convocatoria anual con la convocatoria 2026 ya cerrada. Eso es el estado esperado. No se cambian.
 - **Fechas.** Juan Gómez Millas: cierre 6 de noviembre de 2026 a las 14:00, según Ventanilla Única (actualizada el 5/11). Es la fuente oficial más reciente entre las dos que dieron fechas distintas.
 - **Descripción corta (512 fichas).** Se deriva de la línea BENEFICIO de cada ficha, cortada en una oración completa cuando pasa de 200 caracteres. Son 8 fichas sin línea BENEFICIO; a esas se les pone «Beneficio no especificado en la ficha.», salvo UANDES Económica y UNAB Deportiva, que tienen texto manual desde la fuente oficial. Detalle en `descripciones_cortas_512.csv`.
 - **Límites de columna.** El monto de Hijos de Funcionarios se acortó a 255 caracteres (la columna lo exige).
 
-**Resultado en la base de prueba:** 360 fichas activas y 360 anuales (antes 363; se desactivan 3). Las 512 fichas siguen en el catálogo.
+**Resultado en la base de prueba:** 359 fichas activas y 359 anuales (antes 363; se desactivan 4). Las 512 fichas siguen en el catálogo.
 
 **Archivos del lote 2:**
 - `simular_lote2.sql`: termina en ROLLBACK.

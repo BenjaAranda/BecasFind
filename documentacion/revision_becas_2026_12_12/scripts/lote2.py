@@ -56,6 +56,12 @@ for p, nota in (("c40dabd6", "Duplicado de Beca Cursos Superiores UNAB (misma be
     r = rows[por_prefijo(p)]
     r.update({"estado_activa": False, "convocatoria_anual": False, "periodo": nota})
 
+# 3b. Molina: dos fichas municipales para la misma beca (una sin enlace). Se desactiva la genérica y la otra recibe el enlace oficial.
+rows[por_prefijo("436dd866")].update({"estado_activa": False, "convocatoria_anual": False,
+    "periodo": "Duplicado de la beca municipal de Molina (ficha 0ae3b7e4). Desactivada el %s." % FECHA})
+rows[por_prefijo("0ae3b7e4")].update({"url": "https://web.molina.cl/?p=81376",
+    "periodo": "Resultados de la Beca Municipal de Educación Superior 2026 publicados por la municipalidad (7/05/2026). Calendario 2026 no confirmado en la fuente oficial."})
+
 # 4. Nombres.
 NOMBRES = {
     "3e8215fc": "Beca Cursos Superiores UNAB",
