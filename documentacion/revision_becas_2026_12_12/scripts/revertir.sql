@@ -1,0 +1,23 @@
+-- Revierte el lote 2 (12/12/2026) desde las tablas de respaldo completas.
+BEGIN;
+UPDATE becas b SET
+  nombre = s.nombre,
+  descripcion_corta = s.descripcion_corta,
+  descripcion_larga = s.descripcion_larga,
+  monto_cobertura = s.monto_cobertura,
+  fecha_inicio_postulacion = s.fecha_inicio_postulacion,
+  fecha_cierre_postulacion = s.fecha_cierre_postulacion,
+  url_oficial = s.url_oficial,
+  estado_activa = s.estado_activa,
+  convocatoria_anual = s.convocatoria_anual,
+  periodo_postulacion = s.periodo_postulacion,
+  version = b.version + 1
+FROM becas_respaldo_revision_@TAG@ s
+WHERE b.id_beca = s.id_beca;
+
+DELETE FROM requisitos_perfil rp USING becas_respaldo_revision_@TAG@ s WHERE rp.id_beca = s.id_beca;
+INSERT INTO requisitos_perfil SELECT * FROM requisitos_respaldo_revision_@TAG@;
+
+DELETE FROM documentos_requeridos dr USING becas_respaldo_revision_@TAG@ s WHERE dr.id_beca = s.id_beca;
+INSERT INTO documentos_requeridos SELECT * FROM documentos_respaldo_revision_@TAG@;
+COMMIT;
