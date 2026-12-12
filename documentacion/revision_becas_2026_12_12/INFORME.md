@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción. Los lotes 1, 2 y 3 están probados en una base local y esperan la confirmación escrita de Benja. Benja pidió terminar todos los lotes antes de publicar; los lotes 4 y 5 están descritos al final de este informe.
+**Estado:** nada se ha aplicado a producción. Los lotes 1, 2, 3 y 4 están probados en una base local y esperan la confirmación escrita de Benja. Benja pidió terminar todos los lotes antes de publicar; el lote 5 se describe al final de este informe cuando termine.
 
 ## Resumen
 
@@ -164,11 +164,11 @@ Ejemplos:
 | Ficha (id corto) | Motivo |
 |---|---|
 | Cerro Sombrero (6fc9b420) | La página citada es de la beca Primavera |
-| Petorca (75e2f5b1) | El nombre dice «Mantención»; la página es de Educación Superior. Las fechas de la base (14 al 21 de octubre) no aparecen |
+| Petorca (75e2f5b1) | El nombre dice «Mantención» y la página es de Educación Superior. Las fechas de la base (14 al 21 de octubre) sí coinciden con la página, pero la identidad queda dudosa |
 | San Rosendo (23278ac1) | Nombre «Devolución de Matrícula»; la página dice «Beca de Apoyo en Gastos Estudiantiles» |
 | Bulnes (8ad49966) | Nombre «Transporte»; la página dice «Beca de Estudios 2026» |
 | Cañete (1d6ba3fc) | El nombre dice 2025 |
-| UACh Laborancia (4c9c4533) | Las fechas de la base son las de alimentación; la página no muestra fechas |
+| UACh Laborancia (4c9c4533) | Las fechas de la base (3 al 21 de agosto) sí coinciden con la página de la beca de estímulo. No hay cambio de fechas; ver lote 4 |
 | Sagrada Familia (9b4b7934) | Base del 10 al 31 de julio; el artículo dice 13 de julio |
 | Cunco (66adbcf6) | Base del 6 al 30 de abril; la página se publicó el 30 de marzo |
 | Imda (c7a19c94) | Base del 19 al 23 de octubre; la página no muestra fechas |
@@ -187,3 +187,45 @@ Decisión para Benja: si conoce la fuente correcta de alguna de estas diez, se a
 **Archivos del lote 3:** `aplicar_lote3.sql` (termina en COMMIT), `simular_lote3.sql` (termina en ROLLBACK), `revertir_lote3.sql`, `cambios_lote3.csv` y `scripts/lote3.py`. No se ha ejecutado en producción.
 
 **Caveat de motor:** producción usa PostgreSQL 17 y las pruebas se hicieron en PostgreSQL 16. Antes de aplicar conviene repetir el simulacro en el mismo motor.
+
+## Lote 4 (35 fichas: RSH, NEM y documentos)
+
+Carga requisitos RSH y NEM, y listas de documentos, leídos de las páginas oficiales revisadas en el navegador. No toca nombres, fechas, estados ni descripciones, y no cambia la versión de las fichas. Script: `scripts/lote4.py`, con los datos en `scripts/lote4_datos.json`. Cada ficha, con su fuente y su nota, está en `cambios_lote4.csv`.
+
+De las 83 fichas de esas páginas, 38 tenían algún dato cargable. Tres se excluyeron por identidad dudosa, y 35 entran:
+- Petorca (75e2f5b1): la ficha se llama «Mantención» y la página es de educación superior.
+- Ovalle (55a8c454): la página es de un concejo municipal, no de la beca de la ficha.
+- Santo Tomás, Beca Familiar (ea8f47d1): la página es del descuento para hermanos.
+
+Las otras 45 quedan sin cambios: la página no da RSH, NEM ni documentos, es una página general, o el contenido está detrás de un enlace que no se abrió.
+
+**Reglas aplicadas:**
+- RSH: el tramo superior que dice la página. «Hasta 60%» se guarda como 60.
+- NEM: solo con un único umbral. Si la página da dos (uno para egresados de 4.º medio y otro para quienes ya cursan educación superior), queda vacío, igual que en el criterio de las becas BPR. El promedio universitario no es NEM.
+- Documentos: la lista se reemplaza solo si la página la da completa. Si dice «etc.» o remite a un reglamento, no se carga. Los documentos «si corresponde» quedan como no obligatorios.
+- PAES: no se cargó ninguno. La tabla de puntajes de UANDES PAES no se extrajo.
+
+**Ejemplos:**
+- Beca Municipal de Educación Superior de Cerro Navia: RSH 60 y lista de 9 documentos.
+- Beca Municipal Estudiantil de Galvarino: RSH 60, con certificado de nacimiento, cartola del RSH y certificado anual de notas.
+- Beca Municipal de Educación Superior de Futaleufú: RSH 70. La recepción de documentos cerró el 27 de marzo de 2026.
+
+**Casos a revisar:**
+- Beca Universidad de Chile (c8d21ab3): ya tenía RSH 90 y cinco documentos en la base. La página no da RSH, así que se conserva el 90, y su NEM de 6.0 coincide. Sus documentos no se reemplazan porque la página no da una lista.
+- INACAP, Beca Deportista Destacado: los documentos vienen de un texto de 2025.
+- UANDES NEM: el NEM depende de cada carrera, y la tabla no se extrajo. La página también menciona un promedio PAES 2026 de 660 puntos, que no se carga por ambigüedad.
+- Algarrobo: dos fichas comparten la misma página y reciben la misma lista de documentos. Una parece duplicada.
+- Longaví: el contenido está detrás de un enlace que no se abrió. Cunco: la página solo muestra el título. Sin datos en ambas.
+- Varias convocatorias 2026 ya cerraron (Galvarino, Futaleufú, La Unión, Chonchi y Collipulli). Sus requisitos son de la convocatoria 2026 y habrá que actualizarlos en la siguiente.
+
+**Corrección al lote 3:** Petorca y Laborancia no necesitan fechas nuevas, porque la base ya tiene las fechas que confirma la página oficial. Petorca sigue fuera por identidad. Laborancia (4c9c4533) tiene fechas del 3 al 21 de agosto de 2026, confirmadas por dae.uach.cl, pero su texto de periodo dice «Último proceso conocido». Si Benja lo quiere, se cambia por «Postulación del 3 al 21 de agosto de 2026» en una tanda pequeña.
+
+**Prueba (PostgreSQL 16, base con las 512 fichas y el lote 2 aplicado):**
+- Simulacro: termina en ROLLBACK, y la huella de requisitos, documentos y fichas no cambia.
+- Aplicación: los requisitos pasan de 9 a 24, y los documentos de 15 a 161.
+- Guardia: una segunda aplicación se detiene con «ya fue aplicado».
+- Reversión: restaura exactamente el estado previo (la huella coincide).
+
+**Orden:** los nombres de la guardia coinciden con la base con el lote 2 aplicado. Aplicar el lote 2 antes que el lote 4.
+
+**Archivos del lote 4:** `aplicar_lote4.sql` (termina en COMMIT), `simular_lote4.sql` (termina en ROLLBACK), `revertir_lote4.sql`, `cambios_lote4.csv`, `scripts/lote4.py` y `scripts/lote4_datos.json`. No se ha ejecutado en producción. Aplica el mismo caveat de PostgreSQL 17 que el lote 3.
