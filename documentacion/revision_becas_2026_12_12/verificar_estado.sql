@@ -1,5 +1,7 @@
 -- Verificación de solo lectura de las 512 fichas públicas (lotes 2 a 7b).
 -- No modifica datos. Imprime conteos y una huella (md5) del contenido publicado.
+-- Una ficha sin fila en requisitos_perfil se cuenta como sin requisitos (booleanos en false).
+-- Salida: fichas|activas|anuales|documentos|huella
 -- Uso: psql -At -f verificar_estado.sql  (la huella debe coincidir con la de la copia de referencia).
 WITH pub AS (
   SELECT b.* FROM becas b
@@ -521,8 +523,7 @@ SELECT (SELECT count(*) FROM pub) AS fichas,
        (SELECT count(*) FROM pub WHERE estado_activa) AS activas,
        (SELECT count(*) FROM pub WHERE convocatoria_anual) AS anuales,
        (SELECT count(*) FROM documentos_requeridos d JOIN pub p ON p.id_beca = d.id_beca) AS documentos,
-       (SELECT count(*) FROM requisitos_perfil r JOIN pub p ON p.id_beca = r.id_beca) AS requisitos,
        (SELECT md5(string_agg(x, E'\n' ORDER BY x)) FROM (
-  SELECT b.public_id::text || '|' || coalesce(b.nombre,'') || '|' || coalesce(b.descripcion_corta,'') || '|' || coalesce(b.descripcion_larga,'') || '|' || coalesce(b.monto_cobertura,'') || '|' || coalesce(b.fecha_inicio_postulacion::text,'') || '|' || coalesce(b.fecha_cierre_postulacion::text,'') || '|' || coalesce(b.url_oficial,'') || '|' || b.estado_activa::text || '|' || b.convocatoria_anual::text || '|' || coalesce(b.periodo_postulacion,'') || '|' || coalesce(r.rsh_maximo_porcentaje::text,'') || '|' || coalesce(r.nem_minimo::text,'') || '|' || coalesce(r.paes_minimo::text,'') || '|' || coalesce(r.es_para_primer_anio::text,'') || '|' || coalesce(r.es_para_curso_superior::text,'') || '|' || coalesce((SELECT string_agg(d.nombre_documento || '#' || d.es_obligatorio::text, ' ;; ' ORDER BY d.nombre_documento, d.es_obligatorio::text) FROM documentos_requeridos d WHERE d.id_beca = b.id_beca), '') AS x
+  SELECT b.public_id::text || '|' || coalesce(b.nombre,'') || '|' || coalesce(b.descripcion_corta,'') || '|' || coalesce(b.descripcion_larga,'') || '|' || coalesce(b.monto_cobertura,'') || '|' || coalesce(b.fecha_inicio_postulacion::text,'') || '|' || coalesce(b.fecha_cierre_postulacion::text,'') || '|' || coalesce(b.url_oficial,'') || '|' || b.estado_activa::text || '|' || b.convocatoria_anual::text || '|' || coalesce(b.periodo_postulacion,'') || '|' || coalesce(r.rsh_maximo_porcentaje::text,'') || '|' || coalesce(r.nem_minimo::text,'') || '|' || coalesce(r.paes_minimo::text,'') || '|' || coalesce(r.es_para_primer_anio,false)::text || '|' || coalesce(r.es_para_curso_superior,false)::text || '|' || coalesce((SELECT string_agg(d.nombre_documento || '#' || d.es_obligatorio::text, ' ;; ' ORDER BY d.nombre_documento, d.es_obligatorio::text) FROM documentos_requeridos d WHERE d.id_beca = b.id_beca), '') AS x
   FROM pub b LEFT JOIN requisitos_perfil r ON r.id_beca = b.id_beca
 ) t) AS huella;

@@ -296,7 +296,9 @@ Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1)
 
 Referencia: copia local en PostgreSQL 16 con la revisión previa a los lotes, a la que se aplicaron los lotes 2, 3, 4, 5, 6, 7 y 7b en ese orden, cada uno con código de salida 0. El archivo `verificar_estado.sql` es de solo lectura y calcula conteos y una huella (md5) de las 512 fichas públicas. Resultado de la copia:
 
-`512 fichas | 359 activas | 359 anuales | 188 documentos | 30 requisitos | huella 8332866eb6ed7f63e8d65f78aa324b92`
+`512 fichas | 359 activas | 359 anuales | 188 documentos | huella e9825d6d1e9a8a6cd2748057032c2e51`
+
+Una ficha sin fila en `requisitos_perfil` cuenta como sin requisitos (booleanos en false). Con esa regla, la copia de referencia y producción deben dar la misma huella.
 
 Si producción devuelve esa misma línea, su contenido coincide con lo que dicen los lotes del repo. Esta verificación queda pendiente hasta que la sesión del PC la ejecute.
 
