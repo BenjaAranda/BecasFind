@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** nada se ha aplicado a producción todavía. Los lotes 1 a 5 están probados en una base local. Benja corre los SQL desde su PC, en el orden 2, 3, 4 y 5. El lote 5 cambia 4 fichas. De los 12 PDF que quedaban, 11 se leyeron y ninguno cambia nada; queda 1 (Ranquil) sin leer por limitación del visor.
+**Estado:** los lotes 2 a 5 se aplicaron en producción desde el PC de Benja, según el reporte de esa sesión (no verificado desde el repo). Lote 4: la primera ejecución la frenó la guardia (33 de 35) porque el lote 2 cambió dos nombres; se corrigieron esos dos nombres en la guardia (commit 3318ef4) y se volvió a ejecutar. Total reportado: 528 fichas, 361 activas, 361 anuales, 528 requisitos y 188 documentos. De los 12 PDF que quedaban, 11 se leyeron y ninguno cambia nada; queda 1 (Ranquil) sin leer por limitación del visor. Lote 6 en preparación: enlace y fecha de inicio de la Beca de Atención Económica (UChile).
 
 ## Resumen
 
