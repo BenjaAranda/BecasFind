@@ -277,10 +277,13 @@ Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1)
 
 **Orden de aplicación en producción (lo corre Benja desde su PC):** lote 2, después lote 3, lote 4 y lote 5. El lote 4 necesita que el lote 2 esté aplicado antes. Antes de empezar, respaldo completo de la base.
 
-**Decisiones que siguen abiertas:**
-- Ranquil: leer de nuevo (si el visor lo permite) o dejarla inactiva.
-- Calle Larga y Las Cabras: Benja puede revisarlas si tiene acceso desde su red.
-- Petorca (75e2f5b1): identidad dudosa, sin cargar.
-- Ovalle (55a8c454): la página es de otro concejo, sin cargar.
-- Algarrobo: posible ficha duplicada, sin cambiar.
-- Teodoro: dos umbrales de NEM, sin cargar.
+**Decisiones pendientes resueltas el 13/12 con el criterio del proyecto** (sin fuente oficial propia no se publica como vigente; no se borra; duplicados solo con evidencia positiva):
+- Petorca (75e2f5b1): identidad dudosa. Se desactiva en el lote 7 (estado_activa y convocatoria_anual en false). Se conserva la ficha.
+- Ovalle (55a8c454): la página pertenece a otro concejo. Se desactiva en el lote 7.
+- Beca Ejército UANDES: se agrega el certificado de la Dirección de Bienestar como documento obligatorio (lote 7). Fechas 4/12/2026 a 7/1/2027 confirmadas.
+- Beca Armada de Chile UANDES: fechas 4/12/2026 a 7/1/2027 y enlace confirmados; sin cambio, porque la página no lista documentos.
+- BPR: el RSH ya está vacío, porque la beca tiene dos topes según la fecha de beneficio. Sin cambio.
+- Teodoro: dos umbrales de NEM. Sigue sin cargar NEM. Sin cambio.
+- Algarrobo: posible duplicado sin evidencia positiva individual. Sin cambio.
+- Ranquil: queda inactiva, sin fuente leída. Sin cambio.
+- Calle Larga y Las Cabras: sin fuente legible desde el navegador de Benja. Sin cambio hasta que él las revise desde su red.
