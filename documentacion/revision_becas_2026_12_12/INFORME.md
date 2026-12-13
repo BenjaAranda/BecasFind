@@ -308,3 +308,9 @@ Si producción devuelve esa misma línea, su contenido coincide con lo que dicen
 - 168 activas sin revisar contra fuente oficial.
 
 Lote 5: 11 de 12 PDF leídos; Ranquil queda sin leer por limitación del visor.
+
+**Resultado de la comparación con producción (13/12, solo lectura, sesión del PC):**
+- Coinciden los conteos (512 fichas, 359 activas, 359 anuales, 188 documentos) y las fechas, estados, enlaces, nombres y requisitos que tocan los lotes.
+- La huella total no coincide con la copia de referencia, y no sirve como prueba: la copia local tiene `descripcion_larga` más corta que producción en la mayoría de las fichas. Producción conserva el texto que tenía antes del lote 2 (la tabla de respaldo de producción lo confirma), y ningún lote lo cambia. La copia de referencia no reproduce ese texto, así que la comparación válida es campo por campo contra lo que cada lote cambia.
+- Las siete fichas con diferencias en documentos tienen los mismos conteos y la misma longitud total en ambos lados. La diferencia de md5 viene del orden de las filas (collation), no del contenido.
+- Lote 7c (16 descripciones con CRLF): aplicado en producción con COMMIT; ninguna descripción conserva `\r`.
