@@ -2,7 +2,7 @@
 
 Revisión del catálogo público de producción (512 fichas) pedida en el hilo «Revisar y actualizar todas las becas».
 
-**Estado:** los lotes 2 a 5 se aplicaron en producción desde el PC de Benja, según el reporte de esa sesión (no verificado desde el repo). Lote 4: la primera ejecución la frenó la guardia (33 de 35) porque el lote 2 cambió dos nombres; se corrigieron esos dos nombres en la guardia (commit 3318ef4) y se volvió a ejecutar. Total reportado: 528 fichas, 361 activas, 361 anuales, 528 requisitos y 188 documentos. De los 12 PDF que quedaban, 11 se leyeron y ninguno cambia nada; queda 1 (Ranquil) sin leer por limitación del visor. Lote 6, aplicado en producción el 13/12 (2 fichas, según el reporte de la sesión del PC, con COMMIT y respaldo previo): enlace oficial y fecha de inicio de la Beca de Atención Económica (UChile), y enlace oficial de la Beca Deportiva UNAB. Probado en copia local después de los lotes 2 a 5: el simulacro no cambia nada, la aplicación cambia 2 fichas, la guardia impide repetirla y la reversión restaura los valores. Archivos: `aplicar_lote6.sql`, `simular_lote6.sql` y `revertir_lote6.sql`. Lote 7 (13/12): desactiva Petorca y Ovalle y agrega el certificado de Beca Ejército. Aplicado en producción el 13/12 desde la sesión del PC, con respaldo previo; la sesión reporta que la tabla de respaldo existe y que Petorca y Ovalle quedaron inactivas. Lote 7b (13/12): quita el duplicado que el lote 7 creó en Beca Ejército. Aplicado con COMMIT tras simulacro, según la sesión del PC (respaldo previo de 1.680.479 bytes). Totales reportados tras el 7b: 528 fichas, 359 activas y 359 anuales. El lote 1 (borrador de 13 fichas, `aplicar_revision_BORRADOR.sql`) está incluido en el lote 2 y no se aplica por separado (sus 13 identificadores aparecen en `aplicar_lote2.sql`). Ver «Lote 7 y lote 7b».
+**Estado:** los lotes 2 a 5 se aplicaron en producción desde el PC de Benja, según el reporte de esa sesión (no verificado desde el repo). Lote 4: la primera ejecución la frenó la guardia (33 de 35) porque el lote 2 cambió dos nombres; se corrigieron esos dos nombres en la guardia (commit 3318ef4) y se volvió a ejecutar. Total reportado: 528 fichas en la base (512 públicas), 361 activas, 361 anuales y 188 documentos. Los 528 requisitos que se citaron antes eran un conteo mal planteado; en las 512 públicas hay 30 perfiles de requisitos (`requisitos_perfil`), y así lo reproduce la copia local. De los 12 PDF que quedaban, 11 se leyeron y ninguno cambia nada; queda 1 (Ranquil) sin leer por limitación del visor. Lote 6, aplicado en producción el 13/12 (2 fichas, según el reporte de la sesión del PC, con COMMIT y respaldo previo): enlace oficial y fecha de inicio de la Beca de Atención Económica (UChile), y enlace oficial de la Beca Deportiva UNAB. Probado en copia local después de los lotes 2 a 5: el simulacro no cambia nada, la aplicación cambia 2 fichas, la guardia impide repetirla y la reversión restaura los valores. Archivos: `aplicar_lote6.sql`, `simular_lote6.sql` y `revertir_lote6.sql`. Lote 7 (13/12): desactiva Petorca y Ovalle y agrega el certificado de Beca Ejército. Aplicado en producción el 13/12 desde la sesión del PC, con respaldo previo; la sesión reporta que la tabla de respaldo existe y que Petorca y Ovalle quedaron inactivas. Lote 7b (13/12): quita el duplicado que el lote 7 creó en Beca Ejército. Aplicado con COMMIT tras simulacro, según la sesión del PC (respaldo previo de 1.680.479 bytes). Totales reportados tras el 7b: 528 fichas, 359 activas y 359 anuales. El lote 1 (borrador de 13 fichas, `aplicar_revision_BORRADOR.sql`) está incluido en el lote 2 y no se aplica por separado (sus 13 identificadores aparecen en `aplicar_lote2.sql`). Ver «Lote 7 y lote 7b».
 
 ## Resumen
 
@@ -291,3 +291,18 @@ Ya coincidían: Muniteodoro (2), Providencia (1), San Joaquín (2), Contulmo (1)
 - Algarrobo: posible duplicado sin evidencia positiva individual. Sin cambio.
 - Ranquil: queda inactiva, sin fuente leída. Sin cambio.
 - Calle Larga y Las Cabras: sin fuente legible desde el navegador de Benja. Sin cambio hasta que él las revise desde su red.
+
+## Verificación de estado (13/12)
+
+Referencia: copia local en PostgreSQL 16 con la revisión previa a los lotes, a la que se aplicaron los lotes 2, 3, 4, 5, 6, 7 y 7b en ese orden, cada uno con código de salida 0. El archivo `verificar_estado.sql` es de solo lectura y calcula conteos y una huella (md5) de las 512 fichas públicas. Resultado de la copia:
+
+`512 fichas | 359 activas | 359 anuales | 188 documentos | 30 requisitos | huella 8332866eb6ed7f63e8d65f78aa324b92`
+
+Si producción devuelve esa misma línea, su contenido coincide con lo que dicen los lotes del repo. Esta verificación queda pendiente hasta que la sesión del PC la ejecute.
+
+**Estado de revisión de las 512 fichas públicas** (según los archivos del repo):
+- 217 con revisión de datos contra fuente oficial: 68 activas (verificadas en los lotes 1, 3 y 4) y las 149 inactivas (lote 5). Entre las activas están las becas abiertas revisadas el 13/12: Beca Ejército UANDES, Beca Armada de Chile UANDES, Beca de Alimentación UANDES, Beca Deportiva UNAB y Beca Hijos de Funcionarios.
+- 127 activas con solo enlace comprobado: 104 abren y muestran el nombre; 16 con nombre por revisar; 7 en que la página no nombra la beca.
+- 168 activas sin revisar contra fuente oficial.
+
+Lote 5: 11 de 12 PDF leídos; Ranquil queda sin leer por limitación del visor.
