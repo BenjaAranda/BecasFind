@@ -1,0 +1,1059 @@
+{
+ "fecha": "2026-12-12",
+ "fuente": "lote4 extracciones_dedup (páginas oficiales)",
+ "fichas": [
+  {
+   "indice": 0,
+   "public_id": "ab635eb3-897f-4358-8b8a-26488351e033",
+   "nombre": "Aporte Económico Municipal Algarrobo",
+   "institucion": "Municipalidad de Algarrobo",
+   "url": "https://munialgarrobo.cl/postulaciones-aporte-economico-municipal-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de matrícula o de alumno regular del año en curso",
+     true
+    ],
+    [
+     "Pagarés, contratos de prestación de servicios u otro documento que acredite el arancel",
+     true
+    ],
+    [
+     "Comprobante de arriendo o dividendo",
+     true
+    ],
+    [
+     "Liquidaciones de sueldo o declaraciones juradas de integrantes en edad laboral del grupo familiar",
+     true
+    ],
+    [
+     "Certificado de notas del último semestre cursado (educación superior)",
+     true
+    ],
+    [
+     "Certificado de notas de cuarto medio",
+     true
+    ],
+    [
+     "Certificado de participación en el subsistema Seguridades y Oportunidades (si corresponde)",
+     false
+    ],
+    [
+     "Registro Social de Hogares de la comuna de Algarrobo",
+     true
+    ],
+    [
+     "Formulario de postulación (Departamento Social)",
+     true
+    ]
+   ],
+   "nota": "Aporte Económico Municipal 2026: postulación en marzo y abril 2026 en el Departamento Social. Sin tramo RSH publicado. Posible duplicado con la otra ficha de Algarrobo."
+  },
+  {
+   "indice": 0,
+   "public_id": "3f6ac7f8-fa4a-4a82-8ef0-3f5904b7015f",
+   "nombre": "Beca Municipal de Educación Superior Algarrobo",
+   "institucion": "Municipalidad de Algarrobo",
+   "url": "https://munialgarrobo.cl/postulaciones-aporte-economico-municipal-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de matrícula o de alumno regular del año en curso",
+     true
+    ],
+    [
+     "Pagarés, contratos de prestación de servicios u otro documento que acredite el arancel",
+     true
+    ],
+    [
+     "Comprobante de arriendo o dividendo",
+     true
+    ],
+    [
+     "Liquidaciones de sueldo o declaraciones juradas de integrantes en edad laboral del grupo familiar",
+     true
+    ],
+    [
+     "Certificado de notas del último semestre cursado (educación superior)",
+     true
+    ],
+    [
+     "Certificado de notas de cuarto medio",
+     true
+    ],
+    [
+     "Certificado de participación en el subsistema Seguridades y Oportunidades (si corresponde)",
+     false
+    ],
+    [
+     "Registro Social de Hogares de la comuna de Algarrobo",
+     true
+    ],
+    [
+     "Formulario de postulación (Departamento Social)",
+     true
+    ]
+   ],
+   "nota": "Aporte Económico Municipal 2026: postulación en marzo y abril 2026 en el Departamento Social. Sin tramo RSH publicado. Posible duplicado con la otra ficha de Algarrobo."
+  },
+  {
+   "indice": 1,
+   "public_id": "1ef19ead-4f2a-489a-9f51-f7c966f6abd9",
+   "nombre": "Beca Municipal Educación Superior Cerro Navia",
+   "institucion": "Municipalidad de Cerro Navia",
+   "url": "https://www.cerronavia.cl/postula-a-la-beca-de-educacion-superior-2026-y-construye-tu-futuro/",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cédula de identidad por ambos lados",
+     true
+    ],
+    [
+     "Certificado de notas año 2025",
+     true
+    ],
+    [
+     "Certificado de alumno regular 2026",
+     true
+    ],
+    [
+     "Certificado de arancel (valor de la carrera)",
+     true
+    ],
+    [
+     "Certificado de renta actual de todos los miembros del hogar",
+     true
+    ],
+    [
+     "Registro Social de Hogares",
+     true
+    ],
+    [
+     "Indicar tipo de cuenta bancaria, número y banco",
+     true
+    ],
+    [
+     "Certificado de becas (si recibe otra ayuda)",
+     false
+    ],
+    [
+     "Certificado de participación en Seguridades y Oportunidades (Programa Familia)",
+     false
+    ]
+   ],
+   "nota": "RSH hasta tramo 60%. NEM: renovantes 5,0 y postulantes 5,5 en 2025; el campo guarda un solo mínimo, por eso queda vacío. Postulación 1 al 31 de marzo de 2026."
+  },
+  {
+   "indice": 1,
+   "public_id": "fec2dc6f-d651-41eb-972e-a9e418ee2e3d",
+   "nombre": "Programa Beca Municipal de Educación Superior",
+   "institucion": "Municipalidad de Cerro Navia",
+   "url": "https://www.cerronavia.cl/postula-a-la-beca-de-educacion-superior-2026-y-construye-tu-futuro/",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cédula de identidad por ambos lados",
+     true
+    ],
+    [
+     "Certificado de notas año 2025",
+     true
+    ],
+    [
+     "Certificado de alumno regular 2026",
+     true
+    ],
+    [
+     "Certificado de arancel (valor de la carrera)",
+     true
+    ],
+    [
+     "Certificado de renta actual de todos los miembros del hogar",
+     true
+    ],
+    [
+     "Registro Social de Hogares",
+     true
+    ],
+    [
+     "Indicar tipo de cuenta bancaria, número y banco",
+     true
+    ],
+    [
+     "Certificado de becas (si recibe otra ayuda)",
+     false
+    ],
+    [
+     "Certificado de participación en Seguridades y Oportunidades (Programa Familia)",
+     false
+    ]
+   ],
+   "nota": "RSH hasta tramo 60%. NEM: renovantes 5,0 y postulantes 5,5 en 2025; el campo guarda un solo mínimo, por eso queda vacío. Postulación 1 al 31 de marzo de 2026."
+  },
+  {
+   "indice": 2,
+   "public_id": "21b70095-4dfe-46aa-90ad-c3908ed358a0",
+   "nombre": "Beca Municipal Educación Superior Paine",
+   "institucion": "Municipalidad de Paine",
+   "url": "https://www.paine.cl/dideco-beca-superior/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad del postulante",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares",
+     true
+    ],
+    [
+     "Comprobante de matrícula",
+     true
+    ],
+    [
+     "Certificado anual de notas de cuarto medio (2025)",
+     true
+    ],
+    [
+     "Certificado de residencia",
+     true
+    ]
+   ],
+   "nota": "Formulario de becas de ingreso en DIDECO. Sin tramo RSH publicado en la página."
+  },
+  {
+   "indice": 2,
+   "public_id": "c3185637-8e0b-47ff-bd29-c1304407c9ad",
+   "nombre": "Beca Municipal para la Educación Superior Paine",
+   "institucion": "Municipalidad de Paine",
+   "url": "https://www.paine.cl/dideco-beca-superior/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad del postulante",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares",
+     true
+    ],
+    [
+     "Comprobante de matrícula",
+     true
+    ],
+    [
+     "Certificado anual de notas de cuarto medio (2025)",
+     true
+    ],
+    [
+     "Certificado de residencia",
+     true
+    ]
+   ],
+   "nota": "Formulario de becas de ingreso en DIDECO. Sin tramo RSH publicado en la página."
+  },
+  {
+   "indice": 6,
+   "public_id": "dec83ba5-bc47-487a-95ae-392055063d2e",
+   "nombre": "Beca Deportista Destacado",
+   "institucion": "INACAP",
+   "url": "https://portal.inacap.cl/es/financiamiento-estudiantil/becas/beca-deportista-destacado",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado deportivo o carta de presentación del club, asociación o federación, firmado por autoridad competente",
+     true
+    ],
+    [
+     "Compromiso firmado de representar a la institución en eventos deportivos",
+     true
+    ]
+   ],
+   "nota": "INACAP BECH Deportista Destacado: texto de 2025. Requiere ser seleccionado o preseleccionado nacional juvenil o adulto; promedio académico 4,8 o 5,0 (no es NEM). Sin RSH."
+  },
+  {
+   "indice": 9,
+   "public_id": "54d25af0-92b8-4e03-8ec0-5916895c9028",
+   "nombre": "Beca Titulado IP Chile",
+   "institucion": "IP Chile",
+   "url": "https://admision.ipchile.cl/continuidad",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Título técnico o profesional de institución de educación superior chilena acreditada",
+     true
+    ],
+    [
+     "Certificado laboral que acredite experiencia (si el título tiene más de 10 años)",
+     false
+    ],
+    [
+     "Título extranjero apostillado o legalizado (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "IP Chile continuidad: matrícula en 0 pesos y becas hasta 35%. Requiere título válido con antigüedad máxima de 10 años y carrera relacionada. Sin RSH ni NEM."
+  },
+  {
+   "indice": 10,
+   "public_id": "1d6ba3fc-74c3-41c5-aaaa-ea4b7bd74dbb",
+   "nombre": "Beca Municipal Ed. Superior Canete 2025",
+   "institucion": "Municipalidad de Canete",
+   "url": "https://municanete.cl/v2/becasmunicipales/",
+   "rsh": 70,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Ficha de postulación",
+     true
+    ],
+    [
+     "Fotocopia de cédula de identidad del postulante o renovante",
+     true
+    ],
+    [
+     "Certificado de alumno regular del año en curso",
+     true
+    ],
+    [
+     "Certificado de notas del año anterior o último período aprobado",
+     true
+    ],
+    [
+     "Liquidación de sueldo, colilla de pago de pensión o declaración de gastos del mes de febrero",
+     true
+    ],
+    [
+     "Ficha socioeconómica del grupo familiar",
+     true
+    ],
+    [
+     "Certificado de alumno regular de hermanos o hijo (si corresponde)",
+     false
+    ],
+    [
+     "Certificados médicos de integrantes del grupo familiar (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "Cañete 2025: RSH hasta 70%. Egresados de cuarto medio piden NEM 5,7; postulantes que ya estudian piden promedio 5,5 o 70% de ramos (dos mínimos, por eso NEM queda vacío). Documentos 2025 publicados; postulación en marzo. No compatible con otras becas municipales."
+  },
+  {
+   "indice": 11,
+   "public_id": "eda80e69-7f17-4c52-9e7c-6535c915376d",
+   "nombre": "Beca de Educación Superior Ilustre Municipalidad de Chonchi",
+   "institucion": "Municipalidad de Chonchi",
+   "url": "https://municipalidadchonchi.cl/web/beca-de-educacion-superior-municipal-2026/",
+   "rsh": 80,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad del postulante",
+     true
+    ],
+    [
+     "Certificado de alumno regular 2026",
+     true
+    ],
+    [
+     "Concentración de notas del último año cursado (educación superior ≥5,0; cuarto medio ≥ el mínimo indicado en la bases)",
+     true
+    ],
+    [
+     "Certificado de cotizaciones AFP de los últimos 12 meses (si trabaja por cuenta propia o informal)",
+     false
+    ],
+    [
+     "Certificado emitido por contador con promedio de ingresos (si es trabajador independiente formalizado)",
+     false
+    ],
+    [
+     "Colilla de pago de pensión del mes de abril (si hay personas mayores en el grupo)",
+     false
+    ],
+    [
+     "Certificado médico (si corresponde)",
+     false
+    ],
+    [
+     "Credencial de cuidador/a (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "Chonchi 2026: RSH hasta 80% del postulante. Notas: promedio 5,0 en educación superior (no es NEM). Fechas: difusión del 4 al 15 de mayo; postulaciones del 11 al 25 de mayo de 2026; resultados 17 de junio. Fechas no están en el lote 3."
+  },
+  {
+   "indice": 12,
+   "public_id": "0714d240-79cc-4583-83cc-b5cff8246167",
+   "nombre": "Beca Municipal Educación Superior Huechuraba",
+   "institucion": "Municipalidad de Huechuraba",
+   "url": "https://huechuraba.cl/sala-de-prensa/1720/detalle/postula-hasta-el-22-de-marzo",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cédula de identidad",
+     true
+    ],
+    [
+     "Certificado de alumno regular",
+     true
+    ],
+    [
+     "Notas del último año cursado",
+     true
+    ],
+    [
+     "Malla curricular",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares",
+     true
+    ],
+    [
+     "Cuenta RUT habilitada",
+     true
+    ]
+   ],
+   "nota": "Huechuraba 2026: RSH 40% a 60% de vulnerabilidad. Promedio anual 5,5 en educación superior (no es NEM). Matriculado en carrera de al menos 4 semestres. Postulación online 9 al 22 de marzo de 2026 (ya en lote 3)."
+  },
+  {
+   "indice": 19,
+   "public_id": "976b9336-ded8-4207-ae3b-2b9b9410f060",
+   "nombre": "Beca de Educación Superior Penalolen",
+   "institucion": "Municipalidad de Penalolen",
+   "url": "https://tramites.penalolen.cl/Tramites/ver/beca-municipal-educacion-superior",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad vigente",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares",
+     true
+    ],
+    [
+     "Comprobante de matrícula o certificado de alumno regular",
+     true
+    ],
+    [
+     "Concentración de notas del último año cursado (estudiantes de educación superior)",
+     true
+    ],
+    [
+     "Credencial de discapacidad (si corresponde)",
+     false
+    ],
+    [
+     "Certificado médico de enfermedad rara o catastrófica en el grupo familiar (si corresponde)",
+     false
+    ],
+    [
+     "Credencial de cuidador/a del Registro Social de Hogares (si corresponde)",
+     false
+    ],
+    [
+     "Carta de compromiso de probidad firmada por el postulante",
+     true
+    ]
+   ],
+   "nota": "Peñalolén: domicilio en la comuna y RSH hasta 60%. NEM mínimo 6,0 en cuarto medio; estudiantes de educación superior piden promedio 5,0 anual (dos mínimos, por eso NEM queda vacío)."
+  },
+  {
+   "indice": 21,
+   "public_id": "dddef2eb-17b8-43b7-a1cc-855b5fe705aa",
+   "nombre": "Beca Municipal de Educación Superior Pichilemu",
+   "institucion": "Municipalidad de Pichilemu",
+   "url": "https://pichilemu.cl/servicios/tramites/educacion/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cartola del Registro Social de Hogares con domicilio en Pichilemu",
+     true
+    ],
+    [
+     "Certificado de alumno regular del año vigente",
+     true
+    ],
+    [
+     "Certificado de notas del año anterior a la postulación",
+     true
+    ],
+    [
+     "Certificado de notas de cuarto medio (si recién ingresa a educación superior)",
+     false
+    ],
+    [
+     "Declaración notarial de ingresos del grupo familiar de los últimos tres meses",
+     true
+    ],
+    [
+     "Certificado médico por enfermedad crónica del postulante (si corresponde)",
+     false
+    ],
+    [
+     "Certificado de estudiantes hermanos del postulante (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "Pichilemu: período de postulación del 1 al 31 de marzo de cada año. Dirigida a estudiantes de educación superior que residen en la comuna. Sin tramo RSH publicado."
+  },
+  {
+   "indice": 23,
+   "public_id": "6638adb2-8ea1-40fc-82b6-2c9b2da608fc",
+   "nombre": "Beca Municipal y Beca Mérito Deportivo",
+   "institucion": "Municipalidad de Punitaqui",
+   "url": "https://www.munipunitaqui.cl/noticias/beca-al-merito-deportivo-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cédula de identidad por ambos lados",
+     true
+    ],
+    [
+     "Informe social emitido por profesional del municipio (antigüedad no superior a 60 días)",
+     true
+    ],
+    [
+     "Certificado de antecedentes para mayores de 14 años (antigüedad no superior a lo indicado en el reglamento)",
+     true
+    ],
+    [
+     "Cédula del tutor responsable si el postulante es menor de edad",
+     false
+    ],
+    [
+     "Acreditación de residencia permanente con Registro Social de Hogares",
+     true
+    ]
+   ],
+   "nota": "Punitaqui: Beca Mérito Deportivo 2026. Residente permanente de la comuna, acreditado por RSH (sin tramo). Lista de documentos parcial: la página la remite al reglamento. Periodo del primer día hábil de marzo al último día hábil de mayo de 2026."
+  },
+  {
+   "indice": 26,
+   "public_id": "4a1e3ab6-2492-4159-8718-cbdd03eae1a9",
+   "nombre": "Beca Municipal de Apoyo a la Educación Superior Quilleco",
+   "institucion": "Municipalidad de Quilleco",
+   "url": "https://municipalidadquilleco.cl/municipalidad-de-quilleco-aprueba-nueva-ordenanza-de-beca-municipal-para-educacion-superior/",
+   "rsh": 70,
+   "nem": null,
+   "paes": null,
+   "docs": null,
+   "nota": "Quilleco, nueva ordenanza: edad 18 a 28 años, RSH hasta 70% en la comuna, residencia y alumno regular. Postulación y renovación del 1 al 31 de marzo. No publica lista de documentos. Fechas no están en el lote 3."
+  },
+  {
+   "indice": 29,
+   "public_id": "a5aeebbd-0be7-48ea-825d-7cbb8099e7fb",
+   "nombre": "Beca Municipal de Educación Superior 2026",
+   "institucion": "Municipalidad de Rinconada",
+   "url": "https://munirinconada.cl/alta-afluencia-marco-inicio-de-postulacion-a-beca-municipal-de-educacion-superior-2026/",
+   "rsh": 40,
+   "nem": null,
+   "paes": null,
+   "docs": null,
+   "nota": "Rinconada 2026: aporte anual de 200.000 para el 40% más vulnerable del RSH, con residencia permanente y alumno regular. Promedio 6,0 en primer año y 5,0 desde segundo año (dos mínimos, por eso NEM queda vacío). Postulación presencial hasta el 20 de mayo de 2026 (ya en lote 3). Lista de documentos no publicada en la noticia."
+  },
+  {
+   "indice": 30,
+   "public_id": "9b4b7934-1f13-498e-b7dd-e0a13e7c9c6b",
+   "nombre": "Beca de Educación Superior Sagrada Familia",
+   "institucion": "Municipalidad de Sagrada Familia",
+   "url": "https://www.sagradafamilia.cl/municipio-de-sagrada-familia-abre-postulaciones-para-la-beca-de-educacion-superior/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Copia de la cédula de identidad",
+     true
+    ],
+    [
+     "Certificado de alumno regular vigente",
+     true
+    ],
+    [
+     "Certificado de concentración de notas del período anterior",
+     true
+    ],
+    [
+     "Declaración simple de veracidad de datos",
+     true
+    ],
+    [
+     "Documentos de cesantía reciente del sostenedor, o certificados médicos por enfermedades crónicas o discapacidad (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "Sagrada Familia 2026: residencia acreditada solo con RSH, sin tramo publicado. Promedio 5,0 en el semestre anterior (no es NEM). Apertura de postulación el 13 de julio de 2026; cierre no visible en la nota."
+  },
+  {
+   "indice": 31,
+   "public_id": "267423a8-fee4-4398-a4ea-0c96fdaa894e",
+   "nombre": "Beca Municipal de Educación Superior San Carlos",
+   "institucion": "Municipalidad de San Carlos",
+   "url": "https://munisancarlos.cl/municipio-de-san-carlos-inicia-postulacion-a-becas-municipales-y-aumenta-su-presupuesto-en-mas-del-27/",
+   "rsh": 70,
+   "nem": null,
+   "paes": null,
+   "docs": null,
+   "nota": "San Carlos 2026: postulación 100% online del 15 de enero al 15 de febrero de 2026 (ya en lote 3). RSH entre 40% y 70%. Matrícula vigente 2026. Lista de documentos no extraída (la nota la remite a la documentación académica, social y económica)."
+  },
+  {
+   "indice": 35,
+   "public_id": "23278ac1-625b-4224-b952-043c07b75daa",
+   "nombre": "Beca Municipal y Beca de Devolucion de Matrícula",
+   "institucion": "Municipalidad de San Rosendo",
+   "url": "https://municipalidadsanrosendo.cl/2026/03/postulacion-al-programa-de-ayuda-social-beca-de-apoyo-en-gastos-estudiantiles-2026/",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Copia de la cédula de identidad",
+     true
+    ],
+    [
+     "Certificado de alumno regular o comprobante de matrícula vigente",
+     true
+    ],
+    [
+     "Certificado que acredite situación especial (médico, cesantía o estudios de otro integrante) si el RSH supera 60%",
+     false
+    ]
+   ],
+   "nota": "San Rosendo: Beca de Apoyo en Gastos Estudiantiles 2026. RSH hasta 60% de vulnerabilidad; sobre 60% se exige una situación familiar especial. Entrega de antecedentes del 1 al 30 de abril de 2026. Identidad con la ficha «Devolución de Matrícula» pendiente (ya excluida en lote 3)."
+  },
+  {
+   "indice": 36,
+   "public_id": "846bcf1d-45f4-47e2-ad41-eb2ad963c3db",
+   "nombre": "Beca Municipal Teno",
+   "institucion": "Municipalidad de Teno",
+   "url": "https://www.teno.cl/portal2/beca-municipal-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad por ambos lados",
+     true
+    ],
+    [
+     "Certificado de alumno regular del año en curso",
+     true
+    ],
+    [
+     "Certificado de notas del año anterior con firma, timbre o código QR",
+     true
+    ],
+    [
+     "Concentración de notas de enseñanza media (NEM) para primer año de educación superior",
+     false
+    ],
+    [
+     "Certificado de salud con antigüedad máxima de un año (solo si hay problemas de salud)",
+     false
+    ]
+   ],
+   "nota": "Teno 2026: beca por buen rendimiento y familias de la comuna. Documentos se suben en PDF o JPG. RSH no visible en el extracto; el detalle está en la ordenanza municipal."
+  },
+  {
+   "indice": 37,
+   "public_id": "ee214984-660e-433b-80bd-1a2ccc48e3dd",
+   "nombre": "Beca Municipal Educación Superior Vichuquen",
+   "institucion": "Municipalidad de Vichuquen",
+   "url": "https://www.munivichuquen.cl/postula-a-la-beca-municipal-de-incentivo-a-la-educacion-superior-2026-no-pierdas-la-oportunidad/",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de notas del último año cursado",
+     true
+    ],
+    [
+     "Certificado de alumno regular 2026",
+     true
+    ],
+    [
+     "Fotocopia de cédula de identidad del postulante",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares vigente (marzo 2026)",
+     true
+    ]
+   ],
+   "nota": "Vichuquén 2026: RSH hasta 60% (excluyente), residencia en la comuna, alumno regular. Promedio 2025 de 5,5 para educación superior (no es NEM). No aplica a quienes ya fueron beneficiados. Postulación hasta el 31 de marzo de 2026 (ya en lote 3)."
+  },
+  {
+   "indice": 41,
+   "public_id": "4d808fec-66c5-4d13-9b72-b5265fc7fe68",
+   "nombre": "Beca Convenio Empresas Santo Tomas",
+   "institucion": "Santo Tomás",
+   "url": "https://www.tupuedes.cl/becas-y-beneficios/convenios/convenio-empresa-arauco/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de trabajador vigente emitido por RRHH de la empresa",
+     true
+    ],
+    [
+     "Certificado de parentesco y de nacimiento o matrimonio (si es hijo o cónyuge del trabajador)",
+     false
+    ]
+   ],
+   "nota": "Santo Tomás Convenio Arauco: descuento de 15% sobre el saldo que queda tras las becas externas. Es un convenio con la empresa, no una beca con RSH. Excluye modalidad online."
+  },
+  {
+   "indice": 42,
+   "public_id": "927af1a7-13bc-437a-9857-4bfcff1dea37",
+   "nombre": "Beca Deportiva Santo Tomas",
+   "institucion": "Santo Tomás",
+   "url": "https://www.tupuedes.cl/becas-y-beneficios/becas-internas/beca-deportista-destacado/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Antecedentes deportivos que acrediten alto rendimiento y presencia regional, nacional o internacional",
+     true
+    ],
+    [
+     "Formulario FUAS (alumnos nuevos)",
+     true
+    ],
+    [
+     "Certificado médico vigente de aptitud para la actividad deportiva (renovación)",
+     false
+    ],
+    [
+     "Currículum deportivo redactado por el DAE (renovación)",
+     false
+    ]
+   ],
+   "nota": "Santo Tomás Deportista Destacado: descuento de 50% a 100% del arancel por comité interno y cupos por sede. Renovación exige 75% de participación en entrenamientos y partidos y aprobar 75% de asignaturas. Sin RSH ni NEM."
+  },
+  {
+   "indice": 44,
+   "public_id": "1a82484e-1c2b-4867-a6b9-1f84c46c42d6",
+   "nombre": "Beca Titulado Santo Tomas",
+   "institucion": "Santo Tomás",
+   "url": "https://www.tupuedes.cl/becas-y-beneficios/descuentos/alumno-egresado-titulado-que-estudia-segunda-carrera/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de egreso o título de una carrera de Santo Tomás",
+     true
+    ]
+   ],
+   "nota": "Santo Tomás Descuento Egresado o Titulado: renovable por la duración formal de la segunda carrera. Sin RSH ni NEM."
+  },
+  {
+   "indice": 45,
+   "public_id": "de87a267-ac67-492e-9bf9-de4454db55b1",
+   "nombre": "Beca Deportiva UACh",
+   "institucion": "Universidad Austral de Chile",
+   "url": "https://diario.uach.cl/uach-abre-proceso-de-postulacion-a-beca-para-deportistas-destacados-as-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Formulario 1: antecedentes deportivos",
+     true
+    ],
+    [
+     "Formulario 2: antecedentes médicos",
+     true
+    ],
+    [
+     "Formulario 3: informe técnico del entrenador",
+     true
+    ],
+    [
+     "Currículum deportivo en PDF con certificaciones de federaciones y cartas de recomendación (postulantes nuevos)",
+     true
+    ]
+   ],
+   "nota": "UACh Beca Deportiva de Arancel 2026 (noticia del 21/03/2026): renovación y postulación nueva con formularios. Sin RSH ni NEM. Calendario de la convocatoria no visible en la noticia."
+  },
+  {
+   "indice": 53,
+   "public_id": "af05b33d-c588-4d50-a86f-91046ce852f6",
+   "nombre": "Beca Matrícula Familiar UCSC",
+   "institucion": "Universidad Católica de la Santísima Concepción",
+   "url": "https://sube.ucsc.cl/becas-y-financiamiento/beca-matricula-familiar/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Certificado de nacimiento de ambos hermanos",
+     true
+    ],
+    [
+     "Libreta de matrimonio o acuerdo de unión civil (si corresponde)",
+     false
+    ]
+   ],
+   "nota": "UCSC Beca Matrícula Familiar: para estudiantes nuevos de primer año de pregrado diurno con hermano ya matriculado en la UCSC, sin beneficio de arancel MINEDUC. Ambos hermanos regulares. Descuento de un hermano. Sin RSH ni NEM."
+  },
+  {
+   "indice": 56,
+   "public_id": "6cba2ff3-7c1a-4938-b511-d04b384ac4a2",
+   "nombre": "Beca Andres Bello",
+   "institucion": "Universidad de Chile",
+   "url": "https://uchile.cl/dbe/bab",
+   "rsh": null,
+   "nem": 6.0,
+   "paes": null,
+   "docs": null,
+   "nota": "UChile Beca Andrés Bello 2027: egresados de cuarto medio 2026 con Distinción de Trayectoria Educativa en PAES. NEM 6,0 o más. Sin importar la situación socioeconómica. Convocatoria del 4 al 28 de enero de 2027 (ya en lote 3). Reglamento en PDF, no leído."
+  },
+  {
+   "indice": 57,
+   "public_id": "bde44176-44ab-4658-bf1e-f785e009597f",
+   "nombre": "Beca Deportiva UChile",
+   "institucion": "Universidad de Chile",
+   "url": "https://www.deporteazul.cl/inicia-el-periodo-de-postulacion-para-las-becas-de-excelencia-deportiva-2026/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Registro del logro deportivo realizado entre el 1 de enero de 2025 y el 12 de abril de 2026",
+     true
+    ]
+   ],
+   "nota": "UChile Becas de Excelencia Deportiva 2026 (DDAF): 100%, 50% o 25% del arancel anual, 80 plazas. Estudiante regular de pregrado, sin sanciones, condición física apta (evaluación médica de la DDAF) y participación en selección nacional o similar. Postulación del 30 de marzo al 12 de abril de 2026 (ya en lote 3)."
+  },
+  {
+   "indice": 58,
+   "public_id": "c8d21ab3-66b0-45ad-8d2b-17c764918549",
+   "nombre": "Beca Universidad de Chile",
+   "institucion": "Universidad de Chile",
+   "url": "https://uchile.cl/dbe/buch",
+   "rsh": null,
+   "nem": 6.0,
+   "paes": null,
+   "docs": null,
+   "nota": "UChile BUCH (Admisión 2027): 100 becas de excelencia para cuarto medio 2026 con NEM 6,0 o más; cubre matrícula y arancel completo. Convocatoria del 21 de septiembre al 30 de octubre de 2026 (ya en lote 3). El extracto cortó la lista de documentos (cartola); releer."
+  },
+  {
+   "indice": 61,
+   "public_id": "ef6a9e50-6bea-4d10-95c6-200f80b09c44",
+   "nombre": "Beca de Alimentación UFRO",
+   "institucion": "Universidad de La Frontera",
+   "url": "https://admision.ufro.cl/becas-y-beneficios/programa-de-alimentacion-ufro/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Acreditar domicilio",
+     true
+    ]
+   ],
+   "nota": "UFRO Programa de Alimentación: almuerzo para quienes no tienen BAES y tienen beneficios de arancel. Consultas al correo del programa. Sin RSH ni NEM."
+  },
+  {
+   "indice": 74,
+   "public_id": "c7a19c94-6821-43ec-ae63-be7125b86796",
+   "nombre": "Beca Municipal Incentivo a la Educación Superior",
+   "institucion": "Municipalidad de Diego de Almagro",
+   "url": "https://imda.gob.cl/beca-municipal/",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Cédula de Identidad chilena vigente",
+     true
+    ],
+    [
+     "Certificado de Alumno Regular (segundo semestre del primer año, desde agosto)",
+     true
+    ],
+    [
+     "Licencia de Enseñanza Media con fecha de egreso y nombre del liceo",
+     true
+    ],
+    [
+     "Registro Social de Hogares o certificado de residencia",
+     true
+    ]
+   ],
+   "nota": "Diego de Almagro, Beca Incentivo a la Educación Superior: primer año de educación superior, egresados el año anterior del Liceo Manuel Magalhaes Medling, Liceo Diego de Almeida de El Salvador o CEIA de Diego de Almagro, con arraigo en la comuna. Sin porcentaje RSH ni promedio NEM en la página; el RSH aparece solo como documento o certificado de residencia."
+  },
+  {
+   "indice": 75,
+   "public_id": "b9768b49-2abf-47b8-9c5b-bd7c9ccd27f0",
+   "nombre": "Beca Municipal de Educación Superior El Bosque",
+   "institucion": "Municipalidad de El Bosque",
+   "url": "https://www.municipalidadelbosque.cl/noticias-elbosque/el-bosque-inicia-las-postulaciones-a-la-beca-municipal-de-educacion-superior-2026/",
+   "rsh": 70,
+   "nem": null,
+   "paes": null,
+   "docs": null,
+   "nota": "El Bosque, Beca Municipal de Educación Superior 2026 (noticia del municipio): residentes en carreras de al menos cuatro semestres, RSH de hasta 70% de vulnerabilidad y situación deficitaria actual. Promedio de 4° medio de 6.0 para 1° año y promedio anterior de 5.5 para 2° año o más: dos umbrales por grupo, por eso nem null. Lista de documentos parcial ('certificados de notas, cartola de RSH, etc.'), no se carga."
+  },
+  {
+   "indice": 76,
+   "public_id": "47306906-36c3-4a5a-b429-2204e715c9a0",
+   "nombre": "Beca Municipal Educación Superior Futaleufu",
+   "institucion": "Municipalidad de Futaleufu",
+   "url": "https://www.futaleufu.cl/2026/02/23/abren-proceso-de-postulacion-a-la-beca-municipal-2026-en-futaleufu/",
+   "rsh": 70,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Formulario de postulación (Anexo 1)",
+     true
+    ],
+    [
+     "Fotocopia de Cédula de Identidad",
+     true
+    ],
+    [
+     "Concentración de notas",
+     true
+    ],
+    [
+     "Certificado de matrícula o alumno regular (marzo 2026)",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares",
+     true
+    ],
+    [
+     "Credencial de discapacidad o certificados de programas sociales",
+     false
+    ]
+   ],
+   "nota": "Futaleufú Beca Municipal 2026 (noticia del 23/02/2026): residencia en la comuna, máximo 28 años al postular y RSH de hasta 70%. Promedio mínimo 5.5 para egresados de 4° medio y 4.5 para educación superior (sin reprobar dos o más asignaturas el año anterior): dos umbrales por grupo, por eso nem null. Recepción de documentos del 2 al 27 de marzo de 2026: ya cerrada."
+  },
+  {
+   "indice": 77,
+   "public_id": "d2182b03-0dc3-492e-99e7-96ee560fc231",
+   "nombre": "Beca Municipal Estudiantil Galvarino",
+   "institucion": "Municipalidad de Galvarino",
+   "url": "https://www.galvarinochile.cl/web/beca-municipal-2026/",
+   "rsh": 60,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Formulario de postulación",
+     true
+    ],
+    [
+     "Certificado de nacimiento",
+     true
+    ],
+    [
+     "Cartola vigente del Registro Social de Hogares (antigüedad máxima 30 días antes de postular)",
+     true
+    ],
+    [
+     "Certificado anual de notas (4° medio, o del último año cursado en educación superior)",
+     true
+    ],
+    [
+     "Certificado de matrícula o alumno regular del año de postulación",
+     true
+    ]
+   ],
+   "nota": "Galvarino, Beca Municipal Estudiantil 2026: alumnos regulares con clases presenciales, residencia en la comuna acreditada con RSH y tramo de 60% o inferior. Nota mínima 5.0 para egresados de 4° medio y 4.5 para quienes cursan educación superior: dos umbrales por grupo, por eso nem null. Postulación del 23/02 al 27/03/2026: ya cerrada. Certificados con firma electrónica deben traer código de verificación."
+  },
+  {
+   "indice": 78,
+   "public_id": "bf5876ae-5c03-4e17-956e-befbdf065784",
+   "nombre": "Beca Municipal de Educación Superior La Union",
+   "institucion": "Municipalidad de La Union",
+   "url": "https://www.munilaunioninfo.com/single-post/municipio-inicia-proceso-de-postulaci%25C3%25B3n-proceso-de-postulaci%25C3%25B3n-a-beca-de-educaci%25C3%25B3n-superior-2026",
+   "rsh": null,
+   "nem": null,
+   "paes": null,
+   "docs": [
+    [
+     "Fotocopia de cédula de identidad del alumno",
+     true
+    ],
+    [
+     "Fotocopia de cuenta RUT a nombre del postulante",
+     true
+    ],
+    [
+     "Concentración de notas 2025 con firma y timbre",
+     true
+    ],
+    [
+     "Cartola del Registro Social de Hogares y certificado de residencia",
+     true
+    ],
+    [
+     "Certificado de matrícula 2026 original",
+     true
+    ],
+    [
+     "Liquidación de sueldo de febrero 2026 o certificados de cotizaciones del grupo familiar",
+     true
+    ]
+   ],
+   "nota": "La Unión, Beca de Educación Superior 2026: 255 cupos y subvención mensual de $70.000. Notas mínimas 5.5 para egresados de 4° medio y 5.0 para educación superior: dos umbrales, por eso nem null. No da un porcentaje RSH en la página (solo cartola y residencia), por eso rsh null. Proceso cerrado el 31/03/2026."
+  }
+ ],
+ "excluidas": [
+  {
+   "indice": 18,
+   "public_id": "55a8c454-252a-4cab-a93f-5237f5cd5b51",
+   "nombre": "Beca de Educación Superior Municipal Ovalle",
+   "motivo": "Ovalle: identidad dudosa (página de concejo municipal)"
+  },
+  {
+   "indice": 20,
+   "public_id": "75e2f5b1-e021-4fe4-8534-fd2b2cf2c085",
+   "nombre": "Beca Municipal de Mantención Estudiantil",
+   "motivo": "Petorca: ficha de mantención con página de educación superior (identidad dudosa; ya excluida en lote 3)"
+  },
+  {
+   "indice": 43,
+   "public_id": "ea8f47d1-b670-4afc-a1e3-73626eb14baf",
+   "nombre": "Beca Familiar Santo Tomas",
+   "motivo": "Santo Tomás: ficha Beca Familiar con página de descuento para hermanos (identidad dudosa)"
+  }
+ ]
+}
