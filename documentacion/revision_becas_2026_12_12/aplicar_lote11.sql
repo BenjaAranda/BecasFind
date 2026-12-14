@@ -1,7 +1,7 @@
 -- Lote 11 · documentos y RSH de becas municipales con fuente vigente (14/12/2026)
 -- Melipeuco (2 fichas, bases 2026): RSH hasta 70% y lista de documentos. El NEM tiene dos umbrales
 -- (egresados y estudiantes en curso), por eso no se carga.
--- Purranque (ordenanza 05 de 26/09/2025): lista de documentos. Su monto y fechas ya están en la ficha.
+-- Purranque (ordenanza 05 de 26/09/2025): lista de documentos. Las bases no traen fechas; el monto ya está en la ficha.
 -- Las filas nuevas no reemplazan nada: estas tres fichas no tenían documentos ni RSH cargados.
 -- Para deshacer: revertir_lote11.sql.
 BEGIN;
