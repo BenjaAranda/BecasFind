@@ -1,6 +1,6 @@
 -- Revierte el lote 13: restaura enlace, nombre, fechas y monto de las cuatro fichas desde
--- becas_respaldo_lote13_20261214, y quita los requisitos y documentos cargados.
--- Antes del lote esas fichas no tenían requisitos ni documentos (la guardia lo comprueba al aplicar).
+-- becas_respaldo_lote13_20261214, devuelve a vacía la fila de requisitos y quita los documentos cargados.
+-- Antes del lote esas fichas tenían la fila de requisitos vacía y ningún documento (la guardia lo comprueba al aplicar).
 -- Solo si el lote 13 ya se aplicó.
 BEGIN;
 
@@ -31,8 +31,11 @@ WHERE d.id_beca = b.id_beca
     'c2d34bc4-82a0-44d4-b0b3-f1cd8232c1b6'::uuid
   );
 
-DELETE FROM requisitos_perfil r
-USING becas b
+UPDATE requisitos_perfil r SET
+  rsh_maximo_porcentaje = NULL,
+  nem_minimo = NULL,
+  es_para_primer_anio = false
+FROM becas b
 WHERE r.id_beca = b.id_beca
   AND b.public_id IN (
     'b5a8075b-4929-4962-9250-e02ee9fa6236'::uuid,

@@ -8,7 +8,8 @@
 --   queda sin cifra porque la fuente no la confirma.
 -- Renca (decreto 0496 de 27/02/2026, leído como imagen): RSH hasta 70%, NEM 5,5 para primer año y lista de documentos.
 --   Enlace, fechas y monto ya coinciden con el decreto.
--- Las filas nuevas no reemplazan nada: estas fichas no tenían documentos ni RSH cargados.
+-- Antes del lote, cada ficha tenía una fila de requisitos vacía (RSH, NEM y PAES en NULL) y ningún documento.
+-- Esa fila se completa; no se crea otra.
 -- Para deshacer: revertir_lote13.sql.
 BEGIN;
 
@@ -54,9 +55,11 @@ DECLARE
 BEGIN
   SELECT count(*) INTO n
   FROM requisitos_perfil r JOIN becas b ON b.id_beca = r.id_beca
-  WHERE b.public_id IN ('b5a8075b-4929-4962-9250-e02ee9fa6236'::uuid, '8595e873-ce70-4269-bf04-2ccaff04662c'::uuid, 'c2d34bc4-82a0-44d4-b0b3-f1cd8232c1b6'::uuid);
+  WHERE b.public_id IN ('b5a8075b-4929-4962-9250-e02ee9fa6236'::uuid, '8595e873-ce70-4269-bf04-2ccaff04662c'::uuid, 'c2d34bc4-82a0-44d4-b0b3-f1cd8232c1b6'::uuid)
+    AND (r.rsh_maximo_porcentaje IS NOT NULL OR r.nem_minimo IS NOT NULL OR r.paes_minimo IS NOT NULL
+         OR r.es_para_primer_anio OR r.es_para_curso_superior);
   IF n > 0 THEN
-    RAISE EXCEPTION 'Estas fichas ya tienen requisitos cargados (% filas). No se aplica nada.', n;
+    RAISE EXCEPTION 'Estas fichas ya tienen requisitos con datos (% filas). No se aplica nada.', n;
   END IF;
 
   SELECT count(*) INTO n
@@ -94,7 +97,7 @@ UPDATE becas SET
   version = version + 1
 WHERE public_id = 'c2d34bc4-82a0-44d4-b0b3-f1cd8232c1b6'::uuid;
 
--- Requisitos de perfil (RSH, NEM de primer año). Las fichas no tenían fila antes.
+-- Requisitos de perfil (RSH, NEM de primer año). Cada ficha ya tiene una fila vacía: se completa.
 INSERT INTO requisitos_perfil (id_beca, rsh_maximo_porcentaje, nem_minimo, es_para_primer_anio)
 SELECT b.id_beca, v.rsh, v.nem, v.primer
 FROM (VALUES
@@ -102,7 +105,11 @@ FROM (VALUES
   ('8595e873-ce70-4269-bf04-2ccaff04662c'::uuid, 80, NULL::numeric, false),
   ('c2d34bc4-82a0-44d4-b0b3-f1cd8232c1b6'::uuid, 70, NULL::numeric, false)
 ) AS v(public_id, rsh, nem, primer)
-JOIN becas b ON b.public_id = v.public_id;
+JOIN becas b ON b.public_id = v.public_id
+ON CONFLICT (id_beca) DO UPDATE SET
+  rsh_maximo_porcentaje = EXCLUDED.rsh_maximo_porcentaje,
+  nem_minimo = EXCLUDED.nem_minimo,
+  es_para_primer_anio = EXCLUDED.es_para_primer_anio;
 
 -- Documentos requeridos.
 CREATE TEMP TABLE docs_lote13 (
