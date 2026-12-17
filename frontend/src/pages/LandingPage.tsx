@@ -48,9 +48,11 @@ export default function LandingPage() {
           </svg>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
           <div className="text-white">
-            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4 text-sm font-medium text-white ring-1 ring-white/25 backdrop-blur-sm">
-              <ChileFlag className="h-5 w-[1.875rem] rounded-[3px] shadow-[0_1px_3px_rgb(0_0_0/0.3)]" />
-              Becas y beneficios para estudiar en Chile
+            {/* Etiqueta con bandera: ancho según el texto, sin pegarse a los bordes en móvil. Si no cabe en una línea
+                (pantallas de 320 px), pasa a dos líneas alineadas con la bandera en vez de cortarse. */}
+            <p className="mb-6 inline-flex max-w-full items-center gap-2 rounded-2xl bg-white/12 py-1.5 pl-1.5 pr-3 text-[0.8125rem] font-medium leading-snug text-white ring-1 ring-white/25 backdrop-blur-sm min-[400px]:rounded-full sm:gap-2.5 sm:pr-4 sm:text-sm">
+              <ChileFlag className="h-4 w-6 shrink-0 rounded-[3px] shadow-[0_1px_3px_rgb(0_0_0/0.3)] sm:h-5 sm:w-[1.875rem]" />
+              <span className="min-w-0 [text-wrap:balance]">Becas y beneficios para estudiar en Chile</span>
             </p>
             <h1 id="landing-title" translate="no" className="text-6xl font-bold leading-none tracking-[-0.045em] drop-shadow-[0_2px_12px_rgb(8_40_90/0.35)] sm:text-7xl lg:text-8xl">BecasFind</h1>
             <p className="mt-4 text-2xl font-semibold leading-snug tracking-[-0.015em] text-white sm:text-3xl">Más caminos para seguir estudiando.</p>
@@ -63,7 +65,7 @@ export default function LandingPage() {
                 {isAuthenticated ? 'Completar mi perfil' : 'Ya tengo cuenta'}
               </Link>
             </div>
-            <p className="mt-4 text-sm text-primary-tint-soft">{isAuthenticated ? 'Tus favoritas y tu perfil acompañan tu búsqueda.' : 'Explora gratis y sin cuenta. Inicia sesión solo para guardar tu perfil y favoritas o acceder como administrador.'}</p>
+            <p className="mt-4 text-sm text-primary-tint-soft">{isAuthenticated ? 'Tus favoritas y tu perfil acompañan tu búsqueda.' : 'Explora gratis y sin cuenta. Crea una cuenta solo si quieres guardar favoritas y recibir recomendaciones.'}</p>
           </div>
 
           <div className="rounded-2xl border border-white/60 bg-white/95 p-5 shadow-[0_24px_60px_-24px_rgb(8_46_91/0.55)] backdrop-blur-md supports-[backdrop-filter]:bg-white/90 sm:p-7">
@@ -73,7 +75,7 @@ export default function LandingPage() {
                 <div className="relative min-w-0 flex-1">
                   <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-secondary" />
                   <input id="landing-query" type="search" enterKeyHint="search" autoComplete="off" maxLength={200} value={query}
-                    onChange={event => setQuery(event.target.value)} placeholder="Beca, institución o palabra clave…" className={`${fieldInput} min-h-12 pl-10 text-base`} />
+                    onChange={event => setQuery(event.target.value)} placeholder="Beca o institución…" className={`${fieldInput} min-h-12 pl-10 text-base`} />
                 </div>
                 <button type="submit" className={`${buttonPrimary} min-h-12`}>Buscar</button>
               </div>

@@ -11,7 +11,6 @@ for (const width of [390, 1280]) {
   test(`orden monetario a ${width}px explica grupos y cambia con teclado`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const bodies = await prepare(page);
-    if (width === 390) await page.getByRole('button', { name: 'Mostrar filtros' }).click();
     const select = page.getByLabel('Ordenar por', { exact: true });
     await select.focus();
     await select.press('End');
@@ -83,19 +82,22 @@ test('CP-63: escribir varias veces envía exactamente una petición después de 
 
 test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y URL', async ({ page }) => {
   const bodies = await prepare(page);
-  await page.getByLabel('Región', { exact: true }).selectOption('16');
-  await page.getByLabel('Tipo de beca', { exact: true }).selectOption('1');
-  await page.getByLabel('Institución', { exact: true }).selectOption('1');
-  await page.getByLabel('Categoría', { exact: true }).selectOption('1');
+  // Facetas de tienda: Región e Institución vienen plegadas; Tipo y Categoría, abiertas.
+  await page.getByText('Región', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Ñuble' }).check();
+  await page.getByRole('radio', { name: 'Alimentación' }).check();
+  await page.getByText('Institución', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Institución de prueba' }).check();
+  await page.getByRole('radio', { name: 'Universidad' }).check();
   await page.getByLabel('Ordenar por').selectOption('fechaDesc');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   expect(bodies.at(-1)).toEqual({ regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 25 });
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Reiniciar filtros', exact: true }).click();
+  await page.getByRole('button', { name: 'Limpiar filtros', exact: true }).click();
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
-  await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('radio', { name: 'Todas' }).first()).toBeChecked();
   expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
   await expect(page).toHaveURL(/\/explorar$/);
 });

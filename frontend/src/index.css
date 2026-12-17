@@ -26,6 +26,21 @@
   --color-danger: #991b1b;
   --color-danger-wash: #fef2f2;
 
+  /* Tonos por tipo de beca (skill mobile-app-ui-design: categorías con fondo suave y un icono limpio).
+     Cada par es fondo + icono; el texto de las tarjetas nunca va sobre estos colores sin pasar contraste. */
+  --color-cat-blue: #1a5fb4;
+  --color-cat-blue-wash: #e8f1fc;
+  --color-cat-green: #15803d;
+  --color-cat-green-wash: #e7f6ec;
+  --color-cat-amber: #b45309;
+  --color-cat-amber-wash: #fdf3e1;
+  --color-cat-rose: #be123c;
+  --color-cat-rose-wash: #fdecef;
+  --color-cat-teal: #0f766e;
+  --color-cat-teal-wash: #e2f5f3;
+  --color-cat-violet: #6d28d9;
+  --color-cat-violet-wash: #f0ebfc;
+
   /* Bandera de Chile: solo para la bandera y el acento tricolor de la portada. */
   --color-chile-blue: #0039a6;
   --color-chile-red: #d52b1e;
@@ -51,3 +66,5 @@
 }
 
 @utility tabular { font-variant-numeric: tabular-nums; }
+/* Franjas que se desplazan en horizontal (categorías en móvil) sin mostrar la barra. */
+@utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

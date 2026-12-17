@@ -23,16 +23,21 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explorar?q=educación&tipo=1');
-  // El buscador de texto queda siempre a la vista; solo los filtros se pliegan en móvil.
+  // El buscador de texto y la barra Filtrar/Ordenar quedan a la vista; los filtros se abren en una hoja inferior.
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
-  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
-  await page.getByRole('button', { name: 'Mostrar filtros' }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtrar por' })).toHaveCount(0);
+  await expect(page.getByText('Tipo de beca', { exact: true })).toBeHidden();
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar por' });
+  await expect(sheet.getByText('Tipo de beca', { exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
-  await expect(page.getByLabel('Región', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/tipo=1/);
-  await page.getByRole('button', { name: 'Ocultar filtros' }).click();
-  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  await page.getByRole('button', { name: 'Cerrar filtros' }).click();
+  await expect(page.getByText('Tipo de beca', { exact: true })).toBeHidden();
 });
 
 test('favorito es independiente de abrir la tarjeta y el título funciona con teclado', async ({ page }) => {
