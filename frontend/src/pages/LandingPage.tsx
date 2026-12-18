@@ -62,7 +62,7 @@ export default function LandingPage() {
                 Explorar becas <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link to={isAuthenticated ? '/perfil' : '/login'} className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium text-white underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                {isAuthenticated ? 'Completar mi perfil' : 'Ya tengo cuenta'}
+                {isAuthenticated ? 'Completar mi perfil' : 'Iniciar sesión / Registrarse'}
               </Link>
             </div>
             <p className="mt-4 text-sm text-primary-tint-soft">{isAuthenticated ? 'Tus favoritas y tu perfil acompañan tu búsqueda.' : 'Explora gratis y sin cuenta. Crea una cuenta solo si quieres guardar favoritas y recibir recomendaciones.'}</p>

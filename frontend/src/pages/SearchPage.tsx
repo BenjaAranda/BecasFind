@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, CalendarCheck, ChevronLeft, ChevronRight, Info, Landmark, LayoutGrid, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowUpDown, CalendarCheck, Check, ChevronLeft, ChevronRight, Info, Landmark, LayoutGrid, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { becaService, type SearchFilterOptions } from '../services/becaService';
 import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
 import type { BecaSummary } from '../types';
-import SearchFilters from '../components/common/SearchFilters';
+import { DesktopFilters, MobileFilterSheet, type FilterKey } from '../components/common/SearchFilters';
 import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
@@ -17,9 +17,10 @@ const PAGE_SIZES = [25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
 const pagerButton = `inline-flex size-11 items-center justify-center rounded-full border border-transparent text-sm text-ink-deep transition-colors hover:border-hairline-strong hover:bg-white ${focusRing}`;
 
+// [valor, etiqueta completa, etiqueta corta para el botón móvil]
 const sortOptions = [
-  ['relevancia', 'Más relevantes'], ['fechaAsc', 'Más próximas a vencer'], ['fechaDesc', 'Mayor plazo'],
-  ['montoAsc', 'Menor importe dentro de cada grupo'], ['montoDesc', 'Mayor importe dentro de cada grupo'],
+  ['relevancia', 'Más relevantes', 'Más relevantes'], ['fechaAsc', 'Más próximas a vencer', 'Próximas a vencer'], ['fechaDesc', 'Mayor plazo', 'Mayor plazo'],
+  ['montoAsc', 'Menor importe dentro de cada grupo', 'Menor importe'], ['montoDesc', 'Mayor importe dentro de cada grupo', 'Mayor importe'],
 ] as const;
 
 /** Texto de búsqueda con estado propio; la URL se actualiza al escribir pero nunca reescribe lo que se está tecleando. */
@@ -66,6 +67,7 @@ export default function SearchPage() {
   const [pendingFavorites, setPendingFavorites] = useState<Set<string>>(new Set());
   const [favoriteError, setFavoriteError] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [sortOpen, setSortOpen] = useState(false);
   const [options, setOptions] = useState<SearchFilterOptions>();
   const [catalogError, setCatalogError] = useState('');
   // Cambia cuando la URL se modifica desde fuera de los campos (reiniciar, quitar un filtro, volver atrás).
@@ -148,15 +150,16 @@ export default function SearchPage() {
   };
   const clearParam = (key: string) => { setRemountPending(true); updateParam(key, '', true); };
 
-  // Hoja de filtros en móvil: Escape la cierra y el fondo no se desplaza mientras está abierta.
+  // Hojas de filtros y orden en móvil: Escape las cierra y el fondo no se desplaza mientras están abiertas.
+  const sheetOpen = filtersOpen || sortOpen;
   useEffect(() => {
-    if (!filtersOpen) return;
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setFiltersOpen(false); };
+    if (!sheetOpen) return;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setFiltersOpen(false); setSortOpen(false); } };
     const previous = document.body.style.overflow;
     if (window.matchMedia('(max-width: 1023px)').matches) document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', escape);
     return () => { window.removeEventListener('keydown', escape); document.body.style.overflow = previous; };
-  }, [filtersOpen]);
+  }, [sheetOpen]);
 
   const handleSearch = () => { urgent.current = true; setRequestVersion(value => value + 1); };
   const handlePageChange = (p: number) => {
@@ -202,10 +205,13 @@ export default function SearchPage() {
   const chips = tab === 'buscar' ? ([
     ['q', query, `Texto: ${query}`],
     ['region', regionId, `Región: ${optionName(options?.regiones, regionId) ?? regionId}`],
-    ['tipo', idTipoBeca, `Tipo: ${optionName(options?.tiposBeca, idTipoBeca) ?? idTipoBeca}`],
-    ['inst', idInstitucion, `Institución: ${optionName(options?.instituciones, idInstitucion) ?? idInstitucion}`],
     ['cat', idTipoInstitucion, `Categoría: ${optionName(options?.categorias, idTipoInstitucion) ?? idTipoInstitucion}`],
+    ['inst', idInstitucion, `Institución: ${optionName(options?.instituciones, idInstitucion) ?? idInstitucion}`],
+    ['tipo', idTipoBeca, `Tipo: ${optionName(options?.tiposBeca, idTipoBeca) ?? idTipoBeca}`],
   ] as const).filter(([, value]) => value) : [];
+  const filterValues = { region: regionId, cat: idTipoInstitucion, inst: idInstitucion, tipo: idTipoBeca };
+  const changeFilter = (key: FilterKey, value: string) => updateParam(key, value, true);
+  const sortShort = sortOptions.find(([value]) => value === sort)?.[2] ?? 'Más relevantes';
   const advancedCount = chips.filter(([key]) => key !== 'q').length;
   const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
   const lastShown = Math.min(totalElements, (page + 1) * pageSize);
@@ -239,7 +245,8 @@ export default function SearchPage() {
     return sorted.flatMap((n, i) => i > 0 && n - sorted[i - 1] > 1 ? ['…' as const, n] : [n]);
   })();
 
-  const gridClass = tab === 'buscar' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3' : 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4';
+  // Dos columnas en escritorio para dar más espacio horizontal a cada beca; una en móvil.
+  const gridClass = 'grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2';
 
   return (
     <div className="min-h-screen bg-canvas-soft">
@@ -269,15 +276,16 @@ export default function SearchPage() {
             </form>}
           </div>
 
-          <div role="group" aria-label="Secciones del catálogo" className="-mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-4 scrollbar-none sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-5">
+          {/* En móvil, cuadrícula de 2×2: las cuatro secciones se ven completas, sin bordes recortados por el desplazamiento lateral. */}
+          <div role="group" aria-label="Secciones del catálogo" className="mt-4 grid grid-cols-2 gap-2 pb-4 sm:gap-3 lg:mt-5 lg:grid-cols-4 lg:pb-5">
             {shelves.map(({ id, icon: Icon, label, hint }) => {
               const pressed = activeShelf === id;
               return <button key={id || 'todo'} type="button" aria-pressed={pressed} onClick={() => openShelf(id)}
-                className={`group flex min-h-16 w-52 shrink-0 snap-start scroll-mx-4 items-center gap-3 rounded-2xl border p-2.5 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 lg:w-auto lg:min-w-0 ${focusRing} ${pressed ? 'border-primary bg-primary-wash shadow-[0_0_0_1px_var(--color-primary)]' : 'border-hairline bg-white hover:border-primary-tint hover:shadow-[0_6px_16px_-10px_rgb(26_95_180/0.35)]'}`}>
-                <span aria-hidden="true" className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${pressed ? 'bg-primary text-white' : 'bg-primary-wash text-primary'}`}><Icon className="size-5" /></span>
+                className={`group flex min-h-14 min-w-0 items-center gap-2.5 rounded-xl border p-2 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 sm:min-h-16 sm:gap-3 sm:rounded-2xl sm:p-2.5 ${focusRing} ${pressed ? 'border-primary bg-primary-wash ring-1 ring-inset ring-primary' : 'border-hairline bg-white hover:border-primary-tint hover:shadow-[0_6px_16px_-10px_rgb(26_95_180/0.35)]'}`}>
+                <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-lg sm:size-11 sm:rounded-xl ${pressed ? 'bg-primary text-white' : 'bg-primary-wash text-primary'}`}><Icon className="size-[1.125rem] sm:size-5" /></span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold leading-tight text-ink-deep">{label}</span>
-                  <span className="mt-0.5 block truncate text-xs text-body">{hint}</span>
+                  <span className="block text-[0.8125rem] font-semibold leading-tight text-ink-deep sm:text-sm">{label}</span>
+                  <span className="mt-0.5 hidden truncate text-xs text-body sm:block">{hint}</span>
                 </span>
               </button>;
             })}
@@ -287,44 +295,59 @@ export default function SearchPage() {
 
       <main id={MAIN_ID} tabIndex={-1} className={`mx-auto grid max-w-7xl gap-6 px-4 pb-10 focus:outline-none sm:px-6 lg:gap-8 lg:pt-6 ${tab === 'buscar' ? 'lg:grid-cols-[16rem_minmax(0,1fr)]' : 'pt-6'}`}>
         {tab === 'recomendar' && <PerfilRecomendaciones />}
-        {tab === 'buscar' && <aside aria-label="Filtros" className="lg:sticky lg:top-24 lg:self-start">
-          {filtersOpen && <div aria-hidden="true" onClick={() => setFiltersOpen(false)} className="fixed inset-0 z-40 bg-ink-deep/40 lg:hidden" />}
-          <div id="search-filter-fields" role={filtersOpen ? 'dialog' : undefined} aria-modal={filtersOpen || undefined} aria-labelledby="filters-title"
-            className={`${filtersOpen ? 'fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col rounded-t-3xl shadow-[0_-12px_40px_-12px_rgb(23_55_92/0.4)]' : 'hidden'} bg-white lg:static lg:flex lg:max-h-none lg:flex-col lg:rounded-2xl lg:border lg:border-hairline lg:shadow-none`}>
-            <div className="flex items-center justify-between gap-3 border-b border-hairline px-5 py-3 lg:px-4">
-              <h2 id="filters-title" className="flex items-center gap-2 text-base font-semibold text-ink-deep"><SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />Filtrar por</h2>
-              <div className="flex items-center gap-1">
-                {chips.length > 0 && <button type="button" onClick={handleReset} className={`${buttonLink} min-h-10 px-2 text-sm`}>Limpiar filtros</button>}
-                <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Cerrar filtros" className={`flex size-11 items-center justify-center rounded-full text-secondary hover:bg-surface-muted lg:hidden ${focusRing}`}><X className="size-5" /></button>
-              </div>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-1 lg:overflow-visible lg:px-3">
-              <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
-                regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
-                onRegionChange={value => updateParam('region', value, true)}
-                onTipoBecaChange={value => updateParam('tipo', value, true)} onInstitucionChange={value => updateParam('inst', value, true)} onTipoInstitucionChange={value => updateParam('cat', value, true)} />
-            </div>
-            <div className="border-t border-hairline p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
-              <button type="button" onClick={() => setFiltersOpen(false)} className={`${buttonPrimary} min-h-12 w-full text-base`}>
-                {loading ? 'Ver resultados' : `Ver ${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''}`}
-              </button>
+        {tab === 'buscar' && <aside aria-label="Filtros" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+          <div className="rounded-2xl border border-hairline bg-white">
+            <h2 className="flex items-center gap-2 border-b border-hairline px-4 py-3 text-base font-semibold text-ink-deep"><SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />Filtrar por</h2>
+            <div className="p-4">
+              <DesktopFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError} values={filterValues} onChange={changeFilter} onReset={handleReset} />
             </div>
           </div>
         </aside>}
+        {tab === 'buscar' && filtersOpen && <MobileFilterSheet options={options} catalogError={catalogError} values={filterValues} onChange={changeFilter}
+          shelves={shelves} activeShelf={activeShelf} onShelfChange={id => { openShelf(id); if (id === 'recomendar') setFiltersOpen(false); }}
+          onReset={handleReset} onClose={() => setFiltersOpen(false)}
+          resultsLabel={loading ? 'Ver resultados' : `Ver ${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''}`} />}
+        {tab === 'buscar' && sortOpen && <div className="lg:hidden">
+          <div aria-hidden="true" onClick={() => setSortOpen(false)} className="fixed inset-0 z-40 bg-ink-deep/40" />
+          <div role="dialog" aria-modal="true" aria-labelledby="sort-title" className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_-12px_rgb(23_55_92/0.4)]">
+            <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-hairline-strong" />
+            <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-2">
+              <h2 id="sort-title" className="text-lg font-semibold text-ink-deep">Ordenar por</h2>
+              <button type="button" onClick={() => setSortOpen(false)} aria-label="Cerrar orden" className={`flex size-11 items-center justify-center rounded-full text-secondary hover:bg-surface-muted ${focusRing}`}><X className="size-5" /></button>
+            </div>
+            <ul role="radiogroup" aria-labelledby="sort-title" className="space-y-1.5 px-4">
+              {sortOptions.map(([value, label]) => {
+                const checked = value === sort;
+                return <li key={value}>
+                  <button type="button" role="radio" aria-checked={checked} onClick={() => { updateParam('sort', value, true); setSortOpen(false); }}
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm transition-colors ${focusRing} ${checked ? 'border-primary bg-primary-wash font-semibold text-primary' : 'border-hairline text-ink-deep hover:bg-canvas-soft'}`}>
+                    <span>{label}</span>
+                    <span aria-hidden="true" className={`flex size-5 shrink-0 items-center justify-center rounded-full ${checked ? 'bg-primary text-white' : 'border border-hairline-strong'}`}>{checked && <Check className="size-3.5" strokeWidth={3} />}</span>
+                  </button>
+                </li>;
+              })}
+            </ul>
+          </div>
+        </div>}
 
         <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-36 outline-none lg:scroll-mt-24">
           {/* Barra de tienda: en móvil queda fija bajo el menú con «Filtrar» y «Ordenar». */}
           <div className={`sticky top-[4.3rem] z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-white/95 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none ${tab === 'buscar' ? '' : 'hidden lg:flex'}`}>
-            {tab === 'buscar' && <button type="button" aria-expanded={filtersOpen} aria-controls="search-filter-fields" onClick={() => setFiltersOpen(true)}
-              className={`${buttonSecondary} min-h-11 flex-1 rounded-full lg:hidden`}>
-              <SlidersHorizontal className="size-4" />Filtrar{advancedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{advancedCount}</span>}
-            </button>}
+            {tab === 'buscar' && <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 lg:hidden">
+              <button type="button" aria-expanded={filtersOpen} aria-controls="search-filter-fields" onClick={() => setFiltersOpen(true)}
+                className={`${buttonSecondary} min-h-11 min-w-0 gap-1.5 rounded-full px-3`}>
+                <SlidersHorizontal aria-hidden="true" className="size-4 shrink-0 text-primary" /><span className="whitespace-nowrap">Filtrar</span>{advancedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{advancedCount}</span>}
+              </button>
+              <button type="button" aria-haspopup="dialog" aria-expanded={sortOpen} onClick={() => setSortOpen(true)} aria-label={`Orden: ${sortShort}`} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
+                className={`${buttonSecondary} min-h-11 min-w-0 gap-1.5 rounded-full px-3`}>
+                <ArrowUpDown aria-hidden="true" className="size-4 shrink-0 text-primary" /><span className="text-center leading-tight">{sortShort}</span>
+              </button>
+            </div>}
             <h2 className="sr-only lg:not-sr-only lg:text-lg lg:font-semibold lg:text-ink-deep lg:tabular" aria-live="polite">{countLabel}</h2>
-            {tab === 'buscar' && <div className="relative flex min-w-0 flex-1 items-center gap-2 lg:ml-auto lg:flex-none">
-              <label htmlFor="search-sort" className="hidden text-sm text-body lg:inline">Ordenar por</label>
-              <ArrowUpDown aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-primary lg:hidden" />
-              <select id="search-sort" aria-label="Ordenar por" value={sort} onChange={e => updateParam('sort', e.target.value, true)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
-                className={`${fieldInput} min-h-11 min-w-0 rounded-full border-hairline-strong pl-10 pr-8 font-medium text-primary lg:w-auto lg:rounded-lg lg:pl-3 lg:font-normal lg:text-ink-deep`}>
+            {tab === 'buscar' && <div className="hidden items-center gap-2 lg:ml-auto lg:flex">
+              <label htmlFor="search-sort" className="whitespace-nowrap text-sm text-body">Ordenar por</label>
+              <select id="search-sort" value={sort} onChange={e => updateParam('sort', e.target.value, true)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
+                className={`${fieldInput} w-auto pr-8`}>
                 {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </div>}
@@ -352,9 +375,8 @@ export default function SearchPage() {
             {loading ? (
               <div role="status" aria-label="Cargando becas" className={gridClass}>
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="flex animate-pulse overflow-hidden rounded-2xl border border-hairline bg-white motion-reduce:animate-none sm:flex-col">
-                    <div className="w-28 shrink-0 bg-surface-muted sm:aspect-[2/1] sm:w-auto" />
-                    <div className="flex-1 space-y-2 p-4"><div className="h-3 w-1/2 rounded bg-surface-muted" /><div className="h-4 w-5/6 rounded bg-hairline" /><div className="h-5 w-2/3 rounded bg-surface-muted" /></div>
+                  <div key={i} className="animate-pulse space-y-2.5 rounded-2xl border border-hairline bg-white p-4 motion-reduce:animate-none sm:p-5">
+                    <div className="h-5 w-28 rounded-full bg-surface-muted" /><div className="h-3 w-1/2 rounded bg-surface-muted" /><div className="h-4 w-5/6 rounded bg-hairline" /><div className="h-14 rounded-xl bg-surface-muted" />
                   </div>
                 ))}
               </div>

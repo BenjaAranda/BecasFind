@@ -1,81 +1,159 @@
-import { useId, useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Check, RotateCcw, Search, X } from 'lucide-react';
 import type { SearchFilterOptions } from '../../services/becaService';
-import { fieldInput, focusRing } from '../ui/styles';
+import { buttonPrimary, buttonSecondary, fieldInput, fieldLabel, focusRing } from '../ui/styles';
 
 type Option = { id: number; nombre: string };
 
-interface SearchFiltersProps {
-  options?: SearchFilterOptions;
-  catalogError?: string;
-  regionId: string;
-  idTipoBeca: string;
-  idInstitucion: string;
-  idTipoInstitucion: string;
-  onRegionChange: (v: string) => void;
-  onTipoBecaChange: (v: string) => void;
-  onInstitucionChange: (v: string) => void;
-  onTipoInstitucionChange: (v: string) => void;
+export type FilterKey = 'region' | 'cat' | 'inst' | 'tipo';
+
+export interface FilterValues {
+  region: string;
+  cat: string;
+  inst: string;
+  tipo: string;
+}
+
+export interface Shelf {
+  id: string;
+  label: string;
+  hint: string;
 }
 
 const normalizar = (texto: string) => texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-/** Un grupo de filtros plegable con opciones de una sola elección, como las facetas de una tienda. */
-function Facet({ title, all, value, items, onChange, searchable, defaultOpen = true }: {
-  title: string; all: string; value: string; items?: Option[]; onChange: (v: string) => void; searchable?: boolean; defaultOpen?: boolean;
+/** Orden acordado para ambas versiones: región, categoría, institución y tipo de beca. */
+function filterGroups(options?: SearchFilterOptions) {
+  const categorias = options?.categorias?.map(item => item.nombre === 'Municipal' ? { ...item, nombre: 'Municipalidades' } : item);
+  return [
+    { key: 'region', id: 'search-region', title: 'Región', all: 'Todas', items: options?.regiones, searchable: true },
+    { key: 'cat', id: 'search-category', title: 'Categoría', all: 'Todas', items: categorias, searchable: false },
+    { key: 'inst', id: 'search-institution', title: 'Institución', all: 'Todas', items: options?.instituciones, searchable: true },
+    { key: 'tipo', id: 'search-type', title: 'Tipo de beca', all: 'Todos', items: options?.tiposBeca, searchable: false },
+  ] as const satisfies readonly { key: FilterKey; id: string; title: string; all: string; items?: Option[]; searchable: boolean }[];
+}
+
+/** Escritorio: listas desplegables que se superponen al abrirse, sin agrandar el panel. */
+export function DesktopFilters({ options, catalogError, values, onChange, onReset }: {
+  options?: SearchFilterOptions; catalogError?: string; values: FilterValues;
+  onChange: (key: FilterKey, value: string) => void; onReset: () => void;
 }) {
-  const name = useId();
-  const [filter, setFilter] = useState('');
-  // La URL se actualiza en una transición: la elección se refleja al instante y se alinea cuando cambia desde fuera.
-  const [current, setCurrent] = useState(value);
-  const [seen, setSeen] = useState(value);
-  if (seen !== value) { setSeen(value); setCurrent(value); }
-  const choose = (id: string) => { setCurrent(id); onChange(id); };
-  const selected = items?.find(item => String(item.id) === current)?.nombre;
-  const shown = searchable && filter ? items?.filter(item => normalizar(item.nombre).includes(normalizar(filter))) : items;
-  const radio = (id: string, label: string) => (
-    <label key={id || 'all'} className="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm text-ink-deep hover:bg-primary-wash has-[:checked]:font-semibold has-[:checked]:text-primary">
-      <input type="radio" name={name} value={id} checked={current === id} onChange={() => choose(id)} className={`size-[1.125rem] shrink-0 cursor-pointer accent-primary ${focusRing}`} />
-      <span className="min-w-0 break-words">{label}</span>
-    </label>
-  );
   return (
-    <details open={defaultOpen || !!value} className="group border-b border-hairline py-1 last:border-b-0">
-      <summary className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 [&::-webkit-details-marker]:hidden ${focusRing}`}>
-        <span className="min-w-0">
-          <span className="block text-sm font-semibold text-ink-deep">{title}</span>
-          {selected && <span className="block truncate text-xs text-primary">{selected}</span>}
-        </span>
-        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-secondary transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-      </summary>
-      <div role="radiogroup" aria-label={title} className="pb-3">
-        {searchable && (items?.length ?? 0) > 8 && <div className="relative mb-2 px-1">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-secondary" />
-          <input type="search" value={filter} onChange={event => setFilter(event.target.value)} aria-label={`Buscar en ${title.toLowerCase()}`}
-            placeholder="Buscar…" autoComplete="off" className={`${fieldInput} min-h-10 pl-9`} />
-        </div>}
-        <div className={`space-y-0.5 ${(items?.length ?? 0) > 8 ? 'max-h-64 overflow-y-auto overscroll-contain pr-1' : ''}`}>
-          {radio('', all)}
-          {shown?.map(item => radio(String(item.id), item.nombre))}
-          {shown?.length === 0 && <p className="px-2 py-2 text-sm text-body">Sin coincidencias.</p>}
+    <div role="group" aria-label="Filtros de búsqueda" className="space-y-4">
+      {catalogError && <p role="alert" className="text-sm text-danger">{catalogError}</p>}
+      {filterGroups(options).map(group => (
+        <div key={group.key}>
+          <label htmlFor={group.id} className={fieldLabel}>{group.title}</label>
+          <select id={group.id} value={values[group.key]} onChange={event => onChange(group.key, event.target.value)} className={`${fieldInput} pr-8`}>
+            <option value="">{group.all}</option>
+            {group.items?.map(item => <option key={item.id} value={item.id}>{item.nombre}</option>)}
+          </select>
         </div>
-      </div>
-    </details>
+      ))}
+      <button type="button" onClick={onReset} className={`${buttonSecondary} w-full`}>
+        <RotateCcw aria-hidden="true" className="size-4" />Reiniciar filtros
+      </button>
+    </div>
   );
 }
 
-export default function SearchFilters({
-  options, catalogError, regionId, idTipoBeca, idInstitucion, idTipoInstitucion,
-  onRegionChange, onTipoBecaChange, onInstitucionChange, onTipoInstitucionChange,
-}: SearchFiltersProps) {
-  const categorias = options?.categorias?.map(item => item.nombre === 'Municipal' ? { ...item, nombre: 'Municipalidades' } : item);
+/** Lista de opciones de la columna derecha; refleja la elección al instante aunque la URL cambie en una transición. */
+function OptionList({ title, all, items, value, searchable, onChange }: {
+  title: string; all: string; items?: Option[]; value: string; searchable: boolean; onChange: (value: string) => void;
+}) {
+  const [filter, setFilter] = useState('');
+  const [current, setCurrent] = useState(value);
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) { setSeen(value); setCurrent(value); }
+  const shown = searchable && filter ? items?.filter(item => normalizar(item.nombre).includes(normalizar(filter))) : items;
+  const row = (id: string, label: string) => {
+    const checked = current === id;
+    return (
+      <li key={id || 'all'}>
+        <button type="button" role="radio" aria-checked={checked} onClick={() => { setCurrent(id); onChange(id); }}
+          className={`flex min-h-12 w-full items-center justify-between gap-3 border-b border-hairline px-4 py-2 text-left text-sm ${focusRing} ${checked ? 'font-semibold text-primary' : 'text-ink-deep'}`}>
+          <span className="min-w-0 break-words">{label}</span>
+          {checked && <Check aria-hidden="true" className="size-4 shrink-0" />}
+        </button>
+      </li>
+    );
+  };
   return (
-    <div aria-label="Filtros de búsqueda" role="group">
-      {catalogError && <p role="alert" className="mb-2 text-sm text-danger">{catalogError}</p>}
-      <Facet title="Tipo de beca" all="Todos" value={idTipoBeca} items={options?.tiposBeca} onChange={onTipoBecaChange} />
-      <Facet title="Región" all="Todas" value={regionId} items={options?.regiones} onChange={onRegionChange} searchable defaultOpen={false} />
-      <Facet title="Categoría" all="Todas" value={idTipoInstitucion} items={categorias} onChange={onTipoInstitucionChange} />
-      <Facet title="Institución" all="Todas" value={idInstitucion} items={options?.instituciones} onChange={onInstitucionChange} searchable defaultOpen={false} />
+    <div className="flex min-h-0 flex-1 flex-col">
+      {searchable && (items?.length ?? 0) > 8 && <div className="relative border-b border-hairline p-3">
+        <Search aria-hidden="true" className="pointer-events-none absolute left-6 top-1/2 size-4 -translate-y-1/2 text-secondary" />
+        <input type="search" value={filter} onChange={event => setFilter(event.target.value)} aria-label={`Buscar en ${title.toLowerCase()}`}
+          placeholder="Buscar…" autoComplete="off" className={`${fieldInput} min-h-10 pl-9 text-base`} />
+      </div>}
+      <ul role="radiogroup" aria-label={title} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        {row('', all)}
+        {shown?.map(item => row(String(item.id), item.nombre))}
+        {shown?.length === 0 && <li className="px-4 py-3 text-sm text-body">Sin coincidencias.</li>}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Móvil: hoja a pantalla completa como los filtros de una tienda (Mercado Libre):
+ * categorías a la izquierda y las opciones de la categoría elegida a la derecha.
+ */
+export function MobileFilterSheet({ options, catalogError, values, onChange, shelves, activeShelf, onShelfChange, onReset, onClose, resultsLabel }: {
+  options?: SearchFilterOptions; catalogError?: string; values: FilterValues;
+  onChange: (key: FilterKey, value: string) => void;
+  shelves: readonly Shelf[]; activeShelf: string; onShelfChange: (id: string) => void;
+  onReset: () => void; onClose: () => void; resultsLabel: string;
+}) {
+  const groups = filterGroups(options);
+  const [active, setActive] = useState<FilterKey | 'seccion'>('region');
+  const current = groups.find(group => group.key === active);
+  const tabs = [
+    ...groups.map(group => ({ key: group.key, title: group.title, selected: group.items?.find(item => String(item.id) === values[group.key])?.nombre })),
+    { key: 'seccion' as const, title: 'Sección', selected: shelves.find(shelf => shelf.id === activeShelf)?.label },
+  ];
+  return (
+    <div id="search-filter-fields" role="dialog" aria-modal="true" aria-labelledby="filters-title" className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+      <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+        <h2 id="filters-title" className="text-lg font-semibold text-ink-deep">Filtrar por</h2>
+        <button type="button" onClick={onClose} aria-label="Cerrar filtros" className={`flex size-11 items-center justify-center rounded-full text-secondary hover:bg-surface-muted ${focusRing}`}><X className="size-5" /></button>
+      </div>
+      {catalogError && <p role="alert" className="border-b border-hairline px-4 py-2 text-sm text-danger">{catalogError}</p>}
+      <div className="flex min-h-0 flex-1">
+        <div role="tablist" aria-orientation="vertical" aria-label="Categorías de filtro" className="w-[38%] max-w-40 shrink-0 overflow-y-auto border-r border-hairline bg-canvas-soft">
+          {tabs.map(tab => {
+            const selected = active === tab.key;
+            return <button key={tab.key} type="button" role="tab" id={`filter-tab-${tab.key}`} aria-selected={selected} aria-controls="filter-panel" onClick={() => setActive(tab.key)}
+              className={`relative block min-h-14 w-full border-b border-hairline px-3 py-2.5 text-left ${focusRing} ${selected ? 'bg-white' : ''}`}>
+              {selected && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-primary" />}
+              <span className={`block text-sm leading-tight ${selected ? 'font-semibold text-ink-deep' : 'text-body'}`}>{tab.title}</span>
+              {tab.selected && <span className="mt-0.5 block truncate text-xs text-primary">{tab.selected}</span>}
+            </button>;
+          })}
+        </div>
+        <div id="filter-panel" role="tabpanel" aria-labelledby={`filter-tab-${active}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {current
+            ? <OptionList key={current.key} title={current.title} all={current.all} items={current.items} value={values[current.key]} searchable={current.searchable} onChange={value => onChange(current.key, value)} />
+            : <ul role="radiogroup" aria-label="Sección" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              {shelves.map(shelf => {
+                const checked = shelf.id === activeShelf;
+                return <li key={shelf.id || 'todo'}>
+                  <button type="button" role="radio" aria-checked={checked} onClick={() => onShelfChange(shelf.id)}
+                    className={`flex min-h-14 w-full items-center justify-between gap-3 border-b border-hairline px-4 py-2 text-left ${focusRing}`}>
+                    <span className="min-w-0">
+                      <span className={`block text-sm ${checked ? 'font-semibold text-primary' : 'text-ink-deep'}`}>{shelf.label}</span>
+                      <span className="block text-xs text-body">{shelf.hint}</span>
+                    </span>
+                    {checked && <Check aria-hidden="true" className="size-4 shrink-0 text-primary" />}
+                  </button>
+                </li>;
+              })}
+            </ul>}
+        </div>
+      </div>
+      <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-hairline p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <button type="button" onClick={onReset} className={`${buttonSecondary} min-h-12`}><RotateCcw aria-hidden="true" className="size-4" />Reiniciar filtros</button>
+        <button type="button" onClick={onClose} className={`${buttonPrimary} min-h-12 text-base`}>{resultsLabel}</button>
+      </div>
     </div>
   );
 }
