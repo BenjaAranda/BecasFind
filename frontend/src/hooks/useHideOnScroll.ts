@@ -3,7 +3,7 @@ import { useEffect, useState, type RefObject } from 'react';
 /**
  * Patrón de tienda móvil (Mercado Libre): al bajar se ocultan menú, buscador y filtros
  * para dejar solo los resultados; al subir vuelven a aparecer.
- * Nada se esconde hasta que la primera beca de `list` sale por arriba de la pantalla.
+ * Nada se esconde hasta que las dos primeras becas de `list` salen por arriba de la pantalla.
  */
 export function useHideOnScroll(enabled: boolean, list: RefObject<HTMLElement | null>) {
   const [hidden, setHidden] = useState(false);
@@ -17,8 +17,9 @@ export function useHideOnScroll(enabled: boolean, list: RefObject<HTMLElement | 
       const delta = y - last;
       if (Math.abs(delta) < 6) return;
       last = y;
-      const first = list.current?.firstElementChild;
-      const pastFirst = first ? first.getBoundingClientRect().bottom < 0 : false;
+      const items = list.current?.children;
+      const second = items?.[Math.min(1, items.length - 1)];
+      const pastFirst = second ? second.getBoundingClientRect().bottom < 0 : false;
       // Mientras se escribe en un campo no se esconde nada.
       const typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLSelectElement;
       setHidden(delta > 0 && pastFirst && !typing);

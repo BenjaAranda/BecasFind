@@ -3,6 +3,7 @@ import { useAuth } from '../../context/useAuth';
 import { Bookmark, GraduationCap, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { focusRing } from '../ui/styles';
+import { chromeSlide } from './chromeSlide';
 
 /** Cada página pública pone id="contenido" y tabIndex={-1} en su <main>. */
 export const MAIN_ID = 'contenido';
@@ -26,7 +27,7 @@ export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
   return (
     <>
       <a href={`#${MAIN_ID}`} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
-      <header className={`sticky top-0 z-30 transition-transform duration-[450ms] ease-in-out motion-reduce:transition-none ${hidden && !open ? 'max-lg:-translate-y-full' : ''} border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85`}>
+      <header className={`sticky top-0 z-30 transition-transform motion-reduce:transition-none ${chromeSlide(hidden && !open)} border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85`}>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
             <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-lg text-lg font-semibold tracking-tight ${focusRing}`}>
