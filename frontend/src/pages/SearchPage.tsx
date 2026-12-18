@@ -13,6 +13,8 @@ import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useHideOnScroll } from '../hooks/useHideOnScroll';
 import { formatCount } from '../utils/numbers';
 
 const PAGE_SIZES = [25, 50, 100];
@@ -254,11 +256,38 @@ export default function SearchPage() {
 
   const gridClass = tab === 'buscar' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4' : 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3';
   const openSheet = (target: SheetTab) => { setSheetTab(target); setFiltersOpen(true); };
+  const isDesktop = useMediaQuery('(min-width: 64rem)');
+  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen);
+
+  const searchForm = tab === 'buscar' && <form role="search" aria-label="Buscar becas" className="flex w-full gap-2 lg:max-w-xl" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
+    <div className="relative min-w-0 flex-1">
+      <label htmlFor="search-query" className="sr-only">Buscar</label>
+      <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-secondary" />
+      <QueryField key={fieldsVersion} value={query} onCommit={value => updateParam('q', value)} />
+    </div>
+    <button type="submit" className={`${buttonPrimary} min-h-12 px-5`}>Buscar</button>
+  </form>;
+
+  const shelvesGroup = (
+          <div role="group" aria-label="Secciones del catálogo" className="mt-4 grid grid-cols-2 gap-2 pb-4 sm:gap-3 lg:mt-5 lg:grid-cols-4 lg:pb-5">
+            {shelves.map(({ id, icon: Icon, label, hint }) => {
+              const pressed = activeShelf === id;
+              return <button key={id || 'todo'} type="button" aria-pressed={pressed} onClick={() => openShelf(id)}
+                className={`group flex min-h-14 min-w-0 items-center gap-2 rounded-2xl border p-2 text-left sm:gap-3 sm:p-2.5 transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 ${focusRing} ${pressed ? 'border-primary bg-primary-wash ring-1 ring-inset ring-primary' : 'border-hairline bg-white hover:border-primary-tint hover:shadow-[0_6px_16px_-10px_rgb(26_95_180/0.35)]'}`}>
+                <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-11 ${pressed ? 'bg-primary text-white' : 'bg-primary-wash text-primary'}`}><Icon className="size-5" /></span>
+                <span className="min-w-0">
+                  <span className="block text-[0.8125rem] font-semibold leading-tight text-ink-deep sm:text-sm">{label}</span>
+                  <span className="mt-0.5 hidden truncate text-xs text-body sm:block">{hint}</span>
+                </span>
+              </button>;
+            })}
+          </div>
+  );
 
   return (
     <div className="min-h-screen bg-canvas-soft">
       <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar a los resultados</a>
-      <PublicNavbar />
+      <PublicNavbar hidden={chromeHidden} />
 
       <div className="border-b border-hairline bg-white">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
@@ -273,32 +302,30 @@ export default function SearchPage() {
           </nav>
           <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
             <h1 className="text-2xl font-bold tracking-tight text-ink-deep sm:text-3xl">Becas para estudiar en Chile</h1>
-            {tab === 'buscar' && <form role="search" aria-label="Buscar becas" className="flex w-full gap-2 lg:max-w-xl" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
-              <div className="relative min-w-0 flex-1">
-                <label htmlFor="search-query" className="sr-only">Buscar</label>
-                <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-secondary" />
-                <QueryField key={fieldsVersion} value={query} onCommit={value => updateParam('q', value)} />
-              </div>
-              <button type="submit" className={`${buttonPrimary} min-h-12 px-5`}>Buscar</button>
-            </form>}
+            {isDesktop && searchForm}
           </div>
 
-          <div role="group" aria-label="Secciones del catálogo" className="mt-4 grid grid-cols-2 gap-2 pb-4 sm:gap-3 lg:mt-5 lg:grid-cols-4 lg:pb-5">
-            {shelves.map(({ id, icon: Icon, label, hint }) => {
-              const pressed = activeShelf === id;
-              return <button key={id || 'todo'} type="button" aria-pressed={pressed} onClick={() => openShelf(id)}
-                className={`group flex min-h-14 min-w-0 items-center gap-2 rounded-2xl border p-2 text-left sm:gap-3 sm:p-2.5 transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98] motion-reduce:active:scale-100 ${focusRing} ${pressed ? 'border-primary bg-primary-wash ring-1 ring-inset ring-primary' : 'border-hairline bg-white hover:border-primary-tint hover:shadow-[0_6px_16px_-10px_rgb(26_95_180/0.35)]'}`}>
-                <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-11 ${pressed ? 'bg-primary text-white' : 'bg-primary-wash text-primary'}`}><Icon className="size-5" /></span>
-                <span className="min-w-0">
-                  <span className="block text-[0.8125rem] font-semibold leading-tight text-ink-deep sm:text-sm">{label}</span>
-                  <span className="mt-0.5 hidden truncate text-xs text-body sm:block">{hint}</span>
-                </span>
-              </button>;
-            })}
-          </div>
+          {isDesktop && shelvesGroup}
         </div>
       </div>
 
+      {!isDesktop && <>
+        {/* Móvil, como una tienda: buscador y Filtrar/Ordenar fijos bajo el menú; al bajar se esconden y al subir vuelven. */}
+        {tab === 'buscar' && <div className={`sticky top-[4.25rem] z-20 border-b border-hairline bg-white/95 px-4 py-2.5 backdrop-blur transition-transform duration-200 ease-out motion-reduce:transition-none supports-[backdrop-filter]:bg-white/85 sm:px-6 ${chromeHidden ? '-translate-y-[calc(100%+4.25rem)]' : ''}`}>
+          {searchForm}
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <button type="button" aria-haspopup="dialog" aria-expanded={filtersOpen} onClick={() => openSheet('region')}
+              className={`${buttonSecondary} min-h-11 rounded-full px-3`}>
+              <SlidersHorizontal className="size-4 shrink-0" />Filtrar{advancedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{advancedCount}</span>}
+            </button>
+            <button type="button" aria-haspopup="dialog" aria-label={`Ordenar: ${sortShort[sort] ?? 'Más relevantes'}`} onClick={() => openSheet('sort')}
+              className={`${buttonSecondary} min-h-11 rounded-full px-3`}>
+              <ArrowUpDown className="size-4 shrink-0" /><span className="whitespace-nowrap">{sortShort[sort] ?? 'Más relevantes'}</span>
+            </button>
+          </div>
+        </div>}
+        <div className="border-b border-hairline bg-white"><div className="px-4 sm:px-6">{shelvesGroup}</div></div>
+      </>}
       <main id={MAIN_ID} tabIndex={-1} className={`mx-auto grid max-w-7xl gap-6 px-4 pb-10 focus:outline-none sm:px-6 lg:gap-8 lg:pt-6 ${tab === 'buscar' ? 'lg:grid-cols-[16rem_minmax(0,1fr)]' : 'pt-6'}`}>
         {tab === 'recomendar' && <PerfilRecomendaciones />}
         {tab === 'buscar' && <aside aria-label="Filtros" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
@@ -321,18 +348,7 @@ export default function SearchPage() {
           onFilter={(key, value) => updateParam(filterParam[key], value, true)} onReset={handleReset} />}
 
         <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-36 outline-none lg:scroll-mt-24">
-          {/* Barra de tienda: en móvil queda fija bajo el menú con «Filtrar» y «Ordenar». */}
-          <div className={`sticky top-[4.3rem] z-20 -mx-4 flex items-center gap-2 border-b border-hairline bg-white/95 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none ${tab === 'buscar' ? '' : 'hidden lg:flex'}`}>
-            {tab === 'buscar' && <div className="grid flex-1 grid-cols-2 gap-2 lg:hidden">
-              <button type="button" aria-haspopup="dialog" aria-expanded={filtersOpen} onClick={() => openSheet('region')}
-                className={`${buttonSecondary} min-h-11 rounded-full px-3`}>
-                <SlidersHorizontal className="size-4 shrink-0" />Filtrar{advancedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{advancedCount}</span>}
-              </button>
-              <button type="button" aria-haspopup="dialog" aria-label={`Ordenar: ${sortShort[sort] ?? 'Más relevantes'}`} onClick={() => openSheet('sort')}
-                className={`${buttonSecondary} min-h-11 rounded-full px-3`}>
-                <ArrowUpDown className="size-4 shrink-0" /><span className="whitespace-nowrap">{sortShort[sort] ?? 'Más relevantes'}</span>
-              </button>
-            </div>}
+          <div className="flex items-center gap-2">
             <h2 className="sr-only lg:not-sr-only lg:text-lg lg:font-semibold lg:text-ink-deep lg:tabular" aria-live="polite">{countLabel}</h2>
             {tab === 'buscar' && <div className="ml-auto hidden items-center gap-2 lg:flex">
               <label htmlFor="search-sort" className="whitespace-nowrap text-sm text-body">Ordenar por</label>

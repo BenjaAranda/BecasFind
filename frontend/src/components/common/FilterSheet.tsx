@@ -89,7 +89,7 @@ export default function FilterSheet(props: FilterSheetProps) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
       <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-ink-deep/45" />
-      <div role="dialog" aria-modal="true" aria-labelledby="filters-title" className="relative flex h-[92dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_-12px_40px_-12px_rgb(23_55_92/0.45)]">
+      <div role="dialog" aria-modal="true" aria-labelledby="filters-title" className="relative flex h-[80dvh] flex-col overflow-hidden rounded-t-3xl bg-white shadow-[0_-12px_40px_-12px_rgb(23_55_92/0.45)]">
         <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2">
           <h2 id="filters-title" ref={title} tabIndex={-1} className="text-lg font-semibold text-ink-deep outline-none">Filtrar y ordenar</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar filtros" className={`flex size-11 items-center justify-center rounded-full text-secondary hover:bg-surface-muted ${focusRing}`}><X className="size-5" /></button>

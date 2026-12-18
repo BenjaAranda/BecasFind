@@ -129,3 +129,20 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('en móvil, bajar oculta menú, buscador y filtros; subir los muestra de nuevo', async ({ page }) => {
+  await prepare(page);
+  await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: {
+    content: Array.from({ length: 12 }, (_, i) => ({ ...summary, idBeca: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`, nombre: `Beca ${i + 1}` })),
+    totalElements: 12, totalPages: 1, number: 0 } } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/explorar');
+  const search = page.getByRole('search', { name: 'Buscar becas' });
+  await expect(search).toBeInViewport();
+  await page.mouse.wheel(0, 1200);
+  await expect(search).not.toBeInViewport();
+  await expect(page.getByRole('banner')).not.toBeInViewport();
+  await page.mouse.wheel(0, -200);
+  await expect(search).toBeInViewport();
+  await expect(page.getByRole('button', { name: /^Filtrar/ })).toBeInViewport();
+});
