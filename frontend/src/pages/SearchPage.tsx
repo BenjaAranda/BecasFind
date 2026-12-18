@@ -256,9 +256,9 @@ export default function SearchPage() {
 
   const gridClass = tab === 'buscar' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4' : 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3';
   const openSheet = (target: SheetTab) => { setSheetTab(target); setFiltersOpen(true); };
-  const resultsStart = useRef<HTMLParagraphElement>(null);
+  const resultsList = useRef<HTMLUListElement>(null);
   const isDesktop = useMediaQuery('(min-width: 64rem)');
-  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen, resultsStart);
+  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen, resultsList);
 
   const searchForm = tab === 'buscar' && <form role="search" aria-label="Buscar becas" className="flex w-full gap-2 lg:max-w-xl" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
     <div className="relative min-w-0 flex-1">
@@ -312,7 +312,7 @@ export default function SearchPage() {
 
       {!isDesktop && <>
         {/* Móvil, como una tienda: buscador y Filtrar/Ordenar fijos bajo el menú; al bajar se esconden y al subir vuelven. */}
-        {tab === 'buscar' && <div className={`sticky top-[4.25rem] z-20 border-b border-hairline bg-white/95 px-4 py-2.5 backdrop-blur transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none supports-[backdrop-filter]:bg-white/85 sm:px-6 ${chromeHidden ? '-translate-y-[calc(100%+4.25rem)] opacity-0' : ''}`}>
+        {tab === 'buscar' && <div className={`sticky top-[4.25rem] z-20 border-b border-hairline bg-white/95 px-4 py-2.5 backdrop-blur transition-transform duration-[450ms] ease-in-out motion-reduce:transition-none supports-[backdrop-filter]:bg-white/85 sm:px-6 ${chromeHidden ? '-translate-y-[calc(100%+4.25rem)]' : ''}`}>
           {searchForm}
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button type="button" aria-haspopup="dialog" aria-expanded={filtersOpen} onClick={() => openSheet('region')}
@@ -359,7 +359,7 @@ export default function SearchPage() {
               </select>
             </div>}
           </div>
-          <p ref={resultsStart} aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
+          <p aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
 
           {chips.length > 0 && <div aria-label="Filtros activos" className="mt-3 flex flex-wrap gap-2 lg:mt-4">
             {chips.map(([key, , label]) => <button key={key} type="button" onClick={() => clearParam(key)} aria-label={`Quitar filtro ${label}`}
@@ -389,7 +389,7 @@ export default function SearchPage() {
               </div>
             ) : becas.length > 0 ? (
               <>
-                <ul className={gridClass}>
+                <ul ref={resultsList} className={gridClass}>
                   {becas.map((beca) => (
                     <li key={beca.idBeca}>
                       <BecaCard beca={beca} href={`/becas/${beca.idBeca}`} isFavorito={favIds.has(beca.idBeca)}
