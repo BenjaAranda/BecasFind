@@ -58,7 +58,7 @@ test('reiniciar limpia URL, controles y petición sin reutilizar filtros', async
   });
   await page.goto('/explorar?q=texto&rsh=60&nem=5.5&page=2');
   await expect(page.getByRole('link', { name: 'Beca de prueba', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Limpiar filtros' }).click();
+  await page.getByRole('button', { name: 'Reiniciar filtros' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
   await expect(page).toHaveURL(/\/explorar$/);
   await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });

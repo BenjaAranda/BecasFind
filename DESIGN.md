@@ -25,7 +25,6 @@ colors:
   danger-wash: "#fef2f2"
   chile-blue: "#0039a6"       # solo bandera y franja tricolor de la portada
   chile-red: "#d52b1e"
-  cat-*: "pares fondo/icono por tipo de beca (blue, green, amber, rose, teal, violet); solo en la «imagen» de la tarjeta"
 typography:
   family: "Inter Variable (autoalojada con @fontsource-variable/inter), system-ui de respaldo"
   h1: "text-3xl/4xl, semibold, tracking-tight, color primary"
@@ -60,8 +59,8 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 ## Layout
 
 - Navbar fija de 64 px con enlace «Saltar al contenido»; cada opción del menú lleva icono. Cada página tiene un único `<main id="contenido" tabIndex={-1}>`.
-- `/explorar` sigue el patrón de una tienda (Falabella, Paris, Adidas): migas («Inicio › Becas › sección»), título con la búsqueda a la derecha en escritorio, y una franja de secciones como «departamentos» (Catálogo completo, Postulaciones abiertas, Estatales y JUNAEB, Recomendadas), que en móvil se desplaza en horizontal. Debajo, columna «Filtrar por» con facetas plegables de una sola elección (tipo, región, categoría, institución; RSH y NEM no, viven en el perfil), que se aplican al instante; región e institución tienen buscador interno. Resultados con conteo, «Ordenar por», chips de filtros activos, cuadrícula de tarjetas y paginación numerada (1 … 4 5 6 … 21).
-- En móvil, bajo el menú queda fija una barra con «Filtrar» y «Ordenar». «Filtrar» abre una hoja inferior (`role="dialog"`, Escape la cierra, el fondo no se desplaza) con «Ver N becas» abajo, en la zona del pulgar.
+- `/explorar` sigue el patrón de una tienda (Falabella, Paris, Adidas): migas («Inicio › Becas › sección»), título con la búsqueda a la derecha en escritorio, y cuatro secciones como «departamentos» (Catálogo completo, Postulaciones abiertas, Estatales y JUNAEB, Recomendadas): fila de 4 en escritorio y cuadrícula de 2×2 en móvil. En escritorio, columna «Filtrar por» con listas desplegables nativas (se abren encima, no agrandan el panel) en este orden: Región, Categoría, Institución, Tipo de beca; RSH y NEM no van, viven en el perfil. Debajo, «Reiniciar filtros». Resultados con conteo, «Ordenar por», chips de filtros activos, tarjetas en 2 columnas y paginación numerada (1 … 4 5 6 … 21).
+- En móvil, bajo el menú queda fija una barra con dos botones del mismo ancho y texto completo: «Filtrar» y el orden actual («Más relevantes»). Ambos abren una hoja casi a pantalla completa al estilo Mercado Libre (`role="dialog"`, Escape la cierra, el fondo no se desplaza): a la izquierda las pestañas Ordenar, Sección, Región, Categoría, Institución y Tipo de beca; a la derecha las opciones como filas con check (buscador si hay más de 8). Abajo, en la zona del pulgar, «Reiniciar filtros» y «Ver N becas».
 - Recomendadas: sin filtros ni columna lateral. Arriba de los resultados, una sección «Crea tu perfil…» con el botón «Crear mi perfil», o, si ya hay perfil, un resumen (RSH, NEM, región, institución) con «Editar mi perfil».
 - Ficha de beca: cabecera con estado, título, acción «Ver convocatoria oficial», favorito y datos clave; cuerpo en dos columnas (descripción y documentos; requisitos al lado).
 - Sin desbordamiento horizontal desde 360 px ni a 720 px con zoom 200 %.
@@ -70,7 +69,7 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 
 - **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`, `buttonOnDark` (sobre azul). Alto mínimo 44 px. Foco visible con `focusRing`.
 - **Campos**: `fieldLabel`, `fieldInput`, `fieldHelp`. Los números decimales usan `type="text" inputMode="decimal"` y aceptan coma o punto.
-- **Tarjeta de beca** (`BecaCard`): tarjeta de producto. Arriba, la «imagen»: icono del tipo de beca sobre su fondo suave (`tipoBecaVisual.ts`), con el estado y el favorito encima. Debajo, la institución como «marca» (mayúsculas pequeñas), el nombre, tipo y región, el monto como «precio» (lo más grande) y el cierre. En escritorio, un «Ver beca» con aspecto de botón. En móvil la tarjeta es horizontal (icono a la izquierda) para que los nombres largos se lean. El título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
+- **Tarjeta de beca** (`BecaCard`): sin imagen ni icono. Arriba el estado y el favorito; luego la institución como «marca» (mayúsculas pequeñas), el nombre, tipo y región, la descripción corta (el beneficio, 3 líneas como máximo) en lugar del monto, y abajo el cierre. El título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
 - **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha y favoritos.
 - **Avisos**: `noticeInfo` y `noticeError`. Un error de carga nunca aparece junto al estado vacío.
 - **Favoritos**: quitar uno ofrece «Deshacer».
@@ -89,4 +88,4 @@ Fechas por confirmar significa calendario no acreditado; Información en revisi�
 - **Sí** (skill `apple-design`): respuesta inmediata al presionar (`active:scale-[0.97]`, desactivada con reduce motion), tracking negativo en titulares, navbar translúcida.
 - **No**: hex sueltos, `gray-*` (usa `slate-*` o tokens), ni «...» en textos.
 - **No**: afirmar que una coincidencia con el perfil garantiza la beca.
-- **Sí** (skill `mobile-app-ui-design`): acciones principales en la zona del pulgar, valores más destacados que sus etiquetas (el monto sobre «Monto»), categorías con color suave e icono limpio, estados vacíos con guía y una acción, espaciado múltiplo de 4/8.
+- **Sí** (skill `mobile-app-ui-design`): acciones principales en la zona del pulgar, valores más destacados que sus etiquetas, estados vacíos con guía y una acción, espaciado múltiplo de 4/8.

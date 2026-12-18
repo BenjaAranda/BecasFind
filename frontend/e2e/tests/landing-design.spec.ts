@@ -12,7 +12,7 @@ test('portada anónima explica acceso y ofrece registro y login', async ({ page 
   await page.getByRole('link', { name: 'Explorar becas', exact: true }).last().click();
   await expect(page).toHaveURL(/\/explorar$/);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Ya tengo cuenta' }).click();
+  await page.getByRole('link', { name: 'Iniciar sesión / Registrarse' }).click();
   await expect(page).toHaveURL(/\/login$/);
 });
 

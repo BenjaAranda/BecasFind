@@ -25,11 +25,13 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await page.goto('/explorar?q=educación&tipo=1');
   // El buscador de texto y la barra Filtrar/Ordenar quedan a la vista; los filtros se abren en una hoja inferior.
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
-  await expect(page.getByRole('dialog', { name: 'Filtrar por' })).toHaveCount(0);
-  await expect(page.getByText('Tipo de beca', { exact: true })).toBeHidden();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
+  await expect(sheet).toHaveCount(0);
   await page.getByRole('button', { name: /^Filtrar/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'Filtrar por' });
-  await expect(sheet.getByText('Tipo de beca', { exact: true })).toBeVisible();
+  // Hoja tipo tienda: categorías a la izquierda (en el orden pedido) y opciones a la derecha.
+  await expect(sheet.getByRole('tab')).toHaveText([/^Ordenar/, /^Sección/, /^Región/, /^Categoría/, /^Institución/, /^Tipo de beca/]);
+  await sheet.getByRole('tab', { name: /^Tipo de beca/ }).click();
+  await expect(sheet.getByRole('radiogroup', { name: 'Tipo de beca' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
@@ -37,7 +39,21 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await expect(page).toHaveURL(/tipo=1/);
   await page.getByRole('button', { name: /^Filtrar/ }).click();
   await page.getByRole('button', { name: 'Cerrar filtros' }).click();
-  await expect(page.getByText('Tipo de beca', { exact: true })).toBeHidden();
+  await expect(sheet).toHaveCount(0);
+});
+
+test('la hoja móvil permite cambiar de sección y reiniciar filtros', async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/explorar?tipo=1');
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
+  await sheet.getByRole('tab', { name: /^Sección/ }).click();
+  await sheet.getByText('Postulaciones abiertas', { exact: true }).click();
+  await expect(page).toHaveURL(/vista=abiertas/);
+  await sheet.getByRole('button', { name: 'Reiniciar filtros' }).click();
+  await expect(page).not.toHaveURL(/tipo=1/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('favorito es independiente de abrir la tarjeta y el título funciona con teclado', async ({ page }) => {
