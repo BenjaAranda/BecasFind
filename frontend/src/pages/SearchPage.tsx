@@ -36,7 +36,23 @@ export default function SearchPage() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const { isAuthenticated } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setRouterSearchParams] = useSearchParams();
+  // react-router entrega a la función de actualización los parámetros del último render, no los de un cambio aún en
+  // transición: dos facetas elegidas seguidas perdían la primera. Encadenamos los cambios sobre el último valor pedido.
+  const latestParams = useRef(searchParams);
+  const issued = useRef<string[]>([]);
+  useEffect(() => {
+    // Mientras queden cambios nuestros por aplicar, la URL que llega es intermedia: no pisa al último pedido.
+    const index = issued.current.indexOf(searchParams.toString());
+    issued.current = index >= 0 ? issued.current.slice(index + 1) : [];
+    if (issued.current.length === 0) latestParams.current = searchParams;
+  }, [searchParams]);
+  const setSearchParams = (update: URLSearchParams | ((previous: URLSearchParams) => URLSearchParams), options?: { replace?: boolean }) => {
+    const next = typeof update === 'function' ? update(new URLSearchParams(latestParams.current)) : update;
+    latestParams.current = next;
+    issued.current.push(next.toString());
+    setRouterSearchParams(next, options);
+  };
   usePageTitle('Explorar becas');
 
   // La URL conserva filtros, vista y página al volver desde un detalle.
