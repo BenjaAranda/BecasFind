@@ -1,0 +1,121 @@
+id8,public_id,campo,valor
+16cc9651,16cc9651-6c93-4894-a9f9-6d6b8f7a4a4e,nombre,Beca Distinción a las Trayectorias Educativas UDP
+16cc9651,16cc9651-6c93-4894-a9f9-6d6b8f7a4a4e,monto_cobertura,"100% del arancel y matrícula, primer año"
+16cc9651,16cc9651-6c93-4894-a9f9-6d6b8f7a4a4e,periodo_postulacion,Para recién egresados con puntaje máximo en la PAES de la admisión regular. Beca anual; la universidad publica las fechas de postulación en su sitio.
+16cc9651,16cc9651-6c93-4894-a9f9-6d6b8f7a4a4e,es_para_primer_anio,True
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,monto_cobertura,"Hasta 20% del arancel anual, renovable por la duración de la carrera"
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,periodo_postulacion,Deportistas seleccionados o preseleccionados regionales o nacionales. Postulación con formulario de la universidad.
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,documento,Currículum deportivo con respaldos (obligatorio)
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,documento,Certificado médico deportivo (obligatorio)
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,documento,Pase o libertad de acción deportiva (obligatorio)
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,documento,Carta compromiso de representar a la UDP (obligatorio)
+3a50fa0b,3a50fa0b-6021-4e28-a5a3-600baf00a0d3,documento,Carta del colegio (deportistas escolares con experiencia internacional) (opcional)
+3b92e7cd,3b92e7cd-b4ac-4627-9ecf-e6b44118acbc,monto_cobertura,"25% del arancel anual, primer año (según puntaje PAES)"
+3b92e7cd,3b92e7cd-b4ac-4627-9ecf-e6b44118acbc,periodo_postulacion,"Recién egresados por admisión regular o centralizada. Promedio PAES de Lectora y Matemática 1. Tramos de 810 o más, y de 910 o más y 935 o más en carreras de mayor exigencia."
+3b92e7cd,3b92e7cd-b4ac-4627-9ecf-e6b44118acbc,paes_minimo,810
+3b92e7cd,3b92e7cd-b4ac-4627-9ecf-e6b44118acbc,es_para_primer_anio,True
+6313c90b,6313c90b-4332-4718-acbf-613a6591c8ed,monto_cobertura,"25% del arancel anual, primer año"
+6313c90b,6313c90b-4332-4718-acbf-613a6591c8ed,periodo_postulacion,Recién egresados con diplomas de Bachillerato Internacional con convenio vigente con la UDP. Condiciones en la página de bachilleratos.
+6313c90b,6313c90b-4332-4718-acbf-613a6591c8ed,es_para_primer_anio,True
+6313c90b,6313c90b-4332-4718-acbf-613a6591c8ed,documento,Diploma de Bachillerato Internacional con convenio vigente con la UDP (obligatorio)
+8cd18541,8cd18541-622b-49dc-8979-e2ad429488ac,nombre,Beca de Cesantía para Estudiantes Vespertinos UDP
+8cd18541,8cd18541-622b-49dc-8979-e2ad429488ac,monto_cobertura,Hasta 6 mensualidades consecutivas de arancel (sin matrícula)
+8cd18541,8cd18541-622b-49dc-8979-e2ad429488ac,periodo_postulacion,Para estudiantes regulares de carreras vespertinas que financian su carrera como sostenedores y están en cesantía involuntaria.
+ad84055a,ad84055a-5cb0-4525-9f03-80f74554e69e,monto_cobertura,"10% de descuento en el arancel anual, según convenio (CFT ITC o Carabineros)"
+ad84055a,ad84055a-5cb0-4525-9f03-80f74554e69e,periodo_postulacion,"Descuentos no acumulables con otros descuentos de la UDP. Convenio CFT Instituto Tecnológico de Computación (egresados y titulados) y convenio Dirección de Previsión de Carabineros (trabajadores, cónyuges e hijos)."
+4af21b24,4af21b24-d546-4733-a831-92cd00d094cc,monto_cobertura,Beneficio económico mensual de mantención
+4af21b24,4af21b24-d546-4733-a831-92cd00d094cc,periodo_postulacion,"Postulación en primer año, renovable. Para quienes rinden la prueba complementaria de matemáticas M2 y están en el 30% superior del ranking de egreso."
+4af21b24,4af21b24-d546-4733-a831-92cd00d094cc,documento,Acreditación socioeconómica vigente (Dirección de Bienestar Estudiantil) (obligatorio)
+5a06faae,5a06faae-7a6d-44a7-bb04-c259b8488977,nombre,Beca al más alto puntaje promedio en las pruebas de admisión universitaria
+5a06faae,5a06faae-7a6d-44a7-bb04-c259b8488977,monto_cobertura,"Exime del arancel anual o entrega 22 UTM, según condiciones"
+5a06faae,5a06faae-7a6d-44a7-bb04-c259b8488977,periodo_postulacion,Para el estudiante con el puntaje promedio más alto entre Competencia Lectora y Matemática 1 de los matriculados. Debe haber rendido la prueba el año anterior a su ingreso.
+5a06faae,5a06faae-7a6d-44a7-bb04-c259b8488977,es_para_primer_anio,True
+76c33271,76c33271-0c0c-4272-bfd8-aaac404ceb66,monto_cobertura,"Exime del arancel anual o entrega 22 UTM, según condiciones"
+76c33271,76c33271-0c0c-4272-bfd8-aaac404ceb66,periodo_postulacion,"Para el 10% superior de matrícula, con NEM mínimo de 6,3 y puntaje promedio en el 10% nacional de Lectora y Matemática 1."
+76c33271,76c33271-0c0c-4272-bfd8-aaac404ceb66,nem_minimo,6.3
+76c33271,76c33271-0c0c-4272-bfd8-aaac404ceb66,es_para_primer_anio,True
+9becda5a,9becda5a-54bb-4614-ae45-2db48b39f295,monto_cobertura,75% del arancel anual
+9becda5a,9becda5a-54bb-4614-ae45-2db48b39f295,periodo_postulacion,Para hijos e hijas de funcionarios de planta o contrata de la Universidad de Talca. Postulación en cualquier año de la carrera.
+ac5b1d28,ac5b1d28-04cc-4245-9a37-3291782ad8c7,monto_cobertura,Exención del arancel anual
+ac5b1d28,ac5b1d28-04cc-4245-9a37-3291782ad8c7,periodo_postulacion,"Para estudiantes de pedagogía en el 30% superior del ranking de egreso de su establecimiento. Postulación en primer año, renovable."
+ea5ac8c6,ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f,nombre,Beca a los mejores puntajes promedio regionales en pruebas de admisión universitaria
+ea5ac8c6,ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f,monto_cobertura,Exime del arancel anual o entrega un monto en dinero
+ea5ac8c6,ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f,periodo_postulacion,Para quien obtiene el mejor puntaje promedio entre Competencia Lectora y Matemática 1 en su región.
+ea5ac8c6,ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f,es_para_primer_anio,True
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,nombre,Distinción Excelencia Académica UCN
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,monto_cobertura,Cubre el arancel de carrera del primer año
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,periodo_postulacion,Automática para egresados de la promoción con mejor promedio PAES (Lectora y Matemática 1) de primer año. Quienes tienen gratuidad o becas estatales que cubren el arancel solo reciben el reconocimiento.
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,nem_minimo,6.4
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,paes_minimo,900
+d6cff74c,d6cff74c-42a3-47ef-b300-bab09ccf0b76,es_para_primer_anio,True
+7c4cf49e,7c4cf49e-9e43-432a-b662-a72837ca5a94,monto_cobertura,"Alojamiento en residencias de Antofagasta y Coquimbo, con cupos limitados"
+7c4cf49e,7c4cf49e-9e43-432a-b662-a72837ca5a94,periodo_postulacion,"Postulación al momento de la matrícula. Requiere requisitos académicos, socioeconómicos y evaluación psicológica."
+25edd97c,25edd97c-70fc-4b4b-9237-7e64dc751d79,monto_cobertura,"Almuerzo y cena en beca o préstamo a largo plazo, según cupos"
+25edd97c,25edd97c-70fc-4b4b-9237-7e64dc751d79,periodo_postulacion,Postulación al momento de la matrícula.
+82c2c767,82c2c767-66b0-4366-9056-f33c4be2e707,monto_cobertura,"Pago del arancel de carrera si fallece el sostenedor económico, hasta la duración oficial más un año de gracia"
+82c2c767,82c2c767-66b0-4366-9056-f33c4be2e707,periodo_postulacion,Se incorpora durante el proceso de matrícula.
+267502a0,267502a0-fee7-49a1-8b2f-49d8e0ad3cd9,nombre,Premio a la Excelencia para Primer Año
+267502a0,267502a0-fee7-49a1-8b2f-49d8e0ad3cd9,monto_cobertura,"Exención parcial del arancel de primer año: 100%, 75% o 50% según puntaje ponderado USM (950 o más, 925 a 949, 900 a 924)"
+267502a0,267502a0-fee7-49a1-8b2f-49d8e0ad3cd9,periodo_postulacion,"Para seleccionados por Admisión Centralizada 2027, egresados 2025 o 2026 y que no fueron alumnos regulares USM en 2026. La tabla de puntajes ponderados se publica en enero de 2027."
+267502a0,267502a0-fee7-49a1-8b2f-49d8e0ad3cd9,es_para_primer_anio,True
+47940298,47940298-b473-496b-8257-e7995ea82d43,monto_cobertura,Liberación total del arancel y matrícula durante la duración nominal de la carrera
+47940298,47940298-b473-496b-8257-e7995ea82d43,periodo_postulacion,Admisión especial centralizada Deportista Élite. Para egresados del año en curso o anterior con el mayor puntaje ponderado.
+a638d02b,a638d02b-a625-4cee-848d-d80051de3d86,monto_cobertura,"Liberación total del arancel, solo primer año"
+a638d02b,a638d02b-a625-4cee-848d-d80051de3d86,periodo_postulacion,Admisión especial centralizada Deportista Destacado. Para egresados del año en curso o anterior con el mayor puntaje ponderado.
+a3ee81d1,a3ee81d1-9903-4d65-a988-a86402ae710a,nombre,Beca Ingreso Programa Propedéutico Ex Umbra in Solem
+a3ee81d1,a3ee81d1-9903-4d65-a988-a86402ae710a,monto_cobertura,Liberación total de matrícula y arancel durante los dos primeros años
+a3ee81d1,a3ee81d1-9903-4d65-a988-a86402ae710a,periodo_postulacion,Para admitidos por Ingreso Especial Programa Propedéutico Ex Umbra in Solem. Debe postular en primera preferencia a la USM.
+1e9edc0f,1e9edc0f-6b95-47a1-bf41-19759949d0f7,monto_cobertura,Descuento del 20% del arancel anual o semestral
+1e9edc0f,1e9edc0f-6b95-47a1-bf41-19759949d0f7,periodo_postulacion,"No postulable, vigente por un año calendario. Requiere promedio acumulado de notas de 5,5 o más, incluidas las reprobadas."
+3e34cf23,3e34cf23-7dbb-446f-ade9-16ca13b5f004,monto_cobertura,30% de descuento en el arancel anual
+3e34cf23,3e34cf23-7dbb-446f-ade9-16ca13b5f004,periodo_postulacion,Para titulados USS que se matriculen en primer año de una carrera de pregrado. Se solicita en la matrícula.
+3e34cf23,3e34cf23-7dbb-446f-ade9-16ca13b5f004,es_para_primer_anio,True
+3e34cf23,3e34cf23-7dbb-446f-ade9-16ca13b5f004,documento,Cédula de identidad (obligatorio)
+4f9fa436,4f9fa436-5263-48d6-82a2-9f79895ae1ce,monto_cobertura,10% de descuento en el arancel anual
+4f9fa436,4f9fa436-5263-48d6-82a2-9f79895ae1ce,periodo_postulacion,Para hijos de egresados de la USS que se matriculen en primer año. Se solicita en la matrícula.
+4f9fa436,4f9fa436-5263-48d6-82a2-9f79895ae1ce,es_para_primer_anio,True
+4f9fa436,4f9fa436-5263-48d6-82a2-9f79895ae1ce,documento,Certificado de nacimiento que acredita el parentesco con el egresado (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,periodo_postulacion,"Postulación cerrada. Para líderes de organizaciones o proyectos de acción social, científicos o de emprendimiento que ingresan a primer año."
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,es_para_primer_anio,True
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Certificado de concentración de notas de enseñanza media certificado por Mineduc (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Carta de recomendación que acredite liderazgo (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Cédula de identidad o pasaporte del estudiante (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Cédula de identidad o pasaporte del sostenedor (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Certificados de participación en organizaciones o emprendimientos (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Currículum (obligatorio)
+557600a2,557600a2-493d-473c-8249-d54de32b5c69,documento,Licencia de enseñanza media certificada por Mineduc (obligatorio)
+6c0662b5,6c0662b5-f973-4078-97f0-4f4a3ea9a837,monto_cobertura,10% de descuento en el arancel anual
+6c0662b5,6c0662b5-f973-4078-97f0-4f4a3ea9a837,periodo_postulacion,"Para todos los integrantes de un grupo familiar (padres, hermanos, hijos y cónyuge) matriculados en la USS el mismo año."
+6c0662b5,6c0662b5-f973-4078-97f0-4f4a3ea9a837,documento,Certificado de nacimiento o de matrimonio que acredite el parentesco (obligatorio)
+a26a15e6,a26a15e6-89fc-4918-9035-58d4ae648aee,periodo_postulacion,"Admisión especial vía deportista. En admisión centralizada, las postulaciones se abren en octubre de cada año."
+a26a15e6,a26a15e6-89fc-4918-9035-58d4ae648aee,documento,Currículum deportivo (obligatorio)
+a26a15e6,a26a15e6-89fc-4918-9035-58d4ae648aee,documento,Certificados de competencia deportiva emitidos por autoridades competentes (obligatorio)
+a26a15e6,a26a15e6-89fc-4918-9035-58d4ae648aee,documento,Certificado médico que avale condiciones físicas para deporte de alta competencia (obligatorio)
+a26a15e6,a26a15e6-89fc-4918-9035-58d4ae648aee,documento,Compromiso de representar a la USS o de ser embajador USS (obligatorio)
+86cad381,86cad381-f81f-4b75-92f6-e8b5a17ba04e,nombre,Beca Puntaje Ponderado Pedro Luis González (PLG) UAI
+86cad381,86cad381-f81f-4b75-92f6-e8b5a17ba04e,monto_cobertura,"Descuento de 20% a 70% del arancel anual según carrera, campus y tramo de puntaje ponderado"
+86cad381,86cad381-f81f-4b75-92f6-e8b5a17ba04e,periodo_postulacion,"Para egresados 2025 o 2026 seleccionados por Admisión Centralizada 2027. Mantención: 50 créditos anuales y PPA mínimo por carrera (6,0 o 6,2 en colegios particulares pagados; 5,5 o 5,7 en subvencionados, municipales y SLEP)."
+86cad381,86cad381-f81f-4b75-92f6-e8b5a17ba04e,es_para_primer_anio,True
+914b8c1b,914b8c1b-8f90-4c85-bdd1-024cf76b54b7,nombre,Beca de Mantención Regiones UAI
+914b8c1b,914b8c1b-8f90-4c85-bdd1-024cf76b54b7,monto_cobertura,"UF 50 anuales, en 10 cuotas desde marzo de cada año"
+914b8c1b,914b8c1b-8f90-4c85-bdd1-024cf76b54b7,periodo_postulacion,"Para egresados 2025 o 2026 de colegios particulares subvencionados, municipales o SLEP fuera de las regiones Metropolitana y de Valparaíso. Puntaje ponderado de al menos 860 en Peñalolén o 840 en Viña del Mar. Admisión 2027."
+914b8c1b,914b8c1b-8f90-4c85-bdd1-024cf76b54b7,es_para_primer_anio,True
+d80f5bb9,d80f5bb9-1beb-436d-aa41-b722f6d6364f,monto_cobertura,"100% de la matrícula y arancel anual, hasta la duración formal del plan de estudios"
+d80f5bb9,d80f5bb9-1beb-436d-aa41-b722f6d6364f,periodo_postulacion,"Para egresados 2025 o 2026 de colegios subvencionados, municipales o SLEP, preseleccionados para gratuidad (hasta el sexto decil). Puntaje ponderado de al menos 860 en Peñalolén o 840 en Viña del Mar. Admisión 2027 centralizada."
+d80f5bb9,d80f5bb9-1beb-436d-aa41-b722f6d6364f,es_para_primer_anio,True
+d80f5bb9,d80f5bb9-1beb-436d-aa41-b722f6d6364f,documento,FUAS completado para la Educación Superior 2027 (obligatorio)
+158e87b5,158e87b5-89f3-4761-9a15-85abdec89e25,nombre,Beca Deportistas AIEP
+158e87b5,158e87b5-89f3-4761-9a15-85abdec89e25,monto_cobertura,15% del arancel anual (deportista federado) o 80% (deportista de alto rendimiento seleccionado nacional)
+158e87b5,158e87b5-89f3-4761-9a15-85abdec89e25,periodo_postulacion,"Deportistas con participación destacada en campeonatos federados, o integrantes de la selección nacional al momento de la matrícula. Para renovar en alto rendimiento se debe mantener el estatus de seleccionado."
+5c0aba1f,5c0aba1f-d33b-49c0-8ae9-e84f4d7611a3,monto_cobertura,Matrícula sin costo y 10% de descuento en el arancel del primer año
+5c0aba1f,5c0aba1f-d33b-49c0-8ae9-e84f4d7611a3,periodo_postulacion,Apoyo financiero para titulados de AIEP que estudian una segunda carrera. Requiere certificado de título. Cupos limitados.
+5c0aba1f,5c0aba1f-d33b-49c0-8ae9-e84f4d7611a3,documento,Certificado de título (obligatorio)
+4643d856,4643d856-726f-4ffd-87c0-b795f9d806f9,monto_cobertura,Rebaja de un porcentaje del arancel anual según tramo del puntaje promedio PAES (Lectora y Matemática 1)
+4643d856,4643d856-726f-4ffd-87c0-b795f9d806f9,periodo_postulacion,"Para estudiantes de primer año que ingresan por admisión centralizada, según la prueba de selección vigente de los dos últimos años. Hay también Beca Complementaria y Beca de Matrícula (puntaje de más de 550)."
+4643d856,4643d856-726f-4ffd-87c0-b795f9d806f9,es_para_primer_anio,True
+4928b026,4928b026-41a3-4596-a6c7-cef68f579807,monto_cobertura,Rebaja en el arancel con tope definido por la Comisión de Becas
+4928b026,4928b026-41a3-4596-a6c7-cef68f579807,periodo_postulacion,"Para estudiantes con figuración regional, nacional o internacional en disciplinas con selección de la universidad. Requiere prueba técnica y evaluación de antecedentes."
+93ec1013,93ec1013-173d-4c9d-a9ed-4c40aff29e99,nombre,Beca Filiación UCentral
+93ec1013,93ec1013-173d-4c9d-a9ed-4c40aff29e99,monto_cobertura,10% del arancel anual de la carrera
+93ec1013,93ec1013-173d-4c9d-a9ed-4c40aff29e99,periodo_postulacion,"Para quienes tienen vínculo familiar directo (padre, madre, hijo, hermano o cónyuge) con un alumno regular. Se otorga desde el segundo miembro de la familia."
+93ec1013,93ec1013-173d-4c9d-a9ed-4c40aff29e99,documento,Certificado de nacimiento o de matrimonio que acredite el vínculo (obligatorio)
