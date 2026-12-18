@@ -139,8 +139,8 @@ test('en móvil, bajar oculta menú, buscador y filtros; subir los muestra de nu
   await page.goto('/explorar');
   const search = page.getByRole('search', { name: 'Buscar becas' });
   await expect(search).toBeInViewport();
-  // Mientras las primeras becas siguen a la vista nada se esconde.
-  await page.evaluate(() => window.scrollBy(0, 250));
+  // Antes de pasar «N becas encontradas» nada se esconde.
+  await page.evaluate(() => window.scrollBy(0, 40));
   await page.waitForTimeout(700);
   await expect(search).toBeInViewport();
   for (let i = 0; i < 6; i++) { await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(100); }

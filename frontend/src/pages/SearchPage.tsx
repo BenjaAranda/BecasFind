@@ -257,11 +257,11 @@ export default function SearchPage() {
 
   const gridClass = tab === 'buscar' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4' : 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3';
   const openSheet = (target: SheetTab) => { setSheetTab(target); setFiltersOpen(true); };
-  const resultsList = useRef<HTMLUListElement>(null);
-  const isDesktop = useMediaQuery('(min-width: 64rem)');
-  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen, resultsList);
-  // Menú y barra se mueven juntos, la misma distancia y al mismo ritmo, como un solo bloque.
+  const resultsStart = useRef<HTMLParagraphElement>(null);
   const mobileBar = useRef<HTMLDivElement>(null);
+  const isDesktop = useMediaQuery('(min-width: 64rem)');
+  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen, resultsStart, mobileBar);
+  // Menú y barra se mueven juntos, la misma distancia y al mismo ritmo, como un solo bloque.
   const [barHeight, setBarHeight] = useState(0);
   useEffect(() => {
     const bar = mobileBar.current;
@@ -370,7 +370,7 @@ export default function SearchPage() {
               </select>
             </div>}
           </div>
-          <p aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
+          <p ref={resultsStart} aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
 
           {chips.length > 0 && <div aria-label="Filtros activos" className="mt-3 flex flex-wrap gap-2 lg:mt-4">
             {chips.map(([key, , label]) => <button key={key} type="button" onClick={() => clearParam(key)} aria-label={`Quitar filtro ${label}`}
@@ -400,7 +400,7 @@ export default function SearchPage() {
               </div>
             ) : becas.length > 0 ? (
               <>
-                <ul ref={resultsList} className={gridClass}>
+                <ul className={gridClass}>
                   {becas.map((beca) => (
                     <li key={beca.idBeca}>
                       <BecaCard beca={beca} href={`/becas/${beca.idBeca}`} isFavorito={favIds.has(beca.idBeca)}
