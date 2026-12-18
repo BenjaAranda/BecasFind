@@ -139,14 +139,14 @@ test('en móvil, bajar oculta menú, buscador y filtros; subir los muestra de nu
   await page.goto('/explorar');
   const search = page.getByRole('search', { name: 'Buscar becas' });
   await expect(search).toBeInViewport();
-  // Mientras la primera beca sigue a la vista nada se esconde.
-  await page.mouse.wheel(0, 250);
+  // Mientras las primeras becas siguen a la vista nada se esconde.
+  await page.evaluate(() => window.scrollBy(0, 250));
   await page.waitForTimeout(700);
   await expect(search).toBeInViewport();
-  await page.mouse.wheel(0, 1200);
+  for (let i = 0; i < 6; i++) { await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(100); }
   await expect(search).not.toBeInViewport();
   await expect(page.getByRole('banner')).not.toBeInViewport();
-  await page.mouse.wheel(0, -200);
+  await page.evaluate(() => window.scrollBy(0, -200));
   await expect(search).toBeInViewport();
   await expect(page.getByRole('button', { name: /^Filtrar/ })).toBeInViewport();
 });
