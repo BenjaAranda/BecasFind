@@ -7,27 +7,43 @@ const scholarships = [
     montoCobertura: '$200.000', fechaCierrePostulacion: '2030-11-30', nombreInstitucion: 'Institución de prueba', nombreTipoBeca: 'Arancel', nombreRegion: 'Nacional' },
 ];
 
-for (const width of [390, 1280]) {
-  test(`orden monetario a ${width}px explica grupos y cambia con teclado`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    const bodies = await prepare(page);
-    if (width === 390) await page.getByRole('button', { name: 'Mostrar filtros' }).click();
-    const select = page.getByLabel('Ordenar por', { exact: true });
-    await select.focus();
-    await select.press('End');
-    await expect(select).toHaveValue('montoDesc');
-    await expect(page.locator('#coverage-order-note')).toContainText('por moneda y periodicidad');
-    await expect(page.locator('#coverage-order-note')).toContainText('sin importe confirmado aparecen al final');
-    await expect(select).toHaveAttribute('aria-describedby', 'coverage-order-note');
-    await expect.poll(() => bodies.at(-1)?.sort).toBe('montoDesc');
-    await select.press('ArrowUp');
-    await expect(select).toHaveValue('montoAsc');
-    await expect.poll(() => bodies.at(-1)?.sort).toBe('montoAsc');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await select.selectOption('fechaAsc');
-    await expect(page.locator('#coverage-order-note')).toHaveCount(0);
-  });
-}
+test('orden monetario a 1280px explica grupos y cambia con teclado', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const bodies = await prepare(page);
+  const select = page.getByLabel('Ordenar por', { exact: true });
+  await select.focus();
+  await select.press('End');
+  await expect(select).toHaveValue('montoDesc');
+  await expect(page.locator('#coverage-order-note')).toContainText('por moneda y periodicidad');
+  await expect(page.locator('#coverage-order-note')).toContainText('sin importe confirmado aparecen al final');
+  await expect(select).toHaveAttribute('aria-describedby', 'coverage-order-note');
+  await expect.poll(() => bodies.at(-1)?.sort).toBe('montoDesc');
+  await select.press('ArrowUp');
+  await expect(select).toHaveValue('montoAsc');
+  await expect.poll(() => bodies.at(-1)?.sort).toBe('montoAsc');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await select.selectOption('fechaAsc');
+  await expect(page.locator('#coverage-order-note')).toHaveCount(0);
+});
+
+test('orden monetario a 390px se elige en la pestaña Ordenar y explica grupos', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const bodies = await prepare(page);
+  // En móvil el orden vive en la hoja de filtros; el botón muestra el nombre corto completo.
+  await page.getByRole('button', { name: 'Ordenar: Más relevantes' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
+  await expect(sheet.getByRole('tab', { name: /^Ordenar/ })).toHaveAttribute('aria-selected', 'true');
+  await sheet.getByText('Mayor importe dentro de cada grupo', { exact: true }).click();
+  await expect(sheet.getByRole('radio', { name: 'Mayor importe dentro de cada grupo' })).toBeChecked();
+  await expect.poll(() => bodies.at(-1)?.sort).toBe('montoDesc');
+  await sheet.getByText('Menor importe dentro de cada grupo', { exact: true }).click();
+  await expect.poll(() => bodies.at(-1)?.sort).toBe('montoAsc');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ordenar: Menor importe' })).toBeVisible();
+  await expect(page.locator('#coverage-order-note')).toContainText('sin importe confirmado aparecen al final');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 
 async function prepare(page: Page) {
   const token = `e30.${Buffer.from(JSON.stringify({ sub: 'student@example.com', role: 'STUDENT', nombre: 'Estudiante', exp: 4_000_000_000 })).toString('base64url')}.test`;
@@ -83,19 +99,24 @@ test('CP-63: escribir varias veces envía exactamente una petición después de 
 
 test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y URL', async ({ page }) => {
   const bodies = await prepare(page);
-  await page.getByLabel('Región', { exact: true }).selectOption('16');
-  await page.getByLabel('Tipo de beca', { exact: true }).selectOption('1');
-  await page.getByLabel('Institución', { exact: true }).selectOption('1');
-  await page.getByLabel('Categoría', { exact: true }).selectOption('1');
+  // Escritorio: listas desplegables en el orden Región, Categoría, Institución y Tipo de beca.
+  const filtros = page.getByRole('group', { name: 'Filtros de búsqueda' });
+  await expect(filtros.getByRole('combobox')).toHaveCount(4);
+  expect(await filtros.locator('label').allTextContents()).toEqual(['Región', 'Categoría', 'Institución', 'Tipo de beca']);
+  await page.getByLabel('Región', { exact: true }).selectOption({ label: 'Ñuble' });
+  await page.getByLabel('Categoría', { exact: true }).selectOption({ label: 'Universidad' });
+  await page.getByLabel('Institución', { exact: true }).selectOption({ label: 'Institución de prueba' });
+  await page.getByLabel('Tipo de beca', { exact: true }).selectOption({ label: 'Alimentación' });
   await page.getByLabel('Ordenar por').selectOption('fechaDesc');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
-  expect(bodies.at(-1)).toEqual({ regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 25 });
+  // Cada faceta se aplica al instante: se espera la última petición, no la primera que pinta «1 beca».
+  await expect.poll(() => bodies.at(-1)).toEqual({ regionId: 16, incluirNacionales: false, idTipoBeca: 1, idInstitucion: 1, idTipoInstitucion: 1, sort: 'fechaDesc', page: 0, size: 25 });
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Reiniciar filtros', exact: true }).click();
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
   await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
-  expect(bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
+  await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
   await expect(page).toHaveURL(/\/explorar$/);
 });

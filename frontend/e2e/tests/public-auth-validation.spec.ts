@@ -76,7 +76,7 @@ test('registro acota campos, conserva datos y permite reintentar errores por cam
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/explorar$/);
   await expect(page.getByRole('heading', { name: 'Becas para estudiar en Chile' })).toBeVisible();
-  await expect(page.getByLabel('Región', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Filtrar por' })).toBeVisible();
   expect(pageErrors).toEqual([]);
   expect(writes).toBe(2);
 });

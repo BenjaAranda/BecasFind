@@ -23,16 +23,37 @@ test('filtros móviles se despliegan y quitar un filtro conserva el resto', asyn
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explorar?q=educación&tipo=1');
-  // El buscador de texto queda siempre a la vista; solo los filtros se pliegan en móvil.
+  // El buscador de texto y la barra Filtrar/Ordenar quedan a la vista; los filtros se abren en una hoja inferior.
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('educación');
-  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
-  await page.getByRole('button', { name: 'Mostrar filtros' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
+  await expect(sheet).toHaveCount(0);
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  // Hoja tipo tienda: categorías a la izquierda (en el orden pedido) y opciones a la derecha.
+  await expect(sheet.getByRole('tab')).toHaveText([/^Ordenar/, /^Sección/, /^Región/, /^Categoría/, /^Institución/, /^Tipo de beca/]);
+  await sheet.getByRole('tab', { name: /^Tipo de beca/ }).click();
+  await expect(sheet.getByRole('radiogroup', { name: 'Tipo de beca' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
   await page.getByRole('button', { name: 'Quitar filtro Texto: educación' }).click();
   await expect(page.getByLabel('Buscar', { exact: true })).toHaveValue('');
-  await expect(page.getByLabel('Región', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/tipo=1/);
-  await page.getByRole('button', { name: 'Ocultar filtros' }).click();
-  await expect(page.getByLabel('Región', { exact: true })).toBeHidden();
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  await page.getByRole('button', { name: 'Cerrar filtros' }).click();
+  await expect(sheet).toHaveCount(0);
+});
+
+test('la hoja móvil permite cambiar de sección y reiniciar filtros', async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/explorar?tipo=1');
+  await page.getByRole('button', { name: /^Filtrar/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
+  await sheet.getByRole('tab', { name: /^Sección/ }).click();
+  await sheet.getByText('Postulaciones abiertas', { exact: true }).click();
+  await expect(page).toHaveURL(/vista=abiertas/);
+  await sheet.getByRole('button', { name: 'Reiniciar filtros' }).click();
+  await expect(page).not.toHaveURL(/tipo=1/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('favorito es independiente de abrir la tarjeta y el título funciona con teclado', async ({ page }) => {
@@ -108,3 +129,24 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('en móvil, bajar oculta menú, buscador y filtros; subir los muestra de nuevo', async ({ page }) => {
+  await prepare(page);
+  await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: {
+    content: Array.from({ length: 12 }, (_, i) => ({ ...summary, idBeca: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`, nombre: `Beca ${i + 1}` })),
+    totalElements: 12, totalPages: 1, number: 0 } } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/explorar');
+  const search = page.getByRole('search', { name: 'Buscar becas' });
+  await expect(search).toBeInViewport();
+  // Antes de pasar «N becas encontradas» nada se esconde.
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await page.waitForTimeout(700);
+  await expect(search).toBeInViewport();
+  for (let i = 0; i < 6; i++) { await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(100); }
+  await expect(search).not.toBeInViewport();
+  await expect(page.getByRole('banner')).not.toBeInViewport();
+  await page.evaluate(() => window.scrollBy(0, -200));
+  await expect(search).toBeInViewport();
+  await expect(page.getByRole('button', { name: /^Filtrar/ })).toBeInViewport();
+});

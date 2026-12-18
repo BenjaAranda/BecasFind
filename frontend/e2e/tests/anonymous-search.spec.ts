@@ -22,7 +22,7 @@ for(const width of [360,1280]) test(`visita sin sesión a ${width}px busca y abr
  await expect(page.getByRole('link',{name:'Beca pública',exact:true})).toBeVisible();
  expect(privateCalls).toEqual([]);
  expect(await page.evaluate(()=>localStorage.getItem('token'))).toBeNull();
- await page.getByRole('button',{name:'Recomendadas',exact:true}).click();
+ await page.getByRole('button',{name:/^Recomendadas/}).click();
  await expect(page).toHaveURL(/\/login$/);
 });
 for(const path of ['/perfil','/favoritos','/admin/becas'])test(`sin sesión ${path} conserva protección`,async({page})=>{

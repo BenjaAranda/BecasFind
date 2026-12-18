@@ -188,7 +188,8 @@ test('recomendadas usan todo el ancho, sin filtros, y resumen el perfil', async 
   await page.route('**/api/perfil', route => route.fulfill({ json: { data: { idPerfil: 1, rshPorcentaje: 60, nemPromedio: 5.5, region: { idRegion: 13, nombre: 'Metropolitana' }, institucion: null, carreraInteres: null, esPrimerAnio: false, esCursoSuperior: false } } }));
   await page.goto('/explorar?mode=recomendar');
   await expect(page.getByRole('link', { name: 'Recomendada', exact: true })).toBeVisible();
-  expect((await page.locator('article').first().boundingBox())!.width).toBeGreaterThan(400);
+  // Sin columna de filtros, la cuadrícula ocupa todo el ancho del contenedor.
+  expect((await page.locator('#resultados').boundingBox())!.width).toBeGreaterThan(1100);
   await expect(page.getByRole('complementary', { name: 'Filtros' })).toHaveCount(0);
   await expect(page.getByLabel('RSH (%)')).toHaveCount(0);
   const resumen = page.getByRole('region', { name: 'Recomendadas según tu perfil' });
