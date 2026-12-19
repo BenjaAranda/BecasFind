@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import { GraduationCap, LayoutGrid, Users, LogOut, ArrowLeft, Menu, X } from 'lucide-react';
+import { LayoutGrid, Users, LogOut, ArrowLeft, Menu, X } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
 
 export default function AdminLayout() {
@@ -22,7 +23,7 @@ export default function AdminLayout() {
       <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white text-primary p-3">Saltar al contenido</a>
       <aside className="bg-primary text-white shrink-0 lg:w-60 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col">
         <div className="p-5 border-b border-white/15 flex items-center justify-between gap-4">
-          <div><Link to="/" className="inline-flex items-center gap-2 rounded font-semibold text-lg focus-visible:outline-2 focus-visible:outline-offset-4"><GraduationCap size={27} aria-hidden="true" /> BecasFind</Link>
+          <div><Link to="/" className="inline-flex items-center gap-2 rounded font-semibold text-[1.1875rem] focus-visible:outline-2 focus-visible:outline-offset-4"><BrandLogo /> BecasFind</Link>
             <p className="text-xs text-primary-tint-soft mt-1">Panel de Administración</p></div>
           <button ref={toggle} type="button" aria-label={open ? 'Cerrar navegación administrativa' : 'Abrir navegación administrativa'} aria-expanded={open} aria-controls="admin-navigation"
             onClick={() => setOpen(current => !current)} className="lg:hidden min-h-11 min-w-11 flex items-center justify-center rounded-sm border border-white/30 focus-visible:outline-2 focus-visible:outline-offset-2">

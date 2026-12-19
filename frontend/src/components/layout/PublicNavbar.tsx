@@ -1,6 +1,7 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import { Bookmark, GraduationCap, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X } from 'lucide-react';
+import { Bookmark, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
 import { focusRing } from '../ui/styles';
 import { chromeSlide } from './chromeSlide';
@@ -30,8 +31,8 @@ export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
       <header className={`sticky top-0 z-30 transition-transform motion-reduce:transition-none ${chromeSlide(hidden && !open)} border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85`}>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
-            <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-lg text-lg font-semibold tracking-tight ${focusRing}`}>
-              <GraduationCap size={26} aria-hidden="true" /> BecasFind
+            <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight ${focusRing}`}>
+              <BrandLogo /> BecasFind
             </Link>
             <button ref={toggle} type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="public-navigation"
               onClick={() => setOpen(current => !current)} className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-hairline-strong lg:hidden ${focusRing}`}>

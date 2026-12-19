@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { MAIN_ID } from './PublicNavbar';
@@ -12,8 +12,8 @@ export default function AuthLayout({ title, description, children, footer }: {
     <div className="min-h-screen bg-canvas-soft text-ink-deep">
       <header className="border-t-4 border-t-primary">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/" translate="no" className={`inline-flex items-center gap-2 rounded-lg text-lg font-semibold tracking-tight text-primary ${focusRing}`}>
-            <GraduationCap size={26} aria-hidden="true" /> BecasFind
+          <Link to="/" translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight text-primary ${focusRing}`}>
+            <BrandLogo /> BecasFind
           </Link>
           <Link to="/explorar" className={`rounded-lg text-sm text-primary underline underline-offset-4 ${focusRing}`}>Explorar sin cuenta</Link>
         </div>
