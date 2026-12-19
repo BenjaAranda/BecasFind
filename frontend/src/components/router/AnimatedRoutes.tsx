@@ -28,25 +28,36 @@ function savePosition(key: string, y: number) {
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Lleva la pantalla a `y`; si la página aún no es tan alta (datos cargando), reintenta mientras crece. */
+/** Salta sin animación; también corta un desplazamiento suave que venga de la página anterior (Firefox). */
+function jumpTo(y: number) {
+  window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+}
+
+/**
+ * Lleva la pantalla a `y` y la sostiene ahí un momento: si la página aún no es tan alta (datos cargando) o el
+ * navegador sigue un desplazamiento por inercia, se vuelve a poner. Se suelta apenas la persona toca o desplaza.
+ */
 function restoreScroll(y: number) {
-  window.scrollTo(0, y);
-  if (Math.abs(window.scrollY - y) < 2) return () => {};
+  jumpTo(y);
   let done = false;
+  let frame = 0;
+  const started = performance.now();
   const stop = () => {
     if (done) return;
     done = true;
     observer.disconnect();
+    cancelAnimationFrame(frame);
     clearTimeout(timer);
     for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.removeEventListener(event, stop);
   };
-  const observer = new ResizeObserver(() => {
-    window.scrollTo(0, y);
-    if (Math.abs(window.scrollY - y) < 2) stop();
-  });
+  const hold = () => {
+    if (Math.abs(window.scrollY - y) >= 1) jumpTo(y);
+    if (performance.now() - started < 600) frame = requestAnimationFrame(hold);
+  };
+  frame = requestAnimationFrame(hold);
+  const observer = new ResizeObserver(() => { if (Math.abs(window.scrollY - y) >= 1) jumpTo(y); });
   observer.observe(document.body);
   const timer = setTimeout(stop, 4000);
-  // Si la persona empieza a moverse, se respeta lo que haga.
   for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.addEventListener(event, stop, { passive: true });
   return stop;
 }
@@ -134,7 +145,7 @@ export default function AnimatedRoutes({ children }: { children: ReactNode }) {
     let stop = () => {};
     const saved = positions[current.key];
     if (type === 'POP' && saved !== undefined) stop = restoreScroll(saved);
-    else if (pathChanged) window.scrollTo(0, 0);
+    else if (pathChanged) jumpTo(0);
     if (!element) return stop;
     if (!pathChanged) return stop;
     if (reducedMotion()) { stopAnimating(element); return stop; }
