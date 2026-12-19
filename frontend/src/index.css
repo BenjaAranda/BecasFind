@@ -51,3 +51,9 @@
 }
 
 @utility tabular { font-variant-numeric: tabular-nums; }
+
+/* Transición entre rutas (AnimatedRoutes): solo mientras dura, para no dejar transformaciones que muevan lo fijo. */
+[data-route-anim] main {
+  opacity: var(--route-opacity, 1);
+  translate: 0 var(--route-y, 0px);
+}
