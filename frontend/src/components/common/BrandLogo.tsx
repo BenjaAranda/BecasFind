@@ -1,5 +1,5 @@
 /** Logo de BecasFind: birrete con los colores de la bandera de Chile (copa azul con estrella, base roja), con el viewBox recortado al dibujo. Decorativo. */
-export default function BrandLogo({ size = 34, className = '' }: { size?: number; className?: string }) {
+export default function BrandLogo({ size = 28, className = '' }: { size?: number; className?: string }) {
   return (
     <svg viewBox="1.85 1.7 20.55 20.55" width={size} height={size} className={`shrink-0 ${className}`} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5L12.83 14.82a2 2 0 0 1-1.66 0z" fill="var(--color-chile-red)" />
