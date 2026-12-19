@@ -1,4 +1,4 @@
--- SIMULACRO (termina en ROLLBACK). Lote 17 · las 25 becas que quedaron pendientes tras el lote 16 (17-19/12/2026).
+-- SIMULACRO (termina en ROLLBACK). Lote 17 · las 35 becas pendientes tras el lote 16: 17 resueltas y 18 sin fuente legible (17-19/12/2026).
 -- Se leyeron como imagen los PDF escaneados de Conchalí, La Ligua, Loncoche y Puerto Varas, y se buscaron fuentes oficiales
 -- 2026 para las fichas cuyo enlace no respondía o era un compilado de terceros. Cambia 17 fichas: 1 duplicado
 -- desactivado (Conchalí), enlaces oficiales nuevos, monto o fechas cuando la fuente 2026 los publica, RSH en 2 fichas y
