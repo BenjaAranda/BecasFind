@@ -1,0 +1,9 @@
+public_id,institucion,nombre,resultado,nota
+14fac1a4-44e1-40c1-b927-2b071b584fab,Universidad del Alba,Beca Fomento Regional,cambio,Reglamento de becas UdAlba 2026: 20% coincide; enlace nuevo y 1 documento.
+6df00ebf-d945-4d8d-8281-c5ce0c8d4e72,Universidad Arturo Prat,Beca Residencia UNAP,cambio,Página UNAP de becas internas de mantención: enlace nuevo; sin contradicción.
+07ea6341-bf45-4a3d-b0dd-7335383d4ab0,Universidad Arturo Prat,Tarjeta de Alimentación UNAP,cambio,Página UNAP de becas internas de mantención: enlace nuevo; sin contradicción.
+f7dd45a3-baf6-4868-a346-93841e1cfd76,Pontificia Universidad Católica de Chile,Beca Hijos de Funcionarios,ok,Leída en el navegador: topes 40/45/50/75/100% coinciden.
+5981f08c-922c-40b5-85c9-7a9f6a510012,Pontificia Universidad Católica de Chile,Beca de Excelencia Académica,ok,Leída en el navegador: 40% y hasta 50% con decil 9 coinciden.
+9b56fbcc-017f-446e-8d83-4547deacfaa5,Universidad de La Frontera,Beca Excelencia Académica UFRO,ok,Leída en el navegador: beca de libre disposición al mejor estudiante de cada carrera; coincide.
+7becac1b-17c8-4653-babf-1d5dd8c9b726,Universidad de La Frontera,Beca de Residencia UFRO,inconclusa,La página de beneficios UFRO no menciona la residencia; el diagnóstico enlazado no responde.
+5ccc92c6-1cf2-4343-9e30-4b1dbabb7168,Universidad Católica de Temuco,Cobro de Arancel Ajustado UC Temuco,inconclusa,dcr.uct.cl no resuelve y la página de becas UCT no menciona el arancel ajustado.
