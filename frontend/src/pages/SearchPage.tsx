@@ -30,6 +30,19 @@ const sortOptions = [
 const sortShort: Record<string, string> = { relevancia: 'Más relevantes', fechaAsc: 'Próximas a vencer', fechaDesc: 'Mayor plazo', montoAsc: 'Menor importe', montoDesc: 'Mayor importe' };
 const filterParam: Record<FilterKey, string> = { region: 'region', cat: 'cat', inst: 'inst', tipo: 'tipo' };
 
+/**
+ * Últimos resultados por búsqueda. Al volver desde una ficha, el explorador se dibuja al tiro con lo que había,
+ * sin esqueleto de carga, para que la pantalla quede exactamente donde estaba.
+ */
+type CachedResults = { becas: BecaSummary[]; totalElements: number; totalPages: number; at: number };
+const resultsCache = new Map<string, CachedResults>();
+const filterOptionsCache = new Map<string, SearchFilterOptions>();
+const CACHE_MS = 5 * 60 * 1000;
+const cachedResults = (key: string) => {
+  const hit = resultsCache.get(key);
+  return hit && Date.now() - hit.at < CACHE_MS ? hit : undefined;
+};
+
 /** Texto de búsqueda con estado propio; la URL se actualiza al escribir pero nunca reescribe lo que se está tecleando. */
 function QueryField({ value, onCommit }: { value: string; onCommit: (v: string) => void }) {
   const [text, setText] = useState(value);
@@ -78,10 +91,13 @@ export default function SearchPage() {
   const vista = searchParams.get('vista') || '';
   const estatales = vista === 'estatales';
   const soloAbiertas = vista === 'abiertas';
-  const [becas, setBecas] = useState<BecaSummary[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [totalElements, setTotalElements] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
+  const resultsKey = `${isAuthenticated ? 'auth' : 'anon'}|${paramsKey}`;
+  const [initialResults] = useState(() => cachedResults(resultsKey));
+  const fetchedVersion = useRef(0);
+  const [becas, setBecas] = useState<BecaSummary[]>(initialResults?.becas ?? []);
+  const [loading, setLoading] = useState(!initialResults);
+  const [totalElements, setTotalElements] = useState(initialResults?.totalElements ?? 0);
+  const [totalPages, setTotalPages] = useState(initialResults?.totalPages ?? 0);
   const [error, setError] = useState('');
   const [requestVersion, setRequestVersion] = useState(0);
   const urgent = useRef(true);
@@ -91,7 +107,7 @@ export default function SearchPage() {
   const [favoriteError, setFavoriteError] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sheetTab, setSheetTab] = useState<SheetTab>('region');
-  const [options, setOptions] = useState<SearchFilterOptions>();
+  const [options, setOptions] = useState<SearchFilterOptions | undefined>(() => filterOptionsCache.get(vista));
   const [catalogError, setCatalogError] = useState('');
   // Cambia cuando la URL se modifica desde fuera de los campos (reiniciar, quitar un filtro, volver atrás).
   const [fieldsVersion, setFieldsVersion] = useState(0);
@@ -107,12 +123,22 @@ export default function SearchPage() {
   useEffect(() => {
     const controller = new AbortController();
     becaService.searchFilters(vista, controller.signal)
-      .then(({ data }) => { setOptions(data.data); setCatalogError(''); })
+      .then(({ data }) => { filterOptionsCache.set(vista, data.data); setOptions(data.data); setCatalogError(''); })
       .catch(() => { if (!controller.signal.aborted) setCatalogError('No pudimos cargar las opciones de los filtros. Recarga la página para volver a intentarlo.'); });
     return () => controller.abort();
   }, [vista]);
 
   useEffect(() => {
+    // Con resultados recientes de esta misma búsqueda (por ejemplo, al volver desde una ficha) no se pide nada;
+    // «Reintentar» y «Quitar todos» cambian requestVersion y sí vuelven a pedir.
+    const cached = requestVersion === fetchedVersion.current ? cachedResults(`${isAuthenticated ? 'auth' : 'anon'}|${paramsKey}`) : undefined;
+    fetchedVersion.current = requestVersion;
+    if (cached) {
+      urgent.current = false;
+      setBecas(cached.becas); setTotalElements(cached.totalElements); setTotalPages(cached.totalPages);
+      setError(''); setLoading(false);
+      return;
+    }
     const params = new URLSearchParams(paramsKey);
     const controller = new AbortController();
     let active = true;
@@ -137,6 +163,8 @@ export default function SearchPage() {
             query: params.get('q') || undefined, idTipoBeca: number('tipo'), idInstitucion: number('inst'),
             idTipoInstitucion: number('cat'), sort: params.get('sort') || 'relevancia', page: p, size }, controller.signal);
         if (!active) return;
+        resultsCache.set(`${isAuthenticated ? 'auth' : 'anon'}|${paramsKey}`, { becas: response.data.data.content,
+          totalElements: response.data.data.totalElements, totalPages: response.data.data.totalPages, at: Date.now() });
         setBecas(response.data.data.content);
         setTotalElements(response.data.data.totalElements);
         setTotalPages(response.data.data.totalPages);
@@ -174,12 +202,13 @@ export default function SearchPage() {
   const clearParam = (key: string) => { setRemountPending(true); updateParam(key, '', true); };
 
   const closeSheet = useCallback(() => setFiltersOpen(false), []);
-  const handleSearch = () => { urgent.current = true; setRequestVersion(value => value + 1); };
+  const handleSearch = () => { resultsCache.clear(); urgent.current = true; setRequestVersion(value => value + 1); };
   const handlePageChange = (p: number) => {
     updateParam('page', String(p), true);
     document.getElementById('resultados')?.scrollIntoView({ block: 'start' });
   };
   const handleReset = () => {
+    resultsCache.clear();
     urgent.current = true;
     setRemountPending(true);
     setSearchParams(new URLSearchParams(), { replace: true });

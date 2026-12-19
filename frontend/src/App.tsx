@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Route } from 'react-router-dom';
+import AnimatedRoutes from './components/router/AnimatedRoutes';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/router/ProtectedRoute';
 import { AdminRoute } from './components/router/AdminRoute';
@@ -19,7 +20,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
+        <AnimatedRoutes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -55,7 +56,7 @@ function App() {
             <Route path="becas" element={<AdminBecasPage />} />
             <Route path="usuarios" element={<AdminUsuariosPage />} />
           </Route>
-        </Routes>
+        </AnimatedRoutes>
       </BrowserRouter>
     </AuthProvider>
   );
