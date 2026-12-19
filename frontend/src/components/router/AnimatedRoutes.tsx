@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Routes, UNSAFE_LocationContext, useLocation, useNavigationType, type Location, type NavigationType } from 'react-router-dom';
-import gsap from 'gsap';
+// Solo el núcleo de GSAP: se interpola un objeto simple y se escriben las variables CSS a mano (sin CSSPlugin, más liviano).
+import { gsap } from 'gsap/gsap-core';
 
 /**
  * Rutas con transición de entrada y salida (GSAP) y posición de pantalla por entrada del historial.
@@ -57,9 +58,23 @@ type Shown = { location: Location; type: NavigationType };
  * aunque la página lo cambie a mitad de camino (por ejemplo, del esqueleto de carga a la ficha). El menú no se anima.
  */
 const ANIMATING = 'data-route-anim';
+type RouteVars = { opacity: number; y: number };
+const vars = new WeakMap<HTMLElement, RouteVars>();
+function write(element: HTMLElement, state: RouteVars) {
+  element.style.setProperty('--route-opacity', String(state.opacity));
+  element.style.setProperty('--route-y', `${state.y}px`);
+}
 function startAnimating(element: HTMLElement, opacity: number, y: number) {
   element.setAttribute(ANIMATING, '');
-  gsap.set(element, { '--route-opacity': opacity, '--route-y': `${y}px` });
+  const state = { opacity, y };
+  vars.set(element, state);
+  write(element, state);
+}
+/** Lleva las variables del contenedor hasta `to` con GSAP. */
+function animate(element: HTMLElement, to: RouteVars, options: { duration: number; ease: string; onComplete?: () => void }) {
+  const state = vars.get(element) ?? { opacity: 1, y: 0 };
+  vars.set(element, state);
+  return gsap.to(state, { ...to, ...options, onUpdate: () => write(element, state) });
 }
 function stopAnimating(element: HTMLElement) {
   element.removeAttribute(ANIMATING);
@@ -103,8 +118,7 @@ export default function AnimatedRoutes({ children }: { children: ReactNode }) {
     }
     if (!element.hasAttribute(ANIMATING)) startAnimating(element, 1, 0);
     exiting.current = true;
-    const tween = gsap.to(element, { '--route-opacity': 0, '--route-y': '-8px', ...EXIT,
-      onComplete: () => { exiting.current = false; setShown(next); } });
+    const tween = animate(element, { opacity: 0, y: -8 }, { ...EXIT, onComplete: () => { exiting.current = false; setShown(next); } });
     return () => { tween.kill(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location, navigationType]);
@@ -125,7 +139,7 @@ export default function AnimatedRoutes({ children }: { children: ReactNode }) {
     if (!pathChanged) return stop;
     if (reducedMotion()) { stopAnimating(element); return stop; }
     startAnimating(element, 0, 12);
-    const tween = gsap.to(element, { '--route-opacity': 1, '--route-y': '0px', ...ENTER, onComplete: () => stopAnimating(element) });
+    const tween = animate(element, { opacity: 1, y: 0 }, { ...ENTER, onComplete: () => stopAnimating(element) });
     return () => { stop(); tween.kill(); stopAnimating(element); };
   }, [shown]);
 
