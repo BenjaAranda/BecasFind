@@ -23,6 +23,17 @@ async function mockApi(page: Page) {
   return () => searches;
 }
 
+async function stableScroll(page: Page) {
+  let last = -1;
+  for (let i = 0; i < 40; i++) {
+    const y = await page.evaluate(() => scrollY);
+    if (y === last) return y;
+    last = y;
+    await page.waitForTimeout(150);
+  }
+  return last;
+}
+
 for (const width of [390, 1280]) test(`la ficha abre arriba y el explorador vuelve a su lugar (${width}px)`, async ({ page }) => {
   await page.setViewportSize({ width, height: 800 });
   const searches = await mockApi(page);
@@ -30,8 +41,8 @@ for (const width of [390, 1280]) test(`la ficha abre arriba y el explorador vuel
   const card = page.getByRole('link', { name: 'Beca número 17', exact: true });
   await card.scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 120);
-  await page.waitForTimeout(300);
-  const before = await page.evaluate(() => scrollY);
+  // Firefox desplaza la rueda con suavidad: se espera a que la pantalla quede quieta antes de medir.
+  const before = await stableScroll(page);
   expect(before).toBeGreaterThan(600);
 
   await card.click();
