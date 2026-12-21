@@ -31,6 +31,7 @@ import com.becasfind.api.repositories.UsuarioRepository;
 import com.becasfind.api.services.BecaService;
 import com.becasfind.api.services.BecaSpecifications;
 import com.becasfind.api.services.CatalogoPublico;
+import com.becasfind.api.services.SedesInstituciones;
 import com.becasfind.api.services.RelevanciaInstituciones;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.Tuple;
@@ -72,6 +73,7 @@ public class BecaServiceImpl implements BecaService {
     private final PerfilEstudianteRepository perfilEstudianteRepository;
     private final jakarta.validation.Validator validator;
     private final CatalogoPublico catalogoPublico;
+    private final SedesInstituciones sedesInstituciones;
 
     public BecaServiceImpl(BecaRepository becaRepository,
                            InstitucionRepository institucionRepository,
@@ -80,7 +82,9 @@ public class BecaServiceImpl implements BecaService {
                            UsuarioRepository usuarioRepository,
                            DocumentoRequeridoRepository documentoRequeridoRepository,
                            PerfilEstudianteRepository perfilEstudianteRepository,
-                           jakarta.validation.Validator validator, CatalogoPublico catalogoPublico) {
+                           jakarta.validation.Validator validator, CatalogoPublico catalogoPublico,
+                           SedesInstituciones sedesInstituciones) {
+        this.sedesInstituciones = sedesInstituciones;
         this.becaRepository = becaRepository;
         this.institucionRepository = institucionRepository;
         this.tipoBecaRepository = tipoBecaRepository;
@@ -177,9 +181,21 @@ public class BecaServiceImpl implements BecaService {
             representante.put(option.id(), sinDuplicados.get(normalizeInstitutionName(option.nombre())).id());
         }
         var combinaciones = new java.util.LinkedHashSet<List<Long>>();
+        // Una beca sin región propia de una casa de estudios con sedes conocidas cuenta en cada región con sede;
+        // sin sedes conocidas queda con región null, que el explorador lee como «todas las regiones».
+        List<com.becasfind.api.models.entities.Region> todas = regionRepository.findAll();
         for (Tuple row : rows) {
-            combinaciones.add(java.util.Arrays.asList(row.get(0, Long.class), row.get(2, Long.class),
-                    representante.get(row.get(4, Long.class)), row.get(6, Long.class)));
+            Long inst = representante.get(row.get(4, Long.class));
+            List<Long> regionesFila = new java.util.ArrayList<>();
+            String nombreInst = row.get(5, String.class);
+            if (row.get(0, Long.class) != null) regionesFila.add(row.get(0, Long.class));
+            else if ("Municipal".equals(row.get(7, String.class))) continue; // una municipalidad nunca es nacional
+            else if (sedesInstituciones.conocida(nombreInst)) {
+                for (var sede : todas) if (sedesInstituciones.tieneSedeEn(nombreInst, sede.getNombre())) regionesFila.add(sede.getIdRegion());
+            } else regionesFila.add(null);
+            for (Long regionFila : regionesFila) {
+                combinaciones.add(java.util.Arrays.asList(regionFila, row.get(2, Long.class), inst, row.get(6, Long.class)));
+            }
         }
         return new FiltrosBecaDTO(regiones.values().stream().sorted(alphabetic).toList(),
                 tipos.values().stream().sorted(alphabetic).toList(),
@@ -203,7 +219,7 @@ public class BecaServiceImpl implements BecaService {
                 // Una ficha sin límite de RSH o NEM publicado no se descarta: casi ninguna lo publica.
                 .and(BecaSpecifications.rshAllowsOrUnknown(rsh))
                 .and(BecaSpecifications.nemAllowsOrUnknown(nem))
-                .and(BecaSpecifications.hasRegion(regionId, includeNational))
+                .and(regionConSedes(regionId, includeNational))
                 .and(BecaSpecifications.hasTextQuery(query))
                 .and(BecaSpecifications.hasTipoBeca(idTipoBeca))
                 .and(institucionOEquivalentes(idInstitucion))
@@ -311,6 +327,35 @@ public class BecaServiceImpl implements BecaService {
 
     private static long acentos(String name) {
         return name.chars().filter(c -> c > 127).count();
+    }
+
+    /**
+     * Filtro por región: becas asignadas a la región y, si se incluyen las nacionales, las becas sin región propia
+     * cuya institución tiene sede ahí o no tiene sedes registradas (Estado, JUNAEB, institutos con sedes en todo el país).
+     * Una municipalidad sin región asignada no se trata como nacional.
+     */
+    private Specification<Beca> regionConSedes(Long regionId, boolean includeNational) {
+        if (regionId == null) return null;
+        if (!includeNational) return BecaSpecifications.hasRegion(regionId, false);
+        String nombreRegion = regionRepository.findById(regionId).map(com.becasfind.api.models.entities.Region::getNombre).orElse("");
+        var conSede = new java.util.HashSet<Long>();
+        var conocidas = new java.util.HashSet<Long>();
+        for (Institucion institucion : institucionRepository.findAll()) {
+            if (!sedesInstituciones.conocida(institucion.getNombre())) continue;
+            conocidas.add(institucion.getIdInstitucion());
+            if (sedesInstituciones.tieneSedeEn(institucion.getNombre(), nombreRegion)) conSede.add(institucion.getIdInstitucion());
+        }
+        return (root, query, cb) -> {
+            var asignada = query.subquery(Long.class);
+            var otra = asignada.from(Beca.class);
+            asignada.select(otra.get("idBeca")).where(cb.equal(otra.get("idBeca"), root.get("idBeca")),
+                    cb.equal(otra.join("regiones").get("idRegion"), regionId));
+            var institucion = root.get("institucion").get("idInstitucion");
+            var sinSedesConocidas = conocidas.isEmpty() ? cb.conjunction() : cb.not(institucion.in(conocidas));
+            var porSede = conSede.isEmpty() ? sinSedesConocidas : cb.or(institucion.in(conSede), sinSedesConocidas);
+            var noMunicipal = cb.notEqual(root.get("institucion").get("tipoInstitucion").get("nombre"), "Municipal");
+            return cb.or(cb.exists(asignada), cb.and(cb.isEmpty(root.get("regiones")), noMunicipal, porSede));
+        };
     }
 
     /** El filtro por institución incluye sus duplicados que solo difieren en tildes. */

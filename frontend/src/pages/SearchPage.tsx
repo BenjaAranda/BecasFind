@@ -159,7 +159,6 @@ export default function SearchPage() {
         const response = isAuthenticated && params.get('mode') === 'recomendar'
           ? await becaService.recomendar(p, size, controller.signal)
           : await (params.get('vista') !== 'abiertas' ? becaService.searchCatalogo : becaService.search)({ regionId: number('region'),
-            incluirNacionales: params.has('region') ? false : undefined,
             soloEstatales: params.get('vista') === 'estatales' ? true : undefined,
             query: params.get('q') || undefined, idTipoBeca: number('tipo'), idInstitucion: number('inst'),
             idTipoInstitucion: number('cat'), sort: params.get('sort') || 'relevancia', page: p, size }, controller.signal);
