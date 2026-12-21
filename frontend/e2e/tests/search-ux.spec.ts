@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { choose } from '../helpers/select';
 
 const scholarships = [
   { idBeca: "00000000-0000-4000-8000-000000000001", nombre: 'Beca de alimentación Ñuble', descripcionCorta: 'Apoyo para alimentación.', estadoActiva: true,
@@ -10,19 +11,19 @@ const scholarships = [
 test('orden monetario a 1280px explica grupos y cambia con teclado', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const bodies = await prepare(page);
-  const select = page.getByLabel('Ordenar por', { exact: true });
+  const select = page.getByRole('combobox', { name: 'Ordenar por', exact: true });
   await select.focus();
   await select.press('End');
-  await expect(select).toHaveValue('montoDesc');
+  await expect(select).toHaveText('Mayor importe dentro de cada grupo');
   await expect(page.locator('#coverage-order-note')).toContainText('por moneda y periodicidad');
   await expect(page.locator('#coverage-order-note')).toContainText('sin importe confirmado aparecen al final');
   await expect(select).toHaveAttribute('aria-describedby', 'coverage-order-note');
   await expect.poll(() => bodies.at(-1)?.sort).toBe('montoDesc');
   await select.press('ArrowUp');
-  await expect(select).toHaveValue('montoAsc');
+  await expect(select).toHaveText('Menor importe dentro de cada grupo');
   await expect.poll(() => bodies.at(-1)?.sort).toBe('montoAsc');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await select.selectOption('fechaAsc');
+  await choose(page, 'Ordenar por', 'Más próximas a vencer');
   await expect(page.locator('#coverage-order-note')).toHaveCount(0);
 });
 
@@ -103,11 +104,11 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   const filtros = page.getByRole('group', { name: 'Filtros de búsqueda' });
   await expect(filtros.getByRole('combobox')).toHaveCount(4);
   expect(await filtros.locator('label').allTextContents()).toEqual(['Región', 'Categoría', 'Institución', 'Tipo de beca']);
-  await page.getByLabel('Región', { exact: true }).selectOption({ label: 'Ñuble' });
-  await page.getByLabel('Categoría', { exact: true }).selectOption({ label: 'Universidad' });
-  await page.getByLabel('Institución', { exact: true }).selectOption({ label: 'Institución de prueba' });
-  await page.getByLabel('Tipo de beca', { exact: true }).selectOption({ label: 'Alimentación' });
-  await page.getByLabel('Ordenar por').selectOption('fechaDesc');
+  await choose(page, 'Región', 'Ñuble');
+  await choose(page, 'Categoría', 'Universidad');
+  await choose(page, 'Institución', 'Institución de prueba');
+  await choose(page, 'Tipo de beca', 'Alimentación');
+  await choose(page, 'Ordenar por', 'Mayor plazo');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await expect(page.getByRole('heading', { name: '1 beca encontrada', exact: true })).toBeVisible();
   // Cada faceta se aplica al instante: se espera la última petición, no la primera que pinta «1 beca».
@@ -116,7 +117,7 @@ test('CP-66: filtros envían todos los valores y reiniciar restaura resultados y
   await page.getByRole('button', { name: 'Reiniciar filtros', exact: true }).click();
   await expect(page.getByRole('heading', { name: '2 becas encontradas', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: scholarships[1].nombre, exact: true })).toBeVisible();
-  await expect(page.getByLabel('Región', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('combobox', { name: 'Región', exact: true })).toHaveText('Todas');
   await expect.poll(() => bodies.at(-1)).toEqual({ sort: 'relevancia', page: 0, size: 25 });
   await expect(page).toHaveURL(/\/explorar$/);
 });

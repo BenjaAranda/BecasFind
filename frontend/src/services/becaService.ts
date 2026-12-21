@@ -2,7 +2,9 @@ import api from './api';
 import type { ApiResponse, BecaSummary, BecaDetail, BecaSearchRequest, PageResponse, Region } from '../types';
 
 type FilterOption = { id: number; nombre: string };
-export type SearchFilterOptions = Record<'regiones' | 'tiposBeca' | 'instituciones' | 'categorias', FilterOption[]>;
+/** [idRegion, idTipoBeca, idInstitucion, idTipoInstitucion] de cada combinación con becas; null si no aplica. */
+export type FilterCombo = [number | null, number | null, number | null, number | null];
+export type SearchFilterOptions = Record<'regiones' | 'tiposBeca' | 'instituciones' | 'categorias', FilterOption[]> & { combinaciones?: FilterCombo[] };
 
 export const becaService = {
   searchFilters(vista: string, signal: AbortSignal) {

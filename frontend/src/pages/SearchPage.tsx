@@ -6,13 +6,14 @@ import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
 import type { BecaSummary } from '../types';
 import SearchFilters from '../components/common/SearchFilters';
-import type { FilterKey } from '../components/common/filterGroups';
+import { incompatibleFilters, type FilterKey } from '../components/common/filterGroups';
 import FilterSheet, { type SheetTab } from '../components/common/FilterSheet';
 import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { chromeSlide } from '../components/layout/chromeSlide';
 import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import Select from '../components/ui/Select';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useHideOnScroll } from '../hooks/useHideOnScroll';
@@ -181,6 +182,22 @@ export default function SearchPage() {
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [paramsKey, requestVersion, isAuthenticated]);
 
+  // Un enlace guardado o un cambio de sección puede traer filtros que ya no se pueden combinar: se sueltan.
+  const staleFilters = options && filterOptionsCache.get(vista) === options && tab === 'buscar'
+    ? incompatibleFilters(options, { regionId, idTipoInstitucion, idInstitucion, idTipoBeca }).join() : '';
+  useEffect(() => {
+    if (!staleFilters) return;
+    urgent.current = true;
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      for (const key of staleFilters.split(',') as FilterKey[]) next.delete(filterParam[key]);
+      next.delete('page');
+      return next;
+    }, { replace: true });
+    // setSearchParams encadena sobre la última URL pedida, así que basta con reaccionar a staleFilters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [staleFilters]);
+
   useEffect(() => {
     if (!isAuthenticated) return;
     let active = true;
@@ -200,6 +217,20 @@ export default function SearchPage() {
     }, { replace: true });
   };
   const clearParam = (key: string) => { setRemountPending(true); updateParam(key, '', true); };
+  const filterValues = { regionId, idTipoInstitucion, idInstitucion, idTipoBeca };
+  /** Aplica un filtro y suelta los que ya no calzan con él (por ejemplo, una universidad al elegir Municipalidades). */
+  const applyFilter = (key: FilterKey, value: string) => {
+    const values = { ...filterValues, [({ region: 'regionId', cat: 'idTipoInstitucion', inst: 'idInstitucion', tipo: 'idTipoBeca' } as const)[key]]: value };
+    const dropped = incompatibleFilters(options, values, key);
+    urgent.current = true;
+    setSearchParams(previous => {
+      const next = new URLSearchParams(previous);
+      if (value) next.set(filterParam[key], value); else next.delete(filterParam[key]);
+      for (const other of dropped) next.delete(filterParam[other]);
+      next.delete('page');
+      return next;
+    }, { replace: true });
+  };
 
   const closeSheet = useCallback(() => setFiltersOpen(false), []);
   const handleSearch = () => { resultsCache.clear(); urgent.current = true; setRequestVersion(value => value + 1); };
@@ -249,7 +280,7 @@ export default function SearchPage() {
     ['region', regionId, `Región: ${optionName(options?.regiones, regionId) ?? regionId}`],
     ['tipo', idTipoBeca, `Tipo: ${optionName(options?.tiposBeca, idTipoBeca) ?? idTipoBeca}`],
     ['inst', idInstitucion, `Institución: ${optionName(options?.instituciones, idInstitucion) ?? idInstitucion}`],
-    ['cat', idTipoInstitucion, `Categoría: ${optionName(options?.categorias, idTipoInstitucion) ?? idTipoInstitucion}`],
+    ['cat', idTipoInstitucion, `Categoría: ${(name => name === 'Municipal' ? 'Municipalidades' : name)(optionName(options?.categorias, idTipoInstitucion)) ?? idTipoInstitucion}`],
   ] as const).filter(([, value]) => value) : [];
   const advancedCount = chips.filter(([key]) => key !== 'q').length;
   const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
@@ -374,7 +405,7 @@ export default function SearchPage() {
             <h2 className="mb-4 flex items-center gap-2 text-base font-semibold text-ink-deep"><SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />Filtrar por</h2>
             <SearchFilters key={`${vista}-${fieldsVersion}`} options={options} catalogError={catalogError}
               regionId={regionId} idTipoBeca={idTipoBeca} idInstitucion={idInstitucion} idTipoInstitucion={idTipoInstitucion}
-              onChange={(key, value) => updateParam(filterParam[key], value, true)} />
+              onChange={applyFilter} />
             <button type="button" onClick={handleReset} className={`${buttonSecondary} mt-5 w-full`}><RotateCcw className="size-4" />Reiniciar filtros</button>
           </div>
         </aside>}
@@ -386,17 +417,16 @@ export default function SearchPage() {
           activeCount={chips.length} onClose={closeSheet}
           onSort={value => updateParam('sort', value, true)}
           onSection={value => { openShelf(value); if (value === 'recomendar') setFiltersOpen(false); }}
-          onFilter={(key, value) => updateParam(filterParam[key], value, true)} onReset={handleReset} />}
+          onFilter={applyFilter} onReset={handleReset} />}
 
         <section id="resultados" tabIndex={-1} aria-label="Resultados de búsqueda" aria-busy={loading} className="min-w-0 scroll-mt-36 outline-none lg:scroll-mt-24">
           <div className="flex items-center gap-2">
             <h2 className="sr-only lg:not-sr-only lg:text-lg lg:font-semibold lg:text-ink-deep lg:tabular" aria-live="polite">{countLabel}</h2>
             {tab === 'buscar' && <div className="ml-auto hidden items-center gap-2 lg:flex">
               <label htmlFor="search-sort" className="whitespace-nowrap text-sm text-body">Ordenar por</label>
-              <select id="search-sort" value={sort} onChange={e => updateParam('sort', e.target.value, true)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
-                className={`${fieldInput} w-auto pr-8`}>
-                {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
+              <Select id="search-sort" label="Ordenar por" value={sort} onChange={value => updateParam('sort', value, true)} className="w-72"
+                aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
+                options={sortOptions.map(([value, label]) => ({ value, label }))} />
             </div>}
           </div>
           <p ref={resultsStart} aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
@@ -470,9 +500,8 @@ export default function SearchPage() {
                       <p className="tabular">{formatCount(firstShown)}–{formatCount(lastShown)} de {formatCount(totalElements)}</p>
                       <div className="flex items-center gap-2">
                         <label htmlFor="page-size">Resultados por página</label>
-                        <select id="page-size" value={pageSize} onChange={e => updateParam('size', e.target.value, true)} className={`${fieldInput} w-20 pr-8`}>
-                          {PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
-                        </select>
+                        <Select id="page-size" label="Resultados por página" value={String(pageSize)} onChange={value => updateParam('size', value, true)} className="w-24"
+                          options={PAGE_SIZES.map(size => ({ value: String(size), label: String(size) }))} />
                       </div>
                     </div>
                   </nav>
