@@ -12,7 +12,8 @@ import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { chromeSlide } from '../components/layout/chromeSlide';
-import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, fieldSelect, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import Select from '../components/ui/Select';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useHideOnScroll } from '../hooks/useHideOnScroll';
@@ -423,10 +424,9 @@ export default function SearchPage() {
             <h2 className="sr-only lg:not-sr-only lg:text-lg lg:font-semibold lg:text-ink-deep lg:tabular" aria-live="polite">{countLabel}</h2>
             {tab === 'buscar' && <div className="ml-auto hidden items-center gap-2 lg:flex">
               <label htmlFor="search-sort" className="whitespace-nowrap text-sm text-body">Ordenar por</label>
-              <select id="search-sort" value={sort} onChange={e => updateParam('sort', e.target.value, true)} aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
-                className={`${fieldSelect} w-auto`}>
-                {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-              </select>
+              <Select id="search-sort" label="Ordenar por" value={sort} onChange={value => updateParam('sort', value, true)} className="w-72"
+                aria-describedby={sort.startsWith('monto') ? 'coverage-order-note' : undefined}
+                options={sortOptions.map(([value, label]) => ({ value, label }))} />
             </div>}
           </div>
           <p ref={resultsStart} aria-hidden="true" className="mt-4 text-sm font-medium text-body tabular lg:hidden">{countLabel}</p>
@@ -500,9 +500,8 @@ export default function SearchPage() {
                       <p className="tabular">{formatCount(firstShown)}–{formatCount(lastShown)} de {formatCount(totalElements)}</p>
                       <div className="flex items-center gap-2">
                         <label htmlFor="page-size">Resultados por página</label>
-                        <select id="page-size" value={pageSize} onChange={e => updateParam('size', e.target.value, true)} className={`${fieldSelect} w-24`}>
-                          {PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
-                        </select>
+                        <Select id="page-size" label="Resultados por página" value={String(pageSize)} onChange={value => updateParam('size', value, true)} className="w-24"
+                          options={PAGE_SIZES.map(size => ({ value: String(size), label: String(size) }))} />
                       </div>
                     </div>
                   </nav>

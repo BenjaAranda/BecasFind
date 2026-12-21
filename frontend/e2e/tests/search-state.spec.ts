@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { choose } from '../helpers/select';
 
 const scholarship = (name = 'Beca de prueba', close = '2030-01-01') => ({ idBeca: "00000000-0000-4000-8000-000000000001", nombre: name,
   estadoActiva: true, descripcionCorta: 'Una oportunidad para estudiar', montoCobertura: '$100.000',
@@ -75,7 +76,7 @@ test('recomendaciones mantienen su endpoint al cambiar tamaño y página', async
   });
   await page.goto('/explorar?mode=recomendar');
   await expect(page.getByRole('link', { name: 'Recomendada', exact: true })).toBeVisible();
-  await page.getByLabel('Resultados por página').selectOption('50');
+  await choose(page, 'Resultados por página', '50');
   await expect.poll(() => recommended).toContain('0/50');
   await page.getByLabel('Página siguiente').click();
   await expect.poll(() => recommended).toContain('1/50');
@@ -157,11 +158,11 @@ test('selector de tamaño permanece disponible aunque quede una sola página', a
     return route.fulfill({ json: result });
   });
   await page.goto('/explorar');
-  await expect(page.getByLabel('Resultados por página')).toBeVisible();
-  await page.getByLabel('Resultados por página').selectOption('100');
+  await expect(page.getByRole('combobox', { name: 'Resultados por página' })).toBeVisible();
+  await choose(page, 'Resultados por página', '100');
   await expect(page.getByLabel('Página siguiente')).toBeDisabled();
-  await expect(page.getByLabel('Resultados por página')).toHaveValue('100');
-  await page.getByLabel('Resultados por página').selectOption('25');
+  await expect(page.getByRole('combobox', { name: 'Resultados por página' })).toHaveText('100');
+  await choose(page, 'Resultados por página', '25');
   await expect(page.getByLabel('Página siguiente')).toBeEnabled();
 });
 

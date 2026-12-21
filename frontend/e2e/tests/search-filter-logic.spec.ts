@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { choose, optionTexts } from '../helpers/select';
 
 // Universidad (1) con la U. de Chile (10) en RM (13); Municipalidades (2) en Valparaíso (5), sin institución elegible;
 // Organismo Gubernamental (3) con JUNAEB (12) en todo el país.
@@ -23,18 +24,18 @@ async function prepare(page: Page) {
 test('cada filtro ofrece solo opciones compatibles y Municipalidades deja la institución sin opciones', async ({ page }) => {
   await prepare(page);
   await page.goto('/explorar?inst=10');
-  const institution = page.getByLabel('Institución', { exact: true });
-  await expect(institution).toHaveValue('10');
+  const institution = page.getByRole('combobox', { name: 'Institución', exact: true });
+  await expect(institution).toHaveText('Universidad de Chile');
   // Con la U. de Chile elegida, solo quedan las categorías y regiones donde tiene becas.
-  await expect(page.getByLabel('Categoría', { exact: true }).locator('option')).toHaveText(['Todas', 'Universidad']);
+  expect(await optionTexts(page, 'Categoría')).toEqual(['Todas', 'Universidad']);
   // Para pasar a Municipalidades se suelta la institución; entonces aparecen todas las categorías.
-  await institution.selectOption({ label: 'Todas' });
-  await page.getByLabel('Categoría', { exact: true }).selectOption({ label: 'Municipalidades' });
+  await choose(page, 'Institución', 'Todas');
+  await choose(page, 'Categoría', 'Municipalidades');
   await expect(page).toHaveURL(/cat=2/);
   await expect(page).not.toHaveURL(/inst=/);
   await expect(institution).toBeDisabled();
   await expect(page.getByText('No aplica a la categoría elegida.')).toBeVisible();
-  await expect(page.getByLabel('Región', { exact: true }).locator('option')).toHaveText(['Todas', 'Valparaíso']);
+  expect(await optionTexts(page, 'Región')).toEqual(['Todas', 'Valparaíso']);
 });
 
 test('un enlace con filtros que no se pueden combinar se corrige solo', async ({ page }) => {
@@ -52,4 +53,24 @@ test('la hoja móvil explica por qué la institución no aplica', async ({ page 
   const sheet = page.getByRole('dialog', { name: 'Filtrar y ordenar' });
   await sheet.getByRole('tab', { name: /^Institución/ }).click();
   await expect(sheet.getByText(/No aplica a la categoría elegida/)).toBeVisible();
+});
+
+test('la lista de un filtro se abre pegada al botón, del mismo ancho, y se maneja con teclado', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/explorar');
+  const box = page.getByRole('combobox', { name: 'Región', exact: true });
+  await box.click();
+  const list = page.getByRole('listbox', { name: 'Región', exact: true });
+  await expect(list).toBeVisible();
+  const [b, l] = [await box.boundingBox(), await list.boundingBox()];
+  expect(Math.round(l!.x)).toBe(Math.round(b!.x));
+  expect(Math.round(l!.width)).toBe(Math.round(b!.width));
+  expect(Math.abs(l!.y - (b!.y + b!.height - 1))).toBeLessThanOrEqual(1);
+  await box.press('ArrowDown');
+  await box.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(page).toHaveURL(/region=5/);
+  await box.click();
+  await page.getByRole('heading', { name: /becas? encontradas?/ }).click();
+  await expect(list).toBeHidden();
 });

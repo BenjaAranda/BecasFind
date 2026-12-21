@@ -10,13 +10,11 @@ export const buttonLink = `inline-flex min-h-11 items-center gap-2 rounded-lg te
 
 export const fieldLabel = 'mb-1.5 block text-sm font-medium text-ink-deep';
 /**
- * Campos: el foco es un anillo pegado al borde (box-shadow), que sigue exactamente la esquina redondeada.
- * El contorno transparente queda para el modo de alto contraste de Windows, que no dibuja sombras.
+ * Campos: con foco, el mismo borde se vuelve azul y un poco más grueso (sombra interior de 1 px), sin anillos
+ * separados, así sigue exactamente la esquina redondeada. El contorno transparente es para el alto contraste de Windows.
  */
-const fieldFocus = 'focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-transparent focus-visible:ring-[3px] focus-visible:ring-primary/25';
+const fieldFocus = 'focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-transparent focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)]';
 export const fieldInput = `block w-full min-h-11 rounded-lg border border-field bg-white px-3 text-sm text-ink-deep placeholder:text-slate-500 transition-[border-color,box-shadow] duration-150 ${fieldFocus} disabled:cursor-not-allowed disabled:bg-canvas-soft disabled:text-body`;
-/** Lista desplegable con flecha propia (igual en Windows, Mac y móvil). */
-export const fieldSelect = `${fieldInput} select-chevron cursor-pointer hover:border-secondary disabled:hover:border-field`;
 export const fieldHelp = 'mt-1.5 text-xs leading-relaxed text-body';
 
 export const card = 'rounded-xl border border-hairline bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)]';
