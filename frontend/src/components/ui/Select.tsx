@@ -89,20 +89,20 @@ export default function Select({ id, label, value, options, onChange, disabled, 
     }
   };
 
-  // Abierta, botón y lista comparten borde: el lado que se toca va recto y la lista se monta 1 px sobre el botón.
-  const joined = open ? (up ? 'rounded-t-none' : 'rounded-b-none') : '';
+  // Abierta, botón y lista son una sola pieza: el lado que se toca va recto y los separa una línea fina gris.
+  const joined = open ? (up ? 'rounded-t-none border-t-hairline' : 'rounded-b-none border-b-hairline') : '';
   const border = open ? 'border-primary' : highlighted ? 'border-primary/50 hover:border-primary' : 'border-field hover:border-secondary';
   return (
     <div ref={root} className={`relative ${className}`}>
       <button id={id} type="button" role="combobox" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
         aria-activedescendant={open ? `${listId}-${active}` : undefined} aria-describedby={rest['aria-describedby']}
         onClick={() => (open ? setOpen(false) : show())} onKeyDown={onKeyDown}
-        className={`flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 text-left text-sm transition-[border-color,background-color] duration-150 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-transparent focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)] disabled:cursor-not-allowed disabled:border-hairline-strong disabled:bg-canvas-soft disabled:text-body ${border} ${joined} ${highlighted && !disabled ? 'bg-primary-wash font-medium text-primary' : 'bg-white text-ink-deep'}`}>
+        className={`flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 text-left text-sm transition-[border-color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-transparent ${open ? '' : 'focus-visible:border-primary focus-visible:shadow-[inset_0_0_0_1px_var(--color-primary)]'} disabled:cursor-not-allowed disabled:border-hairline-strong disabled:bg-canvas-soft disabled:text-body ${border} ${joined} ${highlighted && !disabled ? 'bg-primary-wash font-medium text-primary' : 'bg-white text-ink-deep'}`}>
         <span className="min-w-0 flex-1 truncate">{selected?.label}</span>
         <ChevronDown aria-hidden="true" className={`size-4 shrink-0 text-secondary transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
       <ul ref={list} id={listId} role="listbox" aria-label={label} tabIndex={-1} hidden={!open}
-        className={`absolute inset-x-0 z-30 max-h-72 overflow-y-auto overscroll-contain border border-primary bg-white py-1 shadow-[0_12px_24px_-12px_rgb(23_55_92/0.35)] ${up ? 'bottom-full -mb-px rounded-t-lg border-b-hairline' : 'top-full -mt-px rounded-b-lg border-t-hairline'}`}>
+        className={`absolute inset-x-0 z-30 max-h-72 overflow-y-auto overscroll-contain border border-primary bg-white py-1 shadow-[0_12px_24px_-12px_rgb(23_55_92/0.35)] ${up ? 'bottom-full rounded-t-lg border-b-0' : 'top-full rounded-b-lg border-t-0'}`}>
         {options.map((option, index) => {
           const isSelected = index === selectedIndex;
           return <li key={option.value || 'all'} id={`${listId}-${index}`} data-index={index} role="option" aria-selected={isSelected}
