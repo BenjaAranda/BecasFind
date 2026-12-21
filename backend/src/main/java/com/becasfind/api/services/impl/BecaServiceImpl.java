@@ -338,23 +338,19 @@ public class BecaServiceImpl implements BecaService {
         if (regionId == null) return null;
         if (!includeNational) return BecaSpecifications.hasRegion(regionId, false);
         String nombreRegion = regionRepository.findById(regionId).map(com.becasfind.api.models.entities.Region::getNombre).orElse("");
-        var conSede = new java.util.HashSet<Long>();
-        var conocidas = new java.util.HashSet<Long>();
-        for (Institucion institucion : institucionRepository.findAll()) {
-            if (!sedesInstituciones.conocida(institucion.getNombre())) continue;
-            conocidas.add(institucion.getIdInstitucion());
-            if (sedesInstituciones.tieneSedeEn(institucion.getNombre(), nombreRegion)) conSede.add(institucion.getIdInstitucion());
+        // Instituciones cuyas becas sin región no van en esta región: municipalidades y casas de estudio sin sede ahí.
+        var fuera = new java.util.ArrayList<Long>();
+        for (Tuple inst : entityManager.createQuery("select i.idInstitucion, i.nombre, t.nombre from Institucion i join i.tipoInstitucion t", Tuple.class).getResultList()) {
+            String nombre = inst.get(1, String.class);
+            boolean municipal = "Municipal".equals(inst.get(2, String.class));
+            if (municipal || (sedesInstituciones.conocida(nombre) && !sedesInstituciones.tieneSedeEn(nombre, nombreRegion))) fuera.add(inst.get(0, Long.class));
         }
         return (root, query, cb) -> {
-            var asignada = query.subquery(Long.class);
-            var otra = asignada.from(Beca.class);
-            asignada.select(otra.get("idBeca")).where(cb.equal(otra.get("idBeca"), root.get("idBeca")),
-                    cb.equal(otra.join("regiones").get("idRegion"), regionId));
-            var institucion = root.get("institucion").get("idInstitucion");
-            var sinSedesConocidas = conocidas.isEmpty() ? cb.conjunction() : cb.not(institucion.in(conocidas));
-            var porSede = conSede.isEmpty() ? sinSedesConocidas : cb.or(institucion.in(conSede), sinSedesConocidas);
-            var noMunicipal = cb.notEqual(root.get("institucion").get("tipoInstitucion").get("nombre"), "Municipal");
-            return cb.or(cb.exists(asignada), cb.and(cb.isEmpty(root.get("regiones")), noMunicipal, porSede));
+            var regionJoin = root.joinSet("regiones", jakarta.persistence.criteria.JoinType.LEFT);
+            var exacta = cb.equal(regionJoin.get("idRegion"), regionId);
+            var sinRegion = cb.isNull(regionJoin.get("idRegion"));
+            if (!fuera.isEmpty()) sinRegion = cb.and(sinRegion, cb.not(root.get("institucion").get("idInstitucion").in(fuera)));
+            return cb.or(exacta, sinRegion);
         };
     }
 
