@@ -53,10 +53,11 @@ export default function FilterSheet(props: FilterSheetProps) {
   if (!open) return null;
 
   const groups = filterGroups(options, props);
-  const tabs: { id: SheetTab; label: string; value: string; choices: Choice[]; searchable?: boolean }[] = [
+  const tabs: { id: SheetTab; label: string; value: string; choices: Choice[]; searchable?: boolean; emptyText?: string }[] = [
     { id: 'sort', label: 'Ordenar', value: props.sort, choices: props.sortChoices },
     { id: 'section', label: 'Sección', value: props.section, choices: props.sectionChoices },
     ...groups.map(group => ({ id: group.key, label: group.title, value: group.value, searchable: (group.items?.length ?? 0) > 8,
+      emptyText: group.empty ? group.emptyText : undefined,
       choices: [{ value: '', label: group.all }, ...(group.items ?? []).map(item => ({ value: String(item.id), label: item.nombre }))] })),
   ];
   const active = tabs.find(item => item.id === tab) ?? tabs[0];
@@ -85,6 +86,7 @@ export default function FilterSheet(props: FilterSheetProps) {
     </label>;
   });
   if (shown.length <= 1 && filter) list = <>{list}<p className="px-4 py-3 text-sm text-body">Sin coincidencias.</p></>;
+  if (active.emptyText) list = <p className="px-4 py-6 text-sm leading-relaxed text-body">{active.emptyText}. Cambia la categoría u otro filtro para ver opciones.</p>;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
@@ -107,7 +109,7 @@ export default function FilterSheet(props: FilterSheetProps) {
                 <span className={`flex items-center gap-1.5 text-sm ${selected ? 'font-semibold text-primary' : 'font-medium text-ink-deep'}`}>
                   {item.label}{marked && <span aria-label="con filtro" className="size-2 rounded-full bg-primary" />}
                 </span>
-                {label && <span className="mt-0.5 block truncate text-xs text-body">{label}</span>}
+                {(item.emptyText ? 'No aplica' : label) && <span className="mt-0.5 block truncate text-xs text-body">{item.emptyText ? 'No aplica' : label}</span>}
               </button>;
             })}
           </div>

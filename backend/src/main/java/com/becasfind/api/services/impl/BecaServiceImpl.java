@@ -144,7 +144,8 @@ public class BecaServiceImpl implements BecaService {
 
         Map<Long, Opcion> regiones = new HashMap<>(), tipos = new HashMap<>(), instituciones = new HashMap<>(), categorias = new HashMap<>();
         Map<Long, Integer> prioridad = new HashMap<>();
-        for (Tuple row : entityManager.createQuery(query).getResultList()) {
+        var rows = entityManager.createQuery(query).getResultList();
+        for (Tuple row : rows) {
             addOption(regiones, row, 0);
             addOption(tipos, row, 2);
             addOption(categorias, row, 6);
@@ -168,10 +169,23 @@ public class BecaServiceImpl implements BecaService {
             sinDuplicados.merge(normalizeInstitutionName(option.nombre()), option,
                     (a, b) -> acentos(b.nombre()) > acentos(a.nombre()) ? b : a);
         }
+        // Combinaciones que existen de verdad (región, tipo, institución, categoría): el explorador ofrece en cada
+        // filtro solo las opciones que dan resultados con los demás filtros elegidos. Una municipalidad no se
+        // elige como institución, así que va sin institución.
+        Map<Long, Long> representante = new HashMap<>();
+        for (Opcion option : instituciones.values()) {
+            representante.put(option.id(), sinDuplicados.get(normalizeInstitutionName(option.nombre())).id());
+        }
+        var combinaciones = new java.util.LinkedHashSet<List<Long>>();
+        for (Tuple row : rows) {
+            combinaciones.add(java.util.Arrays.asList(row.get(0, Long.class), row.get(2, Long.class),
+                    representante.get(row.get(4, Long.class)), row.get(6, Long.class)));
+        }
         return new FiltrosBecaDTO(regiones.values().stream().sorted(alphabetic).toList(),
                 tipos.values().stream().sorted(alphabetic).toList(),
                 sinDuplicados.values().stream().sorted(Comparator.<Opcion>comparingInt(option -> prioridad.get(option.id()))
-                        .thenComparing(alphabetic)).toList(), categorias.values().stream().sorted(alphabetic).toList());
+                        .thenComparing(alphabetic)).toList(), categorias.values().stream().sorted(alphabetic).toList(),
+                List.copyOf(combinaciones));
     }
 
     private static void addOption(Map<Long, Opcion> options, Tuple row, int index) {

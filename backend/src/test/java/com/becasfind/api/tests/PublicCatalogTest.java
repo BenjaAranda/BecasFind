@@ -34,6 +34,12 @@ class PublicCatalogTest extends BaseTest {
             assertTrue(options.get("categorias").toString().contains("Municipal"));
             assertFalse(options.get("instituciones").toString().contains("DUOC UC"));
             assertFalse(options.get("categorias").toString().contains("Empresa Privada"));
+            // Cada combinación es [región, tipo, institución, categoría]; las instituciones que trae son elegibles.
+            var combos = (List<?>) options.get("combinaciones");
+            assertFalse(combos.isEmpty());
+            var institutionIds = ((List<?>) options.get("instituciones")).stream().map(o -> ((Map<?, ?>) o).get("id")).toList();
+            assertTrue(combos.stream().allMatch(c -> ((List<?>) c).size() == 4
+                    && (((List<?>) c).get(2) == null || institutionIds.contains(((List<?>) c).get(2)))));
 
             var state = post("/api/becas/catalogo/buscar", null, Map.of("soloEstatales", true, "size", 100), Map.class);
             assertEquals(200, state.getStatusCode().value());
