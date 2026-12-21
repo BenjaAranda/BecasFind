@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export type SelectOption = { value: string; label: string };
 
@@ -102,14 +102,13 @@ export default function Select({ id, label, value, options, onChange, disabled, 
         <ChevronDown aria-hidden="true" className={`size-4 shrink-0 text-secondary transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} />
       </button>
       <ul ref={list} id={listId} role="listbox" aria-label={label} tabIndex={-1} hidden={!open}
-        className={`absolute inset-x-0 z-30 max-h-72 overflow-y-auto overscroll-contain border border-primary bg-white py-1 shadow-[0_12px_24px_-12px_rgb(23_55_92/0.35)] ${up ? 'bottom-full rounded-t-lg border-b-0' : 'top-full rounded-b-lg border-t-0'}`}>
+        className={`absolute inset-x-0 z-30 max-h-96 overflow-y-auto overscroll-contain border border-primary bg-white py-1 shadow-[0_12px_24px_-12px_rgb(23_55_92/0.35)] ${up ? 'bottom-full rounded-t-lg border-b-0' : 'top-full rounded-b-lg border-t-0'}`}>
         {options.map((option, index) => {
           const isSelected = index === selectedIndex;
           return <li key={option.value || 'all'} id={`${listId}-${index}`} data-index={index} role="option" aria-selected={isSelected}
             onPointerMove={() => setActive(index)} onMouseDown={event => event.preventDefault()} onClick={() => pick(index)}
-            className={`flex min-h-10 cursor-pointer items-center gap-2 px-3 py-2 text-sm ${index === active ? 'bg-primary-wash' : ''} ${isSelected ? 'font-semibold text-primary' : 'text-ink-deep'}`}>
+            className={`flex cursor-pointer items-center px-3 py-1 text-sm leading-snug ${index === active ? 'bg-primary text-white' : isSelected ? 'font-semibold text-primary' : 'text-ink-deep'}`}>
             <span className="min-w-0 flex-1">{option.label}</span>
-            {isSelected && <Check aria-hidden="true" className="size-4 shrink-0" />}
           </li>;
         })}
       </ul>
