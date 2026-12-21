@@ -12,7 +12,7 @@ Decisión autorizada el 28 de octubre de 2026: mantener visibles las becas confi
 
 ## Alcance y mantenimiento
 
-La lista de UUID públicos contiene las 528 fichas de la selección editorial de P12. No expone automáticamente archivos administrativos ni las 40 exclusiones editoriales. Nuevas becas activas con cierre vigente mantienen su acceso público. La lista de revisión contiene 199 UUID del inventario de auditoría al corte de implementación; al resolver un expediente, se debe actualizar también esta lista y comprobar listado, detalle y favoritos.
+La lista de UUID públicos contiene las 528 fichas de la selección editorial de P12. No expone automáticamente archivos administrativos ni las 40 exclusiones editoriales. Nuevas becas activas con cierre vigente mantienen su acceso público. La lista de revisión contiene hoy 8 UUID de becas sin fuente legible (21/12/2026: Florida, La Calera, Maullín, Trehuaco, Bulnes, San Ramón, UFRO Residencia y UCT Arancel Ajustado); al resolver un expediente, se debe actualizar también esta lista y comprobar listado, detalle y favoritos.
 
 Las etiquetas se derivan del estado registrado y del corte de revisión. No convierten automáticamente los 62 cierres documentales de la auditoría en fechas de base de datos: esas correcciones siguen requiriendo conciliación individual. No se afirma que las 528 acepten solicitudes hoy.
 
