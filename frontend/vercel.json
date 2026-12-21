@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://155-181-41-231.sslip.io/api/:path*" },
+    { "source": "/api/:path((?!proxy$).*)", "destination": "/api/proxy?p=:path" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
