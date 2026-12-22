@@ -1,4 +1,4 @@
-import type { SearchFilterOptions } from '../../services/becaService';
+import type { FilterCombo, SearchFilterOptions } from '../../services/becaService';
 
 type Option = { id: number; nombre: string };
 
@@ -19,9 +19,14 @@ export function availableIds(options: SearchFilterOptions | undefined, values: F
   if (!combos?.length) return undefined;
   const others = FILTER_KEYS.filter(other => other !== key && values[valueKey[other]]);
   const ids = new Set<number>();
+  // Una fila sin región es una beca nacional: calza con cualquier región elegida y suma todas las regiones.
+  const matches = (row: FilterCombo, other: FilterKey) =>
+    row[column[other]] === Number(values[valueKey[other]]) || (other === 'region' && row[column.region] == null);
   for (const row of combos) {
+    if (!others.every(other => matches(row, other))) continue;
     const value = row[column[key]];
-    if (value != null && others.every(other => row[column[other]] === Number(values[valueKey[other]]))) ids.add(value);
+    if (value != null) ids.add(value);
+    else if (key === 'region') options?.regiones?.forEach(region => ids.add(region.id));
   }
   return ids;
 }

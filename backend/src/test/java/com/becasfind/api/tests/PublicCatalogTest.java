@@ -52,6 +52,43 @@ class PublicCatalogTest extends BaseTest {
         }
     }
 
+    @Test void becasSinRegionAparecenDondeLaInstitucionTieneSedeYLasNacionalesEnTodas() {
+        var nombre = jdbc.queryForObject("select nombre from instituciones where id_institucion=2", String.class);
+        var valparaiso = jdbc.queryForObject("select id_region from regiones where nombre='Valparaiso'", Long.class);
+        var santiago = jdbc.queryForObject("select id_region from regiones where abreviatura='RM'", Long.class);
+        var original = jdbc.queryForObject("select public_id from becas where id_beca=5", java.util.UUID.class);
+        var approved = catalogo.getPublicIds().iterator().next().toString();
+        try {
+            jdbc.update("update becas set public_id=? where id_beca=5", java.util.UUID.fromString(approved));
+            // La beca PUCV queda sin región propia: cuenta solo donde la universidad tiene sede (Valparaíso).
+            jdbc.update("update instituciones set nombre='Pontificia Universidad Católica de Valparaíso' where id_institucion=2");
+            jdbc.update("delete from becas_regiones where id_beca=3");
+            var enValparaiso = post("/api/becas/catalogo/buscar", null, Map.of("regionId", valparaiso, "size", 100), Map.class);
+            var enSantiago = post("/api/becas/catalogo/buscar", null, Map.of("regionId", santiago, "size", 100), Map.class);
+            assertTrue(enValparaiso.getBody().toString().contains(publicScholarshipId(3)));
+            assertFalse(enSantiago.getBody().toString().contains(publicScholarshipId(3)));
+            // JUNAEB no tiene sedes registradas: sus becas sin región son nacionales y salen en ambas.
+            assertTrue(enValparaiso.getBody().toString().contains(approved));
+            assertTrue(enSantiago.getBody().toString().contains(approved));
+
+            var options = (Map<?, ?>) get("/api/becas/catalogo/filtros", null, Map.class).getBody().get("data");
+            var combos = ((List<?>) options.get("combinaciones")).stream().map(c -> (List<?>) c).toList();
+            var pucv = combos.stream().filter(c -> Long.valueOf(2).equals(toLong(c.get(2)))).toList();
+            assertFalse(pucv.isEmpty());
+            assertTrue(pucv.stream().allMatch(c -> valparaiso.equals(toLong(c.get(0)))));
+            var junaeb = jdbc.queryForObject("select id_institucion from instituciones where nombre='JUNAEB'", Long.class);
+            assertTrue(combos.stream().anyMatch(c -> junaeb.equals(toLong(c.get(2))) && c.get(0) == null));
+        } finally {
+            jdbc.update("insert into becas_regiones (id_beca, id_region) values (3, ?)", valparaiso);
+            jdbc.update("update instituciones set nombre=? where id_institucion=2", nombre);
+            jdbc.update("update becas set public_id=? where id_beca=5", original);
+        }
+    }
+
+    private static Long toLong(Object value) {
+        return value == null ? null : ((Number) value).longValue();
+    }
+
     @Test void approvedUnknownDatesRemainVisibleWithoutOpeningApplications() {
         var original = jdbc.queryForMap("select public_id,estado_activa,fecha_inicio_postulacion,fecha_cierre_postulacion from becas where id_beca=1");
         var approved = catalogo.getPublicIds().iterator().next();

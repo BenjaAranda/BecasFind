@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { choose, optionTexts } from '../helpers/select';
 
 // Universidad (1) con la U. de Chile (10) en RM (13); Municipalidades (2) en Valparaíso (5), sin institución elegible;
-// Organismo Gubernamental (3) con JUNAEB (12) en todo el país.
+// Organismo Gubernamental (3) con JUNAEB (12) en todo el país (fila sin región = nacional).
 const filtros = {
   regiones: [{ id: 5, nombre: 'Valparaíso' }, { id: 13, nombre: 'Metropolitana' }],
   categorias: [{ id: 1, nombre: 'Universidad' }, { id: 2, nombre: 'Municipal' }, { id: 3, nombre: 'Organismo Gubernamental' }],
@@ -40,9 +40,20 @@ test('cada filtro ofrece solo opciones compatibles y Municipalidades deja la ins
 
 test('un enlace con filtros que no se pueden combinar se corrige solo', async ({ page }) => {
   await prepare(page);
-  await page.goto('/explorar?region=5&inst=12');
+  await page.goto('/explorar?region=5&inst=10');
   await expect(page).toHaveURL(/region=5/);
-  await expect(page).not.toHaveURL(/inst=12/);
+  await expect(page).not.toHaveURL(/inst=10/);
+});
+
+test('las becas nacionales se ofrecen en todas las regiones', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/explorar?region=5&inst=12');
+  // JUNAEB no tiene región propia: con Valparaíso elegida se mantiene y la U. de Chile (solo RM) no aparece.
+  await expect(page).toHaveURL(/inst=12/);
+  expect(await optionTexts(page, 'Institución')).toEqual(['Todas', 'JUNAEB']);
+  await choose(page, 'Región', 'Todas');
+  await choose(page, 'Institución', 'JUNAEB');
+  expect(await optionTexts(page, 'Región')).toEqual(['Todas', 'Valparaíso', 'Metropolitana']);
 });
 
 test('la hoja móvil explica por qué la institución no aplica', async ({ page }) => {

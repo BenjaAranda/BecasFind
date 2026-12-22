@@ -1,0 +1,63 @@
+# Regiones donde cada casa de estudios tiene sedes (revisión del 22/12/2026).
+# Universidades: columna «Lugar en que se imparte» de la oferta definitiva de carreras 2027 del DEMRE.
+# https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf
+# IP y CFT: páginas de sedes de Duoc UC, INACAP, AIEP, IP Chile, Santo Tomás y ENAC.
+# Se agregan sedes que esa oferta no incluye: Arturo Prat, Austral, UCSC, Los Lagos, Magallanes y Talca.
+# Una beca sin región propia de estas instituciones aparece en el filtro de región solo en estas regiones.
+# Una institución que no está aquí (Estado, JUNAEB…) se trata como nacional: aparece en todas.
+# Formato: nombre de la institución<TAB>regiones separadas por «|», con el nombre exacto de la tabla regiones.
+Pontificia Universidad Católica de Chile	Metropolitana de Santiago|La Araucanía
+Pontificia Universidad Católica de Valparaíso	Valparaíso
+Universidad Academia de Humanismo Cristiano	Metropolitana de Santiago
+Universidad Adolfo Ibáñez	Valparaíso|Metropolitana de Santiago
+Universidad Adventista de Chile	Ñuble
+Universidad Alberto Hurtado	Metropolitana de Santiago
+Universidad Nacional Andrés Bello	Valparaíso|Metropolitana de Santiago|Biobío
+Universidad Andrés Bello	Valparaíso|Metropolitana de Santiago|Biobío
+Universidad Arturo Prat	Arica y Parinacota|Tarapacá|Antofagasta|Metropolitana de Santiago|La Araucanía
+Universidad Austral de Chile	Los Ríos|Los Lagos|Aysén
+Universidad Autónoma de Chile	Metropolitana de Santiago|Maule|La Araucanía
+Universidad Bernardo O'Higgins	Metropolitana de Santiago
+Universidad Católica de la Santísima Concepción	Ñuble|Biobío
+Universidad Católica de Temuco	La Araucanía
+Universidad Católica del Maule	Maule
+Universidad Católica del Norte	Antofagasta|Coquimbo
+Universidad Católica Silva Henríquez	Metropolitana de Santiago
+Universidad Central de Chile	Coquimbo|Metropolitana de Santiago
+Universidad de Antofagasta	Antofagasta
+Universidad de Atacama	Atacama
+Universidad de Aysén	Aysén
+Universidad de Chile	Metropolitana de Santiago
+Universidad de Concepción	Ñuble|Biobío
+Universidad de La Frontera	La Araucanía
+Universidad de La Serena	Coquimbo
+Universidad de Las Américas	Valparaíso|Metropolitana de Santiago|Biobío
+Universidad de los Andes	Metropolitana de Santiago
+Universidad de Los Lagos	Metropolitana de Santiago|Los Lagos
+Universidad de Magallanes	Aysén|Magallanes
+Universidad de O'Higgins	O'Higgins
+Universidad de Playa Ancha	Valparaíso
+Universidad de Santiago de Chile	Metropolitana de Santiago
+Universidad de Talca	Metropolitana de Santiago|O'Higgins|Maule
+Universidad de Tarapacá	Arica y Parinacota|Tarapacá
+Universidad de Valparaíso	Valparaíso|Metropolitana de Santiago
+Universidad del Alba	Antofagasta|Coquimbo|Metropolitana de Santiago|Ñuble
+Universidad del Bío-Bío	Ñuble|Biobío
+Universidad del Desarrollo	Metropolitana de Santiago|Biobío
+Universidad Diego Portales	Metropolitana de Santiago
+Universidad Finis Terrae	Metropolitana de Santiago
+Universidad Gabriela Mistral	Metropolitana de Santiago
+Universidad Mayor	Metropolitana de Santiago|La Araucanía
+Universidad Metropolitana de Ciencias de la Educación	Metropolitana de Santiago
+Universidad San Sebastián	Metropolitana de Santiago|Biobío|Los Ríos|Los Lagos
+Universidad Técnica Federico Santa María	Valparaíso|Metropolitana de Santiago|Biobío
+Universidad Tecnológica Metropolitana	Metropolitana de Santiago
+Universidad Viña del Mar	Valparaíso
+Universidad Santo Tomás	Arica y Parinacota|Tarapacá|Antofagasta|Coquimbo|Valparaíso|Metropolitana de Santiago|Maule|Biobío|La Araucanía|Los Ríos|Los Lagos
+DUOC UC	Valparaíso|Metropolitana de Santiago|Biobío|La Araucanía|Los Lagos
+IP Chile	Coquimbo|Metropolitana de Santiago|O'Higgins|La Araucanía
+INACAP	Arica y Parinacota|Tarapacá|Antofagasta|Atacama|Coquimbo|Valparaíso|Metropolitana de Santiago|O'Higgins|Maule|Ñuble|Biobío|La Araucanía|Los Ríos|Los Lagos|Aysén|Magallanes
+AIEP	Antofagasta|Coquimbo|Valparaíso|Metropolitana de Santiago|O'Higgins|Maule|Ñuble|Biobío|La Araucanía|Los Lagos
+Santo Tomás	Arica y Parinacota|Tarapacá|Antofagasta|Atacama|Coquimbo|Valparaíso|Metropolitana de Santiago|O'Higgins|Maule|Ñuble|Biobío|La Araucanía|Los Ríos|Los Lagos|Magallanes
+CFT ENAC	Metropolitana de Santiago
+Instituto Profesional Virginio Gómez	Ñuble|Biobío
