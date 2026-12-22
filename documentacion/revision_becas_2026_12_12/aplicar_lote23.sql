@@ -1,4 +1,4 @@
--- Lote 23 · Diez becas municipales inactivas con fuente oficial de 2025 o 2026, La Calera, cuatro plazos de 2027 y el nombre de Maullín.
+-- Lote 23 · Diez becas municipales inactivas con fuente oficial de 2025 o 2026, La Calera, La Granja, cuatro plazos de 2027 y el nombre de Maullín.
 -- Fuentes leídas el 21 y 22/12/2026: ver revision_lote23.csv. Sigue en revisión Trehuaco.
 -- Requiere el lote 22 aplicado. Para deshacer: revertir_lote23.sql.
 BEGIN;
@@ -39,7 +39,7 @@ BENEFICIO: $450.000 al año en una cuota, según el reglamento de 2023. La convo
 REQUISITOS PRINCIPALES: Un año de residencia en la comuna; Registro Social de Hogares de hasta 70%; cursar una carrera de pregrado presencial.
 LÍMITES: No es compatible con la Beca Aysén ni con la Beca Patagonia Aysén.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Último proceso conocido: postulación hasta el 29 de agosto de 2025. Las fechas del próximo proceso no están publicadas.', NULL, '2025-08-29', 70),
-  ('7ce99804-4de5-4254-b013-0103abb90ff0', true, NULL, 'https://munipelluhue.cl/wp-content/uploads/2026/03/Ordenanza-Beca.jpeg', 'Aporte mensual por un máximo de ocho meses al año, de abril a noviembre. El monto se fija cada año.', 'Aporte municipal mensual, por hasta ocho meses al año, para estudiantes de educación superior de Pelluhue. Se postula en marzo y en agosto.', 'ALCANCE VERIFICADO: Ordenanza municipal 1 de 2026 de la Municipalidad de Pelluhue.
+  ('7ce99804-4de5-4254-b013-0103abb90ff0', true, NULL, 'https://drive.google.com/file/d/1inlWDte29IiUmvQnk8TzgwWWfDm3F4Uo/view', 'Aporte mensual por un máximo de ocho meses al año, de abril a noviembre. El monto se fija cada año.', 'Aporte municipal mensual, por hasta ocho meses al año, para estudiantes de educación superior de Pelluhue. Se postula en marzo y en agosto.', 'ALCANCE VERIFICADO: Ordenanza municipal 1 de 2026 de la Municipalidad de Pelluhue.
 BENEFICIO: Aporte mensual por un máximo de ocho meses al año, de abril a noviembre. El monto se fija cada año.
 REQUISITOS PRINCIPALES: Tres años de residencia en Pelluhue según el Registro Social de Hogares; tramo de hasta 70%; estar matriculado en educación superior o en una escuela matriz de orden y seguridad. Desde 2027 se pide promedio 5,0 en enseñanza media o 4,5 en educación superior.
 LÍMITES: No incluye carreras 100% e-learning. Se entrega a un integrante por familia y, como excepción, a dos. Si sobra presupuesto se puede aceptar un tramo de hasta 90%.
@@ -70,6 +70,7 @@ REQUISITOS PRINCIPALES: Ser estudiante de educación superior de La Calera, con 
 LÍMITES: Para renovar se aceptan como máximo dos ramos reprobados. La renovación de 2026 fue solo para quienes recibieron la beca en el primer semestre.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Postulación 2025: del 3 al 31 de marzo, en lacalera.cl. La renovación del segundo semestre de 2026 cerró el 21 de agosto. Las fechas de 2027 no están publicadas.', NULL, NULL, NULL),
   ('4e6e42c8-9ad5-485a-a37d-631911a93a5c', false, 'Beca de Enseñanza Superior Maullín', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+  ('6b2016bd-a299-4f14-9db5-77053657f98c', false, NULL, 'https://www.municipalidadlagranja.cl/tramites/becas-estudiantiles/', NULL, NULL, NULL, 'Proceso 2026: del 2 de marzo al 10 de abril de 2026. Las fechas de 2027 no están publicadas.', '2026-03-02', '2026-04-10', NULL),
   ('2c40d3ea-34c8-4687-b02a-fdf3eb26418e', false, NULL, NULL, NULL, NULL, NULL, 'Estudiantes nuevos 2027: del 20 al 22 de enero de 2027, con matrícula vigente, en el sistema InfoAlumnos.', '2027-01-20', '2027-01-22', NULL),
   ('5d1cb63f-a806-4a2e-92b3-50ad3c0cb92a', false, NULL, NULL, NULL, NULL, NULL, 'Estudiantes nuevos 2027: del 19 al 28 de enero de 2027. Estudiantes antiguos: del 13 de octubre al 15 de diciembre de 2026. Se postula en el FOCES (foces.uchile.cl) y cada facultad fija su plazo de acreditación socioeconómica.', '2027-01-19', '2027-01-28', NULL),
   ('214dac55-77e8-440a-80db-37c3c18e15f5', false, NULL, NULL, NULL, NULL, NULL, 'Admisión 2027: postulación del 19 de noviembre de 2026 al 7 de enero de 2027.', NULL, '2027-01-07', NULL),
@@ -136,7 +137,7 @@ BEGIN
   SELECT count(*) INTO n FROM becas b JOIN c23 c ON c.public_id = b.public_id WHERE c.reactivar AND NOT b.estado_activa;
   IF n <> 10 THEN RAISE EXCEPTION 'Guardia de fichas: % de 10 inactivas por reactivar. No se aplica nada.', n; END IF;
   SELECT count(*) INTO n FROM becas b JOIN c23 c ON c.public_id = b.public_id WHERE NOT c.reactivar AND b.estado_activa AND b.convocatoria_anual;
-  IF n <> 6 THEN RAISE EXCEPTION 'Guardia de fichas: % de 6 activas y anuales. No se aplica nada.', n; END IF;
+  IF n <> 7 THEN RAISE EXCEPTION 'Guardia de fichas: % de 7 activas y anuales. No se aplica nada.', n; END IF;
   SELECT count(*) INTO docs FROM documentos_requeridos d JOIN becas b ON b.id_beca = d.id_beca JOIN c23 c ON c.public_id = b.public_id
     WHERE c.public_id IN (SELECT public_id FROM d23);
   IF docs <> 0 THEN RAISE EXCEPTION 'Guardia de documentos: ya hay % documentos en estas fichas. No se aplica nada.', docs; END IF;
