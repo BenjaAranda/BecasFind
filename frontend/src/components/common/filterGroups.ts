@@ -55,8 +55,16 @@ const emptyText: Record<FilterKey, string> = {
   inst: 'No aplica a la categoría elegida', tipo: 'No hay tipos de beca para esta combinación',
 };
 
+/** Orden pedido por Benja; una categoría que no esté aquí va antes de Centro de Formación Técnica, que cierra la lista. */
+const categoryOrder = ['Universidad', 'Instituto Profesional', 'Municipal', 'Organismo Gubernamental'];
+const categoryRank = (nombre: string) => {
+  if (nombre === 'Centro de Formación Técnica') return categoryOrder.length + 1;
+  const index = categoryOrder.indexOf(nombre);
+  return index < 0 ? categoryOrder.length : index;
+};
+
 export function filterGroups(options: SearchFilterOptions | undefined, values: FilterValues) {
-  const categorias = options?.categorias?.map(item => item.nombre === 'Municipal' ? { ...item, nombre: 'Municipalidades' } : item);
+  const categorias = options?.categorias && [...options.categorias].sort((a, b) => categoryRank(a.nombre) - categoryRank(b.nombre)).map(item => item.nombre === 'Municipal' ? { ...item, nombre: 'Municipalidades' } : item);
   const lists: Record<FilterKey, Option[] | undefined> = { region: options?.regiones, cat: categorias, inst: options?.instituciones, tipo: options?.tiposBeca };
   const meta = {
     region: { id: 'search-region', title: 'Región', all: 'Todas' },
