@@ -1,6 +1,6 @@
 # Regiones donde cada casa de estudios tiene sedes o campus (revisión dic 2026; verificar ante cambios).
 # Una beca sin región propia de estas instituciones aparece en el filtro de región solo en estas regiones.
-# Una institución que no está aquí (Estado, JUNAEB, INACAP, AIEP…) se trata como nacional: aparece en todas.
+# Una institución que no está aquí (Estado, JUNAEB, INACAP, AIEP, Santo Tomás…) se trata como nacional: aparece en todas.
 # Formato: nombre de la institución<TAB>regiones separadas por «|», con el nombre exacto de la tabla regiones.
 Universidad de Chile	Metropolitana de Santiago
 Pontificia Universidad Católica de Chile	Metropolitana de Santiago|La Araucanía
@@ -15,14 +15,14 @@ Universidad de Antofagasta	Antofagasta
 Universidad de La Serena	Coquimbo
 Universidad del Bío-Bío	Biobío|Ñuble
 Universidad de La Frontera	La Araucanía
-Universidad de Magallanes	Magallanes
+Universidad de Magallanes	Magallanes|Aysén
 Universidad de Talca	Maule|Metropolitana de Santiago|O'Higgins
 Universidad de Atacama	Atacama
 Universidad de Tarapacá	Arica y Parinacota|Tarapacá
-Universidad Arturo Prat	Tarapacá|Antofagasta|Metropolitana de Santiago|La Araucanía
+Universidad Arturo Prat	Arica y Parinacota|Tarapacá|Antofagasta|Metropolitana de Santiago|La Araucanía
 Universidad de Los Lagos	Los Lagos|Metropolitana de Santiago
 Universidad Católica de Temuco	La Araucanía
-Universidad Católica de la Santísima Concepción	Biobío
+Universidad Católica de la Santísima Concepción	Biobío|Ñuble
 Universidad Católica del Maule	Maule
 Universidad de Playa Ancha	Valparaíso
 Universidad Tecnológica Metropolitana	Metropolitana de Santiago
@@ -46,8 +46,7 @@ Universidad Central de Chile	Metropolitana de Santiago|Coquimbo
 Universidad de Las Américas	Metropolitana de Santiago|Valparaíso|Biobío
 Universidad Viña del Mar	Valparaíso
 Universidad Gabriela Mistral	Metropolitana de Santiago
-Santo Tomás	Arica y Parinacota|Tarapacá|Antofagasta|Atacama|Coquimbo|Valparaíso|Metropolitana de Santiago|Maule|Ñuble|Biobío|La Araucanía|Los Ríos|Los Lagos
-Universidad Santo Tomás	Arica y Parinacota|Tarapacá|Antofagasta|Atacama|Coquimbo|Valparaíso|Metropolitana de Santiago|Maule|Ñuble|Biobío|La Araucanía|Los Ríos|Los Lagos
+Universidad del Alba	Metropolitana de Santiago|Antofagasta|Coquimbo|Ñuble
 DUOC UC	Metropolitana de Santiago|Valparaíso|Biobío|La Araucanía|Los Lagos
-IP Chile	Metropolitana de Santiago|O'Higgins|La Araucanía
+IP Chile	Metropolitana de Santiago|O'Higgins|Coquimbo|La Araucanía
 Instituto Profesional Virginio Gómez	Biobío|Ñuble
