@@ -1,4 +1,4 @@
--- SIMULACRO (termina en ROLLBACK). Lote 24 · Revisión completa del catálogo: 17 becas reactivadas, 4 duplicadas desactivadas, 337 fichas corregidas y 0 documentos nuevos.
+-- SIMULACRO (termina en ROLLBACK). Lote 24 · Revisión completa del catálogo: 19 becas reactivadas, 10 duplicadas o cerradas desactivadas, 331 fichas corregidas y 214 documentos nuevos.
 -- Quita las notas internas de los textos visibles; el texto anterior queda en becas_respaldo_lote24_20261222.
 -- Detalle por ficha: revision_lote24.csv. Requiere el lote 23. Para deshacer: revertir_lote24.sql.
 BEGIN;
@@ -25,13 +25,13 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('0573fb91-8350-4e79-850c-322ffc876913', 'corregir', '19e29c0e9d37e3af5850c94e2c486bd2', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 10%–50% del arancel anual; no matrícula; revisión académica semestral.
 REQUISITOS PRINCIPALES: Pregrado regular desde nivel 200, dentro de duración formal, déficit socioeconómico, sin reprobadas en segundo semestre 2022 y primero 2023; Promedio mínimo de tabla por carrera; Sin título profesional previo salvo técnico.
 LÍMITES: Incompatible con gratuidad, Vocación de Profesor y descuento por pérdida de gratuidad.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 5 al 19 de octubre. Las fechas del próximo proceso no están publicadas.', '2026-10-05', '2026-10-19', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 5 al 19 de octubre. Las fechas del próximo proceso no están publicadas.', '2026-10-05', '2026-10-19', NULL),
   ('0714d240-79cc-4583-83cc-b5cff8246167', 'corregir', '92835d575210f0eecdff02fb459e842c', false, NULL, NULL, 'Total de $430.000 dentro de la Región Metropolitana o $560.000 fuera; dividido en dos cuotas semestrales.', 'Total de $430.000 dentro de la Región Metropolitana o $560.000 fuera; dividido en dos cuotas semestrales.', 'BENEFICIO: Total de $430.000 dentro de la Región Metropolitana o $560.000 fuera; dividido en dos cuotas semestrales.
 REQUISITOS PRINCIPALES: Carrera técnica o profesional de al menos cuatro semestres; Promedio anual mínimo 5.5; RSH comunal entre 40 y 60; CuentaRUT.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('07ea6341-bf45-4a3d-b0dd-7335383d4ab0', 'corregir', '6efbb86386ff79d776552212953b38ad', false, NULL, NULL, 'Tarjeta para comprar alimentos, con crédito mensual. El monto se fija cada año.', 'Tarjeta precargada con apoyo económico para alimentación; la fuente no publica el monto.', 'BENEFICIO: Tarjeta precargada con apoyo económico para alimentación; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Pregrado profesional sin articulación y sin BAES; Postulación y evaluación socioeconómica institucional.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('080e209e-a886-44ac-a224-191f45c2eefd', 'corregir', '5b9c351fd03a4dfdb395291f0c1a419f', false, NULL, NULL, 'Ayuda en dinero en dos cuotas; la fuente no publica el monto.', 'Ayuda en dinero en dos cuotas; la fuente no publica el monto.', 'BENEFICIO: Ayuda en dinero en dos cuotas; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Domicilio y RSH Mariquina; Carrera mínima cuatro semestres; Ingreso con cuarto medio 5,5; Superiores semestre II 2025 mínimo 4,5 y 75% de cátedras aprobadas.
 LÍMITES: La segunda cuota exige ser alumno regular en septiembre.
@@ -52,10 +52,8 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'corregir', '719fc616431df2ef5d8e63b4e32760e8', false, NULL, NULL, 'Beca anual para gastos de materiales; vestuario y otras necesidades académicas; la fuente no publica el monto.', 'Beca anual para gastos de materiales; vestuario y otras necesidades académicas; la fuente no publica el monto.', 'BENEFICIO: Beca anual para gastos de materiales; vestuario y otras necesidades académicas; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Vecinos que inician estudios superiores en universidades o institutos; Atención y evaluación mediante entrevista social.
 LÍMITES: Para volver a postular hay que rendir el beneficio anterior.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('0dfe63d5-b147-45b6-9849-0cf42d5b3232', 'corregir', '3c9aeff8cc32a5247eba540434e76198', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 15–20% proyección; 20–40% representación; 50–80% excelencia.
-REQUISITOS PRINCIPALES: Renovante regular; PGA 4,8; Avance 50% primer año/70% siguientes; Categoría y participación deportiva.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('0dfe63d5-b147-45b6-9849-0cf42d5b3232', 'desactivar', '3c9aeff8cc32a5247eba540434e76198', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('0e0b0cdf-3bde-4890-b04b-01ee6b71d3e6', 'corregir', '8dd72b5cc8340b278662ff19c0f4fe0f', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 15% del arancel anual en ambas modalidades.
 REQUISITOS PRINCIPALES: Ser hijo, padre o madre de estudiante de carrera técnica superior o profesional AIEP.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -75,14 +73,14 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('1178ad3c-4894-4f76-a060-e0d75cacfa1e', 'corregir', 'efe0ae8e24e7913b1f3023f2a7df9b60', false, NULL, NULL, 'Matrícula y arancel durante la duración formal de la carrera.', 'Cubre la matrícula y el arancel de una carrera de pregrado en una institución adscrita.', 'BENEFICIO: Matrícula y arancel durante la duración formal de la carrera, en una institución adscrita a la gratuidad.
 REQUISITOS PRINCIPALES: Pertenecer al 60% de menores ingresos según la evaluación del Mineduc con el FUAS; cumplir la condición de nacionalidad o residencia; cursar una carrera presencial de pregrado.
 LÍMITES: Hay restricciones por títulos previos y por la duración de la carrera; postular no asegura el beneficio; quienes renuevan y cumplen los requisitos no deben completar un nuevo FUAS.
-DOCUMENTOS REQUERIDOS: Si faltan antecedentes, hay que acreditar la situación socioeconómica en la institución.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('11c16ffe-0ef6-4e7c-a6c2-05a03404e9e9', 'corregir', 'a7fee37f3ef8d0be734326108b248361', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $59.700 mensuales durante diez meses.
 REQUISITOS PRINCIPALES: Residencia local; Desde segundo año en universidad CRUCH; Evaluación académica y socioeconómica.
 LÍMITES: Admite una renovación, máximo dos años.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('12162948-fc74-4e7a-bc0e-602f309da68a', 'corregir', 'c19046ea87a234365a092fea1ab9c895', false, NULL, NULL, 'Rebaja de arancel; la fuente no publica el monto.', 'Rebaja de arancel; la fuente no publica el monto.', 'BENEFICIO: Rebaja de arancel; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Egresado de colegio fuera de Región Metropolitana; Estudiar en Viña del Mar.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('14fac1a4-44e1-40c1-b927-2b071b584fab', 'corregir', 'cce5bae3a25ccaa65f7d6a234775114c', false, NULL, NULL, '20% del arancel en carreras de pregrado, según el reglamento de 2026.', '20% del arancel en carreras de pregrado, según el reglamento de 2026.', 'BENEFICIO: 20% del arancel en carreras de pregrado, según el reglamento de 2026.
 REQUISITOS PRINCIPALES: Estudiantes nuevos provenientes de otra región donde no exista sede Universidad del Alba; Acreditar ciudad y región donde cursaron 4.º medio; El reglamento 2026 limita carreras/modalidades elegibles y exige condiciones académicas para renovar.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -134,14 +132,14 @@ REQUISITOS PRINCIPALES: Ingreso o regular de pregrado; Destacado en disciplina c
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('23278ac1-625b-4224-b952-043c07b75daa', 'corregir', 'f881ec75f9e85796200fcbc2e0a60729', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $150.000 por beneficiario para gastos estudiantiles.
 REQUISITOS PRINCIPALES: Estudiante superior profesional o técnico con RSH en San Rosendo hasta 60%; Sobre 60% admite cesantía del jefe familiar, enfermedad catastrófica, estudiante embarazada u otro integrante estudiando educación superior.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 1 al 30 de abril, hasta las 13:00. Las fechas del próximo proceso no están publicadas.', '2026-04-01', '2026-04-30', NULL),
   ('23818e4d-dc3f-43bb-8b0e-5a3fbd600f38', 'corregir', '094533530c9b47dbfa225b5c196438fd', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 10% a 100% del arancel anual, según puntaje, carrera, dependencia escolar y sede.
 REQUISITOS PRINCIPALES: Alumno nuevo matriculado en primer semestre 2026; Pruebas válidas para admisión 2026 e ingreso por vía regular para esta modalidad.
 LÍMITES: Excluye Bachillerato.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('23daf499-8c7c-4dc7-9a92-3dac13c5a533', 'corregir', '3be691230787f93f3698f3da2ab81c21', false, NULL, NULL, '$110.000 mensuales para técnico superior o $140.000 para profesional; diez meses y renovación en agosto. Ordenanza 0113/2026 San Gregorio.', '$110.000 mensuales para carreras técnicas o $140.000 para profesionales, durante diez meses, con renovación en agosto.', 'BENEFICIO: $110.000 mensuales para carreras técnicas o $140.000 para profesionales, durante diez meses, con renovación en agosto.
 REQUISITOS PRINCIPALES: Residencia en San Gregorio; RSH hasta 80%; Necesidad socioeconómica y rendimiento académico; Educación superior hasta 25 años y sin título previo.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('245e6918-ab24-47e1-b9b3-589f068d919e', 'reactivar', 'ed38980752d88c2a130fe7652ae60142', false, 'Beca Municipal Carmen Vilches Copiapó', NULL, 'Apoyo para estudiar Medicina u Odontología en Argentina. La fuente no publica el monto.', 'Apoyo municipal para que jóvenes de Copiapó estudien Medicina u Odontología en La Rioja, Argentina.', 'BENEFICIO: Apoyo para estudiar Medicina u Odontología en Argentina, mediante convenios con la Universidad Nacional de La Rioja y la Fundación Barceló. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Ser joven de Copiapó con mérito académico y recursos económicos insuficientes.
 LÍMITES: La fuente de 2026 no publica cupos, documentos ni fechas de postulación.
@@ -169,14 +167,14 @@ LÍMITES: Se puede pedir una colaboración de hasta cuatro horas semanales.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('28918504-0f77-4463-a456-84cc78d5534a', 'corregir', '9264e1b0fdc678970ec53181eef2a5df', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Una cuota por semestre: $600.000 para modalidad presencial; $300.000 para estudios online o satélite.
 REQUISITOS PRINCIPALES: RSH local y cédula vigente; Ingreso con promedio de enseñanza media mínimo 5,8, concordante con tabla de nuevos postulantes; Matrícula en estudios técnicos o profesionales, sin título profesional ni licenciatura previa o posgrado; Compromiso de retribución comunitaria; Funcionarios y prestadores municipales excluidos como postulantes.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Cada año, del 20 de febrero al 20 de marzo, según la ordenanza municipal. El segundo llamado, del 15 de julio al 20 de agosto, es solo para renovar.', '2026-02-20', '2026-03-20', NULL),
   ('29c288d8-3e4b-48d8-aa66-da6bcffd0a32', 'corregir', 'dc375d494c06d49c5af62b8e69620b1a', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Beca anual o semestral, total o parcial, para el arancel; porcentaje y período individual determinados por resolución según el caso.
 REQUISITOS PRINCIPALES: Admisión regular CRUCH; No acceder a otra beca/beneficio del reglamento; Rendimiento sobresaliente; Vulnerabilidad comprobada, inclusión por discapacidad o situación multifactorial excepcional; Nuevos: NEM 6,0; Antiguos: 100% de asignaturas aprobadas en el semestre/año previo; Requisitos generales: estudiante regular de pregrado, duración formal, postulación FUAS, sin título profesional/licenciatura y RSH hasta 70%.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('29e88760-f0c1-427d-a27c-8a6496624a5a', 'corregir', '1b0d091c40e22a13925c4be8b542353e', false, NULL, NULL, 'Ayuda económica para gastos de arriendo y hospedaje; la fuente no publica el monto.', 'Ayuda económica para gastos de arriendo y hospedaje; la fuente no publica el monto.', 'BENEFICIO: Ayuda económica para gastos de arriendo y hospedaje; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Estudiantes UMAG vulnerables provenientes de otras comunas o regiones; Evaluación socioeconómica e informe de trabajadora social municipal de origen.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('2a2b3a7d-68cf-41d6-b672-de395587005e', 'corregir', 'f0540ecf12237f39f54be83b102ba1a3', false, NULL, NULL, 'Apoyo económico para continuidad superior; la fuente no publica el monto.', 'Apoyo económico para continuidad superior; la fuente no publica el monto.', 'BENEFICIO: Apoyo económico para continuidad superior; la fuente no publica el monto.
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('2a2b3a7d-68cf-41d6-b672-de395587005e', 'corregir', 'f0540ecf12237f39f54be83b102ba1a3', false, NULL, 'https://www.quillota.cl/becas', 'Apoyo económico para continuidad superior; la fuente no publica el monto.', 'Apoyo económico para continuidad superior; la fuente no publica el monto.', 'BENEFICIO: Apoyo económico para continuidad superior; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: RSH con domicilio en Quillota; Alumno regular superior; Vulnerabilidad acreditada por evaluación social; Cuenta RUT vigente y antecedentes económicos.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('2a43fa46-4a31-4018-9242-9e45bc61e0f1', 'corregir', '006656f033aa4a2ad0b76b109da02fbb', false, NULL, NULL, '$120.000 en una cuota anual para materiales, colegiatura, transporte, matrícula o alojamiento.', '$120.000 en una cuota anual para materiales, colegiatura, transporte, matrícula o alojamiento.', 'BENEFICIO: $120.000 en una cuota anual para materiales, colegiatura, transporte, matrícula o alojamiento.
@@ -184,14 +182,14 @@ REQUISITOS PRINCIPALES: Residencia en Purranque; Estudiante regular de educació
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 18 de agosto al 1 de septiembre. Las fechas del próximo proceso no están publicadas.', '2026-08-18', '2026-09-01', NULL),
   ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'corregir', 'c58437f252cb61ccc31ba8d9d47bdc67', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Apoyo parcial al arancel en modalidades presencial y E-learning; excluye matrícula.
 REQUISITOS PRINCIPALES: Residencia del postulante/familia en O’Higgins y RSH local; Educación superior formal reconocida; Al menos cuatro años en Liceo Pioneros del Sur, con excepción de beneficiarios anteriores a 2023; Condiciones por Gratuidad y continuidad técnica a profesional.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('2aeb7eab-8154-4531-98ab-9b8b8f452f56', 'corregir', '4c7e27fdefc7a3fb057dbfe4b02d44a6', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 20% segundo hermano; 50% tercero o posteriores; sin matrícula.
 REQUISITOS PRINCIPALES: Hermano regular de semestre previo; Matrícula y duración formal.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('2b60e99f-ae81-45a0-b110-2884a70e4a30', 'corregir', '4c5def1be4ea91b070a8c66f5b7ca74b', false, NULL, NULL, '$270.000 en un pago para locomoción, arriendo o arancel; elegir un destino.', '$270.000 en un pago para locomoción, arriendo o arancel; elegir un destino.', 'BENEFICIO: $270.000 en un pago para locomoción, arriendo o arancel; elegir un destino.
 REQUISITOS PRINCIPALES: 18 años o más; Residencia Frutillar al menos un año; Estudiante superior con dificultad económica; Regular 2025; Rendición de becas anteriores y antecedentes de notas; Contrato si arriendo.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('2b63ca1f-90f6-4a5f-8776-f27a951295c0', 'corregir', '0205d0fd7d47eab4f843c075ae344cbf', false, NULL, NULL, 'BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.', 'BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.', 'BENEFICIO: BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.
+  ('2b63ca1f-90f6-4a5f-8776-f27a951295c0', 'corregir', '0205d0fd7d47eab4f843c075ae344cbf', false, NULL, 'https://www.munisanpedro.gob.cl/', 'BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.', 'BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.', 'BENEFICIO: BMES: aporte anual que depende del presupuesto y del número de postulantes. PAES: aporte anual con rendición. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: BMES: RSH en San Pedro, institución superior acreditada, carrera de al menos cuatro semestres, primera carrera o continuidad técnica; Cuarto medio mínimo 5,5 o superior 5,0, con exención de nota si aprueba toda la malla anterior; PAES: egreso del liceo municipal, residencia comunal, primera rendición y al menos 800 puntos; Selección de cuatro mayores puntajes.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('2bcd548a-5a13-41b9-8764-2a8bd1c07541', 'corregir', '3cc13cac7e78db931c76bbcdcdab1273', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Reducción de hasta 100% del arancel anual según tramo de promedio PAES; se aplica al saldo después de beneficios externos.
@@ -204,7 +202,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
 REQUISITOS PRINCIPALES: Alumno nuevo sin gratuidad que completa FUAS, convocado por DEMRE con PAES válida; Promedio Competencia Lectora y Matemática 1 determina porcentaje; Excluye Medicina.
 LÍMITES: Solo compatible con Beca Matrícula; Renovación exige aprobar 100% de asignaturas en los dos últimos semestres, dentro de duración formal.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('2df0d353-0c2f-433b-8ddf-a9397e2aff6b', 'corregir', '0e878f542a9d30c888e26e8052d2f76d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 10% del arancel anual.
+  ('2df0d353-0c2f-433b-8ddf-a9397e2aff6b', 'corregir', '0e878f542a9d30c888e26e8052d2f76d', false, NULL, NULL, '5% o 10% del arancel anual, según la trayectoria deportiva.', 'Rebaja de 5% o 10% del arancel anual para deportistas de la UDD.', 'BENEFICIO: 5% o 10% del arancel anual, según la trayectoria deportiva.
 REQUISITOS PRINCIPALES: Seleccionado nacional, regional o de alto rendimiento; Actividad de últimos cuatro años acreditada; Entrevista; PAES vigente, selección por DEMRE y matrícula UDD; Excluye Medicina y Bachillerato.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('30f29987-93c4-41f1-a0f6-1a49de76d07e', 'corregir', 'f4148a7c5581cf58d62295e555777970', false, NULL, NULL, '$50.000 mensuales por diez meses de marzo a diciembre.', '$50.000 mensuales por diez meses de marzo a diciembre.', 'BENEFICIO: $50.000 mensuales por diez meses de marzo a diciembre.
@@ -214,7 +212,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('316b47d8-9980-4673-afd1-d054a9782a4a', 'corregir', 'fc7b9ef0b1348a0947ad6629edd6feca', false, NULL, NULL, '$100.000 en un pago único a la Cuenta RUT, desde mayo, para gastos educativos, transporte, arriendo, alimentación y materiales.', '$100.000 en un pago único a la Cuenta RUT, desde mayo, para gastos educativos, transporte, arriendo, alimentación y materiales.', 'BENEFICIO: $100.000 en un pago único a la Cuenta RUT, desde mayo, para gastos educativos, transporte, arriendo, alimentación y materiales.
 REQUISITOS PRINCIPALES: Superior regular reconocido; RSH comunal; Ingreso per cápita hasta $500.000; Cuarto medio 5,5 o superior 5,0 con máximo una reprobación; Discapacidad: 5,0 ingreso o 4,5 superior; Rendición previa.
 LÍMITES: Excluye segunda carrera, título previo y continuidad técnica-profesional; Incompatible con la beca deportiva municipal y con un contrato municipal a plazo fijo.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('318445bc-34e8-4ca9-a865-afd9424f3378', 'reactivar', 'bc10cfddd24c3ee76e04d9667266a1e9', false, NULL, NULL, 'Aporte en dinero en una cuota anual. El monto depende de la evaluación y del presupuesto.', 'Aporte municipal en una cuota anual para estudiantes de educación superior de Quinchao.', 'BENEFICIO: Aporte en dinero en una cuota anual. El monto depende de la evaluación y del presupuesto.
 REQUISITOS PRINCIPALES: Residir en Quinchao según el Registro Social de Hogares; haber cursado algún año de enseñanza básica o media en la comuna; ser alumno regular de una universidad, instituto profesional o CFT; promedio 5,0 en enseñanza media o 4,5 en educación superior.
 LÍMITES: Se entrega a una persona por vivienda; no pueden postular quienes ya tienen un título profesional, salvo continuidad de estudios; es compatible con la gratuidad y otras becas; no hay un tope de Registro Social de Hogares.
@@ -235,10 +233,10 @@ LÍMITES: Montos y cupos pueden modificarse según presupuesto.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('33832e5a-348a-481a-9355-4cb88829a48c', 'corregir', '7f101e386c74ae75fe60bce50ca12193', false, NULL, NULL, 'Beca general: aporte en dinero con rendición, sin monto publicado. Pescadores: cinco cupos de $300.000.', 'Beca general: aporte en dinero con rendición, sin monto publicado. Pescadores: cinco cupos de $300.000.', 'BENEFICIO: Beca general: aporte en dinero con rendición, sin monto publicado. Pescadores: cinco cupos de $300.000.
 REQUISITOS PRINCIPALES: Residencia acreditada con RSH y matrícula regular; Primer ingreso NEM 5,7; Continuidad profesional de al menos ocho semestres con promedio anual 5,3 o técnica de al menos cuatro con 5,6; Pescadores exige progenitor inscrito en RPA Quemchi al menos tres años; Evaluación económica y rendiciones previas al día; Postular simultáneamente a ambas deja ambas inadmisibles.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'corregir', 'f958816925df03476ed59727ccb27514', false, NULL, NULL, 'Aporte en dinero de libre disposición. La fuente no publica el monto.', NULL, 'BENEFICIO: $500.000 anuales, distribuidos en diez pagos de $50.000.
 REQUISITOS PRINCIPALES: Estudiantes de la comuna en universidad o instituto; Vulnerabilidad y mérito académico; Acreditar matrícula, residencia y situación económica; Incompatible con Beca Indígena y BPR.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('3465cdb7-f393-4de2-b9e5-cf8fc70c8465', 'corregir', '08964d023123ac7088386743f2fd1c54', false, NULL, NULL, NULL, NULL, 'BENEFICIO: En educación superior, según el avance curricular: 0,7 UTM (60% a 79%), 0,8 UTM (80% a 99%) o 1,23 UTM (100%).
 REQUISITOS PRINCIPALES: Pertenecer al grupo familiar de un habitante o residente de Río Verde con al menos seis meses de antigüedad; Tener un avance curricular de 60% o más.
 LÍMITES: No cubre prácticas profesionales; Para seguir en el segundo semestre hay que enviar el certificado de alumno regular en agosto.
@@ -253,9 +251,9 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('3a50fa0b-6021-4e28-a5a3-600baf00a0d3', 'corregir', '74c267f4f93010b1e166bbf9ef489c17', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Hasta 20% del arancel anual.
 REQUISITOS PRINCIPALES: Pregrado admitido/aceptado; Seleccionado regional/nacional reciente o trayectoria escolar internacional; Disciplina COCH; Evaluación; Representación.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('3adc76b0-5f00-4243-ac2b-20d9547ced3a', 'corregir', '35dad98878a51d400abb7e53e4487723', false, NULL, NULL, '60%, 80% o 100% del arancel, según el nivel deportivo evaluado.', '60%, 80% o 100% del arancel, según el nivel deportivo evaluado.', 'BENEFICIO: 60%, 80% o 100% del arancel, según el nivel deportivo evaluado.
+  ('3adc76b0-5f00-4243-ac2b-20d9547ced3a', 'corregir', '35dad98878a51d400abb7e53e4487723', false, NULL, 'https://transparencia.unap.cl/activa/web/index.php?a=2026&action=plantillas_generar_archivo&ia=9448&ig=97&m=3', '60%, 80% o 100% del arancel, según el nivel deportivo evaluado.', '60%, 80% o 100% del arancel, según el nivel deportivo evaluado.', 'BENEFICIO: 60%, 80% o 100% del arancel, según el nivel deportivo evaluado.
 REQUISITOS PRINCIPALES: Excelencia deportiva acreditada mediante exámenes físicos y técnicos; Alto rendimiento o destaque comunal, regional o nacional; Selección por Coordinación de Deportes y resolución de Asuntos Estudiantiles.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('3b91c020-b195-4128-89eb-affe6c9e5523', 'corregir', 'fd443446873967b115904461841b0d05', false, NULL, NULL, '$150.000 mensuales durante diez meses, de marzo a diciembre (valor 2026).', '$150.000 mensuales durante diez meses, de marzo a diciembre (valor 2026).', 'BENEFICIO: $150.000 mensuales durante diez meses, de marzo a diciembre (valor 2026).
 REQUISITOS PRINCIPALES: Residencia en Huasco; Egreso de enseñanza media pública o subvencionada y matrícula en primera carrera de universidad, IP o CFT, presencial u online, conforme a la población descrita.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -275,7 +273,7 @@ REQUISITOS PRINCIPALES: Alumno regular/matriculado; RSH de Algarrobo; Acreditar 
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'corregir', '5a9d18dfcf6ab1086a301ffca91272c0', false, NULL, NULL, 'Aporte de transporte por diez meses; la fuente no publica el monto.', 'Aporte de transporte por diez meses; la fuente no publica el monto.', 'BENEFICIO: Aporte de transporte por diez meses; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Residencia local; Alumno regular de universidad, IP o CFT; RSH hasta 60% y necesidad acreditada.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 2 al 20 de febrero. Las fechas del próximo proceso no están publicadas.', '2026-02-02', '2026-02-20', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 2 al 20 de febrero. Las fechas del próximo proceso no están publicadas.', '2026-02-02', '2026-02-20', 60),
   ('40e7d3f9-1353-4ce3-80cf-f6309d56a24f', 'corregir', 'a915a2c8440edb2320811a460efcaeda', false, NULL, NULL, 'Aporte para gastos de transporte de estudiantes de educación superior. La fuente no publica el monto.', NULL, 'BENEFICIO: Aporte para gastos de transporte de estudiantes de educación superior. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Alumno regular de educación superior; RSH hasta 40%; Promedio de cuarto medio 5,5 para ingreso y promedio del año anterior 5,0 para cursos superiores.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -287,7 +285,7 @@ REQUISITOS PRINCIPALES: Alumno matriculado en carrera técnica con condición so
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('44605026-b9cf-4fb3-bb25-8a3a8a894aff', 'corregir', '2a7d28a8c08c7915e337a5cd288d8d81', false, NULL, NULL, NULL, NULL, 'BENEFICIO: La empresa financia un monto por orden de compra que AIEP aplica a la deuda del estudiante. No publica porcentaje uniforme.
 REQUISITOS PRINCIPALES: El estudiante debe estar matriculado; La orden de compra empresarial debe identificar al estudiante por nombre y RUT; Máximo dos órdenes anuales por estudiante.
-DOCUMENTOS REQUERIDOS: Orden de compra empresarial con nombre y RUT del estudiante.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('4643d856-726f-4ffd-87c0-b795f9d806f9', 'corregir', '0efe5913106f92a82dc5be3f4a95f9ce', false, NULL, NULL, NULL, 'Rebaja variable del arancel anual, según tramos del promedio PAES de Competencia Lectora y Matemática 1. La fuente no publica el porcentaje.', 'BENEFICIO: Rebaja variable del arancel anual, según tramos del promedio PAES de Competencia Lectora y Matemática 1. La fuente no publica el porcentaje.
 REQUISITOS PRINCIPALES: Primer año; Ingreso por admisión centralizada ACCESO/DEMRE; Utilizar una de las pruebas PAES vigentes de los dos últimos años.
 LÍMITES: La renovación es automática si se cumplen los requisitos de la institución.
@@ -315,7 +313,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('4a1e3ab6-2492-4159-8718-cbdd03eae1a9', 'corregir', 'eddf092b2da819d4f8d80ee5e48f160c', false, NULL, NULL, '$600.000 anuales en diez cuotas mensuales de $60.000.', '$600.000 anuales en diez cuotas mensuales de $60.000.', 'BENEFICIO: $600.000 anuales en diez cuotas mensuales de $60.000.
 REQUISITOS PRINCIPALES: 18–28 años; Residencia y RSH Quilleco hasta 70%; Regular en institución reconocida; Sin título técnico o profesional superior.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('4a7282f8-a3fd-4945-90a0-bd43cded6ef3', 'corregir', 'a69d1b244773c99091fc885aca841c96', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 20% de rebaja del arancel.
+  ('4a7282f8-a3fd-4945-90a0-bd43cded6ef3', 'corregir', 'a69d1b244773c99091fc885aca841c96', false, NULL, NULL, '20% del arancel, o 40% si además de participar en una selección Duoc UC compite en una federación.', 'Rebaja de 20% o 40% del arancel para deportistas de Duoc UC.', 'BENEFICIO: 20% del arancel, o 40% si además de participar en una selección Duoc UC compite en una federación.
 REQUISITOS PRINCIPALES: Representación en selección deportiva Duoc UC; Rendimiento y asistencia adecuados según evaluación institucional.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('4a7821dc-31f5-47c0-bec0-c2d9e6f6ed37', 'corregir', 'a1dc7fa53b4dd8bd3d3a20b619e229d6', false, NULL, NULL, 'Aporte en dinero para estudios superiores. La fuente no publica el monto.', NULL, 'BENEFICIO: Aporte en dinero para estudios superiores. La fuente no publica el monto.
@@ -326,15 +324,12 @@ REQUISITOS PRINCIPALES: Ingeniería con M2; Ranking superior 30%; Acreditación 
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('4bbcb873-bb2c-43ae-bada-8786fbbe32a4', 'corregir', '192e2571fd28ca278aa104361455df46', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Educación superior técnica: $200.000; universitaria: $250.000 por beneficiario.
 REQUISITOS PRINCIPALES: Alumno regular; Haber estudiado básica en San Juan de la Costa un mínimo de cinco años continuos o discontinuos; Evaluación socioeconómica municipal; Primer año superior: promedio de media 5,5; Continuidad: 5,0.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('4c37174e-858b-479d-9c77-884ecca2b344', 'corregir', '216a8dab46b5c95e8f0465a228ec1bbe', false, NULL, NULL, 'Aporte monetario para matrícula, arancel, transporte, alimentos y estadía en dos cuotas; la fuente no publica el monto.', 'Aporte monetario para matrícula, arancel, transporte, alimentos y estadía en dos cuotas; la fuente no publica el monto.', 'BENEFICIO: Aporte monetario para matrícula, arancel, transporte, alimentos y estadía en dos cuotas; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Matrícula o alumno regular en superior reconocido, régimen diurno permanente; Necesidad económica y residencia familiar local al 31 de diciembre anterior; Incompatible con BPR; Acreditar continuidad para la segunda cuota.
 LÍMITES: El Registro Social de Hogares da puntaje: un tramo de 61% o más suma cero puntos, pero no excluye.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('4c415177-cfe8-4201-997d-60c1733ec2ed', 'corregir', 'd19bb57271548fd97b2b712e6e8af2ca', false, NULL, NULL, 'Mantiene el porcentaje previamente concedido sobre el arancel de menor valor de un integrante familiar; la fuente no publica el porcentaje.', 'Mantiene el porcentaje previamente concedido sobre el arancel de menor valor de un integrante familiar; la fuente no publica el porcentaje.', 'BENEFICIO: Mantiene el porcentaje previamente concedido sobre el arancel de menor valor de un integrante familiar; la fuente no publica el porcentaje.
-REQUISITOS PRINCIPALES: Solo renovación; Otro integrante familiar regular con carga académica; Progreso acumulado de ambos de 70%; Compromisos financieros al día.
-LÍMITES: Incompatible con otras becas internas.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('4c415177-cfe8-4201-997d-60c1733ec2ed', 'desactivar', 'd19bb57271548fd97b2b712e6e8af2ca', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('4c9c4533-7b00-4b77-8542-a3bb88c1b178', 'corregir', '30edad4398e089a8ac9ac54749fc4344', false, NULL, NULL, 'Laborancia: apoyo remunerado por tareas en unidades UACh; asignación semestral; la fuente no publica el monto.', 'Laborancia: apoyo remunerado por tareas en unidades UACh; asignación semestral; la fuente no publica el monto.', 'BENEFICIO: Laborancia: apoyo remunerado por tareas en unidades UACh; asignación semestral; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Pregrado regular desde segundo semestre, matrícula/asignaturas vigentes; Todas las asignaturas del semestre anterior aprobadas; Beneficios de arancel publicados; Con CAE o beca privada, primeros tres quintiles según Mineduc.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -372,10 +367,14 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('554478a6-268a-4e26-827d-e56a0d8c011a', 'corregir', 'a0a1d812b73eec2e8180061c215d0ab9', false, NULL, NULL, NULL, 'Aporte en dinero en una cuota; el monto se fija cada año. Práctica y e-learning reciben la mitad.', 'BENEFICIO: Aporte en dinero en una cuota; el monto se fija cada año. Práctica y e-learning reciben la mitad.
 REQUISITOS PRINCIPALES: RSH normalmente hasta 40% y un año comunal, con excepción por emergencia evaluada socialmente; Ingreso nota 6,0 o 5,0 discapacidad; Desde segundo año 4,5; Matrícula, rendición y límites de duración.
 LÍMITES: Excluye tesis, título salvo continuidad, preuniversitario, capacitación y contrato público vigente; Se permite un solo cambio de carrera, con autorización.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('557600a2-493d-473c-8249-d54de32b5c69', 'corregir', '343ea8531ded5e2d3d4b09970875f290', false, NULL, NULL, 'Rebaja de arancel anual; la fuente no publica el monto.', 'Rebaja de arancel anual; la fuente no publica el monto.', 'BENEFICIO: Rebaja de arancel anual; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Primer año; Liderazgo en organizaciones/proyectos acreditado.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('55a8c454-252a-4cab-a93f-5237f5cd5b51', 'reactivar', 'b2171accf1663653b0b4cfab308e36f8', false, 'Beca Concejo Municipal de Ovalle', NULL, '$500.000 al año en dos cuotas.', 'Aporte municipal de $500.000 al año en dos cuotas para estudiantes de Ovalle.', 'BENEFICIO: $500.000 al año en dos cuotas.
+REQUISITOS PRINCIPALES: Residir en Ovalle, acreditar vulnerabilidad y mérito, y estar matriculado en una universidad y carrera acreditadas, un instituto profesional o un centro de formación técnica. Hay categorías académica, artística o literaria, deportiva y discapacidad.
+LÍMITES: Los requisitos cambian según la categoría.
+DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 9 al 31 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-03-31', NULL),
   ('55ed985e-7701-4293-9526-e7ddabfa856b', 'corregir', '0653aaadfcddbf7d4281394e289c8169', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 25% del arancel con promedio obligatorio PAES de 795 a menos de 850; 50% desde 850 a menos de 930; 100% desde 930 a menos de 1000.
 REQUISITOS PRINCIPALES: Ingreso a primer año; Egreso de media dentro de los dos años anteriores y cumplimiento del tramo de promedio de pruebas obligatorias.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -389,9 +388,9 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('5a06faae-7a6d-44a7-bb04-c259b8488977', 'corregir', 'eb82a6f28516cabfa9df996853a3d98d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Arancel/saldo o 22 UTM; pasantía condicionada.
 REQUISITOS PRINCIPALES: Primera PAES año previo; Mayor promedio CL/M1 entre matriculados.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('5b96c1f3-2d86-4332-b736-db7700914247', 'corregir', '58b1bfd15d3bdd12dc9f26cbacaac786', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte de hasta $500.000 por estudiante.
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'corregir', '58b1bfd15d3bdd12dc9f26cbacaac786', false, NULL, 'https://munipedroaguirrecerda.gob.cl/postula-a-la-nueva-beca-municipal-de-educacion-superior-2026/', '$500.000 para los puntajes más altos y $300.000 para los siguientes, una vez al año.', 'Aporte municipal anual de $300.000 o $500.000, según el puntaje.', 'BENEFICIO: $500.000 para los puntajes más altos y $300.000 para los siguientes, una vez al año.
 REQUISITOS PRINCIPALES: Residencia y RSH de Pedro Aguirre Cerda; Matrícula 2026 en institución reconocida; Nota anual previa mínimo 6,0 al ingresar a primer año o 5,0 desde segundo año; Incompatibilidades por personal municipal/parentesco previsto, deuda alimenticia y antecedentes de violencia intrafamiliar.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 23 de febrero al 2 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-02-23', '2026-03-02', NULL),
   ('5bf4c919-bd7a-4b12-a579-d22ff74eae35', 'corregir', 'ceff8a8eaebf68f8fe954cbd905155e0', false, 'Beca Municipal PAES Panguipulli', NULL, '$300.000 por estudiante seleccionado (valor 2026).', 'Premio municipal de $300.000 a los mejores puntajes PAES de los establecimientos de Panguipulli (valor 2026).', 'BENEFICIO: $300.000 por estudiante seleccionado (valor 2026).
 REQUISITOS PRINCIPALES: Tener uno de los mejores puntajes PAES de los establecimientos de la comuna. En 2026 la recibieron quince estudiantes de ocho establecimientos.
 LÍMITES: Es distinta de la Beca Municipal de Mantención, que tiene su propia ficha.
@@ -409,13 +408,13 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('5d1cb63f-a806-4a2e-92b3-50ad3c0cb92a', 'corregir', '71963522707ece46c20298e7a7b59fd1', false, NULL, NULL, 'Ocho cuotas mensuales abril–noviembre: complemento $30.000; básica $57.000; media $70.000; completa $82.000, según modalidad y evaluación.', NULL, NULL, NULL, NULL, NULL, NULL),
   ('5f919505-ad66-404a-bb3c-33dd6995265d', 'corregir', '1d2695e696b76d107baaeb840653a907', false, NULL, NULL, 'Hasta $860.000 del arancel anual.', 'Hasta $860.000 del arancel anual.', 'BENEFICIO: Hasta $860.000 del arancel anual.
 REQUISITOS PRINCIPALES: Primer año; 50% menores ingresos; NEM 5,0; Pregrado presencial; Institución acreditada al menos tres años.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('61343ed1-6067-4ff3-a855-8359299426c4', 'corregir', 'fa8c956bae981ebc1b30348700bbea71', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $50.000 mensuales durante diez meses.
 REQUISITOS PRINCIPALES: Estudios técnicos o profesionales de educación superior y residencia permanente en la comuna.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 9 de marzo al 1 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-04-01', NULL),
   ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'corregir', '6dcef5e32d743759c7a33716bdfd66e4', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $150.000 semestrales para gastos de matrícula, arancel y otros; reajuste según presupuesto anual.
 REQUISITOS PRINCIPALES: Nacionalidad chilena; Residencia local de doce meses y RSH; Necesidad económica; Superior reconocido presencial en Chile; Ingreso desde media con nota 5,5; Continuidad con totalidad de ramos del año 2021 aprobados en ese proceso.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 6 al 17 de abril. Las fechas del próximo proceso no están publicadas.', '2026-04-06', '2026-04-17', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 6 al 17 de abril. Las fechas del próximo proceso no están publicadas.', '2026-04-06', '2026-04-17', NULL),
   ('6294c915-cdf0-42fd-9108-f26391938851', 'corregir', 'cdd7900e43f25418e81c03fe9c76bee7', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Copago Bicentenario y Copago CAE: 100% en carreras profesionales/universitarias; 50% en Enfermería, Psicología, Obstetricia y Animación Digital según ficha.
 REQUISITOS PRINCIPALES: Admisión regular/directa; Beneficiario de Bicentenario o CAE según modalidad y pagaré suscrito; Renovación: promedio acumulado mínimo 5,5; Avance mínimo 70%; Compromisos financieros y matrícula al día.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -425,14 +424,12 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('6321fa90-534d-4031-acb2-39e78afb3c6c', 'corregir', '16fc00c446aea3b8d04403694062d89a', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Primera etapa: vacante residencial con copago según vulnerabilidad; desde cuarto año beca interna mensual base $160.000 inicial o $120.000 egreso, ajustada si arriendo menor.
 REQUISITOS PRINCIPALES: Pregrado regular con cuatro ramos por semestre; Familia fuera de RM salvo excepción; Vulnerabilidad y redes débiles; FOCES/RSH, salud y cuenta propia; Nacionalidad o residencia admisible; Sin beneficio de residencia incompatible.
 LÍMITES: Excluye memorista/titulación/práctica.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('64dd46e4-c0b3-421b-8877-9b90bcbd5e03', 'reactivar', '1b4c179ee5b6ffce4829509232bd2398', false, 'Beca Municipal Anselmo «Profe Chemo» Osorio Cabildo', NULL, 'Aporte en dinero. El aviso de 2026 no publica el monto.', 'Aporte municipal para estudiantes de educación superior de Cabildo. Antes se llamaba Beca Centenario.', 'BENEFICIO: Aporte en dinero. El aviso de 2026 no publica el monto.
 REQUISITOS PRINCIPALES: Estar matriculado y ser alumno regular de educación superior; Registro Social de Hogares de hasta 60%; tener cuenta bancaria; informe social presencial después de enviar la solicitud.
 LÍMITES: Antes se llamaba Beca Centenario.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Último proceso conocido: postulación hasta el 30 de mayo de 2026. Las fechas del próximo proceso no están publicadas.', NULL, '2026-05-30', 60),
-  ('6638adb2-8ea1-40fc-82b6-2c9b2da608fc', 'corregir', 'a3719d6c8794b7f871f2a21a8ec6e487', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Hasta 5 UTM anuales, sujeto a disponibilidad presupuestaria y aprobación municipal. Uso exclusivo en transporte a entrenamientos/competencias, inscripción, hospedaje deportivo y equipamiento especializado. Prohíbe matrícula, arancel, clubes privados y gastos ajenos a la disciplina.
-REQUISITOS PRINCIPALES: Residencia permanente en Punitaqui acreditada por RSH; Informe socioeconómico; Práctica deportiva sistemática y competitiva; Conducta intachable; No tener deudas municipales ni rendiciones pendientes; Destacados: trayectoria y condición de seleccionado o preseleccionado regional/nacional; Proyección: participación destacada en club u organización y cualidades sobresalientes.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('6638adb2-8ea1-40fc-82b6-2c9b2da608fc', 'desactivar', 'a3719d6c8794b7f871f2a21a8ec6e487', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('664e60cb-3989-4b3c-8108-e936edff7cd4', 'corregir', '31c0a22560ebce36b927cd35b3b3b588', false, NULL, NULL, 'Apoyo económico destinado a disminuir los costos de traslado entre Aysén y Coyhaique; la fuente no publica el monto.', 'Apoyo económico destinado a disminuir los costos de traslado entre Aysén y Coyhaique; la fuente no publica el monto.', 'BENEFICIO: Apoyo económico destinado a disminuir los costos de traslado entre Aysén y Coyhaique; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Estudiantes de educación superior de la comuna de Aysén que cursan sus estudios en Coyhaique; Postulación o renovación para el segundo semestre de 2026.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -443,7 +440,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('67032cda-7bcc-4b59-8293-6522cd1663ab', 'corregir', '1111a512efd0ce547fb939f6e124e584', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 10% del arancel anual para cada hermano estudiante regular.
 REQUISITOS PRINCIPALES: Parentesco entre hermanos acreditado con certificados de nacimiento; Ambos estudiantes regulares; Reglamento aplica descuento después de beneficios estatales y excluye gratuidad.
 LÍMITES: Renovación según reglamento: aprobación anual y reglas de reducción por reprobaciones.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('6911b56a-30e5-4638-b9de-388952541ac7', 'corregir', 'e9b9a0c58b78f699f63b9b8bf84c7fe8', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Arancel y matrícula: 50/75/100% según tabla; duración nominal.
 REQUISITOS PRINCIPALES: Máximo PAES; Egreso 2025; Selección centralizada 2026.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -477,30 +474,30 @@ LÍMITES: Es distinta de la beca de residencia estudiantil, que se postula en ag
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Último proceso conocido: postulación hasta el 31 de mayo de 2026. Las fechas del próximo proceso no están publicadas.', NULL, '2026-05-31', NULL),
   ('6df00ebf-d945-4d8d-8281-c5ce0c8d4e72', 'corregir', 'c2b7893831b59a1028c2bc71af9405d5', false, NULL, NULL, '$60.000 mensuales para arriendo.', '$60.000 mensuales para arriendo.', 'BENEFICIO: $60.000 mensuales para arriendo.
 REQUISITOS PRINCIPALES: Estudiantes de otras comunas en situación vulnerable; Postulación y evaluación socioeconómica; Reglas generales 2024: carrera de ingreso PAES/PSU/PDT, duración formal, matrícula vigente; Antiguos, 70% de asignaturas aprobadas el semestre anterior.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('6e1979d4-9c61-4b08-a45b-6b6d6e2525ca', 'corregir', '28b431eed3237bcb62609a56fb5392cc', false, NULL, NULL, 'Asignación mensual en dinero; la fuente no publica el monto.', 'Asignación mensual en dinero; la fuente no publica el monto.', 'BENEFICIO: Asignación mensual en dinero; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Estudiante deportista destacado que integre la selección representativa UBB; Certificación de la jefatura de Deportes.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 9 al 27 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-03-27', NULL),
   ('6e1c5af0-ae83-4351-9347-eb40dc09afae', 'corregir', 'a822c232b89206c252c32095c743e519', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Hasta 100% del arancel anual.
 REQUISITOS PRINCIPALES: Mérito PAES 2024/2025; Selección UNAB 2026; Certificado del simulador.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('6e2e5774-e7f1-4969-b6ee-a8a6cd4d9140', 'corregir', '86879b443e9e68bbda9540a8197a160b', false, NULL, NULL, '$400.000 únicos para gastos académicos, pasajes y alojamiento.', '$400.000 únicos para gastos académicos, pasajes y alojamiento.', 'BENEFICIO: $400.000 únicos para gastos académicos, pasajes y alojamiento.
 REQUISITOS PRINCIPALES: Residencia y RSH comunal; Regular en superior reconocido; Ingreso NEM 6,0 o continuidad promedio 5,0; Sin título profesional ni posgrado; Cuenta bancaria propia.
 LÍMITES: Solo envío digital; La matrícula puede ser anterior; no se aceptan gastos de combustible ni compras con crédito.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'corregir', '5c209e1d9f95270c9298f8775689d5c3', false, NULL, NULL, 'Aporte monetario en diez mensualidades; la fuente no publica el monto. Destinado a gastos educativos rendibles.', 'Aporte monetario en diez mensualidades; la fuente no publica el monto. Destinado a gastos educativos rendibles.', 'BENEFICIO: Aporte monetario en diez mensualidades; la fuente no publica el monto. Destinado a gastos educativos rendibles.
 REQUISITOS PRINCIPALES: Residencia local mínima de un año; RSH hasta 60% con excepción evaluada por DIDECO; Primer ingreso universitario con NEM 5,9 o técnico 5,4; Continuidad con 80% de asignaturas aprobadas y no más de dos semestres de atraso; Sin título profesional previo; Continuidad afín desde título técnico permitida.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 30 de marzo al 14 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-30', '2026-04-14', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 30 de marzo al 14 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-30', '2026-04-14', 60),
   ('6fc9b420-ae9b-4e94-94ed-83b7b2ed7673', 'corregir', '7fa272d5cc63dd7dda5ebfa60db39b3c', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 1,5 UTM mensuales de marzo a diciembre para educación superior presencial. Pasajes son una modalidad separada; Concejo Municipal permite máximo conjunto de 2 UTM mensuales.
 REQUISITOS PRINCIPALES: Residencia familiar habitual en Primavera; Estudios presenciales fuera de la comuna en entidad reconocida; Promedio superior mínimo 4,5 y RSH hasta 80%; Sin título técnico o universitario previo ni beca de mantención JUNAEB; Régimen de excepción PIE/discapacidad definido en reglamento.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('702970f1-94de-4951-b7af-b58923e0315b', 'corregir', 'd65c121c56238be3a02cfc93b465149d', false, NULL, NULL, 'Aporte de la institución al arancel anual, definido por carrera. Ejemplo de 2026 en Periodismo: $728.815.', 'Aporte de la institución al arancel anual, definido por carrera. Ejemplo de 2026 en Periodismo: $728.815.', 'BENEFICIO: Aporte de la institución al arancel anual, definido por carrera. Ejemplo de 2026 en Periodismo: $728.815.
 REQUISITOS PRINCIPALES: Estudiante nuevo o antiguo matriculado en UdeC y sin gratuidad; Acceso a la Beca Interna sin postular, segun la ficha oficial de carrera.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('70532341-595c-417b-bd04-226946138bcb', 'corregir', '0d1916912c952089737ccb13c6b9036a', false, NULL, NULL, 'Rebaja de arancel mensual; la fuente no publica el porcentaje', 'Rebaja de arancel mensual; la fuente no publica el porcentaje', 'BENEFICIO: Rebaja de arancel mensual; la fuente no publica el porcentaje.
 REQUISITOS PRINCIPALES: Ser hijo/a o cónyuge de funcionario/a de la Universidad Adolfo Ibáñez.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('7073f982-63ec-46c1-8938-27c7ee13048c', 'corregir', '5fa2b2bf1fd08e91a2eb57ace7546c40', false, NULL, NULL, 'Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.', 'Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.', 'BENEFICIO: Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.
+  ('7073f982-63ec-46c1-8938-27c7ee13048c', 'corregir', '5fa2b2bf1fd08e91a2eb57ace7546c40', false, NULL, 'https://www.independencia.cl/tramites-y-servicios/ayuda-social', 'Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.', 'Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.', 'BENEFICIO: Aporte de hasta $250.000 para gastos de continuidad superior, sujeto a adjudicación y rendición.
 REQUISITOS PRINCIPALES: Domicilio comunal; Alumno regular en institución reconocida; RSH no superior a 90%; Nota primer semestre 2026 mínima 5,0; Ausencia de inhabilidades artículo 10 y postulación completa.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('71116d23-3945-46cb-9394-46ef67db49fd', 'corregir', '0f036bd727d8bc427dfc35db141fab87', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Hasta 50% del arancel anual por la duración nominal de la carrera.
@@ -508,19 +505,17 @@ REQUISITOS PRINCIPALES: Egreso de enseñanza media del año en curso o anterior;
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('711ab725-9055-42c3-98a7-87db939611d0', 'corregir', 'd995af10a2df8218d3441f4650dacd78', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte anual de $100.000.
 REQUISITOS PRINCIPALES: Residencia y RSH vigente en Andacollo; Alumno regular universitario público o privado; Formulario y antecedentes exigidos; Incompatible con Pedro Regalado Videla, Gabriela Mistral, hijos de pirquineros fallecidos y beca para personas con discapacidad.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('725bd129-0f0e-4f93-84ae-b2435a4a505a', 'corregir', 'ddca997b96a0e5bef285b61edeee8d04', false, NULL, NULL, 'Ayuda económica municipal; la fuente no publica el monto.', 'Ayuda económica municipal; la fuente no publica el monto.', 'BENEFICIO: Ayuda económica municipal; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Jóvenes de San Esteban matriculados en educación superior; Vulnerabilidad del grupo familiar evaluada por DIDECO.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('72c5f34c-9def-4bbd-83f2-03ed9f03bb16', 'corregir', '6a622000f24cc81e7fc389520e87dbbf', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 100% del arancel diferenciado y básico del año siguiente; si terminó estudios se sustituye por 100% del trámite de titulación o graduación.
 REQUISITOS PRINCIPALES: Elegido alumno más destacado por su facultad.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('73e995f5-9a74-40b3-980c-86433f6f2982', 'corregir', 'f88557abbdac97db68fdf51cd3d431df', false, NULL, NULL, 'Apoyo excepcional para transporte; la fuente no publica el monto.', 'Apoyo excepcional para transporte; la fuente no publica el monto.', 'BENEFICIO: Apoyo excepcional para transporte; la fuente no publica el monto.
-REQUISITOS PRINCIPALES: Campus Osorno; Obstetricia y Puericultura o Ingeniería Civil Informática; Ingreso hasta 2023; Gestionar antecedentes con trabajo social dentro del proceso correspondiente.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+  ('73e995f5-9a74-40b3-980c-86433f6f2982', 'desactivar', 'f88557abbdac97db68fdf51cd3d431df', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'corregir', '1b5230c0b2e3b7dc74b3992ad5e2f095', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Alimentación mediante tarjeta.
 REQUISITOS PRINCIPALES: Regular profesional o técnico; Necesidad económica; Primer año NEM 5,5; Superiores promedio último semestre al menos promedio de carrera y 4,5; Sin sanción ejecutada; Restricciones de títulos previos y duración.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 22 de enero al 12 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-01-22', '2026-03-12', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 22 de enero al 12 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-01-22', '2026-03-12', NULL),
   ('75e2f5b1-e021-4fe4-8534-fd2b2cf2c085', 'reactivar', '066835c83e92211569ee08f7cd50330c', false, 'Beca Municipal de Educación Superior Petorca', NULL, 'Aporte en dinero para mantención. La fuente no publica el monto.', 'Aporte municipal de mantención para estudiantes de educación superior de Petorca.', 'BENEFICIO: Aporte en dinero para mantención. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Residir en Petorca; Registro Social de Hogares entre 40% y 60%; ser alumno regular de una carrera técnica o profesional o de las Fuerzas Armadas; haber aprobado el 100% de las asignaturas.
 LÍMITES: No es compatible con la Casa Hogar municipal.
@@ -536,7 +531,7 @@ REQUISITOS PRINCIPALES: Ser estudiante de educación superior de la comuna de Co
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('780110ee-13c0-409d-82c5-9df2c596b863', 'corregir', '26c80677d5efc0cf1149658822d8abd8', false, NULL, NULL, 'Educación superior: $270.000 sector urbano o $300.000 sector rural; la fuente no publica cada cuánto se paga.', 'Educación superior: $270.000 sector urbano o $300.000 sector rural; la fuente no publica cada cuánto se paga.', 'BENEFICIO: Educación superior: $270.000 sector urbano o $300.000 sector rural; la fuente no publica cada cuánto se paga.
 REQUISITOS PRINCIPALES: Matrícula superior técnica o universitaria; RSH comunal hasta 40% y promedio del año anterior o último cursado 5,0; Ambas condiciones admiten excepción por necesidad acreditada.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, 40),
   ('7becac1b-17c8-4653-babf-1d5dd8c9b726', 'corregir', '0f09741b71c7fd0dd3f86d37a98e3613', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Alojamiento en residencias autogestionadas; los residentes contribuyen a los servicios básicos.
 REQUISITOS PRINCIPALES: Estudiantes de pregrado provenientes de fuera de Temuco que necesitan alojamiento; Selección contempla antecedentes académicos y socioeconómicos y revisión académica para renovar.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -546,7 +541,7 @@ LÍMITES: Cupos limitados.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('7c8d64e0-054e-4045-92bb-4dbd5cfdbc34', 'corregir', '06ea21923bea2f7fbd9a072e5f309628', false, NULL, NULL, 'Beca interna de apoyo arancelario por excelencia deportiva; la fuente no publica el porcentaje ni el monto.', 'Beca interna de apoyo arancelario por excelencia deportiva; la fuente no publica el porcentaje ni el monto.', 'BENEFICIO: Beca interna de apoyo arancelario por excelencia deportiva; la fuente no publica el porcentaje ni el monto.
 REQUISITOS PRINCIPALES: Nuevos: currículo deportivo con acreditación certificada en admisión; Antiguos: dos años ininterrumpidos en selección UVM y postulación por jefatura y cuerpo técnico; Solo deportes desarrollados oficialmente; Selección según necesidades del plantel.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('7ce99804-4de5-4254-b013-0103abb90ff0', 'corregir', 'ae8cbd9b1401aff097148a3711b4f9cd', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte mensual por un máximo de ocho meses al año, de abril a noviembre. El monto se fija cada año.
 REQUISITOS PRINCIPALES: Tres años de residencia en Pelluhue según el Registro Social de Hogares; Tramo de hasta 70%; Estar matriculado en educación superior o en una escuela matriz de orden y seguridad; Desde 2027 se pide promedio 5,0 en enseñanza media o 4,5 en educación superior.
 LÍMITES: No incluye carreras 100% e-learning; Se entrega a un integrante por familia y, como excepción, a dos.
@@ -563,7 +558,7 @@ REQUISITOS PRINCIPALES: Beneficiario CAE con pagaré bancario suscrito; Para ren
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'corregir', '392b4fd7a6ce183c90a9489e83b717a7', false, NULL, NULL, 'Fondos de libre disposición para contribuir a gastos de mantención de pregrado; monto y número varían por programa y donación anual. La fuente no publica el monto ni cada cuánto se paga.', 'Fondos de libre disposición para contribuir a gastos de mantención de pregrado; monto y número varían por programa y donación anual. La fuente no publica el monto ni cada cuánto se paga.', 'BENEFICIO: Fondos de libre disposición para contribuir a gastos de mantención de pregrado; monto y número varían por programa y donación anual. La fuente no publica el monto ni cada cuánto se paga.
 REQUISITOS PRINCIPALES: Matrícula UFRO de pregrado; Financiamiento del arancel por Mineduc, Ingresa o UFRO; Vulnerabilidad socioeconómica acreditada y entrevista DDE; Condiciones generales de compatibilidad; Avance académico y promedio mínimo según cohorte; Condiciones particulares dependen del programa.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('80a979fa-fbf4-4f67-9f7a-af5b6b77e6fb', 'corregir', 'd4f1c4d455691e1c794a109cce827046', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $600.000 al año, en diez cuotas de $60.000. En 2026 hubo 87 cupos.
 REQUISITOS PRINCIPALES: Residir en la comuna desde hace al menos tres meses; Registro Social de Hogares de hasta 70%; Promedio 5,5 en enseñanza media o 4,5 en educación superior.
 LÍMITES: No es compatible con la Beca Hogar Universitario Limarí ni con la beca PAES del mismo año; No pueden postular quienes ya tienen un título ni funcionarios municipales.
@@ -590,7 +585,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('85a5e73c-b05f-4d22-83f5-4d5a7dc007d8', 'corregir', '85f85d9df17a6206dd44d56fb279514c', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Dinero para alimentación: $3.300 por día cubierto; lunes, miércoles y viernes del período académico.
 REQUISITOS PRINCIPALES: Matrícula vigente; Domicilio familiar fuera de la provincia de Valparaíso; Déficit socioeconómico acreditado; Sin BAES.
 LÍMITES: Excluye vacaciones, feriados y recesos.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Segundo semestre de 2026: del 4 al 21 de agosto. Las fechas del próximo proceso no están publicadas.', '2026-08-04', '2026-08-21', NULL),
   ('86a972ff-4d96-4866-8e70-af58d0271f31', 'corregir', '992e72a2091c53cd95670cd4563856b3', false, NULL, NULL, 'Aporte en dinero. La fuente no publica el monto.', NULL, 'BENEFICIO: Aporte municipal en dinero para estudiantes que ingresan a educación superior. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Modalidad Incentivo: estudiantes del Liceo Trapaqueante con NEM desde 5,5 y calificación socioeconómica menor al 60% en el RSH; La modalidad Excelencia es distinta: NEM superior a 6,0, sin considerar nivel socioeconómico; La fuente incluye estudiantes de CFT y universidades.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -600,12 +595,12 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('875b069b-2c8b-4685-a262-3f60a3d95745', 'corregir', '7e4f824cf60551ca9d021048250823ef', false, NULL, NULL, '$150.000 por estudiante (valor 2026).', '$150.000 por estudiante (valor 2026).', 'BENEFICIO: $150.000 por estudiante (valor 2026).
 REQUISITOS PRINCIPALES: Residencia local, alumno regular superior, vulnerabilidad hasta 60%; Notas de media 6,0 o superior 5,0.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('890fd860-4849-4926-b966-f5bff508a257', 'corregir', '61d59f54e7211af223acbf5dff3e0d1f', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $100.000 por estudiante. En 2026 se entregaron 151 becas, por quinto año consecutivo.
+  ('890fd860-4849-4926-b966-f5bff508a257', 'corregir', '61d59f54e7211af223acbf5dff3e0d1f', false, NULL, 'https://municipalidadsanramon.cl/2026/10/08/180-estudiantes-de-san-ramon-recibieron-beca-de-educacion-superior/', NULL, NULL, 'BENEFICIO: $100.000 por estudiante. En 2026 se entregaron 151 becas, por quinto año consecutivo.
 REQUISITOS PRINCIPALES: Ser estudiante de educación superior de la comuna de San Ramón.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'corregir', '8f44129292d0160ede41edd707e0e5e6', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Apoyo monetario para gastos de estudios en dos cuotas; monto individual no fijado en el reglamento leído.
 REQUISITOS PRINCIPALES: Residencia en Yungay; RSH hasta 60%; Hasta 28 años; NEM mínimo 5,8 al ingresar; Continuidad exige aprobación del año anterior; Educación superior reconocida y restricciones de modalidad.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 2 al 31 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-03-02', '2026-03-31', NULL),
   ('8ad49966-ad42-437a-9033-686fb2c5eb05', 'corregir', '2aea260b9ca2f787aea9a0c9604f1825', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $23.000 mensuales para universitarios y $18.000 mensuales para estudiantes técnicos, de marzo a diciembre (valores 2026).
 REQUISITOS PRINCIPALES: Ser estudiante de educación superior de la comuna de Bulnes; En 2026 la recibieron 351 estudiantes: 264 universitarios y 87 técnicos.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -616,7 +611,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
 REQUISITOS PRINCIPALES: Haber egresado el año anterior de uno de los ocho establecimientos de Punta Arenas que nombra la universidad.
 LÍMITES: Solo sirve para estudiar en la Universidad San Sebastián.
 DOCUMENTOS REQUERIDOS: Licencia de enseñanza media.', 'La universidad la ofrece para la admisión 2027. No publica fechas propias de postulación.', NULL, NULL, NULL),
-  ('8c92fdba-65f3-4aee-96c8-e0c1db40d654', 'corregir', 'ca345d85037c4d945afbccde03dd2b64', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 30% de descuento en aranceles y matrícula para carreras online; el convenio también contempla reconocimiento de título.
+  ('8c92fdba-65f3-4aee-96c8-e0c1db40d654', 'corregir', 'ca345d85037c4d945afbccde03dd2b64', false, NULL, NULL, '30% del arancel y 100% de la matrícula en carreras en línea.', 'Rebaja de 30% del arancel y 100% de la matrícula en carreras en línea, por convenio de empresa.', 'BENEFICIO: 30% del arancel y 100% de la matrícula en carreras en línea.
 REQUISITOS PRINCIPALES: Ser colaborador/a de Constructora Gardilcic y matricularse en carrera online incluida en el convenio.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('8cd18541-622b-49dc-8979-e2ad429488ac', 'corregir', '88a13c844c032251466354751c2738b4', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Hasta seis mensualidades consecutivas de arancel; sin matrícula.
@@ -646,7 +641,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('917f5bbf-97ca-47ab-9992-3148b8a88f4e', 'corregir', 'ac9505f8bb721a3f08d7e335fb9e44bb', false, NULL, NULL, 'Aporte en dinero para estudiantes de educación superior. La fuente no publica el monto.', NULL, 'BENEFICIO: Apoyo económico municipal para estudiantes de educación superior de la comuna de Los Vilos.
 REQUISITOS PRINCIPALES: Ser residente de la comuna de Los Vilos (tener Registro Social de Hogares en la comuna); Estar matriculado en una institución de educación superior reconocida por el Estado; Promedio mínimo de notas de 5,0 para recién egresados de enseñanza media y de 4,0 para quienes ya cursan estudios superiores; Acreditar situación socioeconómica vulnerable.
 LÍMITES: No puede exceder en más de un semestre la duración formal de la carrera, previa evaluación social.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Último proceso publicado: del 3 al 18 de febrero de 2025, de forma presencial en el Departamento Social de la municipalidad. Las fechas del próximo proceso no están publicadas.', NULL, NULL, NULL),
   ('927af1a7-13bc-437a-9857-4bfcff1dea37', 'corregir', 'd7df0eeca6afd5516e12f064b31f66b9', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 50% a 100% del saldo de arancel después de becas externas, según comité y cupos; UST, IP y CFT, incluida modalidad online.
 REQUISITOS PRINCIPALES: Alto rendimiento con presencia regional, nacional o internacional; FUAS 2026.
 LÍMITES: Renovación: aprobar 75% de asignaturas, informe DAE, mantener condición activa con 75% de participación, regularidad y conducta adecuada.
@@ -666,20 +661,18 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('94012252-50e7-46d9-a1be-42130fc46942', 'corregir', '95826534da484c3262ae2be6ce1f330c', false, NULL, NULL, '$65.000 mensuales para alojamiento.', '$65.000 mensuales para alojamiento.', 'BENEFICIO: $65.000 mensuales para alojamiento.
 REQUISITOS PRINCIPALES: Matrícula vigente; Domicilio familiar fuera de la provincia de Valparaíso; Déficit socioeconómico.
 LÍMITES: Renovación de primer año exige promedio semestral 4,5; Incompatible con otras ayudas en dinero salvo Madres y Padres.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Segundo semestre de 2026: del 4 al 21 de agosto. Las fechas del próximo proceso no están publicadas.', '2026-08-04', '2026-08-21', NULL),
   ('94c3abb1-c020-48e2-b8bd-ad8f8e589fb7', 'reactivar', 'a368767117d9c54e52fff6d2882b1015', false, NULL, NULL, 'Aporte en dinero en dos cuotas semestrales. El monto se fija cada año.', 'Aporte municipal en dos cuotas para egresados de liceos de Tucapel que ingresan a la universidad o a un instituto profesional.', 'BENEFICIO: Aporte en dinero en dos cuotas semestrales. El monto se fija cada año.
 REQUISITOS PRINCIPALES: Haber egresado el año anterior del Liceo de Huépil, el Liceo Andrés Alcázar o el Colegio San Diego de Alcalá; promedio 6,0 en enseñanza media y promedio PAES de 700 puntos en Lenguaje y Matemáticas; cursar una carrera de ocho semestres o más; Registro Social de Hogares de hasta 70%, con evaluación especial hasta 80%.
 LÍMITES: Para renovar se pide promedio 5,0 y menos de dos ramos reprobados; no es compatible con el Bono de Movilización ni con la Beca Deportiva.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: postulantes nuevos del 2 al 31 de marzo y renovantes del 3 al 31 de agosto. Las fechas del próximo proceso no están publicadas.', '2026-03-02', '2026-03-31', NULL),
   ('94f20830-16a1-403c-be90-677024a674ec', 'corregir', '79b0ea64da130fd4ff5d51d63ad139be', false, NULL, NULL, 'Dinero mensual para movilización; la fuente no publica el monto; pagos marzo–diciembre.', 'Dinero mensual para movilización; la fuente no publica el monto; pagos marzo–diciembre.', 'BENEFICIO: Dinero mensual para movilización; la fuente no publica el monto; pagos marzo–diciembre.
 REQUISITOS PRINCIPALES: Educación superior universitaria, IP o CFT; Desplazamiento diario o semanal desde/hacia Renaico; Carencia económica acreditada en formulario.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('95c31b8b-aa34-4393-b483-0d9f718c10d1', 'corregir', '84970989a13613c64a73fc9572e9d0e0', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte municipal de $250.000 en dos cuotas; primera por cheque nominativo y segunda por Cuenta RUT, condicionada a certificado de alumno regular del segundo semestre.
 REQUISITOS PRINCIPALES: Residencia en Illapel acreditada por RSH actualizado; Estudiante de educación superior en institución reconocida por el Estado; Dentro de la duración de la carrera, con congelación informada cuando corresponda; Evaluación: RSH 20%, visita social 30%, notas 30%, distancia 20%; Excluye título profesional previo, práctica profesional, cursos sin título, reprobaciones del último año/semestre, congelación no informada y parentesco hasta tercer grado con autoridades/jefaturas; Excluye CFT estatal con gratuidad salvo estudiantes rurales; Servicio comunitario no es excluyente de postulación; Participación en ceremonia o representante excepcional.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('9635ce70-13f6-427d-a012-6d470a51d2d0', 'corregir', '866b0517b6f02d5c13038fc5f4c83379', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 25% de descuento permanente sobre el arancel del curso consultado. La ficha publica arancel de $290.000 para la versión consultada; no generalizar el monto ni la cobertura a otros cursos.
-REQUISITOS PRINCIPALES: Ser Alumni UDD de pregrado (titulado) o postgrado (magíster o doctorado), según la ficha del curso.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+  ('9635ce70-13f6-427d-a012-6d470a51d2d0', 'desactivar', '866b0517b6f02d5c13038fc5f4c83379', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('963b7c61-9e4b-46f5-8bc4-379299acfc03', 'corregir', 'abcda9b0d1abdbf1bd46e4dd598c0c5b', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $300.000 por estudiante de carrera profesional y $150.000 por estudiante de carrera técnica; dos cuotas de 50% cada una.
 REQUISITOS PRINCIPALES: Estudiantes superiores de La Cruz en situación de vulnerabilidad socioeconómica; Se considera continuidad de estudios antes de la segunda cuota.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -705,10 +698,10 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('981ee801-3c80-4888-877b-db29c7dea7a7', 'corregir', 'bb62461649a730bb9bf82cef82255f63', false, NULL, NULL, '$450.000 en un aporte único (valor 2026).', '$450.000 en un aporte único (valor 2026).', 'BENEFICIO: $450.000 en un aporte único (valor 2026).
 REQUISITOS PRINCIPALES: Ficha: estudiante y familia residentes Santiago; RSH comunal al menos seis meses; Vulnerabilidad; Último año 5,0 para carreras de ocho o más semestres o 5,5 para cuatro a siete; Cuarto medio 6,0 para ingreso; Entrevista.
 LÍMITES: Excluye título profesional, título técnico salvo continuidad de misma especialidad, distancia y notas extranjeras no homologables.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('983d92c4-5857-474a-981c-00eecd86ebef', 'corregir', '7f05ee276b1cd18cb4add84c74a35506', false, NULL, NULL, 'Aporte en dinero, en dos cuotas. La fuente no publica el monto.', 'Aporte en dinero, en dos cuotas. La fuente no publica el monto.', 'BENEFICIO: Aporte en dinero, en dos cuotas. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Ser estudiante de la comuna de Laja que curse o inicie educación superior; Postulación con ficha y antecedentes académicos, sociales y económicos; Documento 2026 exige notas de enseñanza media para nuevos o último año para antiguos, matrícula 2026, RSH y acreditación de ingresos y gastos familiares; Segunda cuota exclusivamente para beneficiarios que recibieron el primer pago y presentan certificado del segundo semestre.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('98a63c13-f0fa-4331-844d-362bcabd8347', 'corregir', 'af2b140db0d58bf0c2caf14ac3d6e333', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Alojamiento en casa de familia tutora, alimentación y apoyo afectivo; programa JUNAEB ejecutado mediante convenio municipal.
 REQUISITOS PRINCIPALES: Estudiantes vulnerables de localidades alejadas que deben trasladarse a Arica para continuar estudios; La publicación incluye 7.º y 8.º básico, enseñanza media y educación superior.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -748,9 +741,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('9fffa3df-fe63-4cbb-aff2-2b27ceb28a6a', 'corregir', '95068426590401d87e86978b7327f20a', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 15% segunda carrera; 10% primera carrera de familiares.
 REQUISITOS PRINCIPALES: Egresado/titulado UMayor o familiar admitido; Sin gratuidad/arancel ajustado; Exclusiones salud/Bachillerato/Conservatorio.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('a01d0d98-da82-4111-9030-344bedcc65ef', 'corregir', 'ea4a96e300b0a60582543c3a38a51bfe', false, NULL, NULL, 'Hasta $1.150.000 del arancel anual.', NULL, 'BENEFICIO: Financia hasta $1.150.000 del arancel anual según ficha vigente Mineduc; no equivale a la Beca de Excelencia Complementaria UCSH del 20%.
-REQUISITOS PRINCIPALES: 10% superior del establecimiento o vía DTE definida en normativa; Egreso el año anterior; Establecimiento elegible; Hasta 80% de menores ingresos; Nacionalidad chilena; Sin título previo; Carrera presencial de pregrado e institución elegible.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+  ('a01d0d98-da82-4111-9030-344bedcc65ef', 'desactivar', 'ea4a96e300b0a60582543c3a38a51bfe', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('a0830043-203b-4bbf-8c1d-c3cdeaa28293', 'corregir', 'caa15dfb7ecab1133a092f6754029f2d', false, NULL, NULL, 'Beneficio de arancel; la fuente no publica el porcentaje.', NULL, NULL, NULL, NULL, NULL, NULL),
   ('a0a0a8fa-b63a-4b53-8680-ffa7529fad96', 'corregir', '7235044295fc07f47882f72846b3bd5a', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Exención total o parcial de matrícula o porcentaje de arancel determinado individualmente. Para estudiantes ya exentos: aporte rendible hasta el valor de matrícula para equipamiento, vestuario o alimentación.
 REQUISITOS PRINCIPALES: Estudiante UV con méritos deportivos destacados y buen rendimiento académico; Evaluación institucional.
@@ -780,18 +771,18 @@ REQUISITOS PRINCIPALES: Mayor ponderado de vía Deportista Destacado; Egreso act
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('a64ab8be-76a1-4f9f-a047-4237671ab53d', 'corregir', '62b36ade7f361a900eb4ac6da9a0e17f', false, NULL, NULL, '$100.000 por beneficiario de libre disposición; la fuente no publica cada cuánto se paga.', '$100.000 por beneficiario de libre disposición; la fuente no publica cada cuánto se paga.', 'BENEFICIO: $100.000 por beneficiario de libre disposición; la fuente no publica cada cuánto se paga.
 REQUISITOS PRINCIPALES: Residencia en Penco; Inscripción en RSH; Egresados de cuarto medio 2025 con promedio mínimo 5.5 o estudiantes superiores con promedio mínimo 5.0.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('a721fbc7-5b58-46db-ac88-5999638e9c38', 'corregir', 'e1c4011beee605f1dfd8f57364bc31dc', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Rebaja de 10% a 100% del arancel anual, según la evaluación de antecedentes.
 REQUISITOS PRINCIPALES: Deportistas destacados, seleccionados nacionales, deportistas federados o personas con trayectoria de alta competencia. Los antecedentes se presentan al encargado de Deportes de Santiago, Viña del Mar o Concepción.
 LÍMITES: Postular no asegura el ingreso ni la beca.
-DOCUMENTOS REQUERIDOS: Antecedentes que acrediten la trayectoria deportiva, por ejemplo currículum y certificados de asociaciones, clubes o federaciones.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('a8ee4d92-d507-4ac1-87d4-c2f3bfc44673', 'corregir', 'c8a326c1b9ff9348ee236b8ddaf64829', false, NULL, NULL, '$35.000 mensuales para materiales e implementos de estudio.', '$35.000 mensuales para materiales e implementos de estudio.', 'BENEFICIO: $35.000 mensuales para materiales e implementos de estudio.
 REQUISITOS PRINCIPALES: Estudiante de primer año con situación económica calificada como deficitaria.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('a9293228-4708-4047-b420-57fa19613c7f', 'corregir', '0f0cf8d0b0e5861adeabd6811c897f25', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 100% de matrícula y 15% de descuento de arancel anual.
 REQUISITOS PRINCIPALES: Trabajadores, cónyuges, hijos o cargas de Holding Walmart Chile; Carrera vespertina; Validación del convenio y antecedentes antes de matrícula.
 LÍMITES: No acumulable con otros beneficios internos según condiciones del convenio.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('a9b513db-98c2-462b-afe1-02a6c84b24a6', 'reactivar', '7d55d8c6d0469522d61df3ed45f4b0e3', false, 'Beca Municipal de Educación Superior Carahue', NULL, '$200.000 en una cuota (valor 2025).', 'Aporte municipal único de $200.000 para estudiantes de educación superior de Carahue (valor 2025).', 'BENEFICIO: $200.000 en una cuota (valor 2025). En 2025 hubo 210 cupos.
 REQUISITOS PRINCIPALES: Residir en Carahue; Registro Social de Hogares de hasta 40%; estar matriculado y ser alumno regular; promedio 6,0 en enseñanza media o 5,5 en el año anterior de educación superior; entrevista en DIDECO.
 LÍMITES: Se entrega una beca por familia; los montos y requisitos son de 2025.
@@ -799,7 +790,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Último proces
   ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'corregir', '71deaaebf2f03d699c5b7cd0c6a453d9', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte único de $350.000 o $650.000 según becas estatales y crédito educativo; con demanda superior al presupuesto, $350.000 para todos los seleccionados.
 REQUISITOS PRINCIPALES: Residencia y RSH local hasta 60%, vigente al 30 de noviembre de 2023 según texto literal; Continuidad universitaria con notas mínimas 4,5 o técnica 5,0, acreditadas en ambos semestres 2024; Rendición previa completa o excepción de segundo llamado prevista en reglamento.
 LÍMITES: El 50% y el 100% son categorías del aporte, no porcentajes del arancel.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 9 de marzo al 17 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-04-17', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 9 de marzo al 17 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-04-17', 60),
   ('ab635eb3-897f-4358-8b8a-26488351e033', 'desactivar', '8bb37792305848cfd11d8645d3576f66', false, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
   ('ac5b1d28-04cc-4245-9a37-3291782ad8c7', 'corregir', '62ee2164e8c594eb28a64f35febd0172', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Exención de arancel no cubierto por otro beneficio.
 REQUISITOS PRINCIPALES: Pedagogía; Regular; Ranking superior 30%; Sin cobertura completa ajena.
@@ -828,7 +819,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('b5866285-b077-4806-b0cb-2d8f277956f6', 'corregir', '8928fbf7d39032913c1e34550e907634', false, NULL, NULL, NULL, 'Financia hasta $600.000 del arancel anual de carreras técnicas o de instituto profesional.', 'BENEFICIO: Hasta $600.000 del arancel anual.
 REQUISITOS PRINCIPALES: Nacionalidad chilena; cursar en forma presencial una carrera técnica de nivel superior o una carrera profesional en un instituto profesional; promedio de enseñanza media de 5,0; pertenecer al 70% de menores ingresos según la evaluación del Mineduc con el FUAS; institución acreditada.
 LÍMITES: Completar el FUAS no asegura la beca; los estudiantes de cursos superiores deben cumplir avance académico; hay restricciones por títulos y becas anteriores.
-DOCUMENTOS REQUERIDOS: La institución puede pedir documentos para acreditar la situación socioeconómica.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: La institución puede pedir documentos para acreditar la situación socioeconómica.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('b5a8075b-4929-4962-9250-e02ee9fa6236', 'corregir', 'a57a359c1d4116649420c1ae898f124f', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte único de $150.000; 400 cupos.
 REQUISITOS PRINCIPALES: Residencia en Renca; Primer año superior en institución reconocida; Egreso de media 2023–2025; Nota de cuarto medio mínima 5,5; RSH entre 40% y 70% a diciembre de 2025; Evaluación social y cuenta bancaria.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -848,7 +839,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('b9768b49-2abf-47b8-9c5b-bd7c9ccd27f0', 'corregir', '8f2366e7b39556bfeac7884ea9c9cb15', false, NULL, NULL, '$400.000 únicos de libre disposición para continuidad superior.', '$400.000 únicos de libre disposición para continuidad superior.', 'BENEFICIO: $400.000 únicos de libre disposición para continuidad superior.
 REQUISITOS PRINCIPALES: Residencia El Bosque; Carrera reconocida mínima cuatro semestres; RSH comunal hasta 70% y situación deficitaria; Ingreso cuarto medio 6,0 o continuidad promedio anterior 5,5.
 LÍMITES: Excluye título previo salvo continuidad técnica-pregrado, tesis, práctica y quienes recibieron esta beca por más de dos años consecutivos.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('ba95a166-513e-4aac-999b-edf175edac44', 'reactivar', '8f0b5dc8cc6e5c8771233984d32d37cb', false, NULL, NULL, 'Aporte mensual de marzo a diciembre. La convocatoria 2026 no publica el monto.', 'Aporte municipal mensual, de marzo a diciembre, para estudiantes de educación superior de Contulmo.', 'BENEFICIO: Aporte mensual de marzo a diciembre. La convocatoria 2026 no publica el monto.
 REQUISITOS PRINCIPALES: Ser estudiante de educación superior o técnica de la comuna de Contulmo. El reglamento de 2022 pedía Registro Social de Hogares de hasta 70% y promedio 5,5 al salir de enseñanza media.
 LÍMITES: El reglamento más reciente que se pudo leer es de 2022. Confirma los requisitos con la municipalidad.
@@ -890,7 +881,7 @@ REQUISITOS PRINCIPALES: Estudiante de San Fernando con escasos recursos y rendim
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'corregir', '676aa8bf3f49170f3e62177fe295aeb1', false, NULL, NULL, 'Apoyo al pago de arancel mensual o similar; la fuente no publica el monto.', 'Apoyo al pago de arancel mensual o similar; la fuente no publica el monto.', 'BENEFICIO: Apoyo al pago de arancel mensual o similar; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Residencia y RSH de Las Condes; Alumno regular en institución reconocida; Primera carrera técnica/profesional de cuatro semestres como mínimo; Notas 5,7 al egresar de media o 5,0 en superior; Evaluación social; Excluye posgrado, segunda carrera y Apoyo al Empleo Juvenil 2026–2027.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('c5c15edc-fe9e-42a9-b262-e88b3070eb4e', 'corregir', 'ec2a227ffdc03d5eb6daa381350b5c5a', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $350.000 al año en dos cuotas de $175.000. Suma alimentación de $107.000 mensuales por siete meses, o $54.000 si el estudiante ya recibe apoyo de JUNAEB.
 REQUISITOS PRINCIPALES: Vivir en Recoleta; Cursar la primera carrera de pregrado; Promedio de notas 5,0; No tener gratuidad.
 LÍMITES: No pueden postular estudiantes con gratuidad.
@@ -901,7 +892,7 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('c6303482-479e-4955-80d0-9827c0f9151e', 'corregir', '58c5d434a197e5a606b7b796c4ed3a77', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Financia el arancel de referencia anual; puede quedar una diferencia respecto del arancel real.
 REQUISITOS PRINCIPALES: Nacionalidad chilena; 70% de menores ingresos evaluado mediante FUAS; Nuevos: universidad acreditada y elegible; Antiguos: universidad CRUCh; La ficha contempla excepciones para universidades estatales; Verificar elegibilidad de institución y carrera para 2027; PAES promedio de pruebas obligatorias desde 510 puntos; Exención PACE para nuevos; Antiguos: escala de ingreso aplicable y avance de 60% al pasar a segundo; 70% desde tercero; Pregrado presencial; Restricciones por título y asignaciones previas.
 LÍMITES: Completar el FUAS no asegura la beca.
-DOCUMENTOS REQUERIDOS: Completar FUAS; Acreditar situación socioeconómica en la institución si corresponde.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Completar FUAS; Acreditar situación socioeconómica en la institución si corresponde.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('c6af8cf1-d8ee-4803-8107-9253a30e2903', 'corregir', '7605ae5b898ef4f0c576abacf11c12ae', false, NULL, NULL, NULL, 'Descuento según carrera y promedio de enseñanza media. Ejemplo para Arquitectura en Santiago, admisión 2027: 10% con 6,3 a 6,59; 20% con 6,6 a 6,69; 30% desde 6,7.', 'BENEFICIO: Descuento según carrera y promedio de enseñanza media. Ejemplo para Arquitectura en Santiago, admisión 2027: 10% con 6,3 a 6,59; 20% con 6,6 a 6,69; 30% desde 6,7.
 REQUISITOS PRINCIPALES: Alumno nuevo; Egreso 2025 según promedio de primero a cuarto medio, o egreso anterior con prueba válida para el proceso; Condiciones por carrera y sede.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -913,7 +904,7 @@ REQUISITOS PRINCIPALES: Residencia/RSH de Melipeuco con antigüedad mínima de u
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('c88b5fa2-cc4a-410b-8d69-8d5975d01409', 'corregir', 'a587f1440bb8fcd01d79b8d4a9e248d5', false, NULL, NULL, 'Beca municipal para estudiantes de educación superior; la fuente no publica el monto.', 'Beca municipal para estudiantes de educación superior; la fuente no publica el monto.', 'BENEFICIO: Beca municipal para estudiantes de educación superior; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Certificado de estudio o de alumno regular; Fotocopia de cédula de identidad; Dirección y teléfono.
-DOCUMENTOS REQUERIDOS: Certificado de estudio o de alumno regular; Fotocopia de cédula de identidad; Datos de dirección y teléfono.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('c8d21ab3-66b0-45ad-8d2b-17c764918549', 'corregir', '03057edee565184e4b3423bb5f308a2e', false, NULL, NULL, 'Matrícula y arancel completos durante la duración formal de la carrera.', 'Cubre toda la matrícula y el arancel en la Universidad de Chile. Cien cupos al año.', 'BENEFICIO: Matrícula y arancel anual completos durante la duración formal de la carrera. Hay cien cupos al año.
 REQUISITOS PRINCIPALES: Cursar cuarto medio en 2026 y egresar el año anterior al ingreso; promedio de enseñanza media de 6,0 o más; promedio PAES de Competencia Lectora y Matemática M1 de 700 o más; Registro Social de Hogares de hasta 90%; postular a los beneficios del Mineduc; ser seleccionado y matricularse en la Universidad de Chile.
 LÍMITES: No se entrega con gratuidad, Beca Vocación de Profesor ni otra ayuda que cubra todo el arancel; para renovar, aprobar al menos el 70% de los créditos al pasar a segundo año y el 80% desde tercero; se permite un cambio de carrera interno, y con el segundo se pierde la beca.
@@ -927,14 +918,14 @@ REQUISITOS PRINCIPALES: Residencia comunal acreditada; Superior reconocido por a
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('cafc1ede-8dc7-4422-b297-39354c45b603', 'corregir', '3b007dcbd4622dad6c244a6b69ef843d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Arancel anual completo cuando no existe otra cobertura; complemento cuando la cobertura externa es parcial; con gratuidad o cobertura total, aporte anual de 22 UTM.
 REQUISITOS PRINCIPALES: Renovación: estudiante regular que continúe representando deportivamente a la universidad, sin sanciones disciplinarias del año anterior y con acreditaciones académicas y deportivas institucionales.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('cb00dd91-75c2-4d16-9a34-0e2456c81e20', 'corregir', '9c0e76fb7588ed2a524f52ee3d4aad42', false, NULL, NULL, 'Ayuda económica para gastos de la carrera; la fuente no publica el monto ni cada cuánto se paga.', 'Ayuda económica para gastos de la carrera; la fuente no publica el monto ni cada cuánto se paga.', 'BENEFICIO: Ayuda económica para gastos de la carrera; la fuente no publica el monto ni cada cuánto se paga.
 REQUISITOS PRINCIPALES: Cursar tercer semestre superior; Condición regular y promedio mínimo 5,0; Acreditar situación económica y RSH; No recibir Beca Indígena ni Presidente de la República.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('cc02bb04-7363-4469-bc08-965b3c22b50b', 'corregir', 'e6adc05edfc1ddf35a0a15099ef2d8cf', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Descuento base de 20% de colegiaturas mensuales en carreras presenciales.
 REQUISITOS PRINCIPALES: Trabajador afiliado o hijo, cónyuge, conviviente civil u otra carga familiar acreditada; Matrícula en INACAP en periodo referido.
 LÍMITES: No acumulable con otras becas/descuentos INACAP.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: postulación hasta el 31 de marzo. Las fechas del próximo proceso no están publicadas.', NULL, '2026-03-31', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: postulación hasta el 31 de marzo. Las fechas del próximo proceso no están publicadas.', NULL, '2026-03-31', NULL),
   ('ccffe04f-d144-4837-b452-b7dacf9c6bce', 'corregir', '7288580df1315d04ebd4f44fa55fda0d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Alimentación en casino de lunes a viernes durante año académico.
 REQUISITOS PRINCIPALES: Estudiante sujeto a acreditación y evaluación socioeconómica institucional; No beneficiario BAES.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 9 al 27 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-03-09', '2026-03-27', NULL),
@@ -967,10 +958,10 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('d4b5e1f3-91b1-4091-834a-2a9f9f05bfed', 'corregir', 'e277d8c46c2f9dcdd1d89018dd74fe5c', false, NULL, NULL, 'Hasta $1.150.000 del arancel anual.', NULL, 'BENEFICIO: Financia hasta $1.150.000 del arancel anual.
 REQUISITOS PRINCIPALES: Nacionalidad chilena; 70% de menores ingresos evaluado mediante FUAS; Institución de educación superior acreditada; Para nuevos y antiguos dentro de la duración formal; PAES promedio de pruebas obligatorias desde 510 puntos; Exención PACE para nuevos; Antiguos: escala de ingreso aplicable y avance de 60% al pasar a segundo; 70% desde tercero; Pregrado presencial; Restricciones por título y asignaciones previas.
 LÍMITES: Completar el FUAS no asegura la beca.
-DOCUMENTOS REQUERIDOS: Completar FUAS; Acreditar situación socioeconómica en la institución si corresponde.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Completar FUAS; Acreditar situación socioeconómica en la institución si corresponde.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('d65ed352-1244-4441-8d4f-915d14a1b1a6', 'corregir', '96b47a58e8f1bad6fa8ea2599293420c', false, NULL, NULL, 'Rebaja porcentual del arancel anual de pregrado; la fuente no publica el porcentaje.', 'Rebaja porcentual del arancel anual de pregrado; la fuente no publica el porcentaje.', 'BENEFICIO: Rebaja porcentual del arancel anual de pregrado; la fuente no publica el porcentaje.
 REQUISITOS PRINCIPALES: Matrícula de pregrado; Seleccionado o preseleccionado nacional o extranjero o regional de nivel equivalente en deporte aprobado; Currículo deportivo evaluado por Unidad de Deportes y comisiones.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('d6cff74c-42a3-47ef-b300-bab09ccf0b76', 'corregir', '3206cf34340cc65d3b7d02c63d9fad28', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Arancel de primer año; reconocimiento si ya cubierto.
 REQUISITOS PRINCIPALES: Mayor promedio CL/M1 por carrera; Mínimo 900; NEM 6,4; Promoción diciembre 2026.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -983,7 +974,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('d990dc1f-2449-4123-8078-a3e724ce4ffa', 'corregir', 'c57fffe60ec6d9d96bd7b6cb7ebf2323', false, NULL, NULL, 'Financiamiento de matrícula y/o arancel superior; la fuente no publica el monto.', 'Financiamiento de matrícula y/o arancel superior; la fuente no publica el monto.', 'BENEFICIO: Financiamiento de matrícula y/o arancel superior; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Residencia Vitacura mínima seis meses; RSH comunal; Si supera 90% aportar informe social; Ingreso líquido per cápita hasta $1.000.000; Promedio último año 5,7; Superior en universidad o IP acreditado.
 LÍMITES: Máximo dos becas familiares.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('da8bdcfe-2746-4a95-92c0-852042f7a903', 'corregir', '1e3dc43279006d7f9c82a3f4dbc5345d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Aporte anual en una cuota: $1.200.000 para carreras técnicas, IP, CFT y formación policial o militar; $1.400.000 para carreras profesionales universitarias.
 REQUISITOS PRINCIPALES: Alumno regular reconocido; Residencia local acreditada por RSH de al menos seis meses; Primer ingreso con cuarto medio 5,5; Continuidad con promedio 5,0 y sin ramos reprobados; Situación económica deficitaria; Sin gratuidad ni Beca Vocación de Profesor; Exclusiones por título previo, continuidad de estudios y vínculo laboral municipal según bases.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -995,7 +986,7 @@ REQUISITOS PRINCIPALES: Residencia permanente local y RSH con antigüedad de sei
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('dab03438-369e-4df8-ab04-656eae47be98', 'corregir', '9e29b718079e21bfb0ededf083bcde67', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 70% de arancel; matrícula 2 UF. Complemento con tres becas estatales puede alcanzar 100%.
 REQUISITOS PRINCIPALES: Colegio público/subvencionado de nómina; Egreso actual/anterior; PAES correspondiente; NEM por carrera; Refuerzo presencial.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('db09f51a-331c-4bae-872d-0df2d9a378e5', 'corregir', '82309c87121e63d853f9a15c9bf487a1', false, NULL, NULL, '$100.000 por estudiante, más un aporte de empresas entregado en cheque (valores 2026).', '$100.000 por estudiante, más un aporte de empresas entregado en cheque (valores 2026).', 'BENEFICIO: $100.000 por estudiante, más un aporte de empresas entregado en cheque (valores 2026).
 REQUISITOS PRINCIPALES: Estudiantes superiores de la comuna; Prioridad a jóvenes marginados de beneficios estatales o de organismos que imparten títulos técnicos o profesionales; Evaluación social y rendimiento académico.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1003,6 +994,10 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
 REQUISITOS PRINCIPALES: Ser hijo o hija de funcionario o académico vigente (jornada completa o parcial de 22 horas o más) o de jubilado de jornada completa; Estar matriculado en pregrado de la Universidad de Chile; Registrar el RUN del progenitor durante la matrícula.
 LÍMITES: La asignación es automática en la matrícula; Las solicitudes posteriores al proceso no son retroactivas; La renovación es automática si se mantienen las condiciones y el estudiante está al día en sus pagos.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+  ('dd0e94d9-2435-4056-b311-b593bfa8cf03', 'reactivar', '1aca75669e3bc698981abe52cd939a72', false, 'Residencia Estudiantil de Educación Superior Catemu', 'https://municatemu.cl/detalle.php?id=57', 'Alojamiento gratuito en una residencia del Gran Valparaíso; no es un aporte en dinero.', 'Alojamiento gratuito en el Gran Valparaíso para estudiantes de educación superior de Catemu.', 'BENEFICIO: Alojamiento gratuito en una residencia del Gran Valparaíso, con espacios de descanso y estudio y servicios básicos.
+REQUISITOS PRINCIPALES: Domicilio en Catemu; matrícula en una institución y carrera reconocidas del Gran Valparaíso; vulnerabilidad que dificulte pagar la estadía. En cursos superiores se pide aprobar el 80% de las asignaturas, salvo excepciones justificadas.
+LÍMITES: Hasta 22 cupos. La selección es por puntaje.
+DOCUMENTOS REQUERIDOS: La municipalidad publica la ficha de postulación 2027 junto al reglamento.', 'Se postula cada año en diciembre y enero. La municipalidad ya publicó el reglamento y la ficha para 2027, sin día exacto de cierre.', NULL, NULL, NULL),
   ('dddef2eb-17b8-43b7-a1cc-855b5fe705aa', 'corregir', '70bf93734454200b179e740d1b908cf0', false, NULL, NULL, 'Aporte monetario de libre disposición; la fuente no publica el monto.', 'Aporte monetario de libre disposición; la fuente no publica el monto.', 'BENEFICIO: Aporte monetario de libre disposición; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Residencia acreditada con RSH local; Matrícula o condición regular de educación superior; Antecedentes de notas del año anterior o cuarto medio e ingresos familiares para evaluación social.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -1017,7 +1012,7 @@ REQUISITOS PRINCIPALES: Ordenanza 2021, artículo 5: residencia en Coltauco; Mat
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('dea68947-564e-46b2-83ca-c086208efdff', 'corregir', '371e9f7e055062d5f7920e6f9257d66a', false, NULL, NULL, 'Apoyo financiero para continuar estudios ante dificultad económica extraordinaria o sobreviniente; la fuente no publica el monto.', 'Apoyo financiero para continuar estudios ante dificultad económica extraordinaria o sobreviniente; la fuente no publica el monto.', 'BENEFICIO: Apoyo financiero para continuar estudios ante dificultad económica extraordinaria o sobreviniente; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Ser estudiante; Solicitar en DAE por formulario electrónico y presentar antecedentes que justifiquen situación económica y/o de salud; Evaluación socioeconómica por asistente social y revisión del Comité de Becas y Financiamiento de Aranceles.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('dec83ba5-bc47-487a-95ae-392055063d2e', 'corregir', '8840fbb0997ed8987c0e9b6e1c18a4d3', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 50% de matrícula y colegiatura sobre saldo no cubierto por beneficios externos.
 REQUISITOS PRINCIPALES: Promedio semestral mínimo 4,8 sin reprobaciones o 5,0 con una; Seleccionado o preseleccionado nacional juvenil/adulto; Compromiso de representar INACAP y acreditar trayectoria.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -1027,12 +1022,12 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('dff6bcf3-3b12-46e8-835b-94c2bd179624', 'corregir', '93c919647f2ec48758016d0bbe4a34f5', false, NULL, NULL, NULL, NULL, 'BENEFICIO: $150.000 en una sola entrega. La convocatoria 2025 tuvo 266 cupos.
 REQUISITOS PRINCIPALES: Residir en Buin; Ser alumno regular; No tener gratuidad; Registro Social de Hogares entre 40% y 90%; Promedio 5,0 o más en el último año cursado.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('e026234b-3a85-430b-999f-02706662528a', 'corregir', '8417e2d812677c346e390cb59dd2dd9b', false, NULL, NULL, 'Financiamiento municipal de apoyo al acceso a educación superior; la fuente no publica el monto.', 'Financiamiento municipal de apoyo al acceso a educación superior; la fuente no publica el monto.', 'BENEFICIO: Financiamiento municipal de apoyo al acceso a educación superior; la fuente no publica el monto.
+  ('e026234b-3a85-430b-999f-02706662528a', 'corregir', '8417e2d812677c346e390cb59dd2dd9b', false, NULL, NULL, '$45.000 mensuales de marzo a diciembre (valor 2023).', 'Aporte municipal de $45.000 mensuales de marzo a diciembre para estudiantes de primer año (valor 2023).', 'BENEFICIO: $45.000 mensuales de marzo a diciembre (valor 2023).
 REQUISITOS PRINCIPALES: Egreso del Liceo Manuel Montt y promedio igual o superior a 6,0 durante tercero y cuarto medio; Continuidad en educación superior.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('e03e7695-ec19-494d-9062-9298222a564d', 'corregir', '465d45bc3aad699568ea2d035e1b6f0e', false, NULL, NULL, 'Financiamiento parcial o total del arancel según la necesidad, asignaciones mensuales y apoyo para titularse. La fuente no publica el porcentaje ni el monto.', NULL, 'BENEFICIO: Financiamiento parcial o total del arancel según la necesidad, asignaciones mensuales y apoyo para titularse. La fuente no publica el porcentaje ni el monto.
 REQUISITOS PRINCIPALES: Estudiante vigente de pregrado UAH; Ubicarse en el 35% superior de su carrera/promoción; Necesidad socioeconómica a analizar; No contar con gratuidad para la convocatoria 2024.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('e12518fa-caec-47b6-b7e7-e241ab301941', 'corregir', '7921e19dd3616cf14f23404d8b7e34df', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Almuerzos durante el periodo de estudio; el programa entrega 50 almuerzos diarios.
 REQUISITOS PRINCIPALES: Acreditación de situación económica, rendimiento y carga académica y procedencia geográfica en la Escuela.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1047,10 +1042,10 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: 
 REQUISITOS PRINCIPALES: Matrícula regular 2026 y domicilio familiar distinto de comuna de estudio; Valdivia: evaluación hasta octavo decil y/o beneficio de arancel Mineduc; Puerto Montt: octavo decil y beneficio Mineduc con asignaturas inscritas.
 LÍMITES: Valdivia excluye BAES y Gratuidad; Hay que volver a postular: no se renueva sola.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
-  ('e2213b53-51f8-4b59-b02c-f90a5fc88c4b', 'corregir', '33bf036318c12c3887650d2c335eaa0b', false, NULL, NULL, 'Hasta $1.150.000 del arancel anual.', 'Financia hasta $1.150.000 del arancel anual de una carrera de pregrado.', 'BENEFICIO: Financia hasta $1.150.000 del arancel anual de una carrera de pregrado.
+  ('e2213b53-51f8-4b59-b02c-f90a5fc88c4b', 'corregir', '33bf036318c12c3887650d2c335eaa0b', false, 'Beca de Excelencia Académica (BEA)', NULL, 'Hasta $1.150.000 del arancel anual.', 'Financia hasta $1.150.000 del arancel anual de una carrera de pregrado.', 'BENEFICIO: Financia hasta $1.150.000 del arancel anual de una carrera de pregrado.
 REQUISITOS PRINCIPALES: Personas chilenas egresadas de enseñanza media el año inmediatamente anterior; Rendimiento entre el 10% superior del establecimiento o distinción DTE conforme a la normativa; Hasta el 80% de menores ingresos; Matrícula presencial de pregrado en institución acreditada.
 LÍMITES: Es un beneficio estatal asignado por MINEDUC, no una beca propia de USACH; El tope se imputa al arancel anual y no es dinero libre.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Se postula cada año con el FUAS. Para 2027, el proceso principal fue del 1 de octubre al 6 de noviembre de 2026, con la extensión publicada en fuas.cl. Suele abrirse un segundo periodo en febrero.', NULL, '2026-11-06', NULL),
   ('e2b909f4-393c-4d10-b34e-060ddac7fdc8', 'corregir', '12c5cb7c3887dffdb1dc1311a8f37c00', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 100% de arancel básico y diferenciado durante la carrera; AGCID aporta $300.000 mensuales entre marzo y diciembre.
 REQUISITOS PRINCIPALES: Nacionalidad peruana o boliviana; Egreso de media el año inmediatamente anterior al proceso; Cursar pregrado en UTA.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1060,7 +1055,7 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('e411bffb-2c8b-432b-975f-fd0e372505e0', 'corregir', '2ed4a800b0d7e4062b8a335c751b3b67', false, NULL, NULL, 'Aporte monetario anual; la fuente no publica el monto.', 'Aporte monetario anual; la fuente no publica el monto.', 'BENEFICIO: Aporte monetario anual; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Estudiante y familia residentes comunales con RSH al menos un año salvo mudanza interna; RSH hasta 70%; Regular superior reconocido; Ingreso notas 5,0 o 4,8 discapacidad; Continuidad 75% de asignaturas aprobadas o 60% discapacidad; Duración normal y Cuenta RUT.
 LÍMITES: Excluye a quienes ya tienen un título, salvo continuidad técnica a profesional.
-DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 23 de febrero al 6 de marzo; la postulación en línea cerró el 2 de marzo. Las fechas del próximo proceso no están publicadas.', '2026-02-23', '2026-03-06', NULL),
   ('e44d35f2-542a-491c-ae56-80883bf89e0d', 'corregir', '757851df5300a06056b190409ba10bcf', false, 'Beca Municipal de Mantención Panguipulli', NULL, 'Aporte en dinero para mantención. La fuente no publica el monto.', 'Aporte municipal de mantención para estudiantes de Panguipulli con necesidad socioeconómica.', 'BENEFICIO: Aporte en dinero para mantención. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Ser estudiante de educación superior, media, básica o especial con residencia en Panguipulli y acreditar necesidad socioeconómica.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1087,10 +1082,10 @@ DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NUL
   ('e6ef0e92-595f-4789-b6ee-99a24e8005d6', 'corregir', '442749d6c1ec00f1c6a8f4ce5c75c8cf', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 15% de descuento del arancel anual.
 REQUISITOS PRINCIPALES: Personal activo o pasivo de ENAER y cargas familiares; Estudiante nuevo 2026 de carrera cubierta; Acreditación antes de matrícula.
 LÍMITES: Renovación por duración formal exige 100% de asignaturas aprobadas en los últimos dos semestres; Solo compatible con Beca Matrícula; Incompatible con CAE; Aplicación al saldo después de beneficios ministeriales.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('e7a527bf-c235-4b3f-a0a6-3a728f415e63', 'corregir', '645dad427352fb84f24d4275aeddee76', false, NULL, NULL, 'Ayuda económica de libre disposición durante diez meses; monto según evaluación social.', 'Ayuda económica de libre disposición durante diez meses; monto según evaluación social.', 'BENEFICIO: Ayuda económica de libre disposición durante diez meses; monto según evaluación social.
 REQUISITOS PRINCIPALES: Residencia local y matrícula superior reconocida; Nuevo ingreso NEM 5,5; Continuidad universitaria 4,3 o técnica 5,0, con máximo un ramo reprobado según UBB; Disponibilidad para actividad comunitaria.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('e9549296-13fb-469f-a7eb-bc2214bc13a0', 'corregir', 'dbada75b93d231cfb47abce7aedb6d24', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Rebaja anual de arancel sobre saldo después de beneficios externos; el programa Talento indica apoyo hasta 100% del copago según evaluación, no cobertura universal.
 REQUISITOS PRINCIPALES: Estudiantes antiguos que representen a UBO y destaquen por capacidad deportiva; Seguimiento anual por expertos y Comisión de Becas; Programa Talento exige selección deportiva, carga académica al día salvo excepción y participación constante.
 LÍMITES: Tope del programa no garantiza adjudicación completa.
@@ -1098,14 +1093,14 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
   ('e9b695d5-6b81-4727-bfd3-84c885702130', 'corregir', '71775e4a597c0d82a4882a8eab72f52c', false, NULL, NULL, '$150.000 mensuales de marzo a diciembre.', '$150.000 mensuales de marzo a diciembre.', 'BENEFICIO: $150.000 mensuales de marzo a diciembre.
 REQUISITOS PRINCIPALES: Domicilio Tortel; Cinco años de básica en escuela local; Estudios presenciales fuera de comuna; RSH entre 40% y 90%; Primer ingreso hasta dos años después de egreso; Renovación con 60% de ramos aprobados.
 LÍMITES: Un cambio de carrera permitido.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, 90),
   ('ea5ac8c6-5d0f-4aaf-b69a-26c89f50cb7f', 'corregir', 'd61c2753d4ac3f98f4864caacbe721f9', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Arancel/saldo o 22 UTM según otra cobertura.
 REQUISITOS PRINCIPALES: Primera PAES año previo; Mejor promedio CL/M1 regional.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('ea8f47d1-b670-4afc-a1e3-73626eb14baf', 'corregir', '5e11220363bc35d088f3289d48bb0ecc', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 10% del arancel remanente después de becas externas; un hermano beneficiado.
 REQUISITOS PRINCIPALES: Tener un hermano con matrícula activa en UST, IP o CFT; Acreditar parentesco y condición estudiantil; Modalidad presencial; Ambos deben mantener regularidad para renovar.
 LÍMITES: No incluye a cónyuges ni a hijos de titulados.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('eda80e69-7f17-4c52-9e7c-6535c915376d', 'corregir', '42e9c6c58940766cf348ee285a7a2c7c', false, NULL, NULL, 'Apoyo en una sola modalidad: arancel, movilización, materiales o arriendo; la fuente no publica el monto.', 'Apoyo en una sola modalidad: arancel, movilización, materiales o arriendo; la fuente no publica el monto.', 'BENEFICIO: Apoyo en una sola modalidad: arancel, movilización, materiales o arriendo; la fuente no publica el monto.
 REQUISITOS PRINCIPALES: Alumno regular 2026; RSH Chonchi hasta 80%; Cuarto medio 5,5 ingreso o promedio anual superior 5,0; Acreditar ingresos familiares y contrato notarial si arriendo.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
@@ -1114,13 +1109,13 @@ REQUISITOS PRINCIPALES: Residencia en Vichuquén; RSH hasta 60%; Alumno regular 
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('eea290f9-20ed-4b2a-ab5a-7f13ca27b668', 'corregir', '917891fb842b2371b95917745b3c23df', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 50% nacional o 100% internacional del arancel.
 REQUISITOS PRINCIPALES: Participación deportiva destacada; FUAS; Compromiso de representación exclusiva.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('ef6a9e50-6bea-4d10-95c6-200f80b09c44', 'corregir', 'e631fe1342eb0bf53b1625a2c32c23cb', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Un almuerzo menú ejecutivo; no respaldo para cena ni subsidio monetario.
 REQUISITOS PRINCIPALES: Estudiante UFRO sin BAES, con beneficios de arancel y domicilio acreditado.
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('f10dcc10-b985-4bb8-aa58-329d54d8ed60', 'corregir', '49a887ac77050d359dda3abfab03f16b', false, NULL, NULL, 'Rebaja porcentual del arancel semestral, comprendiendo matrícula, colegiatura y titulación; la fuente no publica el porcentaje.', 'Rebaja porcentual del arancel semestral, comprendiendo matrícula, colegiatura y titulación; la fuente no publica el porcentaje.', 'BENEFICIO: Rebaja porcentual del arancel semestral, comprendiendo matrícula, colegiatura y titulación; la fuente no publica el porcentaje.
 REQUISITOS PRINCIPALES: Alumno regular de Universidad Tecnológica de Chile INACAP matriculado en primer semestre 2026; Pertenecer al 60% de menores ingresos según evaluación; Promedio 4,8 sin reprobadas o 5,0 con una reprobada.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'Proceso 2026: del 24 de marzo al 13 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-24', '2026-04-13', NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'Proceso 2026: del 24 de marzo al 13 de abril. Las fechas del próximo proceso no están publicadas.', '2026-03-24', '2026-04-13', 60),
   ('f191dd70-1764-4fef-9a10-7073a1734980', 'corregir', '25af48aad7ec63559fe95c9b5620855e', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 100% de arancel anual con promedio PAES desde 890; 50% entre 850 y 889; complemento cuando existen becas ministeriales.
 REQUISITOS PRINCIPALES: Promedio de pruebas obligatorias indicado; Renovación exige 100% de asignaturas aprobadas y calidad regular en la misma carrera.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1138,13 +1133,13 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NUL
 REQUISITOS PRINCIPALES: Primer ingreso; Convocado; Egreso escolar actual o anterior; Puntaje de tabla propia; Bachilleratos excluidos.
 LÍMITES: Si te retiras, puede que debas devolver el beneficio.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
-  ('f761a86e-2e8e-4a5f-80b2-0212c05522d6', 'corregir', 'da42c638b82ea7df78a8c33f2f37945d', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 15% de descuento del arancel anual.
-REQUISITOS PRINCIPALES: Estudiante afiliado a una de las cuatro cajas o cuyo tutor económico, padre o madre, sea afiliado.
-LÍMITES: Excluye Obstetricia, Enfermería, Tecnología Médica y Entrenador Deportivo.
+  ('f761a86e-2e8e-4a5f-80b2-0212c05522d6', 'corregir', 'da42c638b82ea7df78a8c33f2f37945d', false, NULL, NULL, '15% del arancel anual para cajas de compensación, FACh, Aviación, Ejército, liceos y municipalidades en convenio; 20% para Armada y PDI.', 'Descuento de 15% o 20% del arancel anual según el convenio.', 'BENEFICIO: 15% del arancel anual para cajas de compensación, FACh, Aviación, Ejército, liceos y municipalidades en convenio; 20% para Armada y PDI.
+REQUISITOS PRINCIPALES: Pertenecer a una institución en convenio con la universidad. En las cajas de compensación también sirve si el afiliado es el padre, la madre o el tutor económico.
+LÍMITES: El descuento por cajas no se aplica en Obstetricia, Enfermería, Tecnología Médica ni Entrenador Deportivo.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
   ('f763f289-b70d-472a-bedd-141f216e0ed1', 'corregir', '040e252eb13bca60af89d7b7fe828c01', false, NULL, NULL, NULL, NULL, 'BENEFICIO: 50% o 100% del arancel de magíster o diplomado seleccionado; no incluye matrícula.
 REQUISITOS PRINCIPALES: Ser egresado/licenciado de la Universidad Autónoma de Chile; Postular en plazo; Cumplir admisión del programa y condiciones de las bases.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL),
   ('f7dd45a3-baf6-4868-a346-93841e1cfd76', 'corregir', 'a8977ac9a46aedbc45d2b9a112ff6105', false, NULL, NULL, NULL, NULL, 'BENEFICIO: Descuento de arancel con topes máximos 40/45/50/75/100% según beneficiarios; proporcional a jornada y condiciones institucionales.
 REQUISITOS PRINCIPALES: Hijo de funcionario administrativo elegible o académico con contrato/nombramiento vigentes; Alumno regular; Hasta 28 años en pregrado o 30 en postgrado.
 DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', NULL, NULL, NULL, NULL),
@@ -1175,19 +1170,235 @@ REQUISITOS PRINCIPALES: Mujer, egresada de última promoción de media, matricul
 DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', NULL, NULL, NULL, NULL);
 
 CREATE TEMP TABLE d24 (public_id uuid, nombre_documento varchar(255), es_obligatorio boolean) ON COMMIT DROP;
--- Sin documentos nuevos.
+INSERT INTO d24 VALUES
+  ('29e88760-f0c1-427d-a27c-8a6496624a5a', 'Informe socioeconómico emitido por trabajador o trabajadora social de la comuna de procedencia', true),
+  ('dab03438-369e-4df8-ab04-656eae47be98', 'Notas de enseñanza media de I° a III° medio del Mineduc (hasta IV° medio si ya egresó)', true),
+  ('dab03438-369e-4df8-ab04-656eae47be98', 'Carta de presentación al consejo de la carrera con motivación, interés y méritos', true),
+  ('dab03438-369e-4df8-ab04-656eae47be98', 'Certificado de inglés nivel B2, si postula a International Business y no rinde el test', false),
+  ('eea290f9-20ed-4b2a-ab5a-7f13ca27b668', 'Compromiso firmado de participación exclusiva por la Universidad en la actividad', true),
+  ('67032cda-7bcc-4b59-8293-6522cd1663ab', 'Certificados de nacimiento que acrediten que son hermanos', true),
+  ('e6ef0e92-595f-4789-b6ee-99a24e8005d6', 'Certificado de carga legal emitido por la institución en convenio, si postula como carga', false),
+  ('a721fbc7-5b58-46db-ac88-5999638e9c38', 'Licencia de enseñanza media emitida y homologada por el Mineduc', true),
+  ('a721fbc7-5b58-46db-ac88-5999638e9c38', 'Certificado de nacimiento', true),
+  ('a721fbc7-5b58-46db-ac88-5999638e9c38', 'Documentos o certificados de una asociación o club que acrediten condición de deportista destacado', true),
+  ('a721fbc7-5b58-46db-ac88-5999638e9c38', 'Currículum deportivo con historial de tres años', true),
+  ('12162948-fc74-4e7a-bc0e-602f309da68a', 'Certificado válido emitido por el Simulador de Becas y Beneficios UNAB', true),
+  ('6e1c5af0-ae83-4351-9347-eb40dc09afae', 'Certificado válido emitido por el Simulador de Becas y Beneficios UNAB', true),
+  ('44605026-b9cf-4fb3-bb25-8a3a8a894aff', 'Orden de compra de la empresa a nombre de Instituto Profesional AIEP SpA, con nombre y RUT del estudiante', true),
+  ('711ab725-9055-42c3-98a7-87db939611d0', 'Fotocopia de la cédula de identidad vigente', true),
+  ('711ab725-9055-42c3-98a7-87db939611d0', 'Certificado de alumno regular o documento que acredite esa calidad', true),
+  ('711ab725-9055-42c3-98a7-87db939611d0', 'Cartola del Registro Social de Hogares', true),
+  ('711ab725-9055-42c3-98a7-87db939611d0', 'Formulario único de postulación (Anexo 1)', true),
+  ('711ab725-9055-42c3-98a7-87db939611d0', 'Fotocopia de la cuenta RUT por el lado frontal', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Fotocopia de la cédula de identidad del solicitante', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Tres últimas liquidaciones de sueldo, declaración simple de ingresos o seis últimas boletas de honorarios', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Certificado de cotizaciones previsionales de los mayores de 18 años', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Boletas de gastos básicos (luz, agua o gas)', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Certificado de ingresos en el formato de la municipalidad', true),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Contrato de trabajo, si corresponde', false),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Certificado de enfermedad del solicitante o de un familiar, si corresponde', false),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Colilla de pago de pensión o jubilación, si corresponde', false),
+  ('0c88fc2a-4f58-4ce9-b997-5ebeb1cf3542', 'Respaldo de pensión de alimentos, si corresponde', false),
+  ('dea68947-564e-46b2-83ca-c086208efdff', 'Documentación que permita la evaluación socioeconómica', true),
+  ('dea68947-564e-46b2-83ca-c086208efdff', 'Formulario electrónico de postulación', true),
+  ('85a5e73c-b05f-4d22-83f5-4d5a7dc007d8', 'Antecedentes socioeconómicos del grupo familiar', true),
+  ('85a5e73c-b05f-4d22-83f5-4d5a7dc007d8', 'Formulario de postulación', true),
+  ('94012252-50e7-46d9-a1be-42130fc46942', 'Antecedentes socioeconómicos del grupo familiar', true),
+  ('94012252-50e7-46d9-a1be-42130fc46942', 'Formulario de postulación', true),
+  ('cafc1ede-8dc7-4422-b297-39354c45b603', 'Currículum deportivo relevante, al menos a nivel regional', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Certificado de alumno regular o de matrícula del año en curso', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Certificado de estudios que acredite cinco años en la Escuela Comandante Luis Bravo Bravo de Caleta Tortel', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Cartola del Registro Social de Hogares actualizada (tope 90%) con domicilio en Caleta Tortel', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Fotocopia de la cédula de identidad', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Fotocopia de la tarjeta o estado de cuenta de la Cuenta RUT del BancoEstado', true),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Certificado de aprobación de al menos 60% de los ramos del año anterior, si renueva', false),
+  ('e9b695d5-6b81-4727-bfd3-84c885702130', 'Certificado del colegio que acredite al apoderado, si se usa la cuenta del padre o la madre', false),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Certificado de Registro Social de Hogares de hasta 60%', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Ficha de postulación del estudiante', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Certificado de alumno regular de la universidad, instituto o centro de formación técnica', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Fotocopia de la cédula de identidad', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Certificado de concentración de notas de enseñanza media', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Certificado de residencia', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Justificación de ingresos de los últimos tres meses', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Declaración jurada simple para el subsidio de transporte', true),
+  ('3fbb74c4-279f-4ecf-8c5e-4b9cbe98c4d3', 'Fotocopia de la licencia de enseñanza media, solo en el primer año de postulación', false),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Formulario único de postulación (Anexo 1 y Anexo 2)', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Fotocopia de la cédula de identidad por ambos lados', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Fotocopia de la tarjeta Cuenta RUT activa a nombre del postulante', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Certificado o comprobante de pago de matrícula', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Certificado de alumno regular actualizado', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Certificado semestral de notas de los dos últimos semestres, o anual de cuarto medio si es de primer año', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Documentos que acrediten la situación socioeconómica del grupo familiar', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Carta motivacional', true),
+  ('a9d0f01b-1b36-432b-8f9f-20151ec88fc1', 'Certificado médico actualizado, si afecta al jefe de hogar u otro integrante', false),
+  ('c88b5fa2-cc4a-410b-8d69-8d5975d01409', 'Certificado de estudio o de alumno regular', true),
+  ('c88b5fa2-cc4a-410b-8d69-8d5975d01409', 'Fotocopia de la cédula de identidad', true),
+  ('e03e7695-ec19-494d-9062-9298222a564d', 'Formulario de postulación', true),
+  ('e03e7695-ec19-494d-9062-9298222a564d', 'Anexo de ficha socioeconómica', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Fotocopia de la matrícula del año', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Certificado del Registro Social de Hogares de hasta 60%', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Malla curricular', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Certificado de alumno regular', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Fotocopia de la Cuenta RUT u otra cuenta bancaria', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Fotocopia de la cédula de identidad', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Concentración de notas (NEM si es de primer año)', true),
+  ('6ec7f358-681e-43d2-a8cc-5a8d7a27da76', 'Declaración jurada en el formato municipal', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Fotocopia de la cédula de identidad por ambos lados del postulante y su grupo familiar', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Cartola del Registro Social de Hogares actualizada, hasta 90%', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Certificado de notas anuales del año anterior, en original', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Certificado de alumno regular', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Antecedentes económicos del grupo familiar (liquidaciones, pensiones, cotizaciones o boletas)', true),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Certificado médico actualizado por enfermedades de gasto extraordinario', false),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Certificado de alumno regular de padres, hermanos o hijos del grupo familiar', false),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Licencia de enseñanza media, en la categoría Mujer Jefa de Hogar', false),
+  ('24dbac8b-a756-4f08-a99e-0e0daa6e382a', 'Credencial de cuidadora, en la categoría Mujer Cuidadora', false),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Formulario de postulación', true),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Fotocopia de la cédula de identidad por ambos lados del postulante y su grupo familiar', true),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Certificado de matrícula o de alumno regular', true),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Documentos que acrediten los ingresos del grupo familiar', true),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Certificado de notas de cuarto medio, si egresa de enseñanza media', false),
+  ('61fdbc15-b108-4d89-9657-8fdda6b595e1', 'Certificado de notas del último período anual, si cursa estudios superiores', false),
+  ('b9768b49-2abf-47b8-9c5b-bd7c9ccd27f0', 'Certificados de notas', true),
+  ('b9768b49-2abf-47b8-9c5b-bd7c9ccd27f0', 'Cartola del Registro Social de Hogares', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Formulario de postulación (Anexo 1)', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Declaración jurada simple de postulación (Anexo 2)', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Cartola del Registro Social de Hogares', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Resultado de la postulación a la gratuidad', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Certificado de alumno regular del semestre', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Certificado de arancel anual de la carrera', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Certificado de notas del semestre anterior', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Información de la cuenta bancaria del postulante', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Fotocopia de la cédula de identidad por ambos lados', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Certificado de haber estudiado al menos cuatro años en el Liceo Pioneros del Sur', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Certificado de residencia de la junta de vecinos o declaración jurada del Registro Civil', true),
+  ('2aad95d1-4696-4a7f-b255-b3df3eca0bec', 'Malla curricular', true),
+  ('94f20830-16a1-403c-be90-677024a674ec', 'Formulario de postulación con antecedentes que acrediten la carencia económica', true),
+  ('983d92c4-5857-474a-981c-00eecd86ebef', 'Ficha de postulación', true),
+  ('983d92c4-5857-474a-981c-00eecd86ebef', 'Antecedentes académicos, sociales y económicos según la beca', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Fotocopia de la cédula de identidad', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Registro Social de Hogares', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Certificado de alumno regular', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Certificado de matrícula', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Última liquidación de sueldo, pensión o declaración jurada del jefe de hogar', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Concentración de notas de 4° medio', true),
+  ('33d96d0d-f819-4949-ab85-a6ca61b73bcb', 'Documento que acredite la Cuenta RUT', true),
+  ('e7a527bf-c235-4b3f-a0a6-3a728f415e63', 'Formulario único de postulación y renovación', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Fotocopia de la cédula de identidad por ambos lados', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Comprobante de pago de arancel o contrato con la casa de estudios', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Certificado de deuda de pensión alimenticia, para mayores de 18 años', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Matrícula, contrato de matrícula o certificado de alumno regular', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Certificado anual de notas del año previo', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Registro Social de Hogares (tramos de 40% a 100%)', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Certificado de antecedentes vigente', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Anexo 1: Ficha Beca Municipal', true),
+  ('5b96c1f3-2d86-4332-b736-db7700914247', 'Anexo 2: Declaración jurada de inexistencia de parentesco', true),
+  ('6fc9b420-ae9b-4e94-94ed-83b7b2ed7673', 'Ficha de postulación', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Formulario de postulación', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Fotocopia de la cédula de identidad del alumno', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Cartola del Registro Social de Hogares', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Certificado o concentración de notas del último año, o de 1° a 4° medio si egresa', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Certificado de matrícula o de alumno regular', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Acreditación de ingresos del grupo familiar', true),
+  ('33832e5a-348a-481a-9355-4cb88829a48c', 'Certificado de las últimas 12 cotizaciones de mayores de 18 años que no estudian ni trabajan', false),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Fotocopia de la cédula de identidad del postulante y de su grupo familiar', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado de notas del año anterior, original', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado de matrícula o de estudiante regular, original', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Fotocopia de libreta de ahorro, tarjeta Cuenta RUT o número de cuenta bancaria', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Comprobantes de ingresos de los tres últimos meses del grupo familiar', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Comprobantes de egresos del hogar', true),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificados de estudiante regular de familiares en enseñanza superior', false),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado médico por enfermedad catastrófica, crónica severa o discapacidad', false),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado que acredite estar interno en una institución', false),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado de inicio y término de práctica', false),
+  ('981ee801-3c80-4888-877b-db29c7dea7a7', 'Certificado de práctica no remunerada', false),
+  ('f10dcc10-b985-4bb8-aa58-329d54d8ed60', 'Formulario de Postulación BECH en la intranet', true),
+  ('f10dcc10-b985-4bb8-aa58-329d54d8ed60', 'Documentación de respaldo de la situación socioeconómica declarada', true),
+  ('cc02bb04-7363-4469-bc08-965b3c22b50b', 'Acreditación del vínculo con la institución del convenio', true),
+  ('f763f289-b70d-472a-bedd-141f216e0ed1', 'Formulario de postulación en línea', true),
+  ('554478a6-268a-4e26-827d-e56a0d8c011a', 'Formulario de postulación', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Fotocopia de la cédula de identidad', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Cartola del Registro Social de Hogares', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Fotocopia de la tarjeta Cuenta RUT o certificado bancario', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Certificado de nacimiento para todo trámite', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Certificado de matrícula o de alumno regular', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Certificado anual de estudios o informe de notas del último año', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Liquidaciones de sueldo o últimas 12 cotizaciones de los mayores de 18 años', true),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Certificado de no afiliación previsional, si corresponde', false),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Últimas 12 boletas de honorarios, si hay trabajadores independientes', false),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Último comprobante de pago de pensiones, subsidios o pensión de alimentos', false),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Certificados médicos por patologías catastróficas o de alto costo', false),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Credencial de discapacidad de algún integrante del grupo familiar', false),
+  ('780110ee-13c0-409d-82c5-9df2c596b863', 'Antecedentes de necesidad manifiesta (defunción, incendio, desalojo o embargo)', false),
+  ('4bbcb873-bb2c-43ae-bada-8786fbbe32a4', 'Certificado de alumno regular', true),
+  ('4bbcb873-bb2c-43ae-bada-8786fbbe32a4', 'Documento que acredite el promedio general de notas', true),
+  ('4bbcb873-bb2c-43ae-bada-8786fbbe32a4', 'Certificado de estudios que acredite cinco años de educación básica en la comuna', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Cédula de identidad vigente o certificado de nacimiento', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Cartola o formulario de ingreso al Registro Social de Hogares con domicilio en Las Condes', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Certificado de residencia o cuenta de un gasto básico de no más de un mes', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Certificado de matrícula o de alumno regular', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Certificado anual de notas', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Declaración simple de cursar una carrera técnica o profesional por primera vez', true),
+  ('c5993f59-b9d2-482f-b670-5f63d97bd9de', 'Residencia definitiva o certificado en trámite, si es persona extranjera', false),
+  ('ea8f47d1-b670-4afc-a1e3-73626eb14baf', 'Certificado de matrícula del hermano o hermana en Santo Tomás', true),
+  ('ea8f47d1-b670-4afc-a1e3-73626eb14baf', 'Certificado de nacimiento de ambos hermanos con el nombre de los padres', true),
+  ('6321fa90-534d-4031-acb2-39e78afb3c6c', 'Cartola Hogar del Registro Social de Hogares actualizada', true),
+  ('6321fa90-534d-4031-acb2-39e78afb3c6c', 'Carta de solicitud o traslado en el formato de la Universidad de Chile', true),
+  ('6321fa90-534d-4031-acb2-39e78afb3c6c', 'Informe social externo de la región de origen (primer año) o síntesis social de la unidad académica (antiguos)', true),
+  ('0573fb91-8350-4e79-850c-322ffc876913', 'Formulario de postulación en la Zona de Estudiantes', true),
+  ('0573fb91-8350-4e79-850c-322ffc876913', 'Documentación de respaldo socioeconómico en PDF', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Boletín de notas del primer y segundo semestre del año anterior (curso superior)', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Comprobante del Formulario de Actualización Socioeconómica (FAS)', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Certificado de residencia en formato ULagos o de junta de vecinos', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Cédula de identidad vigente por ambos lados', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Certificado del Registro Social de Hogares vigente', true),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Concentración de notas de enseñanza media, si es de primer año', false),
+  ('74742803-319e-4295-b5a4-c29eb9f43f8a', 'Respaldo de situaciones excepcionales (siniestro, enfermedad, cesantía)', false),
+  ('7c8d64e0-054e-4045-92bb-4dbd5cfdbc34', 'Currículum deportivo con acreditación certificada', true),
+  ('316b47d8-9980-4673-afd1-d054a9782a4a', 'Formulario de postulación', true),
+  ('316b47d8-9980-4673-afd1-d054a9782a4a', 'Informe social de la DIDECO, si no tiene Registro Social de Hogares', false),
+  ('d990dc1f-2449-4123-8078-a3e724ce4ffa', 'Formulario de postulación con sus anexos', true),
+  ('d990dc1f-2449-4123-8078-a3e724ce4ffa', 'Documentación académica y socioeconómica', true),
+  ('d990dc1f-2449-4123-8078-a3e724ce4ffa', 'Informe social, si el tramo del RSH supera el 90%', false),
+  ('3adc76b0-5f00-4243-ac2b-20d9547ced3a', 'Carta formal con motivo, objetivos y motivaciones', true),
+  ('3adc76b0-5f00-4243-ac2b-20d9547ced3a', 'Currículum deportivo en el formato institucional, con certificados que lo respalden', true),
+  ('3adc76b0-5f00-4243-ac2b-20d9547ced3a', 'Certificado médico de condición física, de no más de 60 días', true),
+  ('a9293228-4708-4047-b420-57fa19613c7f', 'Certificado de la empresa que acredite el vínculo laboral', true),
+  ('23daf499-8c7c-4dc7-9a92-3dac13c5a533', 'Formulario de postulación de educación superior', true),
+  ('a64ab8be-76a1-4f9f-a047-4237671ab53d', 'Formulario de postulación', true),
+  ('1178ad3c-4894-4f76-a060-e0d75cacfa1e', 'Documentación de respaldo socioeconómico en la institución, si el FUAS tiene datos inconsistentes o incompletos', false),
+  ('d65ed352-1244-4441-8d4f-915d14a1b1a6', 'Currículum deportivo al momento de matricularse', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Formulario de postulación', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Declaración de no tener procesos judiciales ni sumarios con sanción', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Carta motivacional y de presentación', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Respaldo de los ingresos familiares de los últimos tres meses', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Certificado de residencia familiar con boleta de respaldo', true),
+  ('7f4ea8b9-6d21-4b3d-b1c9-9f9878e86995', 'Antecedentes de remuneración y judiciales, si los padres están separados', false),
+  ('07ea6341-bf45-4a3d-b0dd-7335383d4ab0', 'Formulario de postulación en el campus en línea', true),
+  ('6df00ebf-d945-4d8d-8281-c5ce0c8d4e72', 'Formulario de postulación en el campus en línea', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Ficha de postulación municipal', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Certificado original de concentración de notas de enseñanza media o de ramos aprobados del año anterior', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Certificado de alumno regular original o comprobante de matrícula', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Fotocopia de la cédula de identidad por ambos lados', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Fotocopia de la cuenta para el depósito', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Acreditación socioeconómica del grupo familiar (liquidaciones, pensiones o certificado de renta)', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Certificado del Registro Social de Hogares de hasta 60%', true),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Declaración jurada notarial de ingresos, si no hay ingresos formales', false),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Certificado de nacimiento de los hijos, si es madre o padre', false),
+  ('8aadf4e9-53dc-4ebd-a682-3dd906b13c41', 'Respaldo de enfermedades catastróficas, discapacidad o familiares estudiando', false);
 
 DO $g2$
 DECLARE n integer; docs integer; req integer;
 BEGIN
   SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE c.accion = 'reactivar' AND NOT b.estado_activa;
-  IF n <> 17 THEN RAISE EXCEPTION 'Guardia de fichas (reactivar): % de 17. No se aplica nada.', n; END IF;
+  IF n <> 19 THEN RAISE EXCEPTION 'Guardia de fichas (reactivar): % de 19. No se aplica nada.', n; END IF;
   SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE c.accion = 'desactivar' AND b.estado_activa AND b.convocatoria_anual;
-  IF n <> 4 THEN RAISE EXCEPTION 'Guardia de fichas (desactivar): % de 4. No se aplica nada.', n; END IF;
+  IF n <> 10 THEN RAISE EXCEPTION 'Guardia de fichas (desactivar): % de 10. No se aplica nada.', n; END IF;
   SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE c.accion = 'corregir' AND b.estado_activa AND b.convocatoria_anual;
-  IF n <> 337 THEN RAISE EXCEPTION 'Guardia de fichas (corregir): % de 337. No se aplica nada.', n; END IF;
+  IF n <> 331 THEN RAISE EXCEPTION 'Guardia de fichas (corregir): % de 331. No se aplica nada.', n; END IF;
   SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE c.accion = 'inactiva' AND NOT b.estado_activa;
   IF n <> 1 THEN RAISE EXCEPTION 'Guardia de fichas (inactiva): % de 1. No se aplica nada.', n; END IF;
+  IF (SELECT count(*) FROM instituciones WHERE nombre = 'Ministerio de Educación') <> 1 THEN RAISE EXCEPTION 'Guardia de institución: Ministerio de Educación.'; END IF;
+  IF (SELECT count(*) FROM instituciones WHERE nombre = 'Universidad San Sebastián') <> 1 THEN RAISE EXCEPTION 'Guardia de institución: Universidad San Sebastián.'; END IF;
   SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE md5(replace(b.descripcion_larga, E'\r', '')) <> c.md5_previo;
   IF n <> 0 THEN RAISE EXCEPTION 'Guardia de texto: % fichas cambiaron desde la revisión. No se aplica nada.', n; END IF;
   SELECT count(*) INTO docs FROM documentos_requeridos d JOIN becas b ON b.id_beca = d.id_beca JOIN c24 c ON c.public_id = b.public_id
@@ -1232,5 +1443,8 @@ SELECT
   (SELECT count(*) FROM documentos_lote24_20261222) AS documentos_nuevos,
   (SELECT count(*) FROM requisitos_perfil r JOIN becas b ON b.id_beca = r.id_beca JOIN c24 c ON c.public_id = b.public_id
      WHERE r.rsh_maximo_porcentaje = c.rsh) AS rsh_cargados;
+
+UPDATE becas SET id_institucion = (SELECT id_institucion FROM instituciones WHERE nombre = 'Ministerio de Educación') WHERE public_id = 'e2213b53-51f8-4b59-b02c-f90a5fc88c4b';
+UPDATE becas SET id_institucion = (SELECT id_institucion FROM instituciones WHERE nombre = 'Universidad San Sebastián') WHERE public_id = '8bd0297f-36fe-4163-8f6b-1e715fd5179b';
 
 ROLLBACK;

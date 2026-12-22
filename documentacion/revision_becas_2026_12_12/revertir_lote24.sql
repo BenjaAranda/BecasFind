@@ -1,6 +1,6 @@
 -- Revierte el lote 24 desde sus tablas de respaldo. Solo si el lote 24 ya se aplicó.
 BEGIN;
-UPDATE becas b SET nombre = r.nombre, descripcion_corta = r.descripcion_corta, descripcion_larga = r.descripcion_larga,
+UPDATE becas b SET nombre = r.nombre, id_institucion = r.id_institucion, descripcion_corta = r.descripcion_corta, descripcion_larga = r.descripcion_larga,
   estado_activa = r.estado_activa, convocatoria_anual = r.convocatoria_anual, url_oficial = r.url_oficial,
   monto_cobertura = r.monto_cobertura, fecha_inicio_postulacion = r.fecha_inicio_postulacion,
   fecha_cierre_postulacion = r.fecha_cierre_postulacion, periodo_postulacion = r.periodo_postulacion, version = b.version + 1
