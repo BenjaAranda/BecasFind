@@ -95,11 +95,12 @@ test('favorito fallido revierte el estado y bloquea escrituras mientras espera',
   await page.goto('/explorar');
   await page.getByRole('button', { name: 'Guardar en favoritos' }).first().click();
   await expect(page.getByRole('button', { name: 'Quitar de favoritos' })).toBeDisabled();
-  expect(writes).toBe(1);
+  await expect.poll(() => writes).toBe(1);
   release();
   await expect(page.getByRole('alert')).toContainText('No pudimos actualizar tus favoritos');
   await expect(page.getByRole('button', { name: 'Guardar en favoritos' }).first()).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Quitar de favoritos' })).toHaveCount(0);
+  expect(writes).toBe(1);
 });
 
 test('detalle muestra documentos solo opcionales y Escape cierra el menú sin salir', async ({ page }) => {

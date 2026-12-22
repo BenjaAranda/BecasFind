@@ -90,9 +90,10 @@ test('perfil bloquea controles y envío mientras guarda', async ({ page }) => {
   await page.getByRole('button', { name: 'Guardar perfil' }).click();
   await expect(page.getByLabel('RSH (%)')).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Guardando…' })).toBeDisabled();
-  expect(writes).toBe(1);
+  await expect.poll(() => writes).toBe(1);
   release();
   await expect(page.getByRole('status')).toContainText('Perfil guardado');
+  expect(writes).toBe(1);
 });
 
 test('favoritos conserva becas inactivas e informa su estado', async ({ page }) => {
