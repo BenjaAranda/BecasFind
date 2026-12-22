@@ -85,3 +85,21 @@ test('la lista de un filtro se abre pegada al botón, del mismo ancho, y se mane
   await page.getByRole('heading', { name: /becas? encontradas?/ }).click();
   await expect(list).toBeHidden();
 });
+
+test('las categorías van en el orden pedido y pasar el cursor no mueve la lista', async ({ page }) => {
+  await prepare(page);
+  await page.route('**/api/becas/catalogo/filtros**', route => route.fulfill({ json: { data: { ...filtros, combinaciones: undefined,
+    categorias: [{ id: 2, nombre: 'Centro de Formación Técnica' }, { id: 1, nombre: 'Instituto Profesional' }, { id: 6, nombre: 'Municipal' },
+      { id: 3, nombre: 'Organismo Gubernamental' }, { id: 4, nombre: 'Universidad' }] } } }));
+  await page.goto('/explorar?cat=2');
+  await expect(page.getByRole('combobox', { name: 'Categoría', exact: true })).toHaveText('Centro de Formación Técnica');
+  expect(await optionTexts(page, 'Categoría')).toEqual(['Todas', 'Universidad', 'Instituto Profesional', 'Municipalidades',
+    'Organismo Gubernamental', 'Centro de Formación Técnica']);
+  await page.getByRole('combobox', { name: 'Categoría', exact: true }).click();
+  const list = page.getByRole('listbox', { name: 'Categoría', exact: true });
+  const heights = () => list.getByRole('option').evaluateAll(items => items.map(item => item.getBoundingClientRect().height));
+  await list.getByRole('option', { name: 'Centro de Formación Técnica' }).hover();
+  const before = await heights();
+  await list.getByRole('option', { name: 'Instituto Profesional' }).hover();
+  expect(await heights()).toEqual(before);
+});

@@ -105,9 +105,10 @@ export default function Select({ id, label, value, options, onChange, disabled, 
         className={`absolute inset-x-0 z-30 max-h-96 overflow-y-auto overscroll-contain border border-primary bg-white py-1 shadow-[0_12px_24px_-12px_rgb(23_55_92/0.35)] ${up ? 'bottom-full rounded-t-lg border-b-0' : 'top-full rounded-b-lg border-t-0'}`}>
         {options.map((option, index) => {
           const isSelected = index === selectedIndex;
+          // El grosor de letra no cambia entre estados: al ensancharse, un nombre largo bajaba de línea y movía la lista.
           return <li key={option.value || 'all'} id={`${listId}-${index}`} data-index={index} role="option" aria-selected={isSelected}
             onPointerMove={() => setActive(index)} onMouseDown={event => event.preventDefault()} onClick={() => pick(index)}
-            className={`flex cursor-pointer items-center px-3 py-1 text-sm leading-snug ${index === active ? 'bg-primary text-white' : isSelected ? 'font-semibold text-primary' : 'text-ink-deep'}`}>
+            className={`flex cursor-pointer items-center px-3 py-1 text-sm leading-snug ${index === active ? 'bg-primary text-white' : isSelected ? 'bg-primary-wash text-primary' : 'text-ink-deep'}`}>
             <span className="min-w-0 flex-1">{option.label}</span>
           </li>;
         })}
