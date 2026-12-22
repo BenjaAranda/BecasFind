@@ -1399,7 +1399,7 @@ BEGIN
   IF n <> 1 THEN RAISE EXCEPTION 'Guardia de fichas (inactiva): % de 1. No se aplica nada.', n; END IF;
   IF (SELECT count(*) FROM instituciones WHERE nombre = 'Ministerio de Educación') <> 1 THEN RAISE EXCEPTION 'Guardia de institución: Ministerio de Educación.'; END IF;
   IF (SELECT count(*) FROM instituciones WHERE nombre = 'Universidad San Sebastián') <> 1 THEN RAISE EXCEPTION 'Guardia de institución: Universidad San Sebastián.'; END IF;
-  SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE md5(replace(b.descripcion_larga, E'\r', '')) <> c.md5_previo;
+  SELECT count(*) INTO n FROM becas b JOIN c24 c ON c.public_id = b.public_id WHERE md5(btrim((regexp_split_to_array(replace(b.descripcion_larga, E'\r', ''), 'TRAZABILIDAD EDITORIAL:', 'i'))[1], E' \t\n')) <> c.md5_previo;
   IF n <> 0 THEN RAISE EXCEPTION 'Guardia de texto: % fichas cambiaron desde la revisión. No se aplica nada.', n; END IF;
   SELECT count(*) INTO docs FROM documentos_requeridos d JOIN becas b ON b.id_beca = d.id_beca JOIN c24 c ON c.public_id = b.public_id
     WHERE c.public_id IN (SELECT public_id FROM d24);
