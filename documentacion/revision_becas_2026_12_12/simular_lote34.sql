@@ -92,7 +92,8 @@ CREATE TEMP TABLE r34 (public_id uuid, rsh integer) ON COMMIT DROP;
 INSERT INTO r34 VALUES ('7551ac2e-dc59-4df5-8acc-ca7b1958473e', 70), ('9d824eb2-83ac-43a6-b0e7-0c5f745b04a8', 60);
 UPDATE f34 SET larga = replace(larga, chr(13), '');
 DO $g$ DECLARE n integer; BEGIN
-  SELECT count(*) INTO n FROM becas b JOIN f34 x USING (public_id) WHERE b.estado_activa = x.activa_antes AND md5(b.nombre || '|' || coalesce(b.descripcion_larga, '')) = x.md5_antes;
+  -- md5_antes es la huella del texto público: la ficha pública corta la nota interna «TRAZABILIDAD EDITORIAL:», que la base conserva.
+  SELECT count(*) INTO n FROM becas b JOIN f34 x USING (public_id) WHERE b.estado_activa = x.activa_antes AND md5(b.nombre || '|' || regexp_replace(coalesce(b.descripcion_larga, ''), '(?i)\s*TRAZABILIDAD EDITORIAL:.*$', '')) = x.md5_antes;
   IF n <> 14 THEN RAISE EXCEPTION 'Guardia de textos: % de 14. No se cambia nada.', n; END IF;
   SELECT count(*) INTO n FROM documentos_requeridos d JOIN becas b USING (id_beca) JOIN d34 x ON x.public_id = b.public_id AND x.documento = d.nombre_documento;
   IF n <> 0 THEN RAISE EXCEPTION 'Guardia de documentos: % ya existen. No se cambia nada.', n; END IF;
