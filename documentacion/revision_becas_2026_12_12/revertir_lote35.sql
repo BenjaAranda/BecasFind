@@ -1,4 +1,4 @@
--- Quita solo las 24 fichas y las instituciones agregadas en el lote 35, y devuelve las 6 reactivadas a su estado anterior. Se detiene si algún usuario ya guardó una ficha nueva.
+-- Quita solo las 24 fichas y las instituciones agregadas en el lote 35, y devuelve las 7 reactivadas a su estado anterior. Se detiene si algún usuario ya guardó una ficha nueva.
 BEGIN;
 DO $g$ DECLARE n integer; BEGIN
   SELECT (SELECT count(*) FROM becas_favoritas JOIN becas b USING (id_beca) JOIN becas_agregadas_lote35_20261223 USING (public_id))

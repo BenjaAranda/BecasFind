@@ -1,4 +1,4 @@
--- Lote 35 · Agrega 24 becas municipales nuevas y reactiva 6 inactivas que una fuente de 2026 muestra vigentes. No borra fichas.
+-- Lote 35 · Agrega 24 becas municipales nuevas y reactiva 7 inactivas que una fuente de 2026 muestra vigentes. No borra fichas.
 -- Pedido por Benja el 23/12/2026 («publica el PR 62 en producción, continua y reporta situacion actual»). Comparadas con las 792 fichas para no repetir.
 -- Requiere el lote 34 y un pg_dump previo. Detalle: agregadas_lote35.csv. Hay que publicar la API después.
 BEGIN;
@@ -216,9 +216,9 @@ INSERT INTO r35 VALUES
 CREATE TEMP TABLE x35 (public_id uuid PRIMARY KEY, monto text, larga text, url text, periodo text, md5_antes text) ON COMMIT DROP;
 INSERT INTO x35 VALUES
   ('e825b39c-c393-4952-aaa0-4c36120da38d', 'Aporte económico. La fuente de 2026 no publica el monto.', 'BENEFICIO: Aporte económico. La fuente de 2026 no publica el monto.
-REQUISITOS PRINCIPALES: Ser estudiante de Antofagasta; Registro Social de Hogares de hasta 70%; Cumplir los requisitos de la línea a la que postulas.
-LÍMITES: Tiene líneas para educación superior y también por discapacidad, deporte, arte y cultura. Las notas mínimas están en las bases de cada año.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'https://www.municipalidaddeantofagasta.cl/index.php/noticias/4678-becas-municipales-2026-alcanzan-cifra-historica-de-postulaciones-y-amplian-cobertura-a-cerca-de-3-mil-estudiantes', 'Último proceso conocido: hasta el 5 de octubre de 2026, en línea o en la DIDECO. Los resultados se publican en febrero de 2027. Las fechas del próximo proceso no están publicadas.', '9316f815b76b1d88567cd213b747bead'),
+REQUISITOS PRINCIPALES: Ser estudiante de Antofagasta; Registro Social de Hogares de hasta 70%; Promedio de 6,0 o más en el año anterior.
+LÍMITES: También hay líneas por discapacidad, deporte, arte y cultura, con sus propios requisitos. Los documentos se suben en PDF.
+DOCUMENTOS REQUERIDOS: Ver la lista de documentos de la ficha.', 'https://www.municipalidaddeantofagasta.cl/index.php/noticias/4678-becas-municipales-2026-alcanzan-cifra-historica-de-postulaciones-y-amplian-cobertura-a-cerca-de-3-mil-estudiantes', 'Último proceso conocido: del 22 de septiembre al 5 de octubre de 2026, en línea o en la DIDECO. Los resultados se publican en febrero de 2027. Las fechas del próximo proceso no están publicadas.', '9316f815b76b1d88567cd213b747bead'),
   ('56c64afc-2bed-48b1-8354-d536bcbeef39', 'Aporte económico por excelencia académica. La fuente de 2026 no publica el monto.', 'BENEFICIO: Aporte económico por excelencia académica. La fuente de 2026 no publica el monto.
 REQUISITOS PRINCIPALES: Vivir en Calbuco; Si vienes de enseñanza media: promedio de 6,0 o más, de primero a cuarto medio; Si ya estudias: promedio de 5,0 o más y todos los ramos del último semestre aprobados; Estar matriculado en una carrera de al menos dos años, con clases presenciales de lunes a viernes.
 LÍMITES: La municipalidad la llama Beca Excelencia Académica.
@@ -238,9 +238,17 @@ DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'https://portal
   ('d4bfeb79-7b05-45ad-9915-f0bfd75940bc', 'Aporte para gastos como transporte y alimentación. La fuente no publica el monto.', 'BENEFICIO: Aporte para gastos como transporte y alimentación. La fuente no publica el monto.
 REQUISITOS PRINCIPALES: Ser estudiante de educación superior de Olivar.
 LÍMITES: En mayo de 2026 la recibieron 105 estudiantes. La fuente no publica promedio, tramo ni documentos.
-DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'https://www.elrancaguino.cl/2026/05/28/olivar-entrego-105-becas-de-educacion-superior/', 'Las becas de 2026 se entregaron en mayo. Las fechas de postulación no están publicadas; consulta en la municipalidad.', '7cfda8abcb78bc24d4d0a069ae20ee5a');
+DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'https://www.elrancaguino.cl/2026/05/28/olivar-entrego-105-becas-de-educacion-superior/', 'Las becas de 2026 se entregaron en mayo. Las fechas de postulación no están publicadas; consulta en la municipalidad.', '7cfda8abcb78bc24d4d0a069ae20ee5a'),
+  ('2f5f3383-e3df-42ea-9705-757b0c56a15f', 'Incentivo económico. La fuente de 2026 no publica el monto.', 'BENEFICIO: Incentivo económico. La fuente de 2026 no publica el monto.
+REQUISITOS PRINCIPALES: Ser estudiante de educación superior de Paredones; Tener dificultades socioeconómicas.
+LÍMITES: El decreto 4070 de agosto de 2026 aprobó el reglamento de la Beca Municipal Enseñanza Superior 2026. El promedio, el tramo y los documentos están en ese reglamento y en el formulario, enlazados en la página de la municipalidad.
+DOCUMENTOS REQUERIDOS: No especificados en la fuente revisada.', 'https://www.comunaparedones.cl/index.php/noticias/457-beca-municipal-educacion-superior-2026', 'El proceso de 2026 se publicó el 19 de agosto. Las fechas de postulación no están en la página; consulta en la DIDECO de Paredones.', '4a557834e4a29fc9229a73b4e33373cb');
 CREATE TEMP TABLE xd35 (public_id uuid, documento text, obligatorio boolean) ON COMMIT DROP;
 INSERT INTO xd35 VALUES
+  ('e825b39c-c393-4952-aaa0-4c36120da38d', 'Certificado anual de notas del año anterior', true),
+  ('e825b39c-c393-4952-aaa0-4c36120da38d', 'Certificado de alumno regular del año, emitido en el segundo semestre', true),
+  ('e825b39c-c393-4952-aaa0-4c36120da38d', 'Registro Social de Hogares', true),
+  ('e825b39c-c393-4952-aaa0-4c36120da38d', 'Fotocopia de la cédula de identidad vigente del postulante y del apoderado', true),
   ('141e3bc2-0962-4b38-8346-f90376d92bef', 'Certificado de matrícula o contrato de la institución para el año', true);
 CREATE TEMP TABLE xr35 (public_id uuid, rsh integer) ON COMMIT DROP;
 INSERT INTO xr35 VALUES
@@ -248,7 +256,7 @@ INSERT INTO xr35 VALUES
 DO $g$ DECLARE n integer; BEGIN
   -- md5_antes es la huella del texto público: sin la nota interna «TRAZABILIDAD EDITORIAL:», que la base conserva.
   SELECT count(*) INTO n FROM becas b JOIN x35 x USING (public_id) WHERE NOT b.estado_activa AND md5(b.nombre || '|' || regexp_replace(coalesce(b.descripcion_larga,''),'(?i)\s*TRAZABILIDAD EDITORIAL:.*$','')) = x.md5_antes;
-  IF n <> 6 THEN RAISE EXCEPTION 'Guardia de reactivadas: % de 6. No se cambia nada.', n; END IF;
+  IF n <> 7 THEN RAISE EXCEPTION 'Guardia de reactivadas: % de 7. No se cambia nada.', n; END IF;
   SELECT count(*) INTO n FROM documentos_requeridos JOIN becas b USING (id_beca) JOIN x35 USING (public_id);
   IF n <> 0 THEN RAISE EXCEPTION 'Guardia de documentos: % ya existen. No se cambia nada.', n; END IF;
   SELECT count(*) INTO n FROM requisitos_perfil r JOIN becas b USING (id_beca) JOIN xr35 USING (public_id) WHERE r.rsh_maximo_porcentaje IS NULL;
