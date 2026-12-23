@@ -3,6 +3,8 @@
 # https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf
 # IP y CFT: páginas de sedes de Duoc UC, INACAP, AIEP, IP Chile, Santo Tomás y ENAC.
 # Se agregan sedes que esa oferta no incluye: Arturo Prat, Austral, UCSC, Los Lagos, Magallanes y Talca.
+# Lote 30 (23/12/2026): UNIACC, IP San Sebastián, Escuela Moderna de Música, CFT San Agustín y CFT Estatal de Tarapacá, según sus sitios oficiales.
+# IP IACC (100% online) e IPLACEX (principalmente online) quedan fuera a propósito: se estudia desde cualquier región.
 # Una beca sin región propia de estas instituciones aparece en el filtro de región solo en estas regiones.
 # Una institución que no está aquí (Estado, JUNAEB…) se trata como nacional: aparece en todas.
 # Formato: nombre de la institución<TAB>regiones separadas por «|», con el nombre exacto de la tabla regiones.
@@ -61,3 +63,8 @@ AIEP	Antofagasta|Coquimbo|Valparaíso|Metropolitana de Santiago|O'Higgins|Maule|
 Santo Tomás	Arica y Parinacota|Tarapacá|Antofagasta|Atacama|Coquimbo|Valparaíso|Metropolitana de Santiago|O'Higgins|Maule|Ñuble|Biobío|La Araucanía|Los Ríos|Los Lagos|Magallanes
 CFT ENAC	Metropolitana de Santiago
 Instituto Profesional Virginio Gómez	Ñuble|Biobío
+Universidad UNIACC	Metropolitana de Santiago
+Instituto Profesional San Sebastián	Metropolitana de Santiago|Biobío|Los Lagos
+Instituto Profesional Escuela Moderna de Música	Valparaíso|Metropolitana de Santiago
+CFT San Agustín	Maule
+CFT Estatal de Tarapacá	Tarapacá
