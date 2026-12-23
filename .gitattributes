@@ -15,3 +15,5 @@ documentacion/auditoria_corpus/procesados/cierre_vigencia_177_2026_11_01/fuentes
 # Preservar bytes y huellas de las fuentes y el SQL del bloque aplicado de 54.
 documentacion/auditoria_corpus/procesados/resolucion_incertidumbres_150_2026_11_02/fuentes_conservadas/* binary
 documentacion/auditoria_corpus/procesados/resolucion_incertidumbres_150_2026_11_02/*.sql -text whitespace=cr-at-eol
+# Los scripts de datos deben llegar a la base con saltos de línea LF también desde Windows.
+documentacion/revision_becas_2026_12_12/*.sql text eol=lf

@@ -213,6 +213,10 @@ INSERT INTO d32 VALUES
   ('8eb66cf8-fa05-5861-917d-82a96836273c', 'Contrato de trabajo o liquidación de sueldo, con cotizaciones de AFP de máximo 10 días', false),
   ('c7933e56-fe59-5cd7-90ef-876189d373bc', 'Concentración de notas de enseñanza media, original o fotocopia legalizada', false),
   ('c7933e56-fe59-5cd7-90ef-876189d373bc', 'Certificado de título, si postulas con tu nota de estudios superiores', false);
+-- Los lotes 30 y 31 entraron con saltos de línea de Windows (CRLF). Se dejan todos en LF antes de la guardia; el texto visible no cambia.
+UPDATE f32 SET larga = replace(larga, chr(13), '');
+CREATE TABLE becas_saltos_lote32_20261223 AS SELECT public_id, descripcion_larga FROM becas WHERE strpos(descripcion_larga, chr(13)) > 0;
+UPDATE becas SET version = version + 1, descripcion_larga = replace(descripcion_larga, chr(13), '') WHERE strpos(descripcion_larga, chr(13)) > 0;
 DO $g$ DECLARE n integer; BEGIN
   SELECT count(*) INTO n FROM becas b JOIN f32 x USING (public_id) WHERE b.estado_activa AND md5(b.nombre || '|' || coalesce(b.descripcion_larga, '')) = x.md5_antes;
   IF n <> 22 THEN RAISE EXCEPTION 'Guardia de textos: % de 22. No se cambia nada.', n; END IF;
@@ -232,5 +236,5 @@ DO $g$ DECLARE n integer; BEGIN
   SELECT count(*) INTO n FROM documentos_agregados_lote32_20261223;
   IF n <> 105 THEN RAISE EXCEPTION 'Guardia final: % de 105 documentos. No se cambia nada.', n; END IF;
 END $g$;
-SELECT (SELECT count(*) FROM becas_corregidas_lote32_20261223) AS fichas, (SELECT count(*) FROM documentos_agregados_lote32_20261223) AS documentos, (SELECT count(*) FROM becas) AS total;
+SELECT (SELECT count(*) FROM becas_corregidas_lote32_20261223) AS fichas, (SELECT count(*) FROM documentos_agregados_lote32_20261223) AS documentos, (SELECT count(*) FROM becas) AS total, (SELECT count(*) FROM becas_saltos_lote32_20261223) AS saltos;
 ROLLBACK;
