@@ -41,8 +41,8 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
 }
 
 /**
- * Tarjeta de beca al estilo de una tienda. Desde dos columnas comparte cuatro filas con sus vecinas (nombre, estado
- * y tipo, beneficio, fecha), así cada parte queda a la misma altura sin reservar espacio vacío. Su `<li>` debe
+ * Tarjeta de beca al estilo de una tienda. Desde dos columnas comparte cuatro filas con sus vecinas (estado y
+ * nombre, tipo, beneficio, fecha), así cada parte queda a la misma altura sin reservar espacio vacío. Su `<li>` debe
  * llevar `becaCardItem`.
  */
 export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
@@ -52,7 +52,7 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
     <article className="group relative flex h-full flex-col rounded-2xl border border-hairline bg-white px-5 pb-3.5 pt-4 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-0 shadow-[0_1px_2px_rgb(23_55_92/0.05)] transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary-tint hover:shadow-[0_12px_28px_-12px_rgb(26_95_180/0.28)] focus-within:border-secondary motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div>
         <div className="flex h-8 items-center justify-between gap-3">
-          <p className="min-w-0 truncate text-xs font-semibold uppercase tracking-[0.08em] text-secondary">{beca.nombreInstitucion}</p>
+          <EstadoPostulacion beca={beca} />
           {onToggleFavorito && (
             <button
               type="button"
@@ -69,18 +69,16 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
             </button>
           )}
         </div>
-        <h3 className="mt-1.5 text-base font-semibold leading-snug text-ink-deep sm:text-[1.0625rem]">
+        <p className="mt-3 line-clamp-2 text-[0.9375rem] font-semibold uppercase leading-snug tracking-[0.04em] text-secondary">{beca.nombreInstitucion}</p>
+        <h3 className="mt-1 text-base font-semibold leading-snug text-ink-deep sm:text-[1.0625rem]">
           <Link to={href} className={`line-clamp-2 rounded-lg break-words decoration-1 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:text-primary group-hover:underline ${focusRing}`}>{beca.nombre}</Link>
         </h3>
       </div>
 
-      <div className="pt-2.5">
-        <EstadoPostulacion beca={beca} />
-        <p className="mt-2.5 flex min-w-0 items-center gap-2 text-xs text-body">
-          <span className="shrink-0 rounded-md bg-surface-muted px-2 py-0.5 font-medium text-slate-700">{beca.nombreTipoBeca}</span>
-          {region && <span className="truncate"><span className="sr-only">Región: </span>{region}</span>}
-        </p>
-      </div>
+      <p className="flex min-w-0 items-center gap-2 pt-2 text-xs text-body">
+        <span className="shrink-0 rounded-md bg-surface-muted px-2 py-0.5 font-medium text-slate-700">{beca.nombreTipoBeca}</span>
+        {region && <span className="truncate"><span className="sr-only">Región: </span>{region}</span>}
+      </p>
 
       <p className={`mt-3 line-clamp-3 text-sm leading-relaxed ${beca.descripcionCorta ? 'text-ink-deep' : 'text-body'}`}>
         {beca.descripcionCorta || 'Revisa el beneficio en la ficha.'}
