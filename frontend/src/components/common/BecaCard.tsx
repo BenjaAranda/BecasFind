@@ -31,8 +31,8 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
     }
     case 'PROXIMA': return { text: beca.fechaInicioPostulacion ? `Abre el ${formatCalendarDate(beca.fechaInicioPostulacion)}` : 'Abre pronto' };
     case 'CONVOCATORIA_ANUAL': {
-      // Un periodo largo se cortaba a la mitad en móvil; completo se lee en la ficha.
-      const periodo = beca.periodoPostulacion?.trim();
+      // Un periodo largo se cortaba en móvil: se muestra su primera frase si cabe; completo se lee en la ficha.
+      const periodo = beca.periodoPostulacion?.split(/[.;](?:\s|$)|(?<=^No requiere postulación):/)[0].trim();
       return { text: cierre ? `Último cierre: ${formatCalendarDate(cierre)}` : periodo && periodo.length <= 45 ? periodo : 'Revisa las fechas en la ficha' };
     }
     case 'CERRADA': return { text: cierre ? `Cerró el ${formatCalendarDate(cierre)}` : 'Convocatoria cerrada' };
