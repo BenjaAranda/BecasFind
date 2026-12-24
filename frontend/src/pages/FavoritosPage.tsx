@@ -6,7 +6,7 @@ import type { BecaSummary } from '../types';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { buttonLink, buttonPrimary, eyebrow, noticeError } from '../components/ui/styles';
+import { becaCardItem, buttonLink, buttonPrimary, eyebrow, noticeError } from '../components/ui/styles';
 
 interface Removed { beca: BecaSummary; index: number }
 
@@ -80,7 +80,7 @@ export default function FavoritosPage() {
         : loadError ? <div role="alert" className={noticeError}><p>{loadError}</p><button type="button" onClick={() => { setLoading(true); setRetry(value => value + 1); }} className={`${buttonLink} mt-1 text-danger`}>Reintentar</button></div>
         : becas.length ? <>
           <p className="mb-4 text-sm text-body tabular">{becas.length} beca{becas.length === 1 ? '' : 's'} guardada{becas.length === 1 ? '' : 's'}</p>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">{becas.map(b => <li key={b.idBeca}><BecaCard beca={b} href={`/becas/${b.idBeca}`} isFavorito onToggleFavorito={remove} favoritoPending={pending.has(b.idBeca)} /></li>)}</ul>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">{becas.map(b => <li key={b.idBeca} className={becaCardItem}><BecaCard beca={b} href={`/becas/${b.idBeca}`} isFavorito onToggleFavorito={remove} favoritoPending={pending.has(b.idBeca)} /></li>)}</ul>
         </> : <div className="rounded-xl border border-hairline bg-white p-8 text-center sm:p-12">
           <Bookmark size={32} aria-hidden="true" className="mx-auto mb-5 text-secondary" />
           <h2 className="mb-2 text-xl font-semibold text-primary">No tienes becas guardadas</h2>

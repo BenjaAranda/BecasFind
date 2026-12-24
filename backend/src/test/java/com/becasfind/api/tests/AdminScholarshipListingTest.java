@@ -134,6 +134,20 @@ class AdminScholarshipListingTest extends BaseTest {
         }
     }
 
+    /** Sin elegir nada, el panel ordena como «Más relevantes» del explorador; con plazo de cierre, por fecha. */
+    @Test
+    void listingFollowsTheExplorerRelevanceOrder() {
+        for (String query : List.of("", "beca")) {
+            var catalogo = post("/api/becas/catalogo/buscar", null, Map.of("size", 100, "sort", "relevancia", "query", query), Map.class);
+            var publicRows = (List<Map<String, Object>>) ((Map<?, ?>) catalogo.getBody().get("data")).get("content");
+            assertTrue(publicRows.size() > 1);
+            assertEquals(publicRows.stream().map(r -> r.get("idBeca")).toList(),
+                    listing("publicada=true&query=" + query).stream().map(r -> r.get("publicId")).toList());
+        }
+        var closing = listing("cierraEnDias=365").stream().map(r -> (String) r.get("fechaCierrePostulacion")).toList();
+        assertEquals(closing.stream().sorted().toList(), closing);
+    }
+
     /** Cada barra del Dashboard abre el listado filtrado: su número debe ser el mismo que muestra la lista. */
     @Test
     void dashboardCountsMatchTheListing() {

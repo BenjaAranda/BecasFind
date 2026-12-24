@@ -1,5 +1,5 @@
 import type { BecaSummary } from '../../types';
-import { ESTADO_DOTS, ESTADO_LABELS, estadoPostulacion } from '../../utils/estadoPostulacion';
+import { ESTADO_LABELS, estadoPostulacion } from '../../utils/estadoPostulacion';
 
 type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fechaInicioPostulacion' | 'estadoPostulacion' | 'convocatoriaAnual'>;
 
@@ -8,17 +8,16 @@ type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fec
  * rojo apagado ya cerró y gris aún no hay fechas.
  */
 const tones = {
-  ABIERTA: 'bg-open-wash text-open ring-open/30',
-  CONVOCATORIA_ANUAL: 'bg-primary-wash text-primary ring-primary/25',
-  PROXIMA: 'bg-pending-wash text-pending ring-pending/30',
-  CERRADA: 'bg-danger-wash text-danger ring-danger/20',
-  FECHAS_POR_CONFIRMAR: 'bg-surface-muted text-slate-700 ring-slate-400/35',
-  EN_REVISION: 'bg-surface-muted text-slate-700 ring-slate-400/35',
+  ABIERTA: 'border-green-500/20 bg-green-500/5 text-green-700',
+  CONVOCATORIA_ANUAL: 'border-primary/15 bg-primary/8 text-primary',
+  PROXIMA: 'border-yellow-500/35 bg-yellow-400/12 text-yellow-800',
+  CERRADA: 'border-danger/15 bg-danger/8 text-danger',
+  FECHAS_POR_CONFIRMAR: 'border-slate-700/15 bg-slate-700/6 text-slate-700',
+  EN_REVISION: 'border-slate-700/15 bg-slate-700/6 text-slate-700',
 };
 
+/** Etiqueta con fondo y borde casi transparentes del color de su estado. */
 export default function EstadoPostulacion({ beca }: { beca: Fechas }) {
   const state = estadoPostulacion(beca);
-  return <span className={`inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold ring-1 ring-inset ${tones[state]}`}>
-    <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${ESTADO_DOTS[state]}`} />{ESTADO_LABELS[state]}
-  </span>;
+  return <span className={`inline-flex h-7 items-center whitespace-nowrap rounded-2xl border px-2.5 text-[0.8125rem] font-semibold ${tones[state]}`}>{ESTADO_LABELS[state]}</span>;
 }

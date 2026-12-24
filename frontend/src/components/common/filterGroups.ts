@@ -57,10 +57,21 @@ const emptyText: Record<FilterKey, string> = {
 
 /** Orden pedido por Benja; una categoría que no esté aquí va antes de Centro de Formación Técnica, que cierra la lista. */
 const categoryOrder = ['Universidad', 'Instituto Profesional', 'Municipal', 'Organismo Gubernamental'];
-const categoryRank = (nombre: string) => {
+export const categoryRank = (nombre: string) => {
   if (nombre === 'Centro de Formación Técnica') return categoryOrder.length + 1;
   const index = categoryOrder.indexOf(nombre);
   return index < 0 ? categoryOrder.length : index;
+};
+
+/**
+ * Orden de las instituciones, el mismo que entrega el API al explorador: universidades, institutos profesionales,
+ * centros de formación técnica, organismos y, al final, las municipalidades (que solo lista la administración).
+ */
+const institutionOrder = ['Universidad', 'Instituto Profesional', 'Centro de Formación Técnica'];
+export const institutionRank = (categoria = '') => {
+  if (categoria === 'Municipal') return institutionOrder.length + 1;
+  const index = institutionOrder.indexOf(categoria);
+  return index < 0 ? institutionOrder.length : index;
 };
 
 export function filterGroups(options: SearchFilterOptions | undefined, values: FilterValues) {

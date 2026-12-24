@@ -12,7 +12,7 @@ const DASHBOARD = { to: '/admin/dashboard', label: 'Dashboard', icon: ChartColum
 const side = 'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 const sideLink = ({ isActive }: { isActive: boolean }) => `${side} ${isActive ? 'bg-white font-semibold text-primary' : 'text-white hover:bg-white/10'}`;
 const tabLink = ({ isActive }: { isActive: boolean }) => `group flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg text-xs transition-colors ${focusRing} ${isActive ? 'font-semibold text-primary' : 'text-body'}`;
-const topButton = `inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-surface-muted hover:text-primary ${focusRing}`;
+const topButton = `inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors ${focusRing}`;
 
 /** En escritorio, barra lateral; en móvil, encabezado delgado y pestañas abajo, al alcance del pulgar, con el Dashboard primero. */
 export default function AdminLayout() {
@@ -34,14 +34,14 @@ export default function AdminLayout() {
         </nav>
         <div className="space-y-1 border-t border-white/15 p-3">
           <Link to="/explorar" className={sideLink({ isActive: false })}><ArrowLeft aria-hidden="true" className="size-[1.125rem]" />Volver al buscador</Link>
-          <button type="button" onClick={exit} className={`${sideLink({ isActive: false })} cursor-pointer`}><LogOut aria-hidden="true" className="size-[1.125rem]" />Cerrar sesión</button>
+          <button type="button" onClick={exit} className={`${sideLink({ isActive: false })} cursor-pointer`}><LogOut aria-hidden="true" className="size-[1.125rem] text-danger-on-primary" />Cerrar sesión</button>
         </div>
       </aside> : <header className="sticky top-0 z-30 border-b border-hairline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
           <Link to="/" translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.0625rem] font-semibold tracking-tight text-primary ${focusRing}`}><BrandLogo /> BecasFind</Link>
           <div className="-mr-2 flex">
-            <Link to="/explorar" aria-label="Volver al buscador" title="Volver al buscador" className={topButton}><ArrowLeft aria-hidden="true" className="size-5" /></Link>
-            <button type="button" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={exit} className={topButton}><LogOut aria-hidden="true" className="size-5" /></button>
+            <Link to="/explorar" aria-label="Volver al buscador" title="Volver al buscador" className={`${topButton} text-body hover:bg-surface-muted hover:text-primary`}><ArrowLeft aria-hidden="true" className="size-5" /></Link>
+            <button type="button" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={exit} className={`${topButton} text-danger hover:bg-danger-wash`}><LogOut aria-hidden="true" className="size-5" /></button>
           </div>
         </div>
       </header>}

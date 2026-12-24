@@ -11,7 +11,7 @@ import FilterSheet, { type SheetTab } from '../components/common/FilterSheet';
 import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
-import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { becaCardItem, buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import Select from '../components/ui/Select';
 import Pagination from '../components/ui/Pagination';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -441,7 +441,7 @@ export default function SearchPage() {
               <>
                 <ul className={gridClass}>
                   {becas.map((beca) => (
-                    <li key={beca.idBeca}>
+                    <li key={beca.idBeca} className={becaCardItem}>
                       <BecaCard beca={beca} href={`/becas/${beca.idBeca}`} isFavorito={favIds.has(beca.idBeca)}
                         favoritoPending={pendingFavorites.has(beca.idBeca)} onToggleFavorito={isAuthenticated ? handleToggleFavorito : undefined} />
                     </li>
@@ -457,7 +457,7 @@ export default function SearchPage() {
                     <li><strong className="font-medium text-ink-deep">Postulación abierta:</strong> plazo vigente acreditado en la fuente oficial.</li>
                     <li><strong className="font-medium text-ink-deep">Disponible todos los años:</strong> se convoca cada año, pero solo se postula en ciertos plazos.</li>
                     <li><strong className="font-medium text-ink-deep">Fechas por confirmar:</strong> el calendario no está acreditado; no significa que la beca se haya descartado.</li>
-                    <li><strong className="font-medium text-ink-deep">Convocatoria cerrada:</strong> muestra sus fechas para identificar el proceso anterior.</li>
+                    <li><strong className="font-medium text-ink-deep">Cerrada:</strong> muestra sus fechas para identificar el proceso anterior.</li>
                     <li>Cada ficha muestra su fuente oficial. Revisa siempre los requisitos ahí antes de postular.</li>
                   </ul>
                 </details>}

@@ -27,7 +27,7 @@ test('CP-62: detalle identifica una beca vencida', async ({ page }) => {
   } } }));
   await page.goto('/becas/00000000-0000-4000-8000-000000000006');
   await expect(page.getByRole('heading', { name: beca.nombre, exact: true })).toBeVisible();
-  await expect(page.getByText('Convocatoria cerrada', { exact: true })).toBeVisible();
+  await expect(page.getByText('Cerrada', { exact: true })).toBeVisible();
   await expect(page.getByText('Vigente', { exact: true })).toHaveCount(0);
   await expect(page.getByText('1 de marzo de 2024', { exact: true })).toBeVisible();
 });

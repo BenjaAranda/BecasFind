@@ -25,6 +25,8 @@
   --color-pending-wash: #fffbeb;
   --color-danger: #991b1b;
   --color-danger-wash: #fef2f2;
+  /* Rojo para iconos sobre la barra azul: el normal no se distingue ahí (este da 3:1). */
+  --color-danger-on-primary: #ff9494;
 
   /* Bandera de Chile: solo para la bandera y el acento tricolor de la portada. */
   --color-chile-blue: #0039a6;

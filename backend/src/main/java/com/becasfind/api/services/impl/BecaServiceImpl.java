@@ -283,7 +283,11 @@ public class BecaServiceImpl implements BecaService {
         if (filtro.activa() != null) {
             spec = spec.and((root, query, cb) -> cb.equal(root.get("estadoActiva"), filtro.activa()));
         }
-        Pageable sorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), parseSort("fechaAsc"));
+        // El mismo orden «Más relevantes» del explorador; al filtrar por cierre, primero lo que vence antes.
+        boolean porCierre = filtro.cierraEnDias() != null;
+        if (!porCierre) spec = spec.and(BecaSpecifications.orderByRelevance(prioridadesInstituciones(), hoy, filtro.query()));
+        Pageable sorted = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
+                porCierre ? parseSort("fechaAsc") : Sort.unsorted());
         return becaRepository.findAll(spec, sorted).map(beca -> {
             BecaDTO dto = toBecaDTO(beca);
             dto.setPublicada(catalogoPublico.publicada(beca.getPublicId(), beca.getEstadoActiva(),
