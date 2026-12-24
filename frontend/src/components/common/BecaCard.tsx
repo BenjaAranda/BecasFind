@@ -30,7 +30,11 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
       return { text: `Cierra el ${days <= 14 ? fecha.replace(/ de \d{4}$/, '') : fecha}`, urgent: days <= 14 ? (days <= 0 ? 'Cierra hoy' : days === 1 ? 'Queda 1 día' : `Quedan ${days} días`) : undefined };
     }
     case 'PROXIMA': return { text: beca.fechaInicioPostulacion ? `Abre el ${formatCalendarDate(beca.fechaInicioPostulacion)}` : 'Abre pronto' };
-    case 'CONVOCATORIA_ANUAL': return { text: cierre ? `Último cierre: ${formatCalendarDate(cierre)}` : beca.periodoPostulacion || 'Se convoca cada año' };
+    case 'CONVOCATORIA_ANUAL': {
+      // Un periodo largo se cortaba a la mitad en móvil; completo se lee en la ficha.
+      const periodo = beca.periodoPostulacion?.trim();
+      return { text: cierre ? `Último cierre: ${formatCalendarDate(cierre)}` : periodo && periodo.length <= 45 ? periodo : 'Revisa las fechas en la ficha' };
+    }
     case 'CERRADA': return { text: cierre ? `Cerró el ${formatCalendarDate(cierre)}` : 'Convocatoria cerrada' };
     default: return { text: 'Revisa el calendario en la ficha' };
   }
