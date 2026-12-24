@@ -8,6 +8,7 @@ import AdminHeader from '../../components/admin/AdminHeader';
 import BecasFilterPanel from '../../components/admin/BecasFilterPanel';
 import BecasFilterSheet from '../../components/admin/BecasFilterSheet';
 import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
+import { categoryRank, institutionRank } from '../../components/common/filterGroups';
 import EstadoPostulacion from '../../components/common/EstadoPostulacion';
 import Pagination from '../../components/ui/Pagination';
 import { buttonDanger, buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, iconButton, noticeError, panel } from '../../components/ui/styles';
@@ -135,14 +136,16 @@ export default function AdminBecasPage() {
   }, [needsCatalogs, catalogStatus]);
 
   const options = useMemo(() => {
-    const byName = (list: { value: string; label: string }[]) => list.sort((a, b) => a.label.localeCompare(b.label, 'es'));
+    // Mismo orden que los filtros del explorador: categorías e instituciones por tipo, y el resto por nombre.
+    const sorted = <T extends { nombre: string }>(list: T[], rank: (item: T) => number = () => 0) =>
+      [...list].sort((a, b) => rank(a) - rank(b) || a.nombre.localeCompare(b.nombre, 'es'));
     return {
       ...FIXED_OPTIONS,
-      cat: byName(catalogs.categorias.map(c => ({ value: String(c.idTipoInst), label: c.nombre === 'Municipal' ? 'Municipalidades' : c.nombre }))),
-      inst: byName(catalogs.instituciones.filter(i => !state.cat || String(i.tipoInstitucion?.idTipoInst) === state.cat)
-        .map(i => ({ value: String(i.idInstitucion), label: i.nombre }))),
-      tipo: byName(catalogs.tipos.map(t => ({ value: String(t.idTipoBeca), label: t.nombre }))),
-      region: byName(catalogs.regiones.map(r => ({ value: String(r.idRegion), label: r.nombre }))),
+      cat: sorted(catalogs.categorias, c => categoryRank(c.nombre)).map(c => ({ value: String(c.idTipoInst), label: c.nombre === 'Municipal' ? 'Municipalidades' : c.nombre })),
+      inst: sorted(catalogs.instituciones.filter(i => !state.cat || String(i.tipoInstitucion?.idTipoInst) === state.cat), i => institutionRank(i.tipoInstitucion?.nombre))
+        .map(i => ({ value: String(i.idInstitucion), label: i.nombre })),
+      tipo: sorted(catalogs.tipos).map(t => ({ value: String(t.idTipoBeca), label: t.nombre })),
+      region: sorted(catalogs.regiones).map(r => ({ value: String(r.idRegion), label: r.nombre })),
     };
   }, [catalogs, state.cat]);
 

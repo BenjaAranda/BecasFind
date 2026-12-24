@@ -238,3 +238,20 @@ for (const width of [360, 768, 1024, 1280]) {
     }
   });
 }
+
+test('las opciones de los filtros siguen el orden del explorador', async ({ page }) => {
+  await panel(page);
+  const categorias = ['Centro de Formación Técnica', 'Instituto Profesional', 'Municipal', 'Organismo Gubernamental', 'Universidad'].map((nombre, i) => ({ idTipoInst: i + 1, nombre }));
+  await page.route('**/api/tipos-institucion', route => route.fulfill({ json: { status: 200, data: categorias } }));
+  await page.route('**/api/instituciones', route => route.fulfill({ json: { status: 200, data: [['CFT A', 0], ['Instituto B', 1], ['Municipalidad C', 2], ['Organismo D', 3], ['Universidad Z', 4], ['Universidad E', 4]]
+    .map(([nombre, tipo], i) => ({ idInstitucion: i + 1, nombre, tipoInstitucion: categorias[tipo as number] })) } }));
+  await page.goto('/admin/becas');
+  await page.getByRole('button', { name: 'Filtros', exact: true }).click();
+  const options = async (name: string, expected: string[]) => {
+    await page.getByRole('combobox', { name }).click();
+    await expect(page.getByRole('option')).toHaveText(expected);
+    await page.keyboard.press('Escape');
+  };
+  await options('Categoría', ['Todas', 'Universidad', 'Instituto Profesional', 'Municipalidades', 'Organismo Gubernamental', 'Centro de Formación Técnica']);
+  await options('Institución', ['Todas', 'Universidad E', 'Universidad Z', 'Instituto B', 'CFT A', 'Organismo D', 'Municipalidad C']);
+});

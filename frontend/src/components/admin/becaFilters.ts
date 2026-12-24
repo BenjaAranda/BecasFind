@@ -5,7 +5,7 @@ export const PAGE_SIZES = [25, 50, 100];
 const DEFAULT_SIZE = 50;
 
 /** Filtros del listado, con los mismos nombres que llevan en la URL; '' no filtra. */
-export const FILTER_KEYS = ['estado', 'publicada', 'activa', 'cierre', 'cat', 'inst', 'tipo', 'region', 'falta'] as const;
+export const FILTER_KEYS = ['estado', 'publicada', 'activa', 'cierre', 'region', 'cat', 'inst', 'tipo', 'falta'] as const;
 export type FilterKey = typeof FILTER_KEYS[number];
 export type ListState = Record<FilterKey | 'q', string> & { page: number; size: number };
 
