@@ -134,7 +134,7 @@ test('fecha de cierre no cambia de día y permanece vigente hoy en Chile', async
   await page.clock.setFixedTime(new Date('2030-01-02T01:00:00Z'));
   await page.route('**/api/becas/**buscar', route => route.fulfill({ json: response('Cierra hoy', '2030-01-01') }));
   await page.goto('/explorar');
-  await expect(page.getByText('Cierra el 1 ene 2030', { exact: true })).toBeVisible();
+  await expect(page.getByText('Cierra el 1 de enero de 2030', { exact: true })).toBeVisible();
   await expect(page.getByText('Convocatoria cerrada', { exact: true })).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2030-01-02T12:00:00Z'));
   await page.getByRole('button', { name: 'Buscar' }).click();
