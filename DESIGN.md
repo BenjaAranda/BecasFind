@@ -32,7 +32,7 @@ typography:
   body: "text-sm/base, leading-relaxed, color body o ink-deep"
   eyebrow: "text-xs, semibold, mayúsculas, tracking 0.16em, color secondary"
   numbers: "utilidad .tabular (cifras tabulares) en conteos, fechas y montos"
-radius: "rounded-lg (8px) en botones y campos, rounded-2xl (16px) en tarjetas de beca, secciones y hoja de filtros, rounded-md en la etiqueta de estado, rounded-full en chips y favorito"
+radius: "rounded-lg (8px) en botones y campos, rounded-2xl (16px) en tarjetas de beca, secciones y hoja de filtros, rounded-2xl también en la etiqueta de estado, rounded-full en chips y favorito"
 spacing: "escala Tailwind; tarjetas p-5/p-6, secciones py-10/py-16"
 shadows: "muy leves: 0 1px 2px en tarjetas y botón principal; al pasar el cursor la tarjeta sube con una sombra difusa"
 ---
@@ -74,7 +74,7 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 - **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`, `buttonOnDark` (sobre azul). Alto mínimo 44 px. Foco visible con `focusRing`.
 - **Campos**: `fieldLabel`, `fieldInput`, `fieldHelp`. Los números decimales usan `type="text" inputMode="decimal"` y aceptan coma o punto.
 - **Tarjeta de beca** (`BecaCard`): sin imagen ni icono. Arriba el estado y el favorito; luego la institución como «marca» (15 px, mayúsculas, hasta 2 líneas), el nombre, tipo y región, la descripción corta (el beneficio, 3 líneas como máximo) en lugar del monto, y abajo el cierre. No lleva botón «Ver beca»: toda la tarjeta abre la ficha. El título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
-- **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha, favoritos y panel. Etiqueta con fondo y borde casi transparentes (8 % y 15 %) del color del estado, sin punto. Nombres: Abierta, Disponible todos los años, Próxima a abrir, Cerrada, Fechas por confirmar, Información en revisión.
+- **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha, favoritos y panel. Etiqueta con fondo y borde casi transparentes del color del estado, sin punto, y las mismas esquinas que la tarjeta. Verde claro (abierta) y amarillo (próxima). Nombres: Abierta, Disponible todos los años, Próxima convocatoria, Cerrada, Fechas por confirmar, Información en revisión.
 - **Avisos**: `noticeInfo` y `noticeError`. Un error de carga nunca aparece junto al estado vacío.
 - **Favoritos**: quitar uno ofrece «Deshacer».
 

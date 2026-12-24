@@ -8,9 +8,9 @@ type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fec
  * rojo apagado ya cerró y gris aún no hay fechas.
  */
 const tones = {
-  ABIERTA: 'border-open/15 bg-open/8 text-open',
+  ABIERTA: 'border-green-500/25 bg-green-500/8 text-green-700',
   CONVOCATORIA_ANUAL: 'border-primary/15 bg-primary/8 text-primary',
-  PROXIMA: 'border-pending/15 bg-pending/8 text-pending',
+  PROXIMA: 'border-yellow-500/45 bg-yellow-400/20 text-yellow-800',
   CERRADA: 'border-danger/15 bg-danger/8 text-danger',
   FECHAS_POR_CONFIRMAR: 'border-slate-700/15 bg-slate-700/6 text-slate-700',
   EN_REVISION: 'border-slate-700/15 bg-slate-700/6 text-slate-700',
@@ -19,5 +19,5 @@ const tones = {
 /** Etiqueta con fondo y borde casi transparentes del color de su estado. */
 export default function EstadoPostulacion({ beca }: { beca: Fechas }) {
   const state = estadoPostulacion(beca);
-  return <span className={`inline-flex h-7 items-center whitespace-nowrap rounded-md border px-2 text-[0.8125rem] font-semibold ${tones[state]}`}>{ESTADO_LABELS[state]}</span>;
+  return <span className={`inline-flex h-7 items-center whitespace-nowrap rounded-2xl border px-2.5 text-[0.8125rem] font-semibold ${tones[state]}`}>{ESTADO_LABELS[state]}</span>;
 }
