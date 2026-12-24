@@ -91,7 +91,9 @@ test('filtros, páginas y cantidad consultan el listado y quedan en la URL', asy
   const filtros = page.getByRole('group', { name: 'Filtros de becas' });
   await filtros.getByRole('button', { name: 'Todos los años' }).click();
   await expect(filtros.getByRole('button', { name: 'Todos los años' })).toHaveAttribute('aria-pressed', 'true');
-  await filtros.getByRole('radio', { name: 'No publicadas' }).check({ force: true });
+  // Se presiona el texto visible, como una persona: el radio va oculto y Firefox no recibe el clic en su píxel.
+  await filtros.getByText('No publicadas', { exact: true }).click();
+  await expect(filtros.getByRole('radio', { name: 'No publicadas' })).toBeChecked();
   await expect.poll(last).toEqual({ page: '0', size: '25', estado: 'CONVOCATORIA_ANUAL', publicada: 'false' });
   await choose(page, 'Institución', 'Universidad de prueba');
   await expect.poll(last).toMatchObject({ idInstitucion: '5' });
@@ -107,7 +109,7 @@ test('filtros, páginas y cantidad consultan el listado y quedan en la URL', asy
   // Volver a presionar un estado lo quita; los plazos y los datos que faltan también consultan el listado.
   await toggle.or(page.getByRole('button', { name: /^Filtros, / })).click();
   await filtros.getByRole('button', { name: 'Todos los años' }).click();
-  await filtros.getByRole('radio', { name: '30 días' }).check({ force: true });
+  await filtros.getByText('30 días', { exact: true }).click();
   await filtros.getByRole('button', { name: 'Sin monto' }).click();
   await expect.poll(last).toEqual({ page: '0', size: '25', publicada: 'false', cierraEnDias: '30', falta: 'MONTO' });
 
