@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Bookmark, CalendarDays, ChevronRight } from 'lucide-react';
+import { Bookmark, CalendarDays } from 'lucide-react';
 import { estadoPostulacion } from '../../utils/estadoPostulacion';
 import { type BecaSummary } from '../../types';
 import { formatCalendarDate, todayInChile } from '../../utils/dates';
@@ -36,7 +36,7 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
 
 /**
  * Tarjeta de beca al estilo de una tienda. Desde dos columnas, todas tienen las mismas filas y alturas reservadas
- * (estado, institución, nombre en 2 líneas, tipo, beneficio en 3 líneas, fecha y botón), así en una misma fila
+ * (estado, institución, nombre en 2 líneas, tipo, beneficio en 3 líneas y fecha), así en una misma fila
  * cada parte queda a la misma altura aunque el texto sea más corto.
  */
 export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, favoritoPending }: BecaCardProps) {
@@ -84,10 +84,6 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
           </p>
           {fecha.urgent && <span className="shrink-0 rounded-full bg-pending-wash px-2 py-0.5 font-semibold text-pending">{fecha.urgent}</span>}
         </div>
-        {/* Parece botón de tienda, pero el clic lo recibe el enlace del título que cubre la tarjeta. */}
-        <span aria-hidden="true" className="mt-4 flex min-h-10 items-center justify-center gap-1 rounded-xl border border-primary/25 bg-primary-wash text-sm font-semibold text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-          Ver beca <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-        </span>
       </div>
     </article>
   );

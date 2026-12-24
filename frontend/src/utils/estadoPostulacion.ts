@@ -4,7 +4,7 @@ import { todayInChile } from './dates';
 export type Estado = 'ABIERTA' | 'CERRADA' | 'PROXIMA' | 'CONVOCATORIA_ANUAL' | 'FECHAS_POR_CONFIRMAR' | 'EN_REVISION';
 type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fechaInicioPostulacion' | 'estadoPostulacion' | 'convocatoriaAnual'>;
 
-export const ESTADO_LABELS: Record<Estado, string> = { ABIERTA: 'Postulación abierta', CERRADA: 'Convocatoria cerrada', PROXIMA: 'Próxima convocatoria', CONVOCATORIA_ANUAL: 'Disponible todos los años', FECHAS_POR_CONFIRMAR: 'Fechas por confirmar', EN_REVISION: 'Información en revisión' };
+export const ESTADO_LABELS: Record<Estado, string> = { ABIERTA: 'Abierta', CERRADA: 'Cerrada', PROXIMA: 'Próxima a abrir', CONVOCATORIA_ANUAL: 'Disponible todos los años', FECHAS_POR_CONFIRMAR: 'Fechas por confirmar', EN_REVISION: 'Información en revisión' };
 /** Punto de color lleno de cada estado, para leerse de lejos. */
 export const ESTADO_DOTS: Record<Estado, string> = {
   ABIERTA: 'bg-green-600', CONVOCATORIA_ANUAL: 'bg-primary', PROXIMA: 'bg-amber-500',
