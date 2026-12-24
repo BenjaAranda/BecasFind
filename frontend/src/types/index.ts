@@ -173,14 +173,17 @@ export interface ImportResult {
 
 export interface AdminBecaSummary extends Omit<BecaSummary, "idBeca"> { idBeca: number; publicId: string; version?: number;
   /** Si la beca aparece hoy en el explorador público. */
-  publicada?: boolean }
+  publicada?: boolean;
+  /** Por qué la ficha se ve solo en este panel. */
+  informacion?: InformacionFicha; motivoInformacion?: string }
 export interface AdminBecaDetail extends Omit<BecaDetail, "idBeca"> { idBeca: number; version?: number }
 
 type EstadoBeca = NonNullable<BecaSummary['estadoPostulacion']>;
 export interface AdminBecaFilters {
   query?: string; estado?: string; publicada?: boolean; activa?: boolean; cierraEnDias?: number;
-  regionId?: number; idTipoBeca?: number; idInstitucion?: number; idTipoInstitucion?: number; falta?: string;
+  regionId?: number; idTipoBeca?: number; idInstitucion?: number; idTipoInstitucion?: number; falta?: string; informacion?: string;
 }
+export type InformacionFicha = 'POR_COMPLETAR' | 'INSUFICIENTE';
 export type DatoFaltante = 'CIERRE' | 'MONTO' | 'ENLACE' | 'DESCRIPCION';
 export interface ConteoAdmin { id: number; nombre: string; total: number }
 export interface AdminBecasResumen {

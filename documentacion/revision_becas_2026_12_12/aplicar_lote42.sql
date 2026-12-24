@@ -1,5 +1,5 @@
 -- Lote 42 · Reescribe las 863 fichas públicas en lenguaje para estudiantes, completa RSH, NEM y PAES en «Requisitos del perfil»
--- y saca 82 fichas «mayormente incompletas e irrelevantes», que se desactivan y salen del explorador. No borra fichas.
+-- y saca 82 fichas sin información fundamental, que se desactivan y quedan solo en el panel de administración. No borra fichas.
 -- Pedido por Benja el 24/12/2026. El texto anterior queda guardado como trazabilidad interna, que el API no publica.
 -- Requiere el lote 41 y un pg_dump previo. Hay que publicar la API y la web después.
 BEGIN;

@@ -275,6 +275,11 @@ public class BecaServiceImpl implements BecaService {
             var publicas = visibility(false, false);
             spec = spec.and(filtro.publicada() ? publicas : noCumple(publicas));
         }
+        if (filtro.informacion() != null) {
+            // Si la ficha ya se completó y volvió al explorador, deja de contar como apartada.
+            var apartadas = catalogoPublico.apartadas(filtro.informacion());
+            spec = spec.and((root, query, cb) -> root.get("publicId").in(apartadas)).and(noCumple(visibility(false, false)));
+        }
         if (filtro.activa() != null) {
             spec = spec.and((root, query, cb) -> cb.equal(root.get("estadoActiva"), filtro.activa()));
         }
@@ -283,6 +288,11 @@ public class BecaServiceImpl implements BecaService {
             BecaDTO dto = toBecaDTO(beca);
             dto.setPublicada(catalogoPublico.publicada(beca.getPublicId(), beca.getEstadoActiva(),
                     beca.getFechaCierrePostulacion(), hoy));
+            var apartada = catalogoPublico.apartada(beca.getPublicId());
+            if (apartada != null && !dto.getPublicada()) {
+                dto.setInformacion(apartada.informacion());
+                dto.setMotivoInformacion(apartada.motivo());
+            }
             return dto;
         });
     }
