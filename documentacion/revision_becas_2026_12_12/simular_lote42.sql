@@ -1,6 +1,6 @@
 -- Simulación: hace lo mismo que aplicar_lote42.sql y al final deshace todo.
 -- Lote 42 · Reescribe las 863 fichas públicas en lenguaje para estudiantes, completa RSH, NEM y PAES en «Requisitos del perfil»
--- y clasifica 82 fichas como «mayormente incompletas e irrelevantes». No borra ni oculta fichas.
+-- y saca 82 fichas «mayormente incompletas e irrelevantes», que se desactivan y salen del explorador. No borra fichas.
 -- Pedido por Benja el 24/12/2026. El texto anterior queda guardado como trazabilidad interna, que el API no publica.
 -- Requiere el lote 41 y un pg_dump previo. Hay que publicar la API y la web después.
 BEGIN;
@@ -2390,11 +2390,12 @@ DO $g$ DECLARE malas text; cuantas int; BEGIN
     btrim(regexp_replace(coalesce(b.descripcion_larga,''), '(?i)\s*TRAZABILIDAD EDITORIAL:.*$', ''), E' \t\r\n')));
   IF cuantas > 0 THEN RAISE EXCEPTION '% fichas no existen o cambiaron desde la revisión: %', cuantas, left(malas, 600); END IF;
 END $g$;
-CREATE TABLE becas_corregidas_lote42_20261224 AS SELECT b.public_id, b.nombre, b.descripcion_corta, b.descripcion_larga, b.monto_cobertura, b.periodo_postulacion FROM becas b JOIN x42 USING (public_id);
+CREATE TABLE becas_corregidas_lote42_20261224 AS SELECT b.public_id, b.nombre, b.descripcion_corta, b.descripcion_larga, b.monto_cobertura, b.periodo_postulacion, b.estado_activa FROM becas b JOIN x42 USING (public_id);
 CREATE TABLE requisitos_corregidos_lote42_20261224 AS SELECT b.public_id, r.id_requisito, r.rsh_maximo_porcentaje, r.nem_minimo, r.paes_minimo, r.es_para_primer_anio, r.es_para_curso_superior
   FROM x42 JOIN becas b USING (public_id) LEFT JOIN requisitos_perfil r USING (id_beca);
 CREATE TABLE becas_incompletas_lote42_20261224 AS SELECT public_id, incompleta AS motivo FROM x42 WHERE incompleta IS NOT NULL;
 UPDATE becas b SET version = b.version + 1, nombre = x.nombre, descripcion_corta = x.corta, monto_cobertura = x.monto, periodo_postulacion = x.periodo,
+  estado_activa = b.estado_activa AND x.incompleta IS NULL,
   descripcion_larga = x.larga || E'\n\nTRAZABILIDAD EDITORIAL:\nTexto anterior al lote 42.\n' || coalesce(b.descripcion_larga, '')
   FROM x42 x WHERE b.public_id = x.public_id;
 INSERT INTO requisitos_perfil (id_requisito, id_beca, rsh_maximo_porcentaje, nem_minimo, paes_minimo, es_para_primer_anio, es_para_curso_superior)
@@ -2407,9 +2408,10 @@ DO $g$ BEGIN
     OR (SELECT count(*) FROM x42 x JOIN becas b USING (public_id) JOIN requisitos_perfil r USING (id_beca)
         WHERE b.nombre = x.nombre AND b.monto_cobertura = x.monto AND split_part(b.descripcion_larga, E'\n\nTRAZABILIDAD EDITORIAL:', 1) = x.larga
           AND r.rsh_maximo_porcentaje IS NOT DISTINCT FROM x.rsh AND r.nem_minimo IS NOT DISTINCT FROM x.nem AND r.paes_minimo IS NOT DISTINCT FROM x.paes) <> 863
+    OR EXISTS (SELECT 1 FROM x42 JOIN becas b USING (public_id) WHERE x42.incompleta IS NOT NULL AND b.estado_activa)
   THEN RAISE EXCEPTION 'El resultado no es el esperado. No se cambia nada.'; END IF;
 END $g$;
 SELECT (SELECT count(*) FROM becas_corregidas_lote42_20261224) AS corregidas,
   (SELECT count(*) FROM x42 WHERE rsh IS NOT NULL) AS con_rsh, (SELECT count(*) FROM x42 WHERE nem IS NOT NULL) AS con_nem, (SELECT count(*) FROM x42 WHERE paes IS NOT NULL) AS con_paes,
-  (SELECT count(*) FROM becas_incompletas_lote42_20261224) AS incompletas, (SELECT count(*) FROM becas) AS filas;
+  (SELECT count(*) FROM becas_incompletas_lote42_20261224) AS incompletas, (SELECT count(*) FROM becas_corregidas_lote42_20261224 a JOIN becas b USING (public_id) WHERE a.estado_activa AND NOT b.estado_activa) AS desactivadas, (SELECT count(*) FROM becas) AS filas;
 ROLLBACK;
