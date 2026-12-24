@@ -131,23 +131,57 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('en móvil, bajar oculta menú, buscador y filtros; subir los muestra de nuevo', async ({ page }) => {
+test('en móvil el menú queda fijo y el buscador con los filtros se mueve al ritmo del scroll', async ({ page }) => {
   await prepare(page);
   await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: {
     content: Array.from({ length: 12 }, (_, i) => ({ ...summary, idBeca: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`, nombre: `Beca ${i + 1}` })),
     totalElements: 12, totalPages: 1, number: 0 } } }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/explorar');
+  await expect(page.getByText('Beca 12', { exact: true })).toBeAttached();
   const search = page.getByRole('search', { name: 'Buscar becas' });
-  await expect(search).toBeInViewport();
+  const filter = page.getByRole('button', { name: /^Filtrar/ });
+  const top = (target: typeof search) => target.evaluate(element => element.getBoundingClientRect().top);
+  // Espera breve: si algo se moviera solo después del scroll, la medida lo delataría.
+  const scrollBy = async (y: number) => { await page.evaluate(y => window.scrollBy({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(300); };
+  const menuFixed = async () => expect(await top(page.getByRole('banner'))).toBe(0);
+
   // Antes de pasar «N becas encontradas» nada se esconde.
-  await page.evaluate(() => window.scrollBy(0, 40));
-  await page.waitForTimeout(700);
+  await scrollBy(40);
   await expect(search).toBeInViewport();
-  for (let i = 0; i < 6; i++) { await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(100); }
+  await scrollBy(200);
+  const shown = await top(search);
+  expect(shown).toBeGreaterThan(68);
+
+  // Al bajar por los resultados se esconde solo la barra; el menú sigue en pantalla.
+  await scrollBy(1500);
   await expect(search).not.toBeInViewport();
-  await expect(page.getByRole('banner')).not.toBeInViewport();
-  await page.evaluate(() => window.scrollBy(0, -200));
+  await expect(filter).not.toBeInViewport();
+  await menuFixed();
+
+  // Al subir aparece lo mismo que se subió, ni un píxel más, y se queda ahí.
+  const hidden = await top(search);
+  await scrollBy(-30);
+  expect(await top(search) - hidden).toBeCloseTo(30, 0);
+  await scrollBy(-40);
+  expect(await top(search) - hidden).toBeCloseTo(70, 0);
+  await scrollBy(20);
+  expect(await top(search) - hidden).toBeCloseTo(50, 0);
+  await menuFixed();
+  await scrollBy(-300);
+  expect(await top(search)).toBeCloseTo(shown, 0);
+  await expect(filter).toBeInViewport();
+
+  // Volver arriba de un salto la deja completa y en su lugar.
+  await scrollBy(1000);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(search).toBeInViewport();
-  await expect(page.getByRole('button', { name: /^Filtrar/ })).toBeInViewport();
+  await expect(filter).toBeInViewport();
+  await menuFixed();
+
+  // Con teclado, enfocar la barra escondida la muestra completa.
+  await scrollBy(1500);
+  await expect(search).not.toBeInViewport();
+  await page.getByLabel('Buscar', { exact: true }).evaluate((element: HTMLElement) => element.focus({ preventScroll: true }));
+  expect(await top(search)).toBeCloseTo(shown, 0);
 });
