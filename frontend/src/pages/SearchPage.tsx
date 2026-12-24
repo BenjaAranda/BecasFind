@@ -12,7 +12,7 @@ import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { chromeSlide } from '../components/layout/chromeSlide';
-import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { becaCardItem, buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import Select from '../components/ui/Select';
 import Pagination from '../components/ui/Pagination';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -451,7 +451,7 @@ export default function SearchPage() {
               <>
                 <ul className={gridClass}>
                   {becas.map((beca) => (
-                    <li key={beca.idBeca}>
+                    <li key={beca.idBeca} className={becaCardItem}>
                       <BecaCard beca={beca} href={`/becas/${beca.idBeca}`} isFavorito={favIds.has(beca.idBeca)}
                         favoritoPending={pendingFavorites.has(beca.idBeca)} onToggleFavorito={isAuthenticated ? handleToggleFavorito : undefined} />
                     </li>

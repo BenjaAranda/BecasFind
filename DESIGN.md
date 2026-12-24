@@ -73,8 +73,8 @@ Inter Variable autoalojada, sin pedir fuentes a terceros. Títulos en semibold c
 
 - **Botones**: `buttonPrimary` (uno por vista), `buttonSecondary`, `buttonLink`, `buttonOnDark` (sobre azul). Alto mínimo 44 px. Foco visible con `focusRing`.
 - **Campos**: `fieldLabel`, `fieldInput`, `fieldHelp`. Los números decimales usan `type="text" inputMode="decimal"` y aceptan coma o punto.
-- **Tarjeta de beca** (`BecaCard`): sin imagen ni icono. Arriba el estado y el favorito; luego la institución como «marca» (mayúsculas pequeñas), el nombre, tipo y región, la descripción corta (el beneficio, 3 líneas como máximo) en lugar del monto, y abajo el cierre. No lleva botón «Ver beca»: toda la tarjeta abre la ficha. El título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
-- **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha, favoritos y panel. Etiqueta blanca con borde fino, sin punto; el color va solo en el texto. Nombres: Abierta, Disponible todos los años, Próxima a abrir, Cerrada, Fechas por confirmar, Información en revisión.
+- **Tarjeta de beca** (`BecaCard`): sin imagen ni icono. Arriba la institución como «marca» (mayúsculas pequeñas) y el favorito; luego el nombre, el estado debajo, tipo y región, la descripción corta (el beneficio, 3 líneas como máximo) en lugar del monto, y abajo el cierre. No lleva botón «Ver beca»: toda la tarjeta abre la ficha. El título es un enlace real (`<Link>`) que cubre la tarjeta, así Ctrl+clic abre otra pestaña. El favorito es un botón aparte, por encima del enlace.
+- **Estado** (`EstadoPostulacion`): una sola fuente para tarjetas, ficha, favoritos y panel. Etiqueta con fondo suave, borde y texto del color del estado, sin punto. Nombres: Abierta, Disponible todos los años, Próxima a abrir, Cerrada, Fechas por confirmar, Información en revisión.
 - **Avisos**: `noticeInfo` y `noticeError`. Un error de carga nunca aparece junto al estado vacío.
 - **Favoritos**: quitar uno ofrece «Deshacer».
 
