@@ -1,11 +1,12 @@
 import AdminDialog from '../../components/admin/AdminDialog';
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import type { AdminBecaSummary, ImportResult, Institucion, Region, TipoBeca, TipoInstitucion } from '../../types';
 import BecaForm from '../../components/admin/BecaForm';
 import AdminHeader from '../../components/admin/AdminHeader';
 import BecasFilterPanel from '../../components/admin/BecasFilterPanel';
+import BecasFilterSheet from '../../components/admin/BecasFilterSheet';
 import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
 import EstadoPostulacion from '../../components/common/EstadoPostulacion';
 import Pagination from '../../components/ui/Pagination';
@@ -78,6 +79,7 @@ export default function AdminBecasPage() {
   const results = useRef<HTMLDivElement>(null);
   const typing = useRef(false);
   const isWide = useMediaQuery('(min-width: 48rem)');
+  const desktop = useMediaQuery('(min-width: 64rem)');
 
   useEffect(() => {
     let active = true;
@@ -144,6 +146,7 @@ export default function AdminBecasPage() {
     };
   }, [catalogs, state.cat]);
 
+  const closeFilters = useCallback(() => setShowFilters(false), []);
   const reload = () => setRefresh(v => v + 1);
   const applyFilter = (key: FilterKey, value: string) => setState(current => {
     const next = { ...current, [key]: value, page: 0 };
@@ -256,16 +259,18 @@ export default function AdminBecasPage() {
               onChange={event => { const q = event.target.value; typing.current = Boolean(q); setState(current => ({ ...current, q, page: 0 })); }}
               className={`${fieldInput} min-h-12 pl-11 text-base`} />
           </div>
-          <button type="button" aria-label={chips.length ? `Filtros, ${chips.length} en uso` : "Filtros"} aria-expanded={showFilters} aria-controls={FILTERS_ID} onClick={() => setShowFilters(open => !open)}
+          <button type="button" aria-label={chips.length ? `Filtros, ${chips.length} en uso` : "Filtros"} aria-expanded={showFilters} aria-haspopup={desktop ? undefined : 'dialog'} aria-controls={desktop ? FILTERS_ID : undefined} onClick={() => setShowFilters(open => !open)}
             className={`${buttonSecondary} min-h-12 shrink-0 ${showFilters ? 'border-primary/50 bg-primary-wash' : ''}`}>
             <SlidersHorizontal aria-hidden="true" className="size-4" />Filtros{chips.length > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{chips.length}</span>}
           </button>
         </div>
       </div>
 
-      {showFilters && <BecasFilterPanel id={FILTERS_ID} state={state} options={options} catalogError={catalogStatus === 'error'}
-        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter}
-        resultLabel={`Ver ${formatCount(totalElements)} ${totalElements === 1 ? 'beca' : 'becas'}`} onClose={() => { setShowFilters(false); results.current?.scrollIntoView({ block: 'start' }); }} />}
+      {desktop ? showFilters && <BecasFilterPanel id={FILTERS_ID} state={state} options={options} catalogError={catalogStatus === 'error'}
+        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter} />
+        : <BecasFilterSheet open={showFilters} state={state} options={options} catalogStatus={catalogStatus} activeCount={chips.length}
+          resultsLabel={`Ver ${formatCount(totalElements)} ${totalElements === 1 ? 'beca' : 'becas'}`}
+          onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter} onReset={clearFilters} onClose={closeFilters} />}
 
       <div className="flex min-h-14 flex-wrap items-center gap-2 py-2">
         <p role="status" className="mr-2 text-sm font-medium text-ink-deep tabular">{loading && !becas.length ? 'Cargando becas…' : countLabel}</p>

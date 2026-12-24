@@ -130,6 +130,33 @@ for (const width of [360, 768, 1024]) {
   });
 }
 
+test('en el teléfono los filtros usan la hoja del explorador', async ({ page }) => {
+  const calls = await panel(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin/becas');
+  const open = page.getByRole('button', { name: /^Filtros/ });
+  await open.click();
+  const sheet = page.getByRole('dialog', { name: 'Filtrar becas' });
+  await expect(sheet.getByRole('tab')).toHaveText([/^Región/, /^Categoría/, /^Institución/, /^Tipo de beca/, /^Estado/, /^Explorador público/, /^Ficha/, /^Cierre/, /^Datos que faltan/]);
+  await sheet.getByRole('tab', { name: /^Institución/ }).click();
+  await sheet.getByText('Universidad de prueba', { exact: true }).click();
+  await expect.poll(() => calls.at(-1)).toMatchObject({ idInstitucion: '5' });
+  // Una categoría que no calza suelta la institución, también en la hoja.
+  await sheet.getByRole('tab', { name: /^Categoría/ }).click();
+  await sheet.getByText('Municipalidades', { exact: true }).click();
+  await expect(sheet.getByRole('tab', { name: /^Institución/ })).toContainText('Todas');
+  await sheet.getByRole('tab', { name: /^Estado/ }).click();
+  await sheet.getByText('Postulación abierta', { exact: true }).click();
+  await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', idTipoInstitucion: '2', estado: 'ABIERTA' });
+  await sheet.getByRole('button', { name: 'Ver 230 becas' }).click();
+  await expect(sheet).toHaveCount(0);
+  await page.getByRole('button', { name: 'Filtros, 2 en uso' }).click();
+  await sheet.getByRole('button', { name: 'Reiniciar filtros' }).click();
+  await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50' });
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+});
+
 test('el Dashboard muestra los estados y los gráficos, y cada cifra abre su lista', async ({ page }) => {
   const calls = await panel(page);
   await page.goto('/admin/dashboard');
