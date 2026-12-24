@@ -8,9 +8,9 @@ type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fec
  * rojo apagado ya cerró y gris aún no hay fechas.
  */
 const tones = {
-  ABIERTA: 'border-green-500/25 bg-green-500/8 text-green-700',
+  ABIERTA: 'border-green-500/20 bg-green-500/5 text-green-700',
   CONVOCATORIA_ANUAL: 'border-primary/15 bg-primary/8 text-primary',
-  PROXIMA: 'border-yellow-500/45 bg-yellow-400/20 text-yellow-800',
+  PROXIMA: 'border-yellow-500/35 bg-yellow-400/12 text-yellow-800',
   CERRADA: 'border-danger/15 bg-danger/8 text-danger',
   FECHAS_POR_CONFIRMAR: 'border-slate-700/15 bg-slate-700/6 text-slate-700',
   EN_REVISION: 'border-slate-700/15 bg-slate-700/6 text-slate-700',

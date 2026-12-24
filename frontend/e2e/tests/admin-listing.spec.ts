@@ -61,7 +61,7 @@ test('cada beca muestra su estado específico y si está publicada', async ({ pa
   await panel(page);
   await page.goto('/admin/becas');
   const row = (name: string) => page.getByRole('row').filter({ hasText: name });
-  await expect(row('Beca abierta')).toContainText('Abierta');
+  await expect(row('Beca abierta')).toContainText('Postulación abierta');
   await expect(row('Beca abierta')).toContainText('Cierra el 15-01-2027');
   await expect(row('Beca anual')).toContainText('Disponible todos los años');
   await expect(row('Beca anual').getByText('Publicada', { exact: true })).toBeVisible();
@@ -148,7 +148,7 @@ test('en el teléfono los filtros usan la hoja del explorador', async ({ page })
   await sheet.getByText('Municipalidades', { exact: true }).click();
   await expect(sheet.getByRole('tab', { name: /^Institución/ })).toContainText('Todas');
   await sheet.getByRole('tab', { name: /^Estado/ }).click();
-  await sheet.getByText('Abierta', { exact: true }).click();
+  await sheet.getByText('Postulación abierta', { exact: true }).click();
   await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', idTipoInstitucion: '2', estado: 'ABIERTA' });
   await sheet.getByRole('button', { name: 'Ver 230 becas' }).click();
   await expect(sheet).toHaveCount(0);
@@ -182,7 +182,7 @@ test('el Dashboard muestra los estados y los gráficos, y cada cifra abre su lis
   await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', falta: 'MONTO' });
   await expect(page.getByRole('button', { name: 'Quitar filtro Datos que faltan: Sin monto' })).toBeVisible();
   await page.goBack();
-  await link('Becas por estado', /^Abierta/).click();
+  await link('Becas por estado', /^Postulación abierta/).click();
   await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', estado: 'ABIERTA' });
 });
 

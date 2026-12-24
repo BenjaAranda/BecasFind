@@ -454,7 +454,7 @@ export default function SearchPage() {
                     <ChevronRight aria-hidden="true" className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
                   </summary>
                   <ul className="space-y-1.5 px-4 text-body">
-                    <li><strong className="font-medium text-ink-deep">Abierta:</strong> plazo vigente acreditado en la fuente oficial.</li>
+                    <li><strong className="font-medium text-ink-deep">Postulación abierta:</strong> plazo vigente acreditado en la fuente oficial.</li>
                     <li><strong className="font-medium text-ink-deep">Disponible todos los años:</strong> se convoca cada año, pero solo se postula en ciertos plazos.</li>
                     <li><strong className="font-medium text-ink-deep">Fechas por confirmar:</strong> el calendario no está acreditado; no significa que la beca se haya descartado.</li>
                     <li><strong className="font-medium text-ink-deep">Cerrada:</strong> muestra sus fechas para identificar el proceso anterior.</li>
