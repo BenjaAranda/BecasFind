@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, type ReactNode } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Bookmark, CalendarDays, ChevronRight, ExternalLink, FileText, Gift, History, ListChecks, ShieldAlert, ShieldCheck, TriangleAlert, UserCheck } from 'lucide-react';
+import { ArrowLeft, Bookmark, ExternalLink, FileText, Gift, ListChecks, ShieldAlert, ShieldCheck, TriangleAlert, UserCheck } from 'lucide-react';
 import { ordenarDescripcion } from '../utils/descripcionBeca';
 import EstadoPostulacion from '../components/common/EstadoPostulacion';
 import { estadoPostulacion } from '../utils/estadoPostulacion';
@@ -12,7 +12,7 @@ import type { BecaDetail } from '../types';
 import { formatCalendarDate } from '../utils/dates';
 import { formatNem } from '../utils/numbers';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { buttonLink, buttonPrimary, buttonSecondary, card, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
+import { buttonLink, buttonPrimary, buttonSecondary, card, noticeError, noticeInfo } from '../components/ui/styles';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -52,13 +52,6 @@ function Points({ items }: { items: string[] }) {
       <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-secondary" />{item}
     </li>)}
   </ul>;
-}
-
-const URL_EN_TEXTO = /(https?:\/\/[^\s;]+)/g;
-function TextoConEnlaces({ texto }: { texto: string }) {
-  return <>{texto.split(URL_EN_TEXTO).map((parte, i) => i % 2 === 1
-    ? <a key={i} href={parte} target="_blank" rel="noopener noreferrer" className={`break-all text-primary underline underline-offset-2 ${focusRing}`}>{parte}</a>
-    : parte)}</>;
 }
 
 function LoadingSkeleton() {
@@ -155,7 +148,8 @@ export default function BecaDetailPage() {
   const documentos = beca.documentosRequeridos.length > 0
     ? beca.documentosRequeridos.map(doc => ({ nombre: doc.nombreDocumento, obligatorio: doc.esObligatorio as boolean | null }))
     : descripcion.documentos;
-  const nivel = requisitos ? [requisitos.esParaPrimerAnio && 'Primer año', requisitos.esParaCursoSuperior && 'Curso superior'].filter(Boolean).join(' / ') || 'Sin restricción' : '';
+  const nivel = requisitos ? [requisitos.esParaPrimerAnio && 'Primer año', requisitos.esParaCursoSuperior && 'Curso superior'].filter(Boolean).join(' / ') : '';
+  const tienePerfil = !!requisitos && (requisitos.rshMaximoPorcentaje != null || requisitos.nemMinimo != null || requisitos.paesMinimo != null || nivel !== '');
 
   return (
     <div className="min-h-screen bg-canvas-soft">
@@ -181,8 +175,8 @@ export default function BecaDetailPage() {
           </div>
           {favoritoError && <p role="alert" className={`${noticeError} mt-4`}>{favoritoError}</p>}
 
-          {ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta beca se convoca todos los años, pero solo se postula en ciertos plazos del año.{beca.periodoPostulacion ? ` ${beca.periodoPostulacion}` : ''} Confirma el plazo del próximo proceso en la fuente oficial.</p>}
-          {estado !== 'ABIERTA' && !ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta ficha conserva la información documentada del programa. No acredita una postulación abierta hoy. Revisa el año, los requisitos y los plazos en la fuente oficial.</p>}
+          {ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Esta beca se convoca todos los años, pero solo se postula en ciertos plazos del año.{beca.periodoPostulacion ? ` ${beca.periodoPostulacion}` : ''} Confirma el plazo del próximo proceso en la convocatoria oficial.</p>}
+          {estado !== 'ABIERTA' && !ultimoProceso && <p role="note" className={`${noticeInfo} mt-5`}>Hoy no hay una postulación abierta confirmada. Revisa las fechas y los requisitos en la convocatoria oficial.</p>}
 
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
             <Fact label="Institución">{beca.institucion?.nombre || 'Sin información'}</Fact>
@@ -206,26 +200,11 @@ export default function BecaDetailPage() {
                 <Subsection title="Documentos requeridos" icon={<FileText size={18} />}>
                   {documentos.length > 0
                     ? <ul>{documentos.map((doc, i) => <DocumentItem key={i} nombre={doc.nombre} obligatorio={doc.obligatorio} />)}</ul>
-                    : <p className="text-sm leading-relaxed text-body">La ficha no detalla los documentos. Revísalos en las bases de la convocatoria oficial.</p>}
+                    : <p className="text-sm leading-relaxed text-body">Los documentos no están publicados. Revísalos en la convocatoria oficial.</p>}
                 </Subsection>
-                {descripcion.calendario.length > 0 && <Subsection title="Calendario" icon={<CalendarDays size={18} />}>
-                  <Points items={descripcion.calendario} />
-                </Subsection>}
                 {descripcion.restricciones.length > 0 && <Subsection title="Restricciones y aclaraciones" icon={<TriangleAlert size={18} />}>
                   <Points items={descripcion.restricciones} />
                 </Subsection>}
-                {descripcion.revision.length > 0 && <details className="group border-t border-hairline pt-4">
-                  <summary className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-medium text-primary ${focusRing}`}>
-                    <History size={16} aria-hidden="true" />Notas de la revisión documental
-                    <ChevronRight size={16} aria-hidden="true" className="text-body transition-transform group-open:rotate-90 motion-reduce:transition-none" />
-                  </summary>
-                  <dl className="mt-2 grid gap-3 text-xs leading-relaxed text-body">
-                    {descripcion.revision.map((nota, i) => <div key={i}>
-                      <dt className="font-semibold text-ink-deep">{nota.titulo}</dt>
-                      {nota.texto && <dd className="whitespace-pre-line break-words"><TextoConEnlaces texto={nota.texto} /></dd>}
-                    </div>)}
-                  </dl>
-                </details>}
               </div> : <p className="whitespace-pre-line break-words leading-relaxed text-body">{beca.descripcionLarga}</p>}
             </Section>}
             {!descripcion.estructurada && documentos.length > 0 && <Section title="Documentos requeridos" icon={<FileText size={18} aria-hidden="true" />}>
@@ -233,12 +212,12 @@ export default function BecaDetailPage() {
             </Section>}
           </div>
 
-          {requisitos && <Section title="Requisitos del perfil" icon={<UserCheck size={18} aria-hidden="true" />}>
+          {requisitos && tienePerfil && <Section title="Requisitos del perfil" icon={<UserCheck size={18} aria-hidden="true" />}>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-1">
-              {requisitos.rshMaximoPorcentaje != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">RSH máximo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.rshMaximoPorcentaje}%</dd></div>}
-              {requisitos.nemMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">NEM mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{formatNem(requisitos.nemMinimo)}</dd></div>}
+              {requisitos.rshMaximoPorcentaje != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">RSH máximo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.rshMaximoPorcentaje}%</dd><dd className="text-xs text-body">Registro Social de Hogares</dd></div>}
+              {requisitos.nemMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">NEM mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{formatNem(requisitos.nemMinimo)}</dd><dd className="text-xs text-body">Promedio de enseñanza media</dd></div>}
               {requisitos.paesMinimo != null && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">PAES mínimo</dt><dd className="text-lg font-semibold text-ink-deep tabular">{requisitos.paesMinimo}</dd></div>}
-              <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">Nivel</dt><dd className="text-sm font-semibold text-ink-deep">{nivel}</dd></div>
+              {nivel && <div className="rounded-lg bg-canvas-soft p-3"><dt className="text-xs font-medium text-body">Nivel</dt><dd className="text-sm font-semibold text-ink-deep">{nivel}</dd></div>}
             </dl>
             <p className="mt-4 text-xs leading-relaxed text-body">Cumplir estos datos no garantiza la beca. La institución confirma los requisitos en su convocatoria.</p>
           </Section>}
@@ -248,7 +227,7 @@ export default function BecaDetailPage() {
           <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary"><ShieldCheck size={20} /></span>
           <div className="min-w-0 flex-1">
             <h2 id="verifica-bases" className="font-semibold text-ink-deep">Se recomienda verificar las bases oficiales</h2>
-            <p className="mt-1 text-sm leading-relaxed text-body">Esta ficha resume la información publicada. Antes de postular, confirma requisitos, documentos y plazos en la convocatoria oficial{beca.institucion?.nombre ? ` de ${beca.institucion.nombre}` : ''}.</p>
+            <p className="mt-1 text-sm leading-relaxed text-body">Aquí resumimos la información publicada. Antes de postular, confirma requisitos, documentos y plazos en la convocatoria oficial{beca.institucion?.nombre ? ` de ${beca.institucion.nombre}` : ''}.</p>
           </div>
           {beca.urlOficial
             ? <a href={beca.urlOficial} target="_blank" rel="noopener noreferrer" className={`${buttonSecondary} shrink-0`}>

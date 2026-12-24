@@ -18,9 +18,8 @@ public record PublicBecaDetailDTO(UUID idBeca, String nombre, String descripcion
                 .esParaCursoSuperior(requirements.getEsParaCursoSuperior()).build();
         var documents = b.getDocumentosRequeridos().stream().map(d -> DocumentoRequeridoDTO.builder()
                 .nombreDocumento(d.getNombreDocumento()).esObligatorio(d.getEsObligatorio()).build()).toList();
-        String description = b.getDescripcionLarga() == null ? null
-                : b.getDescripcionLarga().split("(?i)TRAZABILIDAD EDITORIAL:", 2)[0].strip();
-        return new PublicBecaDetailDTO(b.getPublicId(), b.getNombre(), b.getDescripcionCorta(), description,
+        return new PublicBecaDetailDTO(b.getPublicId(), b.getNombre(), b.getDescripcionCorta(),
+                DescripcionPublica.limpiar(b.getDescripcionLarga()),
                 b.getMontoCobertura(), b.getCobertura(), b.getFechaInicioPostulacion(), b.getFechaCierrePostulacion(),
                 b.getUrlOficial(), b.getEstadoActiva(), b.getInstitucion(), b.getTipoBeca(), b.getRegiones(), publicRequirements, documents,
                 b.getEstadoPostulacion() != null ? b.getEstadoPostulacion() : EstadoPostulacion.calcular(b.getEstadoActiva(), b.getConvocatoriaAnual(), b.getFechaInicioPostulacion(), b.getFechaCierrePostulacion()),

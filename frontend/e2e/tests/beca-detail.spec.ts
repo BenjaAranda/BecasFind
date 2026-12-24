@@ -50,3 +50,30 @@ test('detalle ordena la descripción en secciones y recomienda revisar las bases
   await expect(page.getByRole('heading', { name: 'Se recomienda verificar las bases oficiales' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Ir a la convocatoria oficial/ })).toHaveAttribute('href', beca.urlOficial);
 });
+
+test('detalle no muestra notas internas de la revisión ni un perfil vacío', async ({ page }) => {
+  await page.route('**/api/becas/**00000000-0000-4000-8000-000000000008', route => route.fulfill({ json: { data: {
+    ...beca, idBeca: '00000000-0000-4000-8000-000000000008',
+    requisitoPerfil: { rshMaximoPorcentaje: null, nemMinimo: null, paesMinimo: null, esParaPrimerAnio: false, esParaCursoSuperior: false },
+    descripcionLarga: 'BENEFICIO: Aporte anual.\nFUENTE OFICIAL: https://example.com/fuente\nANTECEDENTES CONSERVADOS: dictamen previo.\nTRAZABILIDAD EDITORIAL:\nLÍMITES: nota interna.',
+  } } }));
+  await page.goto('/becas/00000000-0000-4000-8000-000000000008');
+  await expect(page.getByText('Aporte anual')).toBeVisible();
+  for (const interno of [/revisión documental/i, /dictamen previo/i, /nota interna/i, /example\.com\/fuente/, /Sin restricción/]) {
+    await expect(page.getByText(interno)).toHaveCount(0);
+  }
+  await expect(page.getByRole('heading', { name: 'Requisitos del perfil' })).toHaveCount(0);
+});
+
+test('detalle explica RSH y NEM en los requisitos del perfil', async ({ page }) => {
+  await page.route('**/api/becas/**00000000-0000-4000-8000-000000000009', route => route.fulfill({ json: { data: {
+    ...beca, idBeca: '00000000-0000-4000-8000-000000000009',
+    requisitoPerfil: { rshMaximoPorcentaje: 60, nemMinimo: 5.5, paesMinimo: null, esParaPrimerAnio: true, esParaCursoSuperior: true },
+  } } }));
+  await page.goto('/becas/00000000-0000-4000-8000-000000000009');
+  await expect(page.getByRole('heading', { name: 'Requisitos del perfil' })).toBeVisible();
+  await expect(page.getByText('60%', { exact: true })).toBeVisible();
+  await expect(page.getByText('Registro Social de Hogares', { exact: true })).toBeVisible();
+  await expect(page.getByText('Promedio de enseñanza media', { exact: true })).toBeVisible();
+  await expect(page.getByText('Primer año / Curso superior', { exact: true })).toBeVisible();
+});
