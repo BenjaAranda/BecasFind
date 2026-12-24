@@ -103,7 +103,7 @@ test('favorito fallido revierte el estado y bloquea escrituras mientras espera',
   expect(writes).toBe(1);
 });
 
-test('detalle muestra documentos solo opcionales y el menú móvil va siempre a la vista', async ({ page }) => {
+test('detalle muestra documentos solo opcionales y Escape cierra el menú sin salir', async ({ page }) => {
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/becas/00000000-0000-4000-8000-000000000001');
@@ -111,7 +111,10 @@ test('detalle muestra documentos solo opcionales y el menú móvil va siempre a 
   await expect(page.getByRole('listitem')).toHaveCount(2);
   await expect(page.getByRole('listitem').first()).toContainText('Carta de motivación');
   await expect(page.getByRole('listitem').first()).not.toContainText('Certificado de matrícula');
-  await expect(page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Favoritos', exact: true })).toBeInViewport();
+  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/becas\/00000000-0000-4000-8000-000000000001$/);
+  await expect(page.getByRole('button', { name: 'Abrir menú' })).toBeFocused();
   await expect(page.getByRole('link', { name: 'Ver convocatoria oficial' })).toHaveAttribute('href', detail.urlOficial);
 });
 
