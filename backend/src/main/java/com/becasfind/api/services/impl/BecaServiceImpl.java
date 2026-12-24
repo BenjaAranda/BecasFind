@@ -5,6 +5,7 @@ import com.becasfind.api.models.dtos.CoberturaDTO;
 import com.becasfind.api.models.dtos.BecaDetailDTO;
 import com.becasfind.api.models.dtos.BecaRequest;
 import com.becasfind.api.models.dtos.BecaSearchRequest;
+import com.becasfind.api.models.dtos.DatoFaltante;
 import com.becasfind.api.models.dtos.EstadoPostulacion;
 import com.becasfind.api.models.dtos.FiltroAdminBecas;
 import com.becasfind.api.models.dtos.FiltrosBecaDTO;
@@ -268,7 +269,8 @@ public class BecaServiceImpl implements BecaService {
                 .and(regionConSedes(filtro.regionId(), true))
                 .and(BecaSpecifications.hasTipoBeca(filtro.idTipoBeca()))
                 .and(institucionOEquivalentes(filtro.idInstitucion()))
-                .and(BecaSpecifications.hasTipoInstitucion(filtro.idTipoInstitucion()));
+                .and(BecaSpecifications.hasTipoInstitucion(filtro.idTipoInstitucion()))
+                .and(BecaSpecifications.missing(filtro.falta()));
         if (filtro.publicada() != null) {
             var publicas = visibility(false, false);
             spec = spec.and(filtro.publicada() ? publicas : noCumple(publicas));
@@ -296,6 +298,8 @@ public class BecaServiceImpl implements BecaService {
     }
 
     private static final int DIAS_CIERRE_PRONTO = 30;
+    private static final int MESES_CIERRE = 12;
+    private static final int INSTITUCIONES_RESUMEN = 10;
 
     @Override
     @Transactional(readOnly = true)
@@ -304,22 +308,77 @@ public class BecaServiceImpl implements BecaService {
         long publicadas = 0, activas = 0, cierranPronto = 0;
         var porEstado = new java.util.EnumMap<EstadoPostulacion, Long>(EstadoPostulacion.class);
         for (var estado : EstadoPostulacion.values()) porEstado.put(estado, 0L);
-        // Solo las columnas que deciden el estado: son cientos de fichas y las descripciones pesan.
+        // Solo las columnas que se cuentan: son cientos de fichas y las descripciones pesan.
         var filas = entityManager.createQuery("select b.publicId, b.estadoActiva, b.convocatoriaAnual, "
-                + "b.fechaInicioPostulacion, b.fechaCierrePostulacion from Beca b", Tuple.class).getResultList();
+                + "b.fechaInicioPostulacion, b.fechaCierrePostulacion, b.idBeca, t.idTipoBeca, t.nombre, "
+                + "i.idInstitucion, i.nombre, c.idTipoInst, c.nombre from Beca b left join b.tipoBeca t "
+                + "left join b.institucion i left join i.tipoInstitucion c", Tuple.class).getResultList();
+        Map<Long, List<Long>> regionesPropias = new HashMap<>();
+        for (Tuple fila : entityManager.createQuery("select b.idBeca, r.idRegion from Beca b join b.regiones r", Tuple.class).getResultList()) {
+            regionesPropias.computeIfAbsent(fila.get(0, Long.class), id -> new java.util.ArrayList<>()).add(fila.get(1, Long.class));
+        }
+        var regiones = regionRepository.findAll();
+        var porCategoria = new Conteos();
+        var porTipo = new Conteos();
+        var porRegion = new Conteos();
+        var porInstitucion = new Conteos();
+        // Sin becas también se muestra la región: un cero ahí es justo lo que conviene ver.
+        for (var region : regiones) porRegion.sumar(region.getIdRegion(), region.getIdRegion(), region.getNombre(), 0);
+        var cierres = new java.util.LinkedHashMap<java.time.YearMonth, Long>();
+        for (int i = 0; i < MESES_CIERRE; i++) cierres.put(java.time.YearMonth.from(hoy).plusMonths(i), 0L);
         for (Tuple fila : filas) {
             var id = fila.get(0, java.util.UUID.class);
             Boolean activa = fila.get(1, Boolean.class);
             LocalDate cierre = fila.get(4, LocalDate.class);
             if (catalogoPublico.publicada(id, activa, cierre, hoy)) publicadas++;
             if (Boolean.TRUE.equals(activa)) activas++;
-            if (CatalogoPublico.vigente(activa, cierre, hoy) && !cierre.isAfter(hoy.plusDays(DIAS_CIERRE_PRONTO))) cierranPronto++;
+            if (CatalogoPublico.vigente(activa, cierre, hoy)) {
+                if (!cierre.isAfter(hoy.plusDays(DIAS_CIERRE_PRONTO))) cierranPronto++;
+                cierres.computeIfPresent(java.time.YearMonth.from(cierre), (mes, total) -> total + 1);
+            }
             var estado = catalogoPublico.getEnRevision().contains(id) ? EstadoPostulacion.EN_REVISION
                     : EstadoPostulacion.calcular(activa, fila.get(2, Boolean.class), fila.get(3, LocalDate.class), cierre, hoy);
             porEstado.merge(estado, 1L, Long::sum);
+            String institucion = fila.get(9, String.class), categoria = fila.get(11, String.class);
+            porTipo.sumar(fila.get(6, Long.class), fila.get(6, Long.class), fila.get(7, String.class), 1);
+            porCategoria.sumar(fila.get(10, Long.class), fila.get(10, Long.class), categoria, 1);
+            // Los duplicados que solo difieren en tildes cuentan juntos, igual que en el filtro por institución.
+            porInstitucion.sumar(normalizeInstitutionName(institucion), fila.get(8, Long.class), institucion, 1);
+            var propias = regionesPropias.get(fila.get(5, Long.class));
+            for (var region : regiones) {
+                // La misma regla de regionConSedes: sin región propia vale donde hay sede, o en todo el país.
+                boolean ofrecida = propias != null ? propias.contains(region.getIdRegion())
+                        : !"Municipal".equals(categoria) && (!sedesInstituciones.conocida(institucion)
+                                || sedesInstituciones.tieneSedeEn(institucion, region.getNombre()));
+                if (ofrecida) porRegion.sumar(region.getIdRegion(), region.getIdRegion(), region.getNombre(), 1);
+            }
         }
+        var datosFaltantes = new java.util.EnumMap<DatoFaltante, Long>(DatoFaltante.class);
+        for (var dato : DatoFaltante.values()) datosFaltantes.put(dato, becaRepository.count(BecaSpecifications.missing(dato)));
         return new ResumenAdminBecasDTO(filas.size(), publicadas, filas.size() - publicadas, activas,
-                filas.size() - activas, cierranPronto, DIAS_CIERRE_PRONTO, porEstado);
+                filas.size() - activas, cierranPronto, DIAS_CIERRE_PRONTO, porEstado, porCategoria.deMayorAMenor(),
+                porTipo.deMayorAMenor(), porRegion.deMayorAMenor(),
+                porInstitucion.deMayorAMenor().stream().limit(INSTITUCIONES_RESUMEN).toList(),
+                cierres.entrySet().stream().map(mes -> new ResumenAdminBecasDTO.Mes(mes.getKey().toString(), mes.getValue())).toList(),
+                datosFaltantes);
+    }
+
+    /** Suma becas por grupo; un grupo sin id (dato no cargado) no se cuenta. */
+    private static final class Conteos {
+        private final Map<Object, ResumenAdminBecasDTO.Conteo> grupos = new HashMap<>();
+
+        void sumar(Object clave, Long id, String nombre, long cantidad) {
+            if (id == null) return;
+            grupos.merge(clave, new ResumenAdminBecasDTO.Conteo(id, nombre, cantidad), (a, b) -> {
+                var visible = acentos(b.nombre()) > acentos(a.nombre()) ? b : a;
+                return new ResumenAdminBecasDTO.Conteo(visible.id(), visible.nombre(), a.total() + b.total());
+            });
+        }
+
+        List<ResumenAdminBecasDTO.Conteo> deMayorAMenor() {
+            return grupos.values().stream().sorted(Comparator.comparingLong(ResumenAdminBecasDTO.Conteo::total).reversed()
+                    .thenComparing(ResumenAdminBecasDTO.Conteo::nombre)).toList();
+        }
     }
 
     private void validateSearch(Integer rsh, Double nem, Long regionId, String query,

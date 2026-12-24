@@ -134,6 +134,44 @@ class AdminScholarshipListingTest extends BaseTest {
         }
     }
 
+    /** Cada barra del Dashboard abre el listado filtrado: su número debe ser el mismo que muestra la lista. */
+    @Test
+    void dashboardCountsMatchTheListing() {
+        var previous = jdbc.queryForList("SELECT id_beca, monto_cobertura, url_oficial, fecha_cierre_postulacion, estado_activa FROM becas WHERE id_beca <= 3");
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("America/Santiago"));
+        try {
+            jdbc.update("UPDATE becas SET monto_cobertura='  ', url_oficial=NULL, fecha_cierre_postulacion=NULL WHERE id_beca=1");
+            jdbc.update("UPDATE becas SET estado_activa=true, fecha_cierre_postulacion=? WHERE id_beca=2", java.sql.Date.valueOf(today));
+            jdbc.update("UPDATE becas SET estado_activa=false, fecha_cierre_postulacion=? WHERE id_beca=3", java.sql.Date.valueOf(today));
+            var summary = summary();
+            for (var group : Map.of("porCategoria", "idTipoInstitucion", "porTipo", "idTipoBeca", "porRegion", "regionId", "porInstitucion", "idInstitucion").entrySet()) {
+                var counts = (List<Map<String, Object>>) summary.get(group.getKey());
+                assertFalse(counts.isEmpty(), group.getKey());
+                for (var count : counts) {
+                    assertEquals(count.get("total"), listing(group.getValue() + "=" + count.get("id")).size(), group.getKey() + " " + count.get("nombre"));
+                }
+                var totals = counts.stream().map(c -> (Integer) c.get("total")).toList();
+                assertEquals(totals.stream().sorted(java.util.Comparator.reverseOrder()).toList(), totals);
+            }
+            var missing = (Map<String, Integer>) summary.get("datosFaltantes");
+            assertEquals(java.util.Set.of("CIERRE", "MONTO", "ENLACE", "DESCRIPCION"), missing.keySet());
+            for (var entry : missing.entrySet()) assertEquals(entry.getValue(), listing("falta=" + entry.getKey()).size(), entry.getKey());
+            for (String field : List.of("MONTO", "ENLACE", "CIERRE")) {
+                assertTrue(listing("falta=" + field).stream().anyMatch(r -> ((Number) r.get("idBeca")).longValue() == 1), field);
+            }
+
+            var months = (List<Map<String, Object>>) summary.get("cierresPorMes");
+            assertEquals(12, months.size());
+            assertEquals(java.time.YearMonth.from(today).toString(), months.get(0).get("mes"));
+            // Solo cuentan plazos vigentes: la ficha 2 sí, la 3 está inactiva.
+            assertEquals((int) jdbc.queryForObject("SELECT count(*) FROM becas WHERE estado_activa AND fecha_cierre_postulacion >= ? AND fecha_cierre_postulacion < ?",
+                    Integer.class, java.sql.Date.valueOf(today), java.sql.Date.valueOf(today.withDayOfMonth(1).plusMonths(1))), months.get(0).get("total"));
+        } finally {
+            for (var row : previous) jdbc.update("UPDATE becas SET monto_cobertura=?, url_oficial=?, fecha_cierre_postulacion=?, estado_activa=? WHERE id_beca=?",
+                    row.get("monto_cobertura"), row.get("url_oficial"), row.get("fecha_cierre_postulacion"), row.get("estado_activa"), row.get("id_beca"));
+        }
+    }
+
     @Test
     void filtersCombineAndRejectInvalidValues() {
         assertTrue(listing("idInstitucion=1&idTipoBeca=1").stream().allMatch(r -> "DUOC UC".equals(r.get("nombreInstitucion"))
@@ -141,7 +179,7 @@ class AdminScholarshipListingTest extends BaseTest {
         assertFalse(listing("idInstitucion=1&idTipoBeca=1").isEmpty());
         assertFalse(listing("idTipoInstitucion=5&query=junaeb").isEmpty());
         assertFalse(listing("regionId=2").isEmpty());
-        for (String params : List.of("estado=OTRO", "publicada=quizas", "cierraEnDias=-1", "cierraEnDias=366", "idTipoBeca=0")) {
+        for (String params : List.of("estado=OTRO", "publicada=quizas", "falta=OTRO", "cierraEnDias=-1", "cierraEnDias=366", "idTipoBeca=0")) {
             assertEquals(400, get("/api/becas/administracion?" + params, adminToken(), Map.class).getStatusCode().value(), params);
         }
     }

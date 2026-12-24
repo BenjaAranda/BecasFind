@@ -43,7 +43,13 @@ async function panel(page: Page) {
       data = { content: filas, number: Number(params.page), totalPages: Math.ceil(230 / Number(params.size)), totalElements: 230 };
     }
     if (url.pathname.endsWith('/administracion/resumen')) data = { total: 230, publicadas: 200, noPublicadas: 30, activas: 210, inactivas: 20, cierranPronto: 7, diasCierrePronto: 30,
-      porEstado: { ABIERTA: 12, CERRADA: 20, PROXIMA: 3, CONVOCATORIA_ANUAL: 150, FECHAS_POR_CONFIRMAR: 44, EN_REVISION: 1 } };
+      porEstado: { ABIERTA: 12, CERRADA: 20, PROXIMA: 3, CONVOCATORIA_ANUAL: 150, FECHAS_POR_CONFIRMAR: 44, EN_REVISION: 1 },
+      porCategoria: [{ id: 1, nombre: 'Universidad', total: 150 }, { id: 2, nombre: 'Municipal', total: 80 }],
+      porTipo: Array.from({ length: 8 }, (_, i) => ({ id: i + 1, nombre: `Tipo ${i + 1}`, total: 40 - i })),
+      porRegion: [{ id: 7, nombre: 'Metropolitana de Santiago', total: 120 }, { id: 3, nombre: 'Aysén', total: 0 }],
+      porInstitucion: [{ id: 5, nombre: 'Universidad de prueba', total: 30 }],
+      cierresPorMes: ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07', '2027-08', '2027-09', '2027-10', '2027-11'].map((mes, i) => ({ mes, total: i })),
+      datosFaltantes: { CIERRE: 90, MONTO: 12, ENLACE: 0, DESCRIPCION: 3 } };
     if (url.pathname.endsWith('/tipos-institucion')) data = [{ idTipoInst: 1, nombre: 'Universidad' }, { idTipoInst: 2, nombre: 'Municipal' }];
     if (url.pathname.endsWith('/instituciones')) data = [{ idInstitucion: 5, nombre: 'Universidad de prueba', tipoInstitucion: { idTipoInst: 1 } }, { idInstitucion: 6, nombre: 'Municipalidad de prueba', tipoInstitucion: { idTipoInst: 2 } }];
     await route.fulfill({ json: { status: 200, data } });
@@ -64,7 +70,7 @@ test('cada beca muestra su estado específico y si está publicada', async ({ pa
   await expect(row('Beca oculta').getByRole('link')).toHaveCount(0);
 });
 
-test('filtros, resumen, páginas y cantidad consultan el listado y quedan en la URL', async ({ page }) => {
+test('filtros, páginas y cantidad consultan el listado y quedan en la URL', async ({ page }) => {
   const calls = await panel(page);
   await page.goto('/admin/becas');
   const last = () => calls.at(-1);
@@ -96,12 +102,8 @@ test('filtros, resumen, páginas y cantidad consultan el listado y quedan en la 
   await page.getByRole('button', { name: 'Quitar filtro Categoría: Municipalidades' }).click();
   await expect.poll(last).toEqual({ page: '0', size: '25', estado: 'CONVOCATORIA_ANUAL', publicada: 'false' });
 
-  const resumen = page.getByRole('region', { name: 'Resumen de becas' });
-  await expect(resumen.getByRole('button', { name: /^No publicadas/ })).toHaveAttribute('aria-pressed', 'true');
-  await resumen.getByRole('button', { name: /^Todas las becas/ }).click();
-  await expect.poll(last).toEqual({ page: '0', size: '25' });
-  await resumen.getByRole('button', { name: /^Cierran pronto/ }).click();
-  await expect.poll(last).toEqual({ page: '0', size: '25', cierraEnDias: '30' });
+  // En Becas queda solo la lista: el resumen y los gráficos viven en el Dashboard.
+  await expect(page.getByRole('region', { name: 'Resumen de becas' })).toHaveCount(0);
 });
 
 for (const width of [360, 768, 1024]) {
@@ -116,5 +118,64 @@ for (const width of [360, 768, 1024]) {
       const card = document.querySelector('table')?.parentElement;
       return document.documentElement.scrollWidth <= innerWidth && main.scrollWidth <= main.clientWidth && (!card || card.scrollWidth <= card.clientWidth);
     })).toBe(true);
+  });
+}
+
+test('el Dashboard muestra los estados y los gráficos, y cada cifra abre su lista', async ({ page }) => {
+  const calls = await panel(page);
+  await page.goto('/admin/dashboard');
+  const nav = page.getByRole('navigation', { name: 'Administración' });
+  await expect(nav.getByRole('link')).toHaveText(['Becas', 'Usuarios', 'Dashboard']);
+  await expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
+  for (const name of ['Becas por estado', 'Cierres por mes', 'Próximas en cerrar', 'Becas por categoría', 'Becas por tipo', 'Becas por región', 'Instituciones con más becas', 'Datos que faltan']) {
+    await expect(page.getByRole('region', { name })).toBeVisible();
+  }
+  const link = (region: string, name: RegExp) => page.getByRole('region', { name: region }).getByRole('link', { name });
+  await expect(link('Becas por categoría', /^Municipalidades/)).toHaveAttribute('href', '/admin/becas?cat=2');
+  await expect(link('Becas por región', /^Metropolitana/)).toHaveAttribute('href', '/admin/becas?region=7');
+  await expect(link('Instituciones con más becas', /^Universidad de prueba/)).toHaveAttribute('href', '/admin/becas?inst=5');
+  await expect(link('Resumen de becas', /^No publicadas/)).toHaveAttribute('href', '/admin/becas?publicada=no');
+  await expect(link('Becas por tipo', /^Tipo/)).toHaveCount(6);
+  await page.getByRole('button', { name: 'Ver las 8 opciones' }).click();
+  await expect(link('Becas por tipo', /^Tipo/)).toHaveCount(8);
+  await expect(page.getByRole('region', { name: 'Cierres por mes' }).getByText('enero de 2027: 1', { exact: true })).toBeAttached();
+
+  await link('Datos que faltan', /^Sin monto/).click();
+  await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', falta: 'MONTO' });
+  await expect(page.getByRole('button', { name: 'Quitar filtro Datos que faltan: Sin monto' })).toBeVisible();
+  await page.goBack();
+  await link('Becas por estado', /^Postulación abierta/).click();
+  await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', estado: 'ABIERTA' });
+});
+
+test('si el Dashboard falla se puede reintentar', async ({ page }) => {
+  await panel(page);
+  let fail = true;
+  await page.route('**/administracion/resumen', route => fail ? route.fulfill({ status: 500, json: {} }) : route.fallback());
+  await page.goto('/admin/dashboard');
+  await expect(page.getByRole('alert')).toContainText('No se pudieron cargar los datos');
+  fail = false;
+  await page.getByRole('button', { name: 'Reintentar' }).click();
+  await expect(page.getByRole('region', { name: 'Becas por estado' })).toBeVisible();
+});
+
+test('el panel abre en el Dashboard en el teléfono y en Becas en el computador', async ({ page }) => {
+  await panel(page);
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/becas$/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/dashboard$/);
+  await expect(page.getByRole('navigation', { name: 'Administración' }).getByRole('link')).toHaveText(['Dashboard', 'Becas', 'Usuarios']);
+});
+
+for (const width of [360, 768, 1024, 1280]) {
+  test(`el Dashboard no desborda a ${width}px`, async ({ page }) => {
+    await panel(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/admin/dashboard');
+    await expect(page.getByRole('region', { name: 'Datos que faltan' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => [...document.querySelectorAll('main section, main a')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent))).toEqual([]);
   });
 }

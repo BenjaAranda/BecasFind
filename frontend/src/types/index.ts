@@ -179,9 +179,13 @@ export interface AdminBecaDetail extends Omit<BecaDetail, "idBeca"> { idBeca: nu
 type EstadoBeca = NonNullable<BecaSummary['estadoPostulacion']>;
 export interface AdminBecaFilters {
   query?: string; estado?: string; publicada?: boolean; activa?: boolean; cierraEnDias?: number;
-  regionId?: number; idTipoBeca?: number; idInstitucion?: number; idTipoInstitucion?: number;
+  regionId?: number; idTipoBeca?: number; idInstitucion?: number; idTipoInstitucion?: number; falta?: string;
 }
+export type DatoFaltante = 'CIERRE' | 'MONTO' | 'ENLACE' | 'DESCRIPCION';
+export interface ConteoAdmin { id: number; nombre: string; total: number }
 export interface AdminBecasResumen {
   total: number; publicadas: number; noPublicadas: number; activas: number; inactivas: number;
   cierranPronto: number; diasCierrePronto: number; porEstado: Record<EstadoBeca, number>;
+  porCategoria: ConteoAdmin[]; porTipo: ConteoAdmin[]; porRegion: ConteoAdmin[]; porInstitucion: ConteoAdmin[];
+  cierresPorMes: { mes: string; total: number }[]; datosFaltantes: Record<DatoFaltante, number>;
 }

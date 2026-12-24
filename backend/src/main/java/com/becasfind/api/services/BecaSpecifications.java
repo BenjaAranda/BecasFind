@@ -1,5 +1,6 @@
 package com.becasfind.api.services;
 
+import com.becasfind.api.models.dtos.DatoFaltante;
 import com.becasfind.api.models.dtos.EstadoPostulacion;
 import com.becasfind.api.models.entities.Beca;
 import org.springframework.data.jpa.domain.Specification;
@@ -228,6 +229,18 @@ public final class BecaSpecifications {
         if (days == null) return null;
         return (root, query, cb) -> cb.and(cb.isTrue(root.get("estadoActiva")),
                 cb.between(root.get("fechaCierrePostulacion"), today, today.plusDays(days)));
+    }
+
+    /** Fichas a las que les falta un dato: sin valor o con el texto en blanco. */
+    public static Specification<Beca> missing(DatoFaltante dato) {
+        if (dato == null) return null;
+        if (dato == DatoFaltante.CIERRE) return (root, query, cb) -> cb.isNull(root.get("fechaCierrePostulacion"));
+        String campo = switch (dato) {
+            case MONTO -> "montoCobertura";
+            case ENLACE -> "urlOficial";
+            default -> "descripcionCorta";
+        };
+        return (root, query, cb) -> cb.or(cb.isNull(root.get(campo)), cb.equal(cb.trim(root.<String>get(campo)), ""));
     }
 
     /** Tipos de institución cuyas becas propias son solo para sus estudiantes. */

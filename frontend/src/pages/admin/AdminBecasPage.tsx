@@ -2,10 +2,9 @@ import AdminDialog from '../../components/admin/AdminDialog';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
-import type { AdminBecaSummary, AdminBecasResumen, ImportResult, Institucion, Region, TipoBeca, TipoInstitucion } from '../../types';
+import type { AdminBecaSummary, ImportResult, Institucion, Region, TipoBeca, TipoInstitucion } from '../../types';
 import BecaForm from '../../components/admin/BecaForm';
 import AdminHeader from '../../components/admin/AdminHeader';
-import BecasResumen from '../../components/admin/BecasResumen';
 import BecasFilterPanel from '../../components/admin/BecasFilterPanel';
 import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
 import EstadoPostulacion from '../../components/common/EstadoPostulacion';
@@ -60,7 +59,6 @@ export default function AdminBecasPage() {
   const [totalElements, setTotalElements] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [resumen, setResumen] = useState<AdminBecasResumen | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [catalogs, setCatalogs] = useState<Catalogs>(NO_CATALOGS);
   const [catalogStatus, setCatalogStatus] = useState<'pending' | 'ready' | 'error'>('pending');
@@ -118,15 +116,6 @@ export default function AdminBecasPage() {
     // setSearchParams cambia en cada navegación; solo importa que la URL calce con la lista.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlState, currentUrl]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    adminService.getResumenBecas(controller.signal)
-      .then(({ data }) => { if (!controller.signal.aborted) setResumen(data.data?.porEstado ? data.data : null); })
-      // Sin resumen la lista sigue funcionando; un error propio arriba solo distraería.
-      .catch(() => { if (!controller.signal.aborted) setResumen(null); });
-    return () => controller.abort();
-  }, [refresh]);
 
   // Las opciones se piden recién cuando hacen falta: al abrir los filtros o si la URL ya trae uno que nombrar.
   const needsCatalogs = showFilters || CATALOG_KEYS.some(key => state[key]);
@@ -256,12 +245,10 @@ export default function AdminBecasPage() {
         <button type="button" onClick={() => { setEditId(null); setEditData(null); setShowForm(true); }} className={buttonPrimary}>
           <Plus aria-hidden="true" className="size-4" />Nueva beca
         </button>
-      </>}>
-        {resumen && <BecasResumen resumen={resumen} state={state} onFilter={applyFilter} onClear={clearFilters} />}
-      </AdminHeader>
+      </>} />
       <div ref={results} className="mx-auto max-w-7xl px-4 pb-10 pt-2 sm:px-6">
-      {/* El buscador acompaña al bajar, bajo el menú, para cambiar de búsqueda sin volver arriba. */}
-      <div className="sticky top-[4.25rem] z-20 -mx-4 bg-canvas-soft/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas-soft/85 sm:-mx-6 sm:px-6">
+      {/* El buscador acompaña al bajar, bajo el encabezado en móvil, para cambiar de búsqueda sin volver arriba. */}
+      <div className="sticky top-14 z-20 -mx-4 bg-canvas-soft/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas-soft/85 lg:top-0 sm:-mx-6 sm:px-6">
         <div className="flex gap-2">
           <div className="relative min-w-0 flex-1">
             <SearchIcon aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-secondary" />
