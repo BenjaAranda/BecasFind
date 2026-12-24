@@ -143,6 +143,12 @@ test('en móvil el menú queda fijo y el buscador con los filtros aparece de a p
   const scrollBy = async (y: number) => { await page.evaluate(y => window.scrollBy({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(900); };
   const menuFixed = async () => expect(await top(page.getByRole('banner'))).toBe(0);
 
+  // Por posición y no con toBeInViewport: la barra termina detrás del menú, dentro de la pantalla, y Firefox no cuenta el recorte.
+  const behindMenu = () => expect.poll(async () => {
+    const [button, menu] = await Promise.all([filter, page.getByRole('banner')].map(target => target.evaluate(element => element.getBoundingClientRect().bottom)));
+    return button <= menu;
+  }).toBe(true);
+
   // Antes de pasar «N becas encontradas» nada se esconde.
   await scrollBy(40);
   await expect(search).toBeInViewport();
@@ -152,8 +158,7 @@ test('en móvil el menú queda fijo y el buscador con los filtros aparece de a p
 
   // Al bajar por los resultados se esconde solo la barra; el menú sigue en pantalla.
   await scrollBy(1500);
-  await expect(search).not.toBeInViewport();
-  await expect(filter).not.toBeInViewport();
+  await behindMenu();
   await menuFixed();
 
   // Al subir aparece más lento que la página (0,4 px por píxel) y se queda ahí.
@@ -178,7 +183,7 @@ test('en móvil el menú queda fijo y el buscador con los filtros aparece de a p
 
   // Con teclado, enfocar la barra escondida la muestra completa.
   await scrollBy(1500);
-  await expect(search).not.toBeInViewport();
+  await behindMenu();
   await page.getByLabel('Buscar', { exact: true }).evaluate((element: HTMLElement) => element.focus({ preventScroll: true }));
   expect(await top(search)).toBeCloseTo(shown, 0);
 });
