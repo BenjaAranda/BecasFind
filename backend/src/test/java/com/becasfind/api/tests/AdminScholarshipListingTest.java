@@ -172,6 +172,37 @@ class AdminScholarshipListingTest extends BaseTest {
         }
     }
 
+    /** Una ficha apartada se clasifica solo en el panel, y al completarse vuelve al explorador sin la etiqueta. */
+    @Test
+    void setAsideScholarshipIsClassifiedOnlyForAdmins() throws Exception {
+        var catalogo = new com.becasfind.api.services.CatalogoPublico();
+        var porCompletar = catalogo.apartadas(com.becasfind.api.models.dtos.InformacionFicha.POR_COMPLETAR);
+        var insuficientes = catalogo.apartadas(com.becasfind.api.models.dtos.InformacionFicha.INSUFICIENTE);
+        assertFalse(insuficientes.isEmpty());
+        var id = porCompletar.iterator().next();
+        var previous = jdbc.queryForMap("SELECT public_id, estado_activa, fecha_cierre_postulacion FROM becas WHERE id_beca = 4");
+        try {
+            jdbc.update("UPDATE becas SET public_id=?, estado_activa=false, fecha_cierre_postulacion=NULL WHERE id_beca=4", id);
+            var rows = listing("informacion=POR_COMPLETAR");
+            assertEquals(1, rows.size());
+            assertEquals("POR_COMPLETAR", rows.get(0).get("informacion"));
+            assertEquals(catalogo.apartada(id).motivo(), rows.get(0).get("motivoInformacion"));
+            assertEquals(false, rows.get(0).get("publicada"));
+            assertTrue(listing("informacion=INSUFICIENTE").isEmpty());
+            assertEquals(404, get("/api/becas/" + id, null, Map.class).getStatusCode().value());
+
+            jdbc.update("UPDATE becas SET estado_activa=true, fecha_cierre_postulacion=? WHERE id_beca=4",
+                    java.sql.Date.valueOf(java.time.LocalDate.now().plusDays(30)));
+            assertTrue(listing("informacion=POR_COMPLETAR").isEmpty());
+            var publica = get("/api/becas/" + id, null, Map.class);
+            assertEquals(200, publica.getStatusCode().value());
+            assertFalse(publica.getBody().toString().contains(catalogo.apartada(id).motivo()));
+        } finally {
+            jdbc.update("UPDATE becas SET public_id=?, estado_activa=?, fecha_cierre_postulacion=? WHERE id_beca=4",
+                    previous.get("public_id"), previous.get("estado_activa"), previous.get("fecha_cierre_postulacion"));
+        }
+    }
+
     @Test
     void filtersCombineAndRejectInvalidValues() {
         assertTrue(listing("idInstitucion=1&idTipoBeca=1").stream().allMatch(r -> "DUOC UC".equals(r.get("nombreInstitucion"))
@@ -179,7 +210,7 @@ class AdminScholarshipListingTest extends BaseTest {
         assertFalse(listing("idInstitucion=1&idTipoBeca=1").isEmpty());
         assertFalse(listing("idTipoInstitucion=5&query=junaeb").isEmpty());
         assertFalse(listing("regionId=2").isEmpty());
-        for (String params : List.of("estado=OTRO", "publicada=quizas", "falta=OTRO", "cierraEnDias=-1", "cierraEnDias=366", "idTipoBeca=0")) {
+        for (String params : List.of("estado=OTRO", "publicada=quizas", "falta=OTRO", "informacion=OTRO", "cierraEnDias=-1", "cierraEnDias=366", "idTipoBeca=0")) {
             assertEquals(400, get("/api/becas/administracion?" + params, adminToken(), Map.class).getStatusCode().value(), params);
         }
     }

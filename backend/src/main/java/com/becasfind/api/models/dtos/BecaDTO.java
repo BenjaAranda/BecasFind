@@ -48,6 +48,11 @@ public class BecaDTO {
     /** Si la beca aparece hoy en el explorador público. Solo se informa en administración. */
     private Boolean publicada;
 
+    /** Si la ficha se apartó del explorador, qué tan completa está y por qué. Solo se informa en administración. */
+    private InformacionFicha informacion;
+
+    private String motivoInformacion;
+
     private Boolean convocatoriaAnual;
 
     private String periodoPostulacion;

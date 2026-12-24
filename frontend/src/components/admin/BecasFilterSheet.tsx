@@ -4,7 +4,7 @@ import { ESTADO_DOTS, type Estado } from '../../utils/estadoPostulacion';
 import { FILTER_META, type FilterKey, type ListState } from './becaFilters';
 
 /** Primero los filtros del explorador, en su mismo orden; después los que solo tiene la administración. */
-const TABS: FilterKey[] = ['region', 'cat', 'inst', 'tipo', 'estado', 'publicada', 'activa', 'cierre', 'falta'];
+const TABS: FilterKey[] = ['region', 'cat', 'inst', 'tipo', 'estado', 'publicada', 'activa', 'cierre', 'info', 'falta'];
 const CATALOG = new Set<FilterKey>(['region', 'cat', 'inst', 'tipo']);
 
 interface BecasFilterSheetProps {

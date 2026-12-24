@@ -10,6 +10,7 @@ import com.becasfind.api.models.dtos.BecaSearchRequest;
 import com.becasfind.api.models.dtos.DatoFaltante;
 import com.becasfind.api.models.dtos.EstadoPostulacion;
 import com.becasfind.api.models.dtos.FiltroAdminBecas;
+import com.becasfind.api.models.dtos.InformacionFicha;
 import com.becasfind.api.models.dtos.FiltrosBecaDTO;
 import com.becasfind.api.models.dtos.ResumenAdminBecasDTO;
 import com.becasfind.api.models.dtos.ImportResultDTO;
@@ -106,9 +107,10 @@ public class BecaController {
             @RequestParam(required = false) Long idTipoBeca,
             @RequestParam(required = false) Long idInstitucion,
             @RequestParam(required = false) Long idTipoInstitucion,
-            @RequestParam(required = false) DatoFaltante falta) {
+            @RequestParam(required = false) DatoFaltante falta,
+            @RequestParam(required = false) InformacionFicha informacion) {
         var filtro = new FiltroAdminBecas(query, estado, publicada, activa, cierraEnDias, regionId, idTipoBeca,
-                idInstitucion, idTipoInstitucion, falta);
+                idInstitucion, idTipoInstitucion, falta, informacion);
         var becas = becaService.listarAdministracion(filtro, PageRequest.of(page, size));
         return ResponseEntity.ok(ApiResponse.success(becas, "Listado administrativo de becas"));
     }
