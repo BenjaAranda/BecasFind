@@ -25,7 +25,9 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
     case 'ABIERTA': {
       if (!cierre) return { text: 'Plazo vigente' };
       const days = daysUntil(cierre);
-      return { text: `Cierra el ${formatCalendarDate(cierre)}`, urgent: days <= 14 ? (days <= 0 ? 'Cierra hoy' : days === 1 ? 'Queda 1 día' : `Quedan ${days} días`) : undefined };
+      const fecha = formatCalendarDate(cierre);
+      // Con «Quedan N días» al lado, el año sobra y en móvil cortaba la fecha.
+      return { text: `Cierra el ${days <= 14 ? fecha.replace(/ de \d{4}$/, '') : fecha}`, urgent: days <= 14 ? (days <= 0 ? 'Cierra hoy' : days === 1 ? 'Queda 1 día' : `Quedan ${days} días`) : undefined };
     }
     case 'PROXIMA': return { text: beca.fechaInicioPostulacion ? `Abre el ${formatCalendarDate(beca.fechaInicioPostulacion)}` : 'Abre pronto' };
     case 'CONVOCATORIA_ANUAL': return { text: cierre ? `Último cierre: ${formatCalendarDate(cierre)}` : beca.periodoPostulacion || 'Se convoca cada año' };
