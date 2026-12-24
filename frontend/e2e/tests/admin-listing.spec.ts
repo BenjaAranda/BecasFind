@@ -88,8 +88,10 @@ test('filtros, páginas y cantidad consultan el listado y quedan en la URL', asy
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
   await expect(page.getByRole('group', { name: 'Filtros de becas' })).toBeVisible();
-  await choose(page, 'Estado', 'Disponible todos los años');
-  await choose(page, 'Explorador público', 'No publicadas');
+  const filtros = page.getByRole('group', { name: 'Filtros de becas' });
+  await filtros.getByRole('button', { name: 'Todos los años' }).click();
+  await expect(filtros.getByRole('button', { name: 'Todos los años' })).toHaveAttribute('aria-pressed', 'true');
+  await filtros.getByRole('radio', { name: 'No publicadas' }).check({ force: true });
   await expect.poll(last).toEqual({ page: '0', size: '25', estado: 'CONVOCATORIA_ANUAL', publicada: 'false' });
   await choose(page, 'Institución', 'Universidad de prueba');
   await expect.poll(last).toMatchObject({ idInstitucion: '5' });
@@ -101,6 +103,13 @@ test('filtros, páginas y cantidad consultan el listado y quedan en la URL', asy
   await expect.poll(last).toEqual({ page: '0', size: '25', estado: 'CONVOCATORIA_ANUAL', publicada: 'false', idTipoInstitucion: '2' });
   await page.getByRole('button', { name: 'Quitar filtro Categoría: Municipalidades' }).click();
   await expect.poll(last).toEqual({ page: '0', size: '25', estado: 'CONVOCATORIA_ANUAL', publicada: 'false' });
+
+  // Volver a presionar un estado lo quita; los plazos y los datos que faltan también consultan el listado.
+  await toggle.or(page.getByRole('button', { name: /^Filtros, / })).click();
+  await filtros.getByRole('button', { name: 'Todos los años' }).click();
+  await filtros.getByRole('radio', { name: '30 días' }).check({ force: true });
+  await filtros.getByRole('button', { name: 'Sin monto' }).click();
+  await expect.poll(last).toEqual({ page: '0', size: '25', publicada: 'false', cierraEnDias: '30', falta: 'MONTO' });
 
   // En Becas queda solo la lista: el resumen y los gráficos viven en el Dashboard.
   await expect(page.getByRole('region', { name: 'Resumen de becas' })).toHaveCount(0);
@@ -148,6 +157,25 @@ test('el Dashboard muestra los estados y los gráficos, y cada cifra abre su lis
   await expect.poll(() => calls.at(-1)).toEqual({ page: '0', size: '50', estado: 'ABIERTA' });
 });
 
+test('en el teléfono el Dashboard se recorre por secciones y recuerda la última', async ({ page }) => {
+  await panel(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin/dashboard');
+  const nav = page.getByRole('navigation', { name: 'Secciones del Dashboard' });
+  await expect(page.getByRole('region', { name: 'Becas por estado' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Becas por región' })).toHaveCount(0);
+  await nav.getByRole('button', { name: 'Lugares' }).click();
+  await expect(nav.getByRole('button', { name: 'Lugares' })).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByRole('region', { name: 'Becas por estado' })).toHaveCount(0);
+  await page.getByRole('region', { name: 'Becas por región' }).getByRole('link', { name: /^Metropolitana/ }).click();
+  await expect(page).toHaveURL(/\/admin\/becas\?region=7$/);
+  await page.goBack();
+  await expect(page.getByRole('region', { name: 'Becas por región' })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(nav).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Becas por estado' })).toBeVisible();
+});
+
 test('si el Dashboard falla se puede reintentar', async ({ page }) => {
   await panel(page);
   let fail = true;
@@ -173,9 +201,11 @@ for (const width of [360, 768, 1024, 1280]) {
   test(`el Dashboard no desborda a ${width}px`, async ({ page }) => {
     await panel(page);
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/admin/dashboard');
-    await expect(page.getByRole('region', { name: 'Datos que faltan' })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    expect(await page.evaluate(() => [...document.querySelectorAll('main section, main a')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent))).toEqual([]);
+    for (const [ver, name] of [['', 'Becas por estado'], ['fechas', 'Cierres por mes'], ['tipos', 'Becas por tipo'], ['lugares', 'Becas por región'], ['faltan', 'Datos que faltan']]) {
+      await page.goto(`/admin/dashboard?ver=${ver}`);
+      await expect(page.getByRole('region', { name })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect(await page.evaluate(() => [...document.querySelectorAll('main section, main a, main nav, main nav button')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent))).toEqual([]);
+    }
   });
 }

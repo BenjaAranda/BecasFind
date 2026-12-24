@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CalendarClock, Eye, EyeOff, LayoutGrid } from 'lucide-react';
 import AdminHeader from '../../components/admin/AdminHeader';
 import { BarList, ChartCard, MonthColumns } from '../../components/admin/charts';
 import { ESTADOS, FIXED_OPTIONS, NO_FILTERS, writeListState, type FilterKey } from '../../components/admin/becaFilters';
 import { buttonLink, focusRing, noticeError, panel } from '../../components/ui/styles';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { adminService } from '../../services/adminService';
 import type { AdminBecaSummary, AdminBecasResumen } from '../../types';
@@ -80,12 +81,27 @@ function Cierres({ becas, dias }: { becas: AdminBecaSummary[]; dias: string }) {
   </ChartCard>;
 }
 
+/** Secciones del Dashboard. En escritorio se ven todas; en móvil, una a la vez con la barra de arriba. */
+const SECTIONS = [['resumen', 'Resumen'], ['fechas', 'Fechas'], ['tipos', 'Tipos'], ['lugares', 'Lugares'], ['faltan', 'Faltantes']] as const;
+type Section = typeof SECTIONS[number][0];
+const group = 'space-y-3 sm:space-y-4';
+const pair = 'grid gap-3 sm:gap-4 xl:grid-cols-2';
+
 export default function AdminDashboardPage() {
   usePageTitle('Dashboard de becas');
   const [resumen, setResumen] = useState<AdminBecasResumen | null>(null);
   const [cierres, setCierres] = useState<AdminBecaSummary[]>([]);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const desktop = useMediaQuery('(min-width: 64rem)');
+  // La sección va en la URL: al abrir una lista y volver, se vuelve a la misma.
+  const [params, setParams] = useSearchParams();
+  const section: Section = SECTIONS.find(([key]) => key === params.get('ver'))?.[0] ?? 'resumen';
+  const shows = (key: Section) => desktop || section === key;
+  const open = (key: Section) => {
+    setParams(key === 'resumen' ? {} : { ver: key }, { replace: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -102,23 +118,34 @@ export default function AdminDashboardPage() {
 
   return <>
     <AdminHeader title="Dashboard" />
+    {!desktop && <nav aria-label="Secciones del Dashboard" className="sticky top-14 z-20 border-b border-hairline bg-white/95 px-2 backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:px-4">
+      <ul className="mx-auto flex max-w-2xl">
+        {SECTIONS.map(([key, label]) => <li key={key} className="flex-auto">
+          <button type="button" aria-current={section === key ? 'true' : undefined} onClick={() => open(key)}
+            className={`relative min-h-12 w-full cursor-pointer rounded-lg px-1 text-sm transition-colors ${focusRing} ${section === key ? 'font-semibold text-primary after:absolute after:inset-x-1 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary' : 'text-body'}`}>{label}</button>
+        </li>)}
+      </ul>
+    </nav>}
     <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:space-y-4 sm:px-6 sm:py-6">
       {error ? <div role="alert" className={noticeError}>No se pudieron cargar los datos del Dashboard. <button type="button" onClick={() => { setError(false); setAttempt(n => n + 1); }} className={`${buttonLink} cursor-pointer text-danger`}>Reintentar</button></div>
         : !resumen ? <div role="status" className="space-y-4"><span className="sr-only">Cargando el Dashboard…</span>
           {[28, 40, 72].map(height => <div key={height} className={`${panel} animate-pulse motion-reduce:animate-none`} style={{ height: `${height / 4}rem` }} />)}
         </div>
         : <>
-          <Tiles resumen={resumen} />
-          <Estados resumen={resumen} />
-          <div className="grid gap-3 sm:gap-4 xl:grid-cols-2">
+          {shows('resumen') && <div className={group}><Tiles resumen={resumen} /><Estados resumen={resumen} /></div>}
+          {shows('fechas') && <div className={pair}>
             <ChartCard title="Cierres por mes" hint="Becas con plazo vigente que cierran en cada mes"><MonthColumns items={resumen.cierresPorMes} /></ChartCard>
             <Cierres becas={cierres} dias={String(resumen.diasCierrePronto)} />
+          </div>}
+          {shows('tipos') && <div className={pair}>
             <ChartCard title="Becas por categoría"><BarList items={resumen.porCategoria.map(item => item.nombre === 'Municipal' ? { ...item, nombre: 'Municipalidades' } : item)} href={id => listUrl('cat', String(id))} /></ChartCard>
             <ChartCard title="Becas por tipo"><BarList items={resumen.porTipo} href={id => listUrl('tipo', String(id))} /></ChartCard>
+          </div>}
+          {shows('lugares') && <div className={pair}>
             <ChartCard title="Becas por región" hint="Incluye las becas nacionales, que valen en todas"><BarList items={resumen.porRegion} href={id => listUrl('region', String(id))} /></ChartCard>
             <ChartCard title="Instituciones con más becas" hint="Las 10 primeras del catálogo"><BarList items={resumen.porInstitucion} href={id => listUrl('inst', String(id))} /></ChartCard>
-          </div>
-          <ChartCard title="Datos que faltan" hint="Fichas con un dato vacío, para saber qué completar">
+          </div>}
+          {shows('faltan') && <ChartCard title="Datos que faltan" hint="Fichas con un dato vacío, para saber qué completar">
             <ul className="grid grid-cols-2 gap-2 xl:grid-cols-4">
               {FIXED_OPTIONS.falta.map(({ value, label }) => <li key={value}><Link to={listUrl('falta', value)} className={`${pressable} block h-full rounded-xl border border-hairline p-3 hover:border-primary-tint hover:bg-canvas-soft`}>
                 <span className="block text-sm text-body">{label}</span>
@@ -126,7 +153,7 @@ export default function AdminDashboardPage() {
                 <span className="text-sm text-body"> de {formatCount(resumen.total)}</span>
               </Link></li>)}
             </ul>
-          </ChartCard>
+          </ChartCard>}
         </>}
     </div>
   </>;

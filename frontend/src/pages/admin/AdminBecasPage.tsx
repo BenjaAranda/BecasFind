@@ -264,7 +264,8 @@ export default function AdminBecasPage() {
       </div>
 
       {showFilters && <BecasFilterPanel id={FILTERS_ID} state={state} options={options} catalogError={catalogStatus === 'error'}
-        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter} />}
+        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter}
+        resultLabel={`Ver ${formatCount(totalElements)} ${totalElements === 1 ? 'beca' : 'becas'}`} onClose={() => { setShowFilters(false); results.current?.scrollIntoView({ block: 'start' }); }} />}
 
       <div className="flex min-h-14 flex-wrap items-center gap-2 py-2">
         <p role="status" className="mr-2 text-sm font-medium text-ink-deep tabular">{loading && !becas.length ? 'Cargando becas…' : countLabel}</p>
