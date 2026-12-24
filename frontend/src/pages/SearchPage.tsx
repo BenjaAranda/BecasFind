@@ -11,13 +11,12 @@ import FilterSheet, { type SheetTab } from '../components/common/FilterSheet';
 import PerfilRecomendaciones from '../components/common/PerfilRecomendaciones';
 import BecaCard from '../components/common/BecaCard';
 import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
-import { chromeSlide } from '../components/layout/chromeSlide';
 import { becaCardItem, buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import Select from '../components/ui/Select';
 import Pagination from '../components/ui/Pagination';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { useHideOnScroll } from '../hooks/useHideOnScroll';
+import { useScrollLinkedBar } from '../hooks/useScrollLinkedBar';
 import { formatCount } from '../utils/numbers';
 
 const PAGE_SIZES = [25, 50, 100];
@@ -310,16 +309,7 @@ export default function SearchPage() {
   const resultsStart = useRef<HTMLParagraphElement>(null);
   const mobileBar = useRef<HTMLDivElement>(null);
   const isDesktop = useMediaQuery('(min-width: 64rem)');
-  const chromeHidden = useHideOnScroll(!isDesktop && tab === 'buscar' && !filtersOpen, resultsStart, mobileBar);
-  // Menú y barra se mueven juntos, la misma distancia y al mismo ritmo, como un solo bloque.
-  const [barHeight, setBarHeight] = useState(0);
-  useEffect(() => {
-    const bar = mobileBar.current;
-    if (!bar) return;
-    const observer = new ResizeObserver(() => setBarHeight(bar.offsetHeight));
-    observer.observe(bar);
-    return () => observer.disconnect();
-  }, [isDesktop, tab]);
+  useScrollLinkedBar(!isDesktop && tab === 'buscar', mobileBar, resultsStart);
 
   const searchForm = tab === 'buscar' && <form role="search" aria-label="Buscar becas" className="flex w-full gap-2 lg:max-w-xl" onSubmit={event => { event.preventDefault(); handleSearch(); }}>
     <div className="relative min-w-0 flex-1">
@@ -347,9 +337,9 @@ export default function SearchPage() {
   );
 
   return (
-    <div className="min-h-screen bg-canvas-soft" style={{ ['--chrome-shift' as string]: `calc(4.25rem + ${barHeight}px)` }}>
+    <div className="min-h-screen bg-canvas-soft">
       <a href="#resultados" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar a los resultados</a>
-      <PublicNavbar hidden={chromeHidden} />
+      <PublicNavbar />
 
       <div className="border-b border-hairline bg-white">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
@@ -372,8 +362,8 @@ export default function SearchPage() {
       </div>
 
       {!isDesktop && <>
-        {/* Móvil, como una tienda: buscador y Filtrar/Ordenar fijos bajo el menú; al bajar se esconden y al subir vuelven. */}
-        {tab === 'buscar' && <div ref={mobileBar} className={`sticky top-[4.25rem] z-20 border-b border-hairline bg-white/95 px-4 py-2.5 backdrop-blur transition-transform motion-reduce:transition-none supports-[backdrop-filter]:bg-white/85 sm:px-6 ${chromeSlide(chromeHidden)}`}>
+        {/* Móvil, como una tienda: buscador y Filtrar/Ordenar bajo el menú, que nunca se mueve; al bajar se esconden y al subir vuelven, al ritmo del scroll. */}
+        {tab === 'buscar' && <div ref={mobileBar} className="sticky top-[4.25rem] z-20 border-b border-hairline bg-white/95 px-4 py-2.5 backdrop-blur supports-[backdrop-filter]:bg-white/85 sm:px-6">
           {searchForm}
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button type="button" aria-haspopup="dialog" aria-expanded={filtersOpen} onClick={() => openSheet('region')}

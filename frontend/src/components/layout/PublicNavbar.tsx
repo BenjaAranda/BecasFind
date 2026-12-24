@@ -4,13 +4,11 @@ import { Bookmark, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X }
 import BrandLogo from '../common/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
 import { focusRing, navExit, navLink } from '../ui/styles';
-import { chromeSlide } from './chromeSlide';
 
 /** Cada página pública pone id="contenido" y tabIndex={-1} en su <main>. */
 export const MAIN_ID = 'contenido';
 
-/** hidden: en móvil el menú se desliza hacia arriba (lo usa el explorador al bajar por los resultados). */
-export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
+export default function PublicNavbar() {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -27,7 +25,7 @@ export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
   return (
     <>
       <a href={`#${MAIN_ID}`} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
-      <header className={`sticky top-0 z-30 transition-transform motion-reduce:transition-none ${chromeSlide(hidden && !open)} border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85`}>
+      <header className="sticky top-0 z-30 border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
             <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight ${focusRing}`}>
