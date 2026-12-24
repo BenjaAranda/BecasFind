@@ -1,6 +1,6 @@
 import { useCallback, useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, CalendarCheck, ChevronLeft, ChevronRight, Info, Landmark, LayoutGrid, RotateCcw, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { ArrowUpDown, CalendarCheck, ChevronRight, Info, Landmark, LayoutGrid, RotateCcw, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { becaService, type SearchFilterOptions } from '../services/becaService';
 import { useAuth } from '../context/useAuth';
 import { favoritoService } from '../services/favoritoService';
@@ -14,6 +14,7 @@ import PublicNavbar, { MAIN_ID } from '../components/layout/PublicNavbar';
 import { chromeSlide } from '../components/layout/chromeSlide';
 import { buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, noticeError, noticeInfo } from '../components/ui/styles';
 import Select from '../components/ui/Select';
+import Pagination from '../components/ui/Pagination';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useHideOnScroll } from '../hooks/useHideOnScroll';
@@ -21,7 +22,6 @@ import { formatCount } from '../utils/numbers';
 
 const PAGE_SIZES = [25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
-const pagerButton = `inline-flex size-11 items-center justify-center rounded-full border border-transparent text-sm text-ink-deep transition-colors hover:border-hairline-strong hover:bg-white ${focusRing}`;
 
 const sortOptions = [
   ['relevancia', 'Más relevantes'], ['fechaAsc', 'Más próximas a vencer'], ['fechaDesc', 'Mayor plazo'],
@@ -282,8 +282,6 @@ export default function SearchPage() {
     ['cat', idTipoInstitucion, `Categoría: ${(name => name === 'Municipal' ? 'Municipalidades' : name)(optionName(options?.categorias, idTipoInstitucion)) ?? idTipoInstitucion}`],
   ] as const).filter(([, value]) => value) : [];
   const advancedCount = chips.filter(([key]) => key !== 'q').length;
-  const firstShown = totalElements === 0 ? 0 : page * pageSize + 1;
-  const lastShown = Math.min(totalElements, (page + 1) * pageSize);
   const countLabel = loading ? 'Buscando becas…' : totalElements > 0 ? `${formatCount(totalElements)} beca${totalElements !== 1 ? 's' : ''} encontrada${totalElements !== 1 ? 's' : ''}` : 'Sin resultados';
 
   // Franja de «departamentos», como las categorías destacadas de una tienda.
@@ -306,13 +304,6 @@ export default function SearchPage() {
       return next;
     }, { replace: true });
   };
-
-  // Números de página con elipsis: 1 … 4 5 6 … 21.
-  const pageNumbers = (() => {
-    const set = new Set([0, totalPages - 1, page - 1, page, page + 1].filter(n => n >= 0 && n < totalPages));
-    const sorted = [...set].sort((a, b) => a - b);
-    return sorted.flatMap((n, i) => i > 0 && n - sorted[i - 1] > 1 ? ['…' as const, n] : [n]);
-  })();
 
   const gridClass = tab === 'buscar' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4' : 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3';
   const openSheet = (target: SheetTab) => { setSheetTab(target); setFiltersOpen(true); };
@@ -481,30 +472,8 @@ export default function SearchPage() {
                   </ul>
                 </details>}
 
-                {totalPages > 0 && (
-                  <nav aria-label="Paginación" className="mt-6 flex flex-col items-center gap-4 border-t border-hairline pt-6">
-                    <div className="flex items-center gap-1">
-                      <button type="button" disabled={page === 0} aria-label="Página anterior" onClick={() => handlePageChange(page - 1)} className={`${pagerButton} disabled:cursor-not-allowed disabled:opacity-40`}>
-                        <ChevronLeft className="size-5" />
-                      </button>
-                      {pageNumbers.map((n, i) => n === '…'
-                        ? <span key={`gap-${i}`} aria-hidden="true" className="w-6 text-center text-body">…</span>
-                        : <button key={n} type="button" aria-label={`Página ${n + 1}`} aria-current={n === page ? 'page' : undefined} onClick={() => n !== page && handlePageChange(n)}
-                          className={`${pagerButton} tabular ${n === page ? 'border-primary bg-primary font-semibold text-white hover:bg-primary' : ''}`}>{n + 1}</button>)}
-                      <button type="button" disabled={page >= totalPages - 1} aria-label="Página siguiente" onClick={() => handlePageChange(page + 1)} className={`${pagerButton} disabled:cursor-not-allowed disabled:opacity-40`}>
-                        <ChevronRight className="size-5" />
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-body">
-                      <p className="tabular">{formatCount(firstShown)}–{formatCount(lastShown)} de {formatCount(totalElements)}</p>
-                      <div className="flex items-center gap-2">
-                        <label htmlFor="page-size">Resultados por página</label>
-                        <Select id="page-size" label="Resultados por página" value={String(pageSize)} onChange={value => updateParam('size', value, true)} className="w-24"
-                          options={PAGE_SIZES.map(size => ({ value: String(size), label: String(size) }))} />
-                      </div>
-                    </div>
-                  </nav>
-                )}
+                {totalPages > 0 && <Pagination page={page} totalPages={totalPages} totalElements={totalElements} pageSize={pageSize}
+                  pageSizes={PAGE_SIZES} sizeLabel="Resultados por página" onPage={handlePageChange} onPageSize={size => updateParam('size', String(size), true)} />}
               </>
             ) : !error && (
               <div className="rounded-2xl border border-hairline bg-white px-6 py-12 text-center">

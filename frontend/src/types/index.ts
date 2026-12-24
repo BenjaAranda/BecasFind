@@ -171,5 +171,21 @@ export interface ImportResult {
   mensajesError: string[];
 }
 
-export interface AdminBecaSummary extends Omit<BecaSummary, "idBeca"> { idBeca: number; publicId: string; version?: number }
+export interface AdminBecaSummary extends Omit<BecaSummary, "idBeca"> { idBeca: number; publicId: string; version?: number;
+  /** Si la beca aparece hoy en el explorador público. */
+  publicada?: boolean }
 export interface AdminBecaDetail extends Omit<BecaDetail, "idBeca"> { idBeca: number; version?: number }
+
+type EstadoBeca = NonNullable<BecaSummary['estadoPostulacion']>;
+export interface AdminBecaFilters {
+  query?: string; estado?: string; publicada?: boolean; activa?: boolean; cierraEnDias?: number;
+  regionId?: number; idTipoBeca?: number; idInstitucion?: number; idTipoInstitucion?: number; falta?: string;
+}
+export type DatoFaltante = 'CIERRE' | 'MONTO' | 'ENLACE' | 'DESCRIPCION';
+export interface ConteoAdmin { id: number; nombre: string; total: number }
+export interface AdminBecasResumen {
+  total: number; publicadas: number; noPublicadas: number; activas: number; inactivas: number;
+  cierranPronto: number; diasCierrePronto: number; porEstado: Record<EstadoBeca, number>;
+  porCategoria: ConteoAdmin[]; porTipo: ConteoAdmin[]; porRegion: ConteoAdmin[]; porInstitucion: ConteoAdmin[];
+  cierresPorMes: { mes: string; total: number }[]; datosFaltantes: Record<DatoFaltante, number>;
+}

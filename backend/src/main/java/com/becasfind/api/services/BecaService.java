@@ -4,7 +4,9 @@ import com.becasfind.api.models.dtos.BecaDTO;
 import com.becasfind.api.models.dtos.BecaDetailDTO;
 import com.becasfind.api.models.dtos.BecaRequest;
 import com.becasfind.api.models.dtos.BecaSearchRequest;
+import com.becasfind.api.models.dtos.FiltroAdminBecas;
 import com.becasfind.api.models.dtos.FiltrosBecaDTO;
+import com.becasfind.api.models.dtos.ResumenAdminBecasDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -20,7 +22,9 @@ public interface BecaService {
 
     Page<BecaDTO> recomendarBecas(String email, Pageable pageable);
 
-    Page<BecaDTO> listarAdministracion(String query, Pageable pageable);
+    Page<BecaDTO> listarAdministracion(FiltroAdminBecas filtro, Pageable pageable);
+
+    ResumenAdminBecasDTO resumenAdministracion();
 
     BecaDetailDTO findById(Long id);
 

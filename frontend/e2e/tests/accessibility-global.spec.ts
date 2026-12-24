@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const summary = { idBeca: id, nombre: 'Beca de educación', descripcionCorta: 'Apoyo de matrícula.', estadoActiva: true, fechaCierrePostulacion: '2030-12-31', nombreInstitucion: 'Universidad de prueba', nombreTipoBeca: 'Arancel', nombreRegion: 'Nacional' };
-const routes = ['/', '/login', '/register', '/forgot-password', '/reset-password#token='+id, '/becas/'+id, '/explorar', '/perfil', '/favoritos', '/admin/becas', '/admin/usuarios'];
+const routes = ['/', '/login', '/register', '/forgot-password', '/reset-password#token='+id, '/becas/'+id, '/explorar', '/perfil', '/favoritos', '/admin/becas', '/admin/usuarios', '/admin/dashboard'];
 for (const width of [360,390,768,1440,720]) {
   test(`todos los flujos: teclado, etiquetas y reflujo a ${width}px${width===720 ? ' con ampliación 200%' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
@@ -13,7 +13,7 @@ for (const width of [360,390,768,1440,720]) {
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
       let data: unknown = [];
-      if (path.endsWith('/buscar') || path.endsWith('/administracion')) data={content:[path.endsWith('/administracion') ? {...summary,idBeca:1,publicId:id,version:0}:summary],totalElements:1,totalPages:1,number:0};
+      if (path.endsWith('/buscar') || path.endsWith('/administracion')) data={content:[path.endsWith('/administracion') ? {...summary,idBeca:1,publicId:id,version:0,publicada:true}:summary],totalElements:1,totalPages:1,number:0};
       else if (path.endsWith('/'+id)) data={...summary,institucion:{nombre:summary.nombreInstitucion},tipoBeca:{nombre:'Arancel'},regiones:[],documentosRequeridos:[],requisitoPerfil:null,urlOficial:'https://example.com/becas'};
       else if (path.endsWith('/favoritos')) data=[summary];
       else if (path.endsWith('/perfil')) data=null;

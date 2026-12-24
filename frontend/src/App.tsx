@@ -1,9 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route } from 'react-router-dom';
 import AnimatedRoutes from './components/router/AnimatedRoutes';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/router/ProtectedRoute';
 import { AdminRoute } from './components/router/AdminRoute';
-import AdminLayout from './components/layout/AdminLayout';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -11,10 +11,16 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import SearchPage from './pages/SearchPage';
 import BecaDetailPage from './pages/BecaDetailPage';
-import AdminBecasPage from './pages/admin/AdminBecasPage';
-import AdminUsuariosPage from './pages/admin/AdminUsuariosPage';
 import ProfilePage from './pages/ProfilePage';
 import FavoritosPage from './pages/FavoritosPage';
+import { buttonPrimary } from './components/ui/styles';
+
+/** Una pestaña abierta desde antes de publicar una versión nueva pide un archivo que ya no existe. */
+const AdminUnavailable = () => <main className="p-10 text-center">
+  <p role="alert">No se pudo abrir el panel de administración.</p>
+  <button type="button" onClick={() => window.location.reload()} className={`${buttonPrimary} mt-4`}>Recargar la página</button>
+</main>;
+const AdminApp = lazy(() => import('./pages/admin/AdminApp').catch(() => ({ default: AdminUnavailable })));
 
 function App() {
   return (
@@ -45,17 +51,13 @@ function App() {
             }
           />
           <Route
-            path="/admin"
+            path="/admin/*"
             element={
               <AdminRoute>
-                <AdminLayout />
+                <Suspense fallback={null}><AdminApp /></Suspense>
               </AdminRoute>
             }
-          >
-            <Route index element={<AdminBecasPage />} />
-            <Route path="becas" element={<AdminBecasPage />} />
-            <Route path="usuarios" element={<AdminUsuariosPage />} />
-          </Route>
+          />
         </AnimatedRoutes>
       </BrowserRouter>
     </AuthProvider>

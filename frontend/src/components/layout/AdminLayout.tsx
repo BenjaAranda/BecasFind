@@ -1,48 +1,56 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ChartColumn, LayoutGrid, LogOut, Users } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
-import { LayoutGrid, Users, LogOut, ArrowLeft, Menu, X } from 'lucide-react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import BrandLogo from '../common/BrandLogo';
-import { useEffect, useRef, useState } from 'react';
+import { focusRing } from '../ui/styles';
 
+const BECAS = { to: '/admin/becas', label: 'Becas', icon: LayoutGrid };
+const USUARIOS = { to: '/admin/usuarios', label: 'Usuarios', icon: Users };
+const DASHBOARD = { to: '/admin/dashboard', label: 'Dashboard', icon: ChartColumn };
+
+const side = 'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+const sideLink = ({ isActive }: { isActive: boolean }) => `${side} ${isActive ? 'bg-white font-semibold text-primary' : 'text-white hover:bg-white/10'}`;
+const tabLink = ({ isActive }: { isActive: boolean }) => `group flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg text-xs transition-colors ${focusRing} ${isActive ? 'font-semibold text-primary' : 'text-body'}`;
+const topButton = `inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-body transition-colors hover:bg-surface-muted hover:text-primary ${focusRing}`;
+
+/** En escritorio, barra lateral; en móvil, encabezado delgado y pestañas abajo, al alcance del pulgar, con el Dashboard primero. */
 export default function AdminLayout() {
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
-    };
-    window.addEventListener('keydown', escape);
-    return () => window.removeEventListener('keydown', escape);
-  }, [open]);
-  const linkClass = ({ isActive }: { isActive: boolean }) => `flex min-h-11 items-center gap-3 px-3 py-2 text-sm rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-tint ${isActive ? 'bg-primary-wash text-primary font-semibold' : 'text-primary-tint-soft hover:bg-white/10'}`;
+  const desktop = useMediaQuery('(min-width: 64rem)');
+  const exit = () => { logout(); navigate('/login'); };
   return (
-    <div className="min-h-screen bg-canvas-soft flex flex-col lg:flex-row">
-      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white text-primary p-3">Saltar al contenido</a>
-      <aside className="bg-primary text-white shrink-0 lg:w-60 lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col">
-        <div className="p-5 border-b border-white/15 flex items-center justify-between gap-4">
-          <div><Link to="/" className="inline-flex items-center gap-2 rounded font-semibold text-[1.1875rem] focus-visible:outline-2 focus-visible:outline-offset-4"><BrandLogo /> BecasFind</Link>
-            <p className="text-xs text-primary-tint-soft mt-1">Panel de Administración</p></div>
-          <button ref={toggle} type="button" aria-label={open ? 'Cerrar navegación administrativa' : 'Abrir navegación administrativa'} aria-expanded={open} aria-controls="admin-navigation"
-            onClick={() => setOpen(current => !current)} className="lg:hidden min-h-11 min-w-11 flex items-center justify-center rounded-sm border border-white/30 focus-visible:outline-2 focus-visible:outline-offset-2">
-            {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
-          </button>
+    <div className="min-h-screen bg-canvas-soft lg:flex">
+      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
+      {desktop ? <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col overflow-y-auto bg-primary text-white">
+        <div className="border-b border-white/15 p-5">
+          <Link to="/" translate="no" className="inline-flex items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><BrandLogo /> BecasFind</Link>
+          <p className="mt-1 text-xs">Panel de administración</p>
         </div>
-        <div id="admin-navigation" className={`${open ? 'flex' : 'hidden'} flex-col lg:flex lg:flex-1`}>
-          <nav aria-label="Administración" className="flex-1 p-4 space-y-2">
-            <p className="px-3 mb-4 text-[10px] uppercase tracking-[0.18em] text-primary-tint-soft">Gestionar contenido</p>
-            <NavLink to="/admin/becas" onClick={() => setOpen(false)} className={linkClass}><LayoutGrid size={17} aria-hidden="true" /> Becas</NavLink>
-            <NavLink to="/admin/usuarios" onClick={() => setOpen(false)} className={linkClass}><Users size={17} aria-hidden="true" /> Usuarios</NavLink>
-          </nav>
-          <div className="p-4 border-t border-white/15 space-y-2">
-            <Link to="/explorar" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 px-3 text-sm text-primary-tint-soft rounded-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={17} aria-hidden="true" /> Volver al Buscador</Link>
-            <button onClick={() => { logout(); navigate('/login'); }} className="w-full min-h-11 flex items-center gap-3 px-3 text-sm text-[#ffd2c8] rounded-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"><LogOut size={17} aria-hidden="true" /> Cerrar Sesión</button>
+        <nav aria-label="Administración" className="flex-1 space-y-1 p-3">
+          {[BECAS, USUARIOS, DASHBOARD].map(({ to, label, icon: Icon }) =>
+            <NavLink key={to} to={to} className={sideLink}><Icon aria-hidden="true" className="size-[1.125rem]" />{label}</NavLink>)}
+        </nav>
+        <div className="space-y-1 border-t border-white/15 p-3">
+          <Link to="/explorar" className={sideLink({ isActive: false })}><ArrowLeft aria-hidden="true" className="size-[1.125rem]" />Volver al buscador</Link>
+          <button type="button" onClick={exit} className={`${sideLink({ isActive: false })} cursor-pointer`}><LogOut aria-hidden="true" className="size-[1.125rem]" />Cerrar sesión</button>
+        </div>
+      </aside> : <header className="sticky top-0 z-30 border-b border-hairline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+          <Link to="/" translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.0625rem] font-semibold tracking-tight text-primary ${focusRing}`}><BrandLogo /> BecasFind</Link>
+          <div className="-mr-2 flex">
+            <Link to="/explorar" aria-label="Volver al buscador" title="Volver al buscador" className={topButton}><ArrowLeft aria-hidden="true" className="size-5" /></Link>
+            <button type="button" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={exit} className={topButton}><LogOut aria-hidden="true" className="size-5" /></button>
           </div>
         </div>
-      </aside>
-      <main id="admin-main" tabIndex={-1} className="flex-1 min-w-0 overflow-x-auto focus:outline-none"><Outlet /></main>
+      </header>}
+      <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] focus:outline-none lg:pb-0"><Outlet /></main>
+      {!desktop && <nav aria-label="Administración" className="fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t border-hairline bg-white/95 px-3 pb-[env(safe-area-inset-bottom)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
+        {[DASHBOARD, BECAS, USUARIOS].map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={tabLink}>
+          <span className="rounded-full px-4 py-0.5 transition-colors group-aria-[current=page]:bg-primary-tint-soft"><Icon aria-hidden="true" className="size-5" /></span>{label}
+        </NavLink>)}
+      </nav>}
     </div>
   );
 }
