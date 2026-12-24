@@ -4,12 +4,13 @@ import { useSearchParams } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import type { AdminBecaSummary, AdminBecasResumen, ImportResult, Institucion, Region, TipoBeca, TipoInstitucion } from '../../types';
 import BecaForm from '../../components/admin/BecaForm';
+import AdminHeader from '../../components/admin/AdminHeader';
 import BecasResumen from '../../components/admin/BecasResumen';
 import BecasFilterPanel from '../../components/admin/BecasFilterPanel';
 import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
 import EstadoPostulacion from '../../components/common/EstadoPostulacion';
 import Pagination from '../../components/ui/Pagination';
-import { buttonLink, buttonPrimary, buttonSecondary, card, fieldInput, focusRing, noticeError } from '../../components/ui/styles';
+import { buttonDanger, buttonLink, buttonPrimary, buttonSecondary, fieldInput, focusRing, iconButton, noticeError, panel } from '../../components/ui/styles';
 import { Plus, Edit, Trash2, ExternalLink, Eye, EyeOff, SlidersHorizontal, Upload, X, Search as SearchIcon } from 'lucide-react';
 import { formatCalendarDate } from '../../utils/dates';
 import { estadoPostulacion } from '../../utils/estadoPostulacion';
@@ -29,24 +30,23 @@ function fechaDelEstado(beca: AdminBecaSummary) {
     case 'ABIERTA': return `Cierra el ${cierre}`;
     case 'PROXIMA': return `Abre el ${formatCalendarDate(beca.fechaInicioPostulacion ?? null, true)}`;
     case 'CERRADA': return `Cerró el ${cierre}`;
-    case 'CONVOCATORIA_ANUAL': return cierre ? `Último cierre: ${cierre}` : 'Sin fecha de cierre cargada';
-    default: return cierre ? `Cierre cargado: ${cierre}` : 'Sin fecha de cierre cargada';
+    case 'CONVOCATORIA_ANUAL': return cierre ? `Último cierre: ${cierre}` : 'Sin fecha de cierre';
+    default: return cierre ? `Cierre cargado: ${cierre}` : 'Sin fecha de cierre';
   }
 }
 
 function Estado({ beca }: { beca: AdminBecaSummary }) {
   return <div>
     <EstadoPostulacion beca={beca} />
-    <p className="mt-1 text-xs text-body tabular">{fechaDelEstado(beca)}</p>
-    {!beca.estadoActiva && <p className="mt-0.5 text-xs font-medium text-danger">Ficha inactiva</p>}
+    <p className="mt-1.5 text-xs text-body tabular">{fechaDelEstado(beca)}{!beca.estadoActiva && <> · <span className="font-medium text-ink-deep">Ficha inactiva</span></>}</p>
   </div>;
 }
 
 function Publicacion({ beca }: { beca: AdminBecaSummary }) {
   if (beca.publicada === undefined) return <span className="text-sm text-body">Sin dato</span>;
   const Icon = beca.publicada ? Eye : EyeOff;
-  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium ${beca.publicada ? 'text-open' : 'text-body'}`}>
-    <Icon aria-hidden="true" className="size-4 shrink-0" />{beca.publicada ? 'Publicada' : 'No publicada'}
+  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm ${beca.publicada ? 'text-ink-deep' : 'text-body'}`}>
+    <Icon aria-hidden="true" className={`size-4 shrink-0 ${beca.publicada ? 'text-open' : ''}`} />{beca.publicada ? 'Publicada' : 'No publicada'}
   </span>;
 }
 
@@ -230,7 +230,6 @@ export default function AdminBecasPage() {
     reload();
   };
 
-  const iconButton = `inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-body transition-colors disabled:opacity-50 ${focusRing}`;
   const actions = (beca: AdminBecaSummary) => <div className="flex items-center">
     {beca.publicada && <a href={`/becas/${beca.publicId}`} aria-label={`Ver detalle de ${beca.nombre}`} title="Ver en el sitio público" target="_blank" rel="noopener noreferrer" className={`${iconButton} hover:bg-primary-wash hover:text-primary`}>
       <ExternalLink aria-hidden="true" className="size-4" />
@@ -246,89 +245,90 @@ export default function AdminBecasPage() {
     <span className="font-medium text-ink-deep">{beca.nombre}</span>
     <span className="mt-0.5 block text-xs text-body">{[beca.nombreInstitucion, beca.nombreTipoBeca].filter(Boolean).join(' · ')}</span>
   </>;
-  const th = 'px-4 py-3 font-medium text-body';
+  const th = 'px-5 py-3 text-xs font-medium text-body';
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-ink-deep">Gestión de becas</h1>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => { setShowImport(true); setImportResult(null); setImportFile(null); }} className={buttonSecondary}>
-            <Upload aria-hidden="true" className="size-4" />Importar CSV
-          </button>
-          <button type="button" onClick={() => { setEditId(null); setEditData(null); setShowForm(true); }} className={buttonPrimary}>
-            <Plus aria-hidden="true" className="size-4" />Nueva Beca
-          </button>
-        </div>
-      </div>
-
-      {resumen && <BecasResumen resumen={resumen} state={state} onFilter={applyFilter} onClear={clearFilters} />}
-
-      <div ref={results} className="mb-4 flex scroll-mt-4 gap-2">
-        <div className="relative min-w-0 flex-1">
-          <SearchIcon aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary" />
-          <input type="text" autoComplete="off" placeholder="Buscar por nombre, institución o tipo…" aria-label="Buscar beca" maxLength={200} value={state.q}
-            onChange={event => { const q = event.target.value; typing.current = Boolean(q); setState(current => ({ ...current, q, page: 0 })); }}
-            className={`${fieldInput} pl-9`} />
-        </div>
-        <button type="button" aria-expanded={showFilters} aria-controls={FILTERS_ID} onClick={() => setShowFilters(open => !open)}
-          className={`${buttonSecondary} shrink-0 ${showFilters || chips.length ? 'border-primary/50 bg-primary-wash' : ''}`}>
-          <SlidersHorizontal aria-hidden="true" className="size-4" />Filtros{chips.length > 0 && <span className="tabular">({chips.length})</span>}
+    <>
+      <AdminHeader title="Gestión de becas" actions={<>
+        <button type="button" onClick={() => { setShowImport(true); setImportResult(null); setImportFile(null); }} className={buttonSecondary}>
+          <Upload aria-hidden="true" className="size-4" />Importar CSV
         </button>
+        <button type="button" onClick={() => { setEditId(null); setEditData(null); setShowForm(true); }} className={buttonPrimary}>
+          <Plus aria-hidden="true" className="size-4" />Nueva beca
+        </button>
+      </>}>
+        {resumen && <BecasResumen resumen={resumen} state={state} onFilter={applyFilter} onClear={clearFilters} />}
+      </AdminHeader>
+      <div ref={results} className="mx-auto max-w-7xl px-4 pb-10 pt-2 sm:px-6">
+      {/* El buscador acompaña al bajar, bajo el menú, para cambiar de búsqueda sin volver arriba. */}
+      <div className="sticky top-[4.25rem] z-20 -mx-4 bg-canvas-soft/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-canvas-soft/85 sm:-mx-6 sm:px-6">
+        <div className="flex gap-2">
+          <div className="relative min-w-0 flex-1">
+            <SearchIcon aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-secondary" />
+            <input type="text" autoComplete="off" placeholder="Beca, institución o tipo…" aria-label="Buscar beca" maxLength={200} value={state.q}
+              onChange={event => { const q = event.target.value; typing.current = Boolean(q); setState(current => ({ ...current, q, page: 0 })); }}
+              className={`${fieldInput} min-h-12 pl-11 text-base`} />
+          </div>
+          <button type="button" aria-label={chips.length ? `Filtros, ${chips.length} en uso` : "Filtros"} aria-expanded={showFilters} aria-controls={FILTERS_ID} onClick={() => setShowFilters(open => !open)}
+            className={`${buttonSecondary} min-h-12 shrink-0 ${showFilters ? 'border-primary/50 bg-primary-wash' : ''}`}>
+            <SlidersHorizontal aria-hidden="true" className="size-4" />Filtros{chips.length > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-white tabular">{chips.length}</span>}
+          </button>
+        </div>
       </div>
 
       {showFilters && <BecasFilterPanel id={FILTERS_ID} state={state} options={options} catalogError={catalogStatus === 'error'}
-        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter} onClear={clearFilters} />}
+        onRetryCatalog={() => setCatalogStatus('pending')} onFilter={applyFilter} />}
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <p role="status" className="mr-2 text-sm text-body tabular">{loading && !becas.length ? 'Cargando becas…' : countLabel}</p>
+      <div className="flex min-h-14 flex-wrap items-center gap-2 py-2">
+        <p role="status" className="mr-2 text-sm font-medium text-ink-deep tabular">{loading && !becas.length ? 'Cargando becas…' : countLabel}</p>
         {chips.map(({ key, label }) => <button key={key} type="button" onClick={() => applyFilter(key, '')} aria-label={`Quitar filtro ${label}`}
           className={`inline-flex min-h-9 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-primary/25 bg-primary-wash px-3 text-left text-sm text-primary hover:border-primary ${focusRing}`}>
           {label}<X aria-hidden="true" className="size-3.5 shrink-0" />
         </button>)}
+        {chips.length > 0 && <button type="button" onClick={clearFilters} className={`${buttonLink} cursor-pointer px-1`}>Quitar todos</button>}
       </div>
 
       {error && <div role="alert" className={`${noticeError} mb-4`}>{error} <button type="button" onClick={reload} className={`${buttonLink} cursor-pointer text-danger`}>Reintentar consulta</button></div>}
       {loading && !becas.length ? (
         <div className="space-y-3">
-          {Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-16 animate-pulse rounded-lg bg-surface-muted motion-reduce:animate-none" />)}
+          {Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none" />)}
         </div>
       ) : becas.length === 0 ? !error && (
-        <div className={`${card} px-6 py-10 text-center`}>
+        <div className={`${panel} px-6 py-10 text-center`}>
           <p className="font-semibold text-ink-deep">{filtered ? 'No hay becas con esta búsqueda' : 'No hay becas registradas'}</p>
           {filtered && <button type="button" onClick={clearFilters} className={`${buttonSecondary} mt-4`}>Quitar búsqueda y filtros</button>}
         </div>
       ) : (
         <div aria-busy={loading} className={`transition-opacity duration-150 ${loading ? 'opacity-60' : ''}`}>
-          {isWide ? <div className={`${card} overflow-x-auto`}>
-            <table className="w-full text-sm">
+          {isWide ? <div className={`${panel} relative overflow-x-auto`}>
+            <table className="w-full table-fixed text-sm">
               <thead>
-                <tr className="border-b border-hairline bg-canvas-soft text-left">
+                <tr className="border-b border-hairline text-left">
                   <th scope="col" className={th}>Beca</th>
-                  <th scope="col" className={th}>Estado</th>
-                  <th scope="col" className={th}>Explorador público</th>
-                  <th scope="col" className={`${th} w-36`}>Acciones</th>
+                  <th scope="col" className={`${th} w-60 lg:w-80`}>Estado</th>
+                  <th scope="col" className={`${th} w-36 lg:w-44`}>Explorador</th>
+                  <th scope="col" className="w-36"><span className="sr-only">Acciones</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline">
-                {becas.map(beca => <tr key={beca.idBeca} className="align-top hover:bg-canvas-soft">
-                  <td className="px-4 py-3">{nombre(beca)}</td>
-                  <td className="px-4 py-3"><Estado beca={beca} /></td>
-                  <td className="px-4 py-4"><Publicacion beca={beca} /></td>
-                  <td className="px-2 py-2">{actions(beca)}</td>
+                {becas.map(beca => <tr key={beca.idBeca} className="transition-colors hover:bg-canvas-soft">
+                  <td className="px-5 py-3.5">{nombre(beca)}</td>
+                  <td className="px-5 py-3.5"><Estado beca={beca} /></td>
+                  <td className="px-5 py-3.5"><Publicacion beca={beca} /></td>
+                  <td className="px-3"><div className="flex justify-end">{actions(beca)}</div></td>
                 </tr>)}
               </tbody>
             </table>
           </div> : <ul className="space-y-3">
-            {becas.map(beca => <li key={beca.idBeca} className={`${card} p-4 text-sm`}>
+            {becas.map(beca => <li key={beca.idBeca} className={`${panel} p-4 text-sm`}>
               {nombre(beca)}
               <div className="mt-3"><Estado beca={beca} /></div>
-              <div className="mt-2 flex items-center justify-between gap-2 border-t border-hairline pt-2">
-                <Publicacion beca={beca} />{actions(beca)}
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <Publicacion beca={beca} /><div className="-mr-3">{actions(beca)}</div>
               </div>
             </li>)}
           </ul>}
-          <p className="mt-3 text-xs text-body">Una beca activa con plazo vigente se publica sola en el explorador. Las demás se ven solo si están en la lista del catálogo público.</p>
+          <p className="mt-4 px-1 text-xs leading-relaxed text-body">Una beca activa con plazo vigente se publica sola en el explorador. Las demás se ven solo si están en la lista del catálogo público.</p>
         </div>
       )}
 
@@ -338,70 +338,47 @@ export default function AdminBecasPage() {
       {showForm && <BecaForm onClose={() => setShowForm(false)} onSave={handleFormSave} editId={editId} initialData={editData} />}
 
       {toDelete && (
-        <AdminDialog title="Confirmar eliminación" busy={deleting} onClose={() => setToDelete(null)}>
-          <div className="p-6">
-            <h3 className="text-lg font-semibold mb-2">Confirmar eliminación</h3>
-            <p className="text-sm text-body mb-4">Vas a eliminar «{toDelete.nombre}». Esta acción no se puede deshacer.</p>
-            {deleteError && <p role="alert" className="mb-3 text-danger">{deleteError}</p>}
-            <div className="flex justify-end gap-3">
-              <button disabled={deleting} onClick={() => setToDelete(null)} className="px-4 py-2 text-sm border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
-              <button disabled={deleting} onClick={handleDelete} className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">{deleting ? 'Eliminando…' : 'Eliminar'}</button>
-            </div>
+        <AdminDialog title="¿Eliminar esta beca?" busy={deleting} onClose={() => setToDelete(null)}>
+          <p className="text-sm leading-relaxed text-body">Vas a eliminar «{toDelete.nombre}». Esta acción no se puede deshacer.</p>
+          {deleteError && <p role="alert" className={`${noticeError} mt-3`}>{deleteError}</p>}
+          <div className="mt-5 flex justify-end gap-2">
+            <button type="button" disabled={deleting} onClick={() => setToDelete(null)} className={buttonSecondary}>Cancelar</button>
+            <button type="button" disabled={deleting} onClick={handleDelete} className={buttonDanger}>{deleting ? 'Eliminando…' : 'Eliminar'}</button>
           </div>
         </AdminDialog>
       )}
 
       {showImport && (
         <AdminDialog title="Importar becas desde CSV" busy={importLoading} onClose={() => setShowImport(false)}>
-          <div className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Importar Becas desde CSV</h3>
-              <button disabled={importLoading} aria-label="Cerrar importación" onClick={() => setShowImport(false)} className="p-1 hover:bg-slate-100 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"><X className="w-5 h-5" /></button>
-            </div>
-
             {importResult ? (
               <div className="space-y-3">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3 bg-green-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-green-700">{importResult.creadas}</p>
-                    <p className="text-xs text-green-600">Creadas</p>
-                  </div>
-                  <div className="p-3 bg-blue-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-primary">{importResult.actualizadas}</p>
-                    <p className="text-xs text-blue-600">Actualizadas</p>
-                  </div>
-                  <div className="p-3 bg-slate-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-primary">{importResult.omitidas ?? 0}</p>
-                    <p className="text-xs text-slate-600">Existentes conservadas</p>
-                  </div>
-                  <div className="p-3 bg-red-50 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-red-700">{importResult.errores}</p>
-                    <p className="text-xs text-red-600">Errores</p>
-                  </div>
-                </div>
+                <dl className="divide-y divide-hairline text-sm">
+                  {([['Creadas', importResult.creadas], ['Actualizadas', importResult.actualizadas], ['Existentes conservadas', importResult.omitidas ?? 0], ['Errores', importResult.errores]] as const).map(([label, value]) =>
+                    <div key={label} className="flex justify-between py-2.5"><dt className="text-body">{label}</dt><dd className={`font-semibold tabular ${label === 'Errores' && value > 0 ? 'text-danger' : ''}`}>{value}</dd></div>)}
+                </dl>
                 {importResult.mensajesError && importResult.mensajesError.length > 0 && (
-                  <div className="p-3 bg-red-50 border border-red-200 rounded-lg max-h-32 overflow-y-auto">
+                  <div className={`${noticeError} max-h-32 overflow-y-auto`}>
                     {importResult.mensajesError.map((msg, i) => (
-                      <p key={i} className="text-xs text-red-700">{msg}</p>
+                      <p key={i} className="text-xs">{msg}</p>
                     ))}
                   </div>
                 )}
                 <button onClick={() => { setShowImport(false); setState(current => ({ ...current, page: 0 })); reload(); }}
-                  className="w-full py-2 bg-ink-deep text-white text-sm rounded-lg hover:bg-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
+                  className={`${buttonPrimary} w-full`}>
                   Cerrar
                 </button>
               </div>
             ) : (
               <>
-                <p className="text-sm text-slate-600 mb-4">
+                <p className="mb-4 text-sm leading-relaxed text-body">
                   Selecciona un archivo CSV con las becas a importar. El sistema detectará duplicados y los actualizará automáticamente.
                 </p>
                 <input aria-label="Archivo CSV de becas" disabled={importLoading} type="file" accept=".csv" ref={fileInputRef}
                   onChange={e => setImportFile(e.target.files?.[0] || null)}
-                  className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-50 file:text-primary file:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid hover:file:bg-primary-wash" />
-                <div className="flex justify-end gap-3 mt-4">
+                  className={`w-full cursor-pointer rounded-lg text-sm text-body file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-lg file:border-0 file:bg-primary-wash file:px-4 file:font-medium file:text-primary ${focusRing}`} />
+                <div className="mt-5 flex justify-end gap-2">
                   <button disabled={importLoading} onClick={() => setShowImport(false)}
-                    className="px-4 py-2 text-sm border rounded-lg hover:bg-slate-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
+                    className={buttonSecondary}>Cancelar</button>
                   <button
                     disabled={!importFile || importLoading}
                     onClick={async () => {
@@ -420,15 +397,15 @@ export default function AdminBecasPage() {
                       }
                       finally { setImportLoading(false); }
                     }}
-                    className="px-4 py-2 text-sm bg-ink-deep text-white rounded-lg hover:bg-primary disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">
-                    {importLoading ? 'Importando...' : 'Importar'}
+                    className={buttonPrimary}>
+                    {importLoading ? 'Importando…' : 'Importar'}
                   </button>
                 </div>
               </>
             )}
-          </div>
         </AdminDialog>
       )}
-    </div>
+      </div>
+    </>
   );
 }

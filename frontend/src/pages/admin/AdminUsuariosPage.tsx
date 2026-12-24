@@ -4,8 +4,11 @@ import { adminService } from '../../services/adminService';
 import type { UsuarioDTO } from '../../types';
 import UsuarioForm from '../../components/admin/UsuarioForm';
 import { usePageTitle } from '../../hooks/usePageTitle';
-import { buttonPrimary } from '../../components/ui/styles';
+import AdminHeader from '../../components/admin/AdminHeader';
+import { buttonDanger, buttonPrimary, buttonSecondary, iconButton, noticeError, panel } from '../../components/ui/styles';
 import { Plus, UserX, Edit } from 'lucide-react';
+
+const ROLES: Record<string, string> = { ADMIN: 'Administrador', STUDENT: 'Estudiante' };
 
 export default function AdminUsuariosPage() {
   usePageTitle('Gestión de usuarios');
@@ -52,67 +55,58 @@ export default function AdminUsuariosPage() {
   const formatDate = (d?: string) => d ? new Date(d).toLocaleDateString('es-CL') : '-';
 
   return (
-    <div className="mx-auto max-w-7xl p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-ink-deep">Gestión de usuarios</h1>
-          <p className="text-sm text-slate-600 mt-1">{usuarios.length} usuarios registrados</p>
-        </div>
-        <button
-          onClick={() => { setEditUsuario(null); setShowForm(true); }}
-          className={buttonPrimary}
-        >
-          <Plus className="w-4 h-4" />
-          Nuevo Usuario
-        </button>
-      </div>
-
-      {error && <p role="alert" className="mb-4 p-3 bg-red-50 text-red-700 rounded-lg">{error} <button onClick={reload} className="underline">Reintentar</button></p>}
+    <>
+      <AdminHeader title="Gestión de usuarios" count={`${usuarios.length} ${usuarios.length === 1 ? 'usuario registrado' : 'usuarios registrados'}`} actions={
+        <button type="button" onClick={() => { setEditUsuario(null); setShowForm(true); }} className={buttonPrimary}><Plus aria-hidden="true" className="size-4" />Nuevo usuario</button>} />
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      {error && <p role="alert" className={`${noticeError} mb-4`}>{error} <button onClick={reload} className="underline">Reintentar</button></p>}
       {loading ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-16 bg-slate-100 rounded-lg animate-pulse" />
+            <div key={i} className="h-16 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none" />
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+        <div className={`${panel} relative overflow-x-auto`}>
+          <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 text-left">
-                <th className="px-4 py-3 font-medium text-slate-600">Nombre</th>
-                <th className="px-4 py-3 font-medium text-slate-600 hidden md:table-cell">Email</th>
-                <th className="px-4 py-3 font-medium text-slate-600">Rol</th>
-                <th className="px-4 py-3 font-medium text-slate-600 hidden lg:table-cell">Creado</th>
-                <th className="px-4 py-3 font-medium text-slate-600">Estado</th>
-                <th className="px-4 py-3 font-medium text-slate-600 w-20">Acción</th>
+              <tr className="border-b border-hairline text-left">
+                <th className="w-full px-3 py-3 sm:px-5 text-xs font-medium text-body md:w-auto">Nombre</th>
+                <th className="px-3 py-3 sm:px-5 text-xs font-medium text-body hidden md:table-cell">Email</th>
+                <th className="px-3 py-3 sm:px-5 text-xs font-medium text-body hidden md:table-cell">Rol</th>
+                <th className="px-3 py-3 sm:px-5 text-xs font-medium text-body hidden lg:table-cell">Creado</th>
+                <th className="px-3 py-3 sm:px-5 text-xs font-medium text-body">Estado</th>
+                <th className="px-3 py-3 sm:px-5 text-xs font-medium text-body min-w-24"><span className="sr-only">Acciones</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-hairline">
               {usuarios.map(u => (
-                <tr key={u.idUsuario} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-medium text-ink-deep">{u.nombreCompleto}</td>
-                  <td className="px-4 py-3 text-slate-600 hidden md:table-cell">{u.email}</td>
-                  <td className="px-4 py-3">
-                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${u.rol === 'ADMIN' ? 'bg-[#efe8d5] text-[#685521]' : 'bg-primary-wash text-primary'}`}>
-                      {u.rol}
+                <tr key={u.idUsuario} className="transition-colors hover:bg-canvas-soft">
+                  <td className="px-3 py-3 sm:px-5 font-medium text-ink-deep">{u.nombreCompleto}
+                    {/* En el celular, correo y rol van bajo el nombre para que las acciones queden a la vista. */}
+                    <span className="mt-0.5 block text-xs font-normal text-body wrap-anywhere md:hidden">{u.email}<br />{ROLES[u.rol] ?? u.rol}</span></td>
+                  <td className="px-3 py-3 sm:px-5 text-body hidden md:table-cell">{u.email}</td>
+                  <td className="hidden px-3 py-3 sm:px-5 md:table-cell">
+                    <span className={`text-sm ${u.rol === 'ADMIN' ? 'font-medium text-ink-deep' : 'text-body'}`}>
+                      {ROLES[u.rol] ?? u.rol}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-600 hidden lg:table-cell">{formatDate(u.creadoEn)}</td>
-                  <td className="px-4 py-3">
-                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${u.activo ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                  <td className="px-3 py-3 sm:px-5 text-body hidden lg:table-cell">{formatDate(u.creadoEn)}</td>
+                  <td className="px-3 py-3 sm:px-5">
+                    <span className={`inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold ring-1 ring-inset ${u.activo ? 'bg-open-wash text-open ring-open/30' : 'bg-surface-muted text-slate-700 ring-slate-400/35'}`}>
                       {u.activo ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 sm:px-5">
                     {u.activo && (
-                      <div className="flex gap-2">
+                      <div className="flex justify-end">
                       <button aria-label={`Editar ${u.nombreCompleto}`} onClick={() => { setEditUsuario(u); setShowForm(true); }}
-                        className="p-1.5 text-primary hover:bg-primary-wash rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2">
+                        className={`${iconButton} hover:bg-primary-wash hover:text-primary`}>
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         aria-label={`Desactivar ${u.nombreCompleto}`} onClick={() => { setDeactivateError(''); setConfirmDeactivateId(u.idUsuario); }}
-                        className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"
+                        className={`${iconButton} hover:bg-danger-wash hover:text-danger`}
                         title="Desactivar usuario"
                       >
                         <UserX className="w-4 h-4" />
@@ -123,7 +117,7 @@ export default function AdminUsuariosPage() {
                 </tr>
               ))}
               {usuarios.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-600">No hay usuarios registrados</td></tr>
+                <tr><td colSpan={6} className="px-4 py-8 text-center text-body">No hay usuarios registrados</td></tr>
               )}
             </tbody>
           </table>
@@ -133,18 +127,16 @@ export default function AdminUsuariosPage() {
       {showForm && <UsuarioForm usuario={editUsuario} onClose={() => setShowForm(false)} onSave={handleFormSave} />}
 
       {confirmDeactivateId && (
-        <AdminDialog title="Confirmar desactivación" busy={deactivating} onClose={() => setConfirmDeactivateId(null)}>
-          <div className="p-6">
-            <h3 className="text-lg font-semibold mb-2">Confirmar desactivación</h3>
-            <p className="text-sm text-slate-600 mb-4">¿Estás seguro de desactivar este usuario? No podrá iniciar sesión.</p>
-            {deactivateError && <p role="alert" className="mb-3 text-red-700">{deactivateError}</p>}
-            <div className="flex justify-end gap-3">
-              <button disabled={deactivating} onClick={() => setConfirmDeactivateId(null)} className="px-4 py-2 text-sm border rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Cancelar</button>
-              <button disabled={deactivating} onClick={handleDeactivate} className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid">Desactivar</button>
-            </div>
+        <AdminDialog title="¿Desactivar este usuario?" busy={deactivating} onClose={() => setConfirmDeactivateId(null)}>
+          <p className="text-sm leading-relaxed text-body">No podrá iniciar sesión.</p>
+          {deactivateError && <p role="alert" className={`${noticeError} mt-3`}>{deactivateError}</p>}
+          <div className="mt-5 flex justify-end gap-2">
+            <button type="button" disabled={deactivating} onClick={() => setConfirmDeactivateId(null)} className={buttonSecondary}>Cancelar</button>
+            <button type="button" disabled={deactivating} onClick={handleDeactivate} className={buttonDanger}>Desactivar</button>
           </div>
         </AdminDialog>
       )}
-    </div>
+      </div>
+    </>
   );
 }

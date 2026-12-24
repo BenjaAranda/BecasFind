@@ -31,7 +31,7 @@ test('edición de usuario conserva cambios tras error y envía solo nombre y cor
 test('diálogo mantiene foco y Escape devuelve el foco al botón de origen', async ({ page }) => {
   await setup(page);
   await page.goto('/admin/usuarios');
-  const trigger = page.getByRole('button', { name: 'Nuevo Usuario', exact: true });
+  const trigger = page.getByRole('button', { name: 'Nuevo usuario', exact: true });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Nuevo usuario' });
   await expect(dialog).toBeVisible();
@@ -54,12 +54,12 @@ test('Escape no interrumpe una creación pendiente y permite cerrar tras un erro
     await route.fulfill({ status: 500, json: { message: 'No se pudo crear' } });
   });
   await page.goto('/admin/usuarios');
-  await page.getByRole('button', { name: 'Nuevo Usuario', exact: true }).click();
+  await page.getByRole('button', { name: 'Nuevo usuario', exact: true }).click();
   await page.getByLabel('Nombre Completo *').fill('Nombre de prueba');
   await page.getByLabel('Email *').fill('test@example.com');
   await page.getByLabel('Contraseña *').fill('password123');
-  await page.getByRole('button', { name: 'Crear Usuario', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Creando...' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Crear usuario', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Creando…' })).toBeDisabled();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeVisible();
   release?.();
@@ -73,9 +73,9 @@ for (const width of [390, 1280]) {
     await setup(page);
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/admin/usuarios');
-    await expect(page.getByText('Estudiante', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Editar Estudiante' })).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.getByRole('button', { name: 'Nuevo Usuario', exact: true }).click();
+    await page.getByRole('button', { name: 'Nuevo usuario', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
@@ -214,7 +214,7 @@ test('guardado fallido conserva datos y permite un único reintento', async ({ p
   await edit(page);
   await page.getByLabel('Nombre *', { exact: true }).fill('Nueva descripción');
   await page.getByRole('button', { name: 'Actualizar', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Guardando...' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Guardando…' })).toBeDisabled();
   await expect(page.getByLabel('Nombre *', { exact: true })).toBeDisabled();
   await expect(page.getByRole('alert')).toHaveText('No se pudo guardar');
   await expect(page.getByLabel('Nombre *', { exact: true })).toHaveValue('Nueva descripción');
@@ -228,10 +228,10 @@ test('valida fechas y rangos antes de enviar', async ({ page }) => {
   let writes = 0;
   page.on('request', request => { if (request.method() === 'PUT') writes++; });
   await edit(page);
-  await page.getByLabel('Inicio Postulación').fill('2027-01-01');
+  await page.getByLabel('Inicio de postulación').fill('2027-01-01');
   await page.getByRole('button', { name: 'Actualizar', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('posterior al inicio');
-  await page.getByLabel('Inicio Postulación').fill('2026-01-01');
+  await page.getByLabel('Inicio de postulación').fill('2026-01-01');
   await page.getByLabel('RSH Máximo').fill('101');
   await page.getByRole('button', { name: 'Actualizar', exact: true }).click();
   expect(await page.getByLabel('RSH Máximo').evaluate((input: HTMLInputElement) => input.validity.rangeOverflow)).toBe(true);
@@ -243,13 +243,13 @@ test('catálogos fallidos bloquean el envío y se recuperan sin borrar campos', 
   let fail = true;
   await page.route('**/api/regiones', route => fail ? route.fulfill({ status: 500, json: {} }) : route.fallback());
   await page.goto('/admin/becas');
-  await page.getByRole('button', { name: 'Nueva Beca', exact: true }).click();
+  await page.getByRole('button', { name: 'Nueva beca', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('catálogos');
   await page.getByLabel('Nombre *', { exact: true }).fill('Beca nueva');
-  await expect(page.getByRole('button', { name: 'Crear Beca', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Crear beca', exact: true })).toBeDisabled();
   fail = false;
   await page.getByRole('button', { name: 'Reintentar catálogos' }).click();
-  await expect(page.getByRole('button', { name: 'Crear Beca', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Crear beca', exact: true })).toBeEnabled();
   await expect(page.getByLabel('Nombre *', { exact: true })).toHaveValue('Beca nueva');
 });
 
@@ -262,14 +262,14 @@ test('crear beca envía documentos y valida URL en pantalla móvil', async ({ pa
     await route.fulfill({ status: 201, json: { data: summary } });
   });
   await page.goto('/admin/becas');
-  await page.getByRole('button', { name: 'Nueva Beca', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Crear Beca', exact: true })).toBeEnabled();
+  await page.getByRole('button', { name: 'Nueva beca', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Crear beca', exact: true })).toBeEnabled();
   await page.getByLabel('Nombre *', { exact: true }).fill('  Beca Ñuble  ');
-  await page.getByLabel('Tipo Beca').selectOption('1');
+  await page.getByLabel('Tipo de beca').selectOption('1');
   await page.getByLabel('Institución').selectOption('1');
-  await page.getByLabel('Cierre Postulación').fill('2026-12-31');
+  await page.getByLabel('Cierre de postulación').fill('2026-12-31');
   await page.getByLabel('URL Oficial').fill('ftp://example.com/beca');
-  await page.getByRole('button', { name: 'Crear Beca', exact: true }).click();
+  await page.getByRole('button', { name: 'Crear beca', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('https://');
   expect(payload).toBeUndefined();
   await page.getByLabel('URL Oficial').fill('https://example.com/beca');
@@ -278,7 +278,7 @@ test('crear beca envía documentos y valida URL en pantalla móvil', async ({ pa
   const dialog = page.getByRole('dialog');
   expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.screenshot({ path: `${process.env.TEMP}/becasfind-admin-form-mobile.png` });
-  await page.getByRole('button', { name: 'Crear Beca', exact: true }).click();
+  await page.getByRole('button', { name: 'Crear beca', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   expect(payload).toMatchObject({ nombre: 'Beca Ñuble', regionesIds: [],
     documentosRequeridos: [{ nombreDocumento: 'Matrícula', esObligatorio: true }] });
@@ -309,18 +309,18 @@ test('crear usuario valida bytes de contraseña y conserva datos ante error', as
     await route.fulfill({ status: writes === 1 ? 409 : 201, json: { message: 'El email ya está registrado', data: {} } });
   });
   await page.goto('/admin/usuarios');
-  await page.getByRole('button', { name: 'Nuevo Usuario', exact: true }).click();
+  await page.getByRole('button', { name: 'Nuevo usuario', exact: true }).click();
   await page.getByLabel('Nombre Completo').fill('Usuario nuevo');
   await page.getByLabel('Email').fill('new@example.com');
   await page.getByLabel('Contraseña').fill('ñ'.repeat(40));
-  await page.getByRole('button', { name: 'Crear Usuario' }).click();
+  await page.getByRole('button', { name: 'Crear usuario' }).click();
   await expect(page.getByRole('alert')).toContainText('72 bytes');
   expect(writes).toBe(0);
   await page.getByLabel('Contraseña').fill('secure-pass-123');
-  await page.getByRole('button', { name: 'Crear Usuario' }).click();
+  await page.getByRole('button', { name: 'Crear usuario' }).click();
   await expect(page.getByRole('alert')).toContainText('ya está registrado');
   await expect(page.getByLabel('Email')).toHaveValue('new@example.com');
-  await page.getByRole('button', { name: 'Crear Usuario' }).click();
+  await page.getByRole('button', { name: 'Crear usuario' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(writes).toBe(2);
 });
@@ -376,7 +376,7 @@ test('cierre desconocido y conflicto administrativo conservan la edición y su v
     await route.fulfill({ status: 409, json: { status: 409, message: 'La beca cambió mientras la editabas. Recarga sus datos antes de guardar de nuevo.', data: null } });
   });
   await edit(page);
-  await expect(page.getByLabel('Cierre Postulación')).toHaveValue('');
+  await expect(page.getByLabel('Cierre de postulación')).toHaveValue('');
   await expect(page.getByText('Si el cierre no está confirmado', { exact: false })).toBeVisible();
   await page.getByLabel('NEM Mínimo').fill('5.0');
   await page.getByRole('button', { name: 'Actualizar', exact: true }).click();
