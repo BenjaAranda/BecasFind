@@ -64,8 +64,11 @@ test('vencimiento de sesión abierta redirige sin una petición adicional', asyn
   await page.clock.pauseAt(new Date(now.getTime() + 1000));
   await store(page, token({ exp: now.getTime() / 1000 + 10 }));
   await page.goto('/admin/becas');
-  await page.clock.runFor(10);
-  await expect(page.getByRole('heading', { name: 'Gestión de Becas' })).toBeVisible();
+  // El panel llega en un archivo aparte: el reloj detenido avanza de a poco hasta que se muestra.
+  await expect(async () => {
+    await page.clock.runFor(100);
+    await expect(page.getByRole('heading', { name: 'Gestión de Becas' })).toBeVisible({ timeout: 100 });
+  }).toPass({ timeout: 10_000 });
   await page.clock.fastForward(10_000);
   await expect(page).toHaveURL(/\/login$/);
   expect(await page.evaluate(() => localStorage.getItem('token'))).toBeNull();

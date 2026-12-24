@@ -1,5 +1,7 @@
 package com.becasfind.api.services;
 
+import com.becasfind.api.models.dtos.DatoFaltante;
+import com.becasfind.api.models.dtos.EstadoPostulacion;
 import com.becasfind.api.models.entities.Beca;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -195,6 +197,50 @@ public final class BecaSpecifications {
             var recurring = cb.and(cb.isTrue(root.get("estadoActiva")), cb.isTrue(root.get("convocatoriaAnual")));
             return cb.not(cb.and(cb.isNotNull(close), cb.lessThan(close, today), cb.not(recurring)));
         };
+    }
+
+    /** Estado de postulación calculado en la base con la misma regla de {@code EstadoPostulacion.calcular}. */
+    public static Specification<Beca> hasEstado(EstadoPostulacion estado, java.util.Set<java.util.UUID> enRevision, LocalDate today) {
+        if (estado == null) return null;
+        return (root, query, cb) -> {
+            var start = root.<LocalDate>get("fechaInicioPostulacion");
+            var close = root.<LocalDate>get("fechaCierrePostulacion");
+            var active = cb.isTrue(root.get("estadoActiva"));
+            var recurring = cb.and(active, cb.isTrue(root.get("convocatoriaAnual")));
+            var expired = cb.and(cb.isNotNull(close), cb.lessThan(close, today));
+            var upcoming = cb.and(cb.isNotNull(start), cb.isNotNull(close), cb.greaterThanOrEqualTo(close, start),
+                    cb.greaterThan(start, today));
+            var open = cb.and(active, cb.isNotNull(close), cb.or(cb.isNull(start), cb.lessThanOrEqualTo(start, today)));
+            // El orden de los casos importa: cada uno supone que los anteriores no se cumplieron.
+            var actual = cb.<Integer>selectCase()
+                    .when(root.get("publicId").in(enRevision), EstadoPostulacion.EN_REVISION.ordinal())
+                    .when(cb.and(expired, recurring), EstadoPostulacion.CONVOCATORIA_ANUAL.ordinal())
+                    .when(expired, EstadoPostulacion.CERRADA.ordinal())
+                    .when(upcoming, EstadoPostulacion.PROXIMA.ordinal())
+                    .when(open, EstadoPostulacion.ABIERTA.ordinal())
+                    .when(recurring, EstadoPostulacion.CONVOCATORIA_ANUAL.ordinal())
+                    .otherwise(EstadoPostulacion.FECHAS_POR_CONFIRMAR.ordinal());
+            return cb.equal(actual, estado.ordinal());
+        };
+    }
+
+    /** Becas con plazo vigente que termina a más tardar en {@code days} días. */
+    public static Specification<Beca> closesWithin(Integer days, LocalDate today) {
+        if (days == null) return null;
+        return (root, query, cb) -> cb.and(cb.isTrue(root.get("estadoActiva")),
+                cb.between(root.get("fechaCierrePostulacion"), today, today.plusDays(days)));
+    }
+
+    /** Fichas a las que les falta un dato: sin valor o con el texto en blanco. */
+    public static Specification<Beca> missing(DatoFaltante dato) {
+        if (dato == null) return null;
+        if (dato == DatoFaltante.CIERRE) return (root, query, cb) -> cb.isNull(root.get("fechaCierrePostulacion"));
+        String campo = switch (dato) {
+            case MONTO -> "montoCobertura";
+            case ENLACE -> "urlOficial";
+            default -> "descripcionCorta";
+        };
+        return (root, query, cb) -> cb.or(cb.isNull(root.get(campo)), cb.equal(cb.trim(root.<String>get(campo)), ""));
     }
 
     /** Tipos de institución cuyas becas propias son solo para sus estudiantes. */

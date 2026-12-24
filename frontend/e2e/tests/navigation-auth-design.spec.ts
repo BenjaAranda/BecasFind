@@ -62,13 +62,11 @@ test('administración móvil navega y vuelve al buscador sin desbordamiento', as
   await page.addInitScript(token => localStorage.setItem('token', token), token);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/admin/becas');
-  await page.getByRole('button', { name: 'Abrir navegación administrativa' }).click();
   await page.getByRole('link', { name: 'Usuarios', exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/usuarios$/);
-  await expect(page.getByRole('button', { name: 'Abrir navegación administrativa' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('heading', { name: 'Gestión de usuarios' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: join(tmpdir(), 'becasfind-admin-mobile.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Abrir navegación administrativa' }).click();
   await page.getByRole('link', { name: 'Volver al buscador' }).click();
   await expect(page).toHaveURL(/\/explorar$/);
 });

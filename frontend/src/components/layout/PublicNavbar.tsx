@@ -3,7 +3,7 @@ import { useAuth } from '../../context/useAuth';
 import { Bookmark, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import { useEffect, useRef, useState } from 'react';
-import { focusRing } from '../ui/styles';
+import { focusRing, navExit, navLink } from '../ui/styles';
 import { chromeSlide } from './chromeSlide';
 
 /** Cada página pública pone id="contenido" y tabIndex={-1} en su <main>. */
@@ -24,7 +24,6 @@ export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [open]);
-  const linkClass = ({ isActive }: { isActive: boolean }) => `inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm transition-colors ${focusRing} ${isActive ? 'bg-primary-wash font-semibold text-primary' : 'text-body hover:bg-surface-muted hover:text-primary'}`;
   return (
     <>
       <a href={`#${MAIN_ID}`} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
@@ -39,15 +38,15 @@ export default function PublicNavbar({ hidden = false }: { hidden?: boolean }) {
               {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
             </button>
             <nav id="public-navigation" aria-label="Navegación principal" className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-16 flex-col gap-1 border-b border-hairline bg-white p-4 shadow-sm lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
-              <NavLink to="/explorar" onClick={close} className={linkClass}><Search className="size-4" />Explorar becas</NavLink>
+              <NavLink to="/explorar" onClick={close} className={navLink}><Search className="size-4" />Explorar becas</NavLink>
               {isAuthenticated ? <>
-                <NavLink to="/favoritos" onClick={close} className={linkClass}><Bookmark className="size-4" />Favoritos</NavLink>
-                <NavLink to="/perfil" onClick={close} className={linkClass}><UserRound className="size-4" />Mi perfil</NavLink>
-                {isAdmin && <NavLink to="/admin" onClick={close} className={linkClass}><Shield className="size-4" />Admin</NavLink>}
+                <NavLink to="/favoritos" onClick={close} className={navLink}><Bookmark className="size-4" />Favoritos</NavLink>
+                <NavLink to="/perfil" onClick={close} className={navLink}><UserRound className="size-4" />Mi perfil</NavLink>
+                {isAdmin && <NavLink to="/admin" onClick={close} className={navLink}><Shield className="size-4" />Admin</NavLink>}
                 <span className="max-w-40 truncate px-3 py-2 text-xs text-secondary" title={user?.nombreCompleto}>{user?.nombreCompleto}</span>
-                <button onClick={() => { close(); logout(); navigate('/'); }} className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-left text-sm text-danger transition-colors hover:bg-danger-wash ${focusRing}`}><LogOut className="size-4" />Salir</button>
+                <button onClick={() => { close(); logout(); navigate('/'); }} className={navExit}><LogOut className="size-4" />Salir</button>
               </> : <>
-                <NavLink to="/login" onClick={close} className={linkClass}><LogIn className="size-4" />Ingresar</NavLink>
+                <NavLink to="/login" onClick={close} className={navLink}><LogIn className="size-4" />Ingresar</NavLink>
                 <NavLink to="/register" onClick={close} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover lg:ml-2 ${focusRing}`}><UserPlus className="size-4" />Registrarse</NavLink>
               </>}
             </nav>

@@ -45,6 +45,9 @@ public class BecaDTO {
 
     private EstadoPostulacion estadoPostulacion;
 
+    /** Si la beca aparece hoy en el explorador público. Solo se informa en administración. */
+    private Boolean publicada;
+
     private Boolean convocatoriaAnual;
 
     private String periodoPostulacion;
