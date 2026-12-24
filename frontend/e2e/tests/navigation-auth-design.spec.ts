@@ -41,19 +41,30 @@ test('registro valida coincidencia y controla visibilidad de cada contraseña', 
   expect(writes).toBe(0);
 });
 
-test('menú público móvil cierra con Escape y al navegar', async ({ page }) => {
+test('menú público móvil muestra botones de iconos con nombre y sin desplegable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Abrir menú' });
-  await toggle.click();
-  await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(toggle).toBeFocused();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await toggle.click();
-  await page.getByRole('navigation').getByRole('link', { name: 'Ingresar', exact: true }).click();
+  const menu = page.getByRole('navigation', { name: 'Navegación principal' });
+  await expect(page.getByRole('button', { name: /menú/ })).toHaveCount(0);
+  for (const name of ['Explorar becas', 'Ingresar', 'Registrarse']) {
+    const box = await menu.getByRole('link', { name, exact: true }).boundingBox();
+    expect([box?.width, box?.height]).toEqual([44, 44]);
+  }
+  await menu.getByRole('link', { name: 'Ingresar', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole('heading', { name: 'Iniciar sesión' })).toBeVisible();
+});
+
+for (const width of [360, 390]) test(`menú móvil de administrador cabe con sus cinco botones a ${width}px`, async ({ page }) => {
+  await mockApi(page);
+  const token = `e30.${Buffer.from(JSON.stringify({ sub: 'admin@example.com', role: 'ADMIN', nombre: 'Administrador', exp: 4_000_000_000 })).toString('base64url')}.test`;
+  await page.addInitScript(token => localStorage.setItem('token', token), token);
+  await page.setViewportSize({ width, height: 800 });
+  await page.goto('/favoritos');
+  const menu = page.getByRole('navigation', { name: 'Navegación principal' });
+  for (const name of ['Explorar becas', 'Favoritos', 'Mi perfil', 'Admin']) await expect(menu.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(menu.getByRole('button', { name: 'Salir', exact: true })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('administración móvil navega y vuelve al buscador sin desbordamiento', async ({ page }) => {

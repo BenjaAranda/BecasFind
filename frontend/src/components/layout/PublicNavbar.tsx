@@ -1,51 +1,43 @@
+import type { ReactNode } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/useAuth';
-import { Bookmark, LogIn, LogOut, Menu, Search, Shield, UserPlus, UserRound, X } from 'lucide-react';
+import { Bookmark, LogIn, LogOut, Search, Shield, UserPlus, UserRound } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
-import { useEffect, useRef, useState } from 'react';
 import { focusRing, navExit, navLink } from '../ui/styles';
 
 /** Cada página pública pone id="contenido" y tabIndex={-1} en su <main>. */
 export const MAIN_ID = 'contenido';
 
+/** En móvil cada opción es un botón cuadrado de 44 px con su icono; el nombre queda para lectores de pantalla. */
+const compact = 'max-lg:size-11 max-lg:shrink-0 max-lg:justify-center max-lg:p-0';
+const link = (state: { isActive: boolean }) => `${navLink(state)} ${compact}`;
+const icon = 'size-5 shrink-0 lg:size-4';
+const Label = ({ children }: { children: ReactNode }) => <span className="sr-only lg:not-sr-only">{children}</span>;
+
 export default function PublicNavbar() {
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const close = () => setOpen(false);
-  useEffect(() => {
-    if (!open) return;
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
-    };
-    window.addEventListener('keydown', escape);
-    return () => window.removeEventListener('keydown', escape);
-  }, [open]);
   return (
     <>
       <a href={`#${MAIN_ID}`} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-primary focus:shadow">Saltar al contenido</a>
       <header className="sticky top-0 z-30 border-b border-hairline border-t-4 border-t-primary bg-white/95 text-primary backdrop-blur supports-[backdrop-filter]:bg-white/85">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex h-16 items-center justify-between gap-4">
-            <Link to="/" onClick={close} translate="no" className={`inline-flex items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight ${focusRing}`}>
-              <BrandLogo /> BecasFind
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="@container flex h-16 items-center justify-between gap-2 lg:gap-4">
+            <Link to="/" translate="no" className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-[1.1875rem] font-semibold tracking-tight ${focusRing}`}>
+              {/* Con sesión de administrador hay cinco botones: en pantallas angostas queda solo el logo. */}
+              <BrandLogo /> <span className={isAdmin ? '@max-sm:sr-only' : ''}>BecasFind</span>
             </Link>
-            <button ref={toggle} type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="public-navigation"
-              onClick={() => setOpen(current => !current)} className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-hairline-strong lg:hidden ${focusRing}`}>
-              {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
-            </button>
-            <nav id="public-navigation" aria-label="Navegación principal" className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-16 flex-col gap-1 border-b border-hairline bg-white p-4 shadow-sm lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
-              <NavLink to="/explorar" onClick={close} className={navLink}><Search className="size-4" />Explorar becas</NavLink>
+            <nav aria-label="Navegación principal" className="flex items-center lg:gap-1">
+              <NavLink to="/explorar" className={link}><Search aria-hidden="true" className={icon} /><Label>Explorar becas</Label></NavLink>
               {isAuthenticated ? <>
-                <NavLink to="/favoritos" onClick={close} className={navLink}><Bookmark className="size-4" />Favoritos</NavLink>
-                <NavLink to="/perfil" onClick={close} className={navLink}><UserRound className="size-4" />Mi perfil</NavLink>
-                {isAdmin && <NavLink to="/admin" onClick={close} className={navLink}><Shield className="size-4" />Admin</NavLink>}
-                <span className="max-w-40 truncate px-3 py-2 text-xs text-secondary" title={user?.nombreCompleto}>{user?.nombreCompleto}</span>
-                <button onClick={() => { close(); logout(); navigate('/'); }} className={navExit}><LogOut className="size-4" />Salir</button>
+                <NavLink to="/favoritos" className={link}><Bookmark aria-hidden="true" className={icon} /><Label>Favoritos</Label></NavLink>
+                <NavLink to="/perfil" className={link}><UserRound aria-hidden="true" className={icon} /><Label>Mi perfil</Label></NavLink>
+                {isAdmin && <NavLink to="/admin" className={link}><Shield aria-hidden="true" className={icon} /><Label>Admin</Label></NavLink>}
+                <span className="hidden max-w-40 truncate px-3 py-2 text-xs text-secondary lg:inline" title={user?.nombreCompleto}>{user?.nombreCompleto}</span>
+                <button type="button" onClick={() => { logout(); navigate('/'); }} className={`${navExit} ${compact}`}><LogOut aria-hidden="true" className={icon} /><Label>Salir</Label></button>
               </> : <>
-                <NavLink to="/login" onClick={close} className={navLink}><LogIn className="size-4" />Ingresar</NavLink>
-                <NavLink to="/register" onClick={close} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover lg:ml-2 ${focusRing}`}><UserPlus className="size-4" />Registrarse</NavLink>
+                <NavLink to="/login" className={link}><LogIn aria-hidden="true" className={icon} /><Label>Ingresar</Label></NavLink>
+                <NavLink to="/register" className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover ml-1 lg:ml-2 ${compact} ${focusRing}`}><UserPlus aria-hidden="true" className={icon} /><Label>Registrarse</Label></NavLink>
               </>}
             </nav>
           </div>

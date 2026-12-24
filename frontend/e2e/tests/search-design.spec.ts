@@ -103,7 +103,7 @@ test('favorito fallido revierte el estado y bloquea escrituras mientras espera',
   expect(writes).toBe(1);
 });
 
-test('detalle muestra documentos solo opcionales y Escape cierra el menú sin salir', async ({ page }) => {
+test('detalle muestra documentos solo opcionales y el menú móvil va siempre a la vista', async ({ page }) => {
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/becas/00000000-0000-4000-8000-000000000001');
@@ -111,10 +111,7 @@ test('detalle muestra documentos solo opcionales y Escape cierra el menú sin sa
   await expect(page.getByRole('listitem')).toHaveCount(2);
   await expect(page.getByRole('listitem').first()).toContainText('Carta de motivación');
   await expect(page.getByRole('listitem').first()).not.toContainText('Certificado de matrícula');
-  await page.getByRole('button', { name: 'Abrir menú' }).click();
-  await page.keyboard.press('Escape');
-  await expect(page).toHaveURL(/\/becas\/00000000-0000-4000-8000-000000000001$/);
-  await expect(page.getByRole('button', { name: 'Abrir menú' })).toBeFocused();
+  await expect(page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Favoritos', exact: true })).toBeInViewport();
   await expect(page.getByRole('link', { name: 'Ver convocatoria oficial' })).toHaveAttribute('href', detail.urlOficial);
 });
 
@@ -131,7 +128,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('en móvil el menú queda fijo y el buscador con los filtros se mueve al ritmo del scroll', async ({ page }) => {
+test('en móvil el menú queda fijo y el buscador con los filtros aparece de a poco al subir', async ({ page }) => {
   await prepare(page);
   await page.route('**/api/becas/**buscar', route => route.fulfill({ json: { data: {
     content: Array.from({ length: 12 }, (_, i) => ({ ...summary, idBeca: `00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`, nombre: `Beca ${i + 1}` })),
@@ -142,8 +139,8 @@ test('en móvil el menú queda fijo y el buscador con los filtros se mueve al ri
   const search = page.getByRole('search', { name: 'Buscar becas' });
   const filter = page.getByRole('button', { name: /^Filtrar/ });
   const top = (target: typeof search) => target.evaluate(element => element.getBoundingClientRect().top);
-  // Espera breve: si algo se moviera solo después del scroll, la medida lo delataría.
-  const scrollBy = async (y: number) => { await page.evaluate(y => window.scrollBy({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(300); };
+  // La espera deja terminar el suavizado; si la barra se completara sola, la medida lo delataría.
+  const scrollBy = async (y: number) => { await page.evaluate(y => window.scrollBy({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(900); };
   const menuFixed = async () => expect(await top(page.getByRole('banner'))).toBe(0);
 
   // Antes de pasar «N becas encontradas» nada se esconde.
@@ -159,16 +156,16 @@ test('en móvil el menú queda fijo y el buscador con los filtros se mueve al ri
   await expect(filter).not.toBeInViewport();
   await menuFixed();
 
-  // Al subir aparece lo mismo que se subió, ni un píxel más, y se queda ahí.
+  // Al subir aparece más lento que la página (0,4 px por píxel) y se queda ahí.
   const hidden = await top(search);
   await scrollBy(-30);
-  expect(await top(search) - hidden).toBeCloseTo(30, 0);
+  expect(await top(search) - hidden).toBeCloseTo(12, 0);
   await scrollBy(-40);
-  expect(await top(search) - hidden).toBeCloseTo(70, 0);
+  expect(await top(search) - hidden).toBeCloseTo(28, 0);
   await scrollBy(20);
-  expect(await top(search) - hidden).toBeCloseTo(50, 0);
+  expect(await top(search) - hidden).toBeCloseTo(8, 0);
   await menuFixed();
-  await scrollBy(-300);
+  await scrollBy(-400);
   expect(await top(search)).toBeCloseTo(shown, 0);
   await expect(filter).toBeInViewport();
 
