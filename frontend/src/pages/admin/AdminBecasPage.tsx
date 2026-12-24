@@ -7,7 +7,7 @@ import BecaForm from '../../components/admin/BecaForm';
 import AdminHeader from '../../components/admin/AdminHeader';
 import BecasFilterPanel from '../../components/admin/BecasFilterPanel';
 import BecasFilterSheet from '../../components/admin/BecasFilterSheet';
-import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
+import { FILTER_KEYS, FILTER_META, FIXED_OPTIONS, INFORMACION_LABELS, NO_FILTERS, PAGE_SIZES, readListState, toApiFilters, writeListState, type FilterKey, type ListState } from '../../components/admin/becaFilters';
 import { categoryRank, institutionRank } from '../../components/common/filterGroups';
 import EstadoPostulacion from '../../components/common/EstadoPostulacion';
 import Pagination from '../../components/ui/Pagination';
@@ -239,6 +239,7 @@ export default function AdminBecasPage() {
   const nombre = (beca: AdminBecaSummary) => <>
     <span className="font-medium text-ink-deep">{beca.nombre}</span>
     <span className="mt-0.5 block text-xs text-body">{[beca.nombreInstitucion, beca.nombreTipoBeca].filter(Boolean).join(' · ')}</span>
+    {beca.informacion && <span className="mt-1 block text-xs text-body"><span className="font-medium text-ink-deep">{INFORMACION_LABELS[beca.informacion]}:</span> {beca.motivoInformacion}</span>}
   </>;
   const th = 'px-5 py-3 text-xs font-medium text-body';
 

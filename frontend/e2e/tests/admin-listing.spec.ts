@@ -139,7 +139,7 @@ test('en el teléfono los filtros usan la hoja del explorador', async ({ page })
   const open = page.getByRole('button', { name: /^Filtros/ });
   await open.click();
   const sheet = page.getByRole('dialog', { name: 'Filtrar becas' });
-  await expect(sheet.getByRole('tab')).toHaveText([/^Región/, /^Categoría/, /^Institución/, /^Tipo de beca/, /^Estado/, /^Explorador público/, /^Ficha/, /^Cierre/, /^Datos que faltan/]);
+  await expect(sheet.getByRole('tab')).toHaveText([/^Región/, /^Categoría/, /^Institución/, /^Tipo de beca/, /^Estado/, /^Explorador público/, /^Ficha/, /^Cierre/, /^Solo en administración/, /^Datos que faltan/]);
   await sheet.getByRole('tab', { name: /^Institución/ }).click();
   await sheet.getByText('Universidad de prueba', { exact: true }).click();
   await expect.poll(() => calls.at(-1)).toMatchObject({ idInstitucion: '5' });
@@ -254,4 +254,22 @@ test('las opciones de los filtros siguen el orden del explorador', async ({ page
   };
   await options('Categoría', ['Todas', 'Universidad', 'Instituto Profesional', 'Municipalidades', 'Organismo Gubernamental', 'Centro de Formación Técnica']);
   await options('Institución', ['Todas', 'Universidad E', 'Universidad Z', 'Instituto B', 'CFT A', 'Organismo D', 'Municipalidad C']);
+});
+
+test('una ficha apartada del explorador muestra su clasificación y se puede filtrar', async ({ page }) => {
+  const calls = await panel(page);
+  await page.route('**/api/becas/administracion?*', async route => {
+    calls.push(Object.fromEntries(new URL(route.request().url()).searchParams));
+    await route.fulfill({ json: { status: 200, data: { number: 0, totalPages: 1, totalElements: 2, content: [
+      { ...filas[2], estadoActiva: false, informacion: 'POR_COMPLETAR', motivoInformacion: 'No se conoce el monto.' },
+      { ...filas[2], idBeca: 4, nombre: 'Beca antigua', estadoActiva: false, informacion: 'INSUFICIENTE', motivoInformacion: 'La última información es de 2015.' }] } } });
+  });
+  await page.goto('/admin/becas');
+  const row = (name: string) => page.getByRole('row').filter({ hasText: name });
+  await expect(row('Beca oculta')).toContainText('Por completar: No se conoce el monto.');
+  await expect(row('Beca antigua')).toContainText('Información insuficiente: La última información es de 2015.');
+  await page.getByRole('button', { name: 'Filtros' }).click();
+  await page.getByRole('group', { name: 'Solo en administración' }).getByRole('button', { name: 'Por completar' }).click();
+  await expect.poll(() => calls.at(-1)?.informacion).toBe('POR_COMPLETAR');
+  await expect(page).toHaveURL(/info=POR_COMPLETAR/);
 });

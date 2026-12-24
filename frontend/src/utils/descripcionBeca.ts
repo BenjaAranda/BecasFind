@@ -1,9 +1,9 @@
 // Ordena la descripción larga de una beca en secciones legibles.
 // El catálogo guarda la descripción como texto con encabezados en mayúsculas
-// («BENEFICIO:», «REQUISITOS PRINCIPALES:», «DOCUMENTOS REQUERIDOS:», …) y, en
-// muchas fichas, notas de revisión documental encima de los antecedentes.
+// («BENEFICIO:», «REQUISITOS PRINCIPALES:», «DOCUMENTOS REQUERIDOS:», «LÍMITES:»).
+// Cualquier otro rótulo es una nota interna del catálogo y no se muestra.
 
-export type SeccionClave = 'beneficio' | 'requisitos' | 'documentos' | 'restricciones' | 'calendario' | 'revision';
+type SeccionClave = 'beneficio' | 'requisitos' | 'documentos' | 'restricciones';
 
 export interface DocumentoTexto { nombre: string; obligatorio: boolean | null }
 
@@ -11,29 +11,24 @@ export interface DescripcionOrdenada {
   beneficio: string | null;
   requisitos: string[];
   documentos: DocumentoTexto[];
-  /** true cuando la ficha dice expresamente que no se especifican documentos. */
-  documentosSinDetalle: boolean;
   restricciones: string[];
-  calendario: string[];
-  /** Notas de la revisión documental (dictámenes, alcance, fuentes), en el orden original. */
-  revision: { titulo: string; texto: string }[];
   /** false si el texto no trae ningún encabezado reconocible: se muestra tal cual. */
   estructurada: boolean;
 }
 
 // Una línea que empieza con un rótulo en mayúsculas seguido de dos puntos,
-// o una línea completa en mayúsculas (p. ej. «ACLARACIÓN DOCUMENTAL · 03/11/2026»).
+// o un título suelto con fecha (p. ej. «ACLARACIÓN DOCUMENTAL · 03/11/2026»).
 const ENCABEZADO = /^([A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ0-9 /·.,-]*[A-ZÁÉÍÓÚÑÜ0-9])(\s*\([^)]*\))?\s*:\s*(.*)$/;
-const LINEA_TITULO = /^[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ ]{3,}(?:\s*·.*)?$/;
+const LINEA_TITULO = /^[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ ]{3,}\s*·.*$/;
+const TRAZABILIDAD = /TRAZABILIDAD EDITORIAL:/i;
 
-function clasificar(rotulo: string): SeccionClave {
+function clasificar(rotulo: string): SeccionClave | null {
   const r = rotulo.toUpperCase();
   if (r === 'BENEFICIO') return 'beneficio';
   if (r === 'REQUISITOS PRINCIPALES' || r === 'REQUISITOS') return 'requisitos';
   if (r === 'DOCUMENTOS REQUERIDOS') return 'documentos';
-  if (r === 'CALENDARIO VERIFICADO' || r === 'LÍMITES DEL CALENDARIO') return 'calendario';
   if (r === 'LÍMITES') return 'restricciones';
-  return 'revision';
+  return null;
 }
 
 // Notas editoriales del equipo de catálogo que no le sirven a quien postula.
@@ -51,73 +46,44 @@ export function dividirEnPuntos(texto: string): string[] {
     .map(p => capitalizar(p.replace(/\.$/, '')));
 }
 
-function leerDocumentos(texto: string): { documentos: DocumentoTexto[]; sinDetalle: boolean } {
+function leerDocumentos(texto: string): DocumentoTexto[] {
   const plano = texto.trim();
-  if (!plano || /^no (se )?especificad/i.test(plano)) return { documentos: [], sinDetalle: true };
+  if (!plano || /^no (se )?especificad/i.test(plano)) return [];
   if (/\[(OBLIGATORIO|OPCIONAL)\]/i.test(plano)) {
-    const documentos = plano.split(/(?=\[(?:OBLIGATORIO|OPCIONAL)\])/i)
-      .map(parte => {
-        const marca = parte.match(/^\[(OBLIGATORIO|OPCIONAL)\]/i);
-        const obligatorio = marca ? marca[1].toUpperCase() === 'OBLIGATORIO' : null;
-        return dividirEnPuntos(parte.replace(/^\[(OBLIGATORIO|OPCIONAL)\]/i, '')).map(nombre => ({ nombre, obligatorio }));
-      })
-      .flat();
-    return { documentos, sinDetalle: false };
+    return plano.split(/(?=\[(?:OBLIGATORIO|OPCIONAL)\])/i).flatMap(parte => {
+      const marca = parte.match(/^\[(OBLIGATORIO|OPCIONAL)\]/i);
+      const obligatorio = marca ? marca[1].toUpperCase() === 'OBLIGATORIO' : null;
+      return dividirEnPuntos(parte.replace(/^\[(OBLIGATORIO|OPCIONAL)\]/i, '')).map(nombre => ({ nombre, obligatorio }));
+    });
   }
-  return { documentos: dividirEnPuntos(plano).map(nombre => ({ nombre, obligatorio: null })), sinDetalle: false };
+  return dividirEnPuntos(plano).map(nombre => ({ nombre, obligatorio: null }));
 }
 
 export function ordenarDescripcion(texto: string | null | undefined): DescripcionOrdenada {
-  const resultado: DescripcionOrdenada = {
-    beneficio: null, requisitos: [], documentos: [], documentosSinDetalle: false,
-    restricciones: [], calendario: [], revision: [], estructurada: false,
-  };
+  const resultado: DescripcionOrdenada = { beneficio: null, requisitos: [], documentos: [], restricciones: [], estructurada: false };
   if (!texto) return resultado;
 
   const bloques: { rotulo: string; lineas: string[] }[] = [];
-  let actual: { rotulo: string; lineas: string[] } | null = null;
-  for (const linea of texto.replace(/\r/g, '').split('\n')) {
+  for (const linea of texto.split(TRAZABILIDAD)[0].replace(/\r/g, '').split('\n')) {
     const limpia = linea.trim();
     const m = limpia.match(ENCABEZADO);
-    if (m) {
-      actual = { rotulo: m[1].trim(), lineas: m[3] ? [m[3]] : [] };
-      bloques.push(actual);
-    } else if (limpia && LINEA_TITULO.test(limpia)) {
-      actual = { rotulo: limpia, lineas: [] };
-      bloques.push(actual);
-    } else if (actual) {
-      actual.lineas.push(limpia);
-    } else if (limpia) {
-      actual = { rotulo: '', lineas: [limpia] };
-      bloques.push(actual);
-    }
+    if (m) bloques.push({ rotulo: m[1].trim(), lineas: m[3] ? [m[3]] : [] });
+    else if (LINEA_TITULO.test(limpia)) bloques.push({ rotulo: limpia, lineas: [] });
+    else bloques.at(-1)?.lineas.push(limpia);
   }
+  resultado.estructurada = bloques.length > 0;
 
   const vistos = new Set<SeccionClave>();
   for (const bloque of bloques) {
-    const clave = bloque.rotulo ? clasificar(bloque.rotulo) : 'revision';
-    const cuerpo = bloque.lineas.join('\n').trim();
-    // La primera aparición es la más reciente: las siguientes quedan en «antecedentes conservados».
-    if (clave !== 'revision' && clave !== 'calendario' && vistos.has(clave)) {
-      if (cuerpo) resultado.revision.push({ titulo: capitalizar(bloque.rotulo.toLowerCase()), texto: cuerpo });
-      continue;
-    }
+    const clave = clasificar(bloque.rotulo);
+    // Una sección repetida es una versión anterior de la ficha: vale la primera.
+    if (!clave || vistos.has(clave)) continue;
     vistos.add(clave);
-    if (clave !== 'revision') resultado.estructurada = true;
-    switch (clave) {
-      case 'beneficio': resultado.beneficio = cuerpo ? capitalizar(limpiar(cuerpo)) : null; break;
-      case 'requisitos': resultado.requisitos = dividirEnPuntos(cuerpo); break;
-      case 'restricciones': resultado.restricciones = dividirEnPuntos(cuerpo).filter(p => !NOTA_INTERNA.test(p)); break;
-      case 'calendario': resultado.calendario.push(...dividirEnPuntos(cuerpo)); break;
-      case 'documentos': {
-        const { documentos, sinDetalle } = leerDocumentos(cuerpo);
-        resultado.documentos = documentos;
-        resultado.documentosSinDetalle = sinDetalle;
-        break;
-      }
-      default:
-        if (cuerpo || bloque.rotulo) resultado.revision.push({ titulo: bloque.rotulo ? capitalizar(bloque.rotulo.toLowerCase()) : 'Nota', texto: cuerpo });
-    }
+    const cuerpo = bloque.lineas.join('\n').trim();
+    if (clave === 'beneficio') resultado.beneficio = cuerpo ? capitalizar(limpiar(cuerpo)) : null;
+    else if (clave === 'requisitos') resultado.requisitos = dividirEnPuntos(cuerpo);
+    else if (clave === 'documentos') resultado.documentos = leerDocumentos(cuerpo);
+    else resultado.restricciones = dividirEnPuntos(cuerpo).filter(p => !NOTA_INTERNA.test(p));
   }
   return resultado;
 }
