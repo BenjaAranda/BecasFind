@@ -58,4 +58,91 @@ class AdminScholarshipListingTest extends BaseTest {
         assertEquals(400, malformed.getStatusCode().value());
         assertEquals(400, malformed.getBody().get("status"));
     }
+
+    private List<Map<String, Object>> listing(String params) {
+        var response = get("/api/becas/administracion?size=100&" + params, adminToken(), Map.class);
+        assertEquals(200, response.getStatusCode().value(), params);
+        return (List<Map<String, Object>>) ((Map<?, ?>) response.getBody().get("data")).get("content");
+    }
+
+    private Map<String, Object> summary() {
+        return (Map<String, Object>) get("/api/becas/administracion/resumen", adminToken(), Map.class).getBody().get("data");
+    }
+
+    @Test
+    void onlyAdminCanReadTheSummary() {
+        assertEquals(401, get("/api/becas/administracion/resumen", null, Map.class).getStatusCode().value());
+        assertEquals(403, get("/api/becas/administracion/resumen", studentToken(), Map.class).getStatusCode().value());
+    }
+
+    /** El filtro por estado se calcula en SQL y la etiqueta en Java: ambos deben coincidir en cada combinación. */
+    @Test
+    void statusFilterSummaryAndRowsAgreeForEveryStatus() {
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("America/Santiago"));
+        var previous = jdbc.queryForList("SELECT id_beca, estado_activa, convocatoria_anual, fecha_inicio_postulacion, fecha_cierre_postulacion FROM becas WHERE id_beca <= 7");
+        // activa, anual, inicio, cierre (días desde hoy; null = desconocida), estado esperado, publicada
+        Object[][] cases = {
+                {true, false, -5, 0, "ABIERTA", true}, {true, false, null, 90, "ABIERTA", true},
+                {true, true, -9, -1, "CONVOCATORIA_ANUAL", false}, {false, true, -9, -1, "CERRADA", false},
+                {true, false, 5, 20, "PROXIMA", true}, {true, true, null, null, "CONVOCATORIA_ANUAL", false},
+                {false, false, null, 20, "FECHAS_POR_CONFIRMAR", false}};
+        try {
+            for (int i = 0; i < cases.length; i++) {
+                var c = cases[i];
+                jdbc.update("UPDATE becas SET estado_activa=?, convocatoria_anual=?, fecha_inicio_postulacion=?, fecha_cierre_postulacion=? WHERE id_beca=?",
+                        c[0], c[1], c[2] == null ? null : java.sql.Date.valueOf(today.plusDays((Integer) c[2])),
+                        c[3] == null ? null : java.sql.Date.valueOf(today.plusDays((Integer) c[3])), i + 1);
+            }
+            var all = listing("");
+            for (int i = 0; i < cases.length; i++) {
+                long id = i + 1;
+                var row = all.stream().filter(r -> ((Number) r.get("idBeca")).longValue() == id).findFirst().orElseThrow();
+                assertEquals(cases[i][4], row.get("estadoPostulacion"), "beca " + id);
+                assertEquals(cases[i][5], row.get("publicada"), "beca " + id);
+            }
+            var summary = summary();
+            assertEquals(all.size(), summary.get("total"));
+            int sum = 0;
+            for (var entry : ((Map<String, Integer>) summary.get("porEstado")).entrySet()) {
+                var rows = listing("estado=" + entry.getKey());
+                assertTrue(rows.stream().allMatch(r -> entry.getKey().equals(r.get("estadoPostulacion"))), entry.getKey());
+                assertEquals(entry.getValue(), rows.size(), entry.getKey());
+                sum += rows.size();
+            }
+            assertEquals(all.size(), sum);
+
+            var published = listing("publicada=true");
+            var hidden = listing("publicada=false");
+            assertTrue(published.stream().allMatch(r -> Boolean.TRUE.equals(r.get("publicada"))));
+            assertTrue(hidden.stream().allMatch(r -> Boolean.FALSE.equals(r.get("publicada"))));
+            assertEquals(all.size(), published.size() + hidden.size());
+            assertEquals(summary.get("publicadas"), published.size());
+            assertEquals(summary.get("noPublicadas"), hidden.size());
+            assertEquals(summary.get("activas"), listing("activa=true").size());
+            assertEquals(summary.get("inactivas"), listing("activa=false").size());
+            assertEquals(summary.get("cierranPronto"), listing("cierraEnDias=" + summary.get("diasCierrePronto")).size());
+
+            // La marca «publicada» es la verdad del explorador: mismos UUID que el catálogo público.
+            var catalogo = post("/api/becas/catalogo/buscar", null, Map.of("size", 100), Map.class);
+            var publicRows = (List<Map<String, Object>>) ((Map<?, ?>) catalogo.getBody().get("data")).get("content");
+            assertEquals(publicRows.stream().map(r -> r.get("idBeca")).collect(java.util.stream.Collectors.toSet()),
+                    published.stream().map(r -> r.get("publicId")).collect(java.util.stream.Collectors.toSet()));
+            assertTrue(publicRows.stream().noneMatch(r -> r.containsKey("publicada")));
+        } finally {
+            for (var row : previous) jdbc.update("UPDATE becas SET estado_activa=?, convocatoria_anual=?, fecha_inicio_postulacion=?, fecha_cierre_postulacion=? WHERE id_beca=?",
+                    row.get("estado_activa"), row.get("convocatoria_anual"), row.get("fecha_inicio_postulacion"), row.get("fecha_cierre_postulacion"), row.get("id_beca"));
+        }
+    }
+
+    @Test
+    void filtersCombineAndRejectInvalidValues() {
+        assertTrue(listing("idInstitucion=1&idTipoBeca=1").stream().allMatch(r -> "DUOC UC".equals(r.get("nombreInstitucion"))
+                && "Beca de Arancel".equals(r.get("nombreTipoBeca"))));
+        assertFalse(listing("idInstitucion=1&idTipoBeca=1").isEmpty());
+        assertFalse(listing("idTipoInstitucion=5&query=junaeb").isEmpty());
+        assertFalse(listing("regionId=2").isEmpty());
+        for (String params : List.of("estado=OTRO", "publicada=quizas", "cierraEnDias=-1", "cierraEnDias=366", "idTipoBeca=0")) {
+            assertEquals(400, get("/api/becas/administracion?" + params, adminToken(), Map.class).getStatusCode().value(), params);
+        }
+    }
 }

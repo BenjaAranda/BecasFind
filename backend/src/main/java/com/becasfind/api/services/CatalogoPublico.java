@@ -30,6 +30,19 @@ public class CatalogoPublico {
         return com.becasfind.api.models.dtos.EstadoPostulacion.calcular(beca.getEstadoActiva(), beca.getConvocatoriaAnual(), beca.getFechaInicioPostulacion(), beca.getFechaCierrePostulacion());
     }
 
+    /** La misma regla con que el explorador muestra una beca: está en el catálogo o tiene un plazo vigente. */
+    public boolean publicada(UUID publicId, Boolean activa, java.time.LocalDate cierre, java.time.LocalDate hoy) {
+        return publicIds.contains(publicId) || vigente(activa, cierre, hoy);
+    }
+
+    public static boolean vigente(Boolean activa, java.time.LocalDate cierre, java.time.LocalDate hoy) {
+        return Boolean.TRUE.equals(activa) && cierre != null && !cierre.isBefore(hoy);
+    }
+
+    public Set<UUID> getEnRevision() {
+        return enRevision;
+    }
+
     public Set<UUID> getPublicIds() {
         return publicIds;
     }

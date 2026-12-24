@@ -7,7 +7,10 @@ import com.becasfind.api.models.dtos.BecaDTO;
 import com.becasfind.api.models.dtos.BecaDetailDTO;
 import com.becasfind.api.models.dtos.BecaRequest;
 import com.becasfind.api.models.dtos.BecaSearchRequest;
+import com.becasfind.api.models.dtos.EstadoPostulacion;
+import com.becasfind.api.models.dtos.FiltroAdminBecas;
 import com.becasfind.api.models.dtos.FiltrosBecaDTO;
+import com.becasfind.api.models.dtos.ResumenAdminBecasDTO;
 import com.becasfind.api.models.dtos.ImportResultDTO;
 import com.becasfind.api.services.BecaImportService;
 import com.becasfind.api.services.BecaService;
@@ -93,9 +96,25 @@ public class BecaController {
     public ResponseEntity<ApiResponse<Page<BecaDTO>>> listarAdministracion(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
-            @RequestParam(required = false) String query) {
-        var becas = becaService.listarAdministracion(query, PageRequest.of(page, size));
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) EstadoPostulacion estado,
+            @RequestParam(required = false) Boolean publicada,
+            @RequestParam(required = false) Boolean activa,
+            @RequestParam(required = false) Integer cierraEnDias,
+            @RequestParam(required = false) Long regionId,
+            @RequestParam(required = false) Long idTipoBeca,
+            @RequestParam(required = false) Long idInstitucion,
+            @RequestParam(required = false) Long idTipoInstitucion) {
+        var filtro = new FiltroAdminBecas(query, estado, publicada, activa, cierraEnDias, regionId, idTipoBeca,
+                idInstitucion, idTipoInstitucion);
+        var becas = becaService.listarAdministracion(filtro, PageRequest.of(page, size));
         return ResponseEntity.ok(ApiResponse.success(becas, "Listado administrativo de becas"));
+    }
+
+    @GetMapping("/administracion/resumen")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse<ResumenAdminBecasDTO>> resumenAdministracion() {
+        return ResponseEntity.ok(ApiResponse.success(becaService.resumenAdministracion(), "Resumen administrativo de becas"));
     }
 
     @ExceptionHandler({org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class,

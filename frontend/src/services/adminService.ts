@@ -1,9 +1,13 @@
 import api from './api';
-import type { ApiResponse, AdminBecaSummary, AdminBecaDetail, UsuarioDTO, PageResponse, Region, TipoBeca, TipoInstitucion, Institucion, ImportResult } from '../types';
+import type { ApiResponse, AdminBecaSummary, AdminBecaDetail, AdminBecaFilters, AdminBecasResumen, UsuarioDTO, PageResponse, Region, TipoBeca, TipoInstitucion, Institucion, ImportResult } from '../types';
 
 export const adminService = {
-  getBecas(page: number = 0, size: number = 20, query?: string, signal?: AbortSignal) {
-    return api.get<ApiResponse<PageResponse<AdminBecaSummary>>>('/becas/administracion', { params: { page, size, query }, signal });
+  getBecas(page: number = 0, size: number = 20, filters: AdminBecaFilters = {}, signal?: AbortSignal) {
+    return api.get<ApiResponse<PageResponse<AdminBecaSummary>>>('/becas/administracion', { params: { page, size, ...filters }, signal });
+  },
+
+  getResumenBecas(signal?: AbortSignal) {
+    return api.get<ApiResponse<AdminBecasResumen>>('/becas/administracion/resumen', { signal });
   },
 
   getBeca(id: number) {

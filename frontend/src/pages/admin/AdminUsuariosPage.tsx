@@ -3,9 +3,12 @@ import { useState, useEffect } from 'react';
 import { adminService } from '../../services/adminService';
 import type { UsuarioDTO } from '../../types';
 import UsuarioForm from '../../components/admin/UsuarioForm';
+import { usePageTitle } from '../../hooks/usePageTitle';
+import { buttonPrimary } from '../../components/ui/styles';
 import { Plus, UserX, Edit } from 'lucide-react';
 
 export default function AdminUsuariosPage() {
+  usePageTitle('Gestión de usuarios');
   const [usuarios, setUsuarios] = useState<UsuarioDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -49,15 +52,15 @@ export default function AdminUsuariosPage() {
   const formatDate = (d?: string) => d ? new Date(d).toLocaleDateString('es-CL') : '-';
 
   return (
-    <div className="p-4 sm:p-6">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-ink-deep">Gestión de Usuarios</h1>
+          <h1 className="text-2xl font-bold text-ink-deep">Gestión de usuarios</h1>
           <p className="text-sm text-slate-600 mt-1">{usuarios.length} usuarios registrados</p>
         </div>
         <button
           onClick={() => { setEditUsuario(null); setShowForm(true); }}
-          className="flex items-center gap-2 px-4 py-2 bg-ink-deep text-white text-sm font-medium rounded-lg hover:bg-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-mid"
+          className={buttonPrimary}
         >
           <Plus className="w-4 h-4" />
           Nuevo Usuario
