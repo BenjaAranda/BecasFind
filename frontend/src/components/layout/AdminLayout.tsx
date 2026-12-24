@@ -34,7 +34,7 @@ export default function AdminLayout() {
         </nav>
         <div className="space-y-1 border-t border-white/15 p-3">
           <Link to="/explorar" className={sideLink({ isActive: false })}><ArrowLeft aria-hidden="true" className="size-[1.125rem]" />Volver al buscador</Link>
-          <button type="button" onClick={exit} className={`${sideLink({ isActive: false })} cursor-pointer`}><span aria-hidden="true" className="-mx-1 flex size-[1.625rem] items-center justify-center rounded-md bg-white text-danger"><LogOut className="size-4" /></span>Cerrar sesión</button>
+          <button type="button" onClick={exit} className={`${sideLink({ isActive: false })} cursor-pointer`}><LogOut aria-hidden="true" className="size-[1.125rem] text-danger-on-primary" />Cerrar sesión</button>
         </div>
       </aside> : <header className="sticky top-0 z-30 border-b border-hairline bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
