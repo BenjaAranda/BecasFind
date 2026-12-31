@@ -2,7 +2,7 @@ param(
     [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'),
     [string]$Destination = $env:BECASFIND_SSH,
     [string]$ApiBase = $env:BECASFIND_API_URL,
-    [string]$PreviewOrigin = 'https://becasfind-pf8timp72-benjatlou13-1274.vercel.app'
+    [string[]]$Origins = @('https://becasfind.benjaminaranda.dev', 'https://becasfind.vercel.app')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -48,10 +48,13 @@ $remoteCommand = "printf '%s' '$encoded' | base64 --decode | bash"
     -i $KeyPath $Destination $remoteCommand
 if ($LASTEXITCODE -ne 0) { throw 'La comprobacion en Oracle quedo incompleta. Revisa el primer fallo.' }
 
-$headers = @(& curl.exe -fsS --max-time 15 -D - -o NUL -X OPTIONS "$ApiBase/api/becas/buscar" `
-    -H "Origin: $PreviewOrigin" -H 'Access-Control-Request-Method: POST' `
-    -H 'Access-Control-Request-Headers: content-type')
-if ($LASTEXITCODE -ne 0 -or $headers -notcontains "Access-Control-Allow-Origin: $PreviewOrigin") {
-    throw 'Fallo el preflight externo del origen vigente.'
+foreach ($origin in $Origins) {
+    $headers = @(& curl.exe -fsS --max-time 15 -D - -o NUL -X OPTIONS "$ApiBase/api/becas/buscar" `
+        -H "Origin: $origin" -H 'Access-Control-Request-Method: POST' `
+        -H 'Access-Control-Request-Headers: content-type')
+    if ($LASTEXITCODE -ne 0 -or $headers -notcontains "Access-Control-Allow-Origin: $origin") {
+        throw "Fallo el preflight externo de $origin."
+    }
+    Write-Host "Preflight OK: $origin"
 }
 Write-Host 'P13: comprobaciones de operacion aprobadas. No se ejecuto una reversion.'

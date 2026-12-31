@@ -44,3 +44,21 @@ test('cada página tiene su título y la ficha usa el nombre de la beca', async 
   await expect(page).toHaveTitle('Beca Indígena · BecasFind');
   await expect(page.getByRole('link', { name: /Ver convocatoria oficial/ })).toBeInViewport();
 });
+
+test('cada ruta declara su propia dirección, sin filtros', async ({ page }) => {
+  const site = 'https://becasfind.benjaminaranda.dev';
+  const expectUrl = async (path: string) => {
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + path);
+    await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', site + path);
+  };
+  await page.goto('/');
+  await expectUrl('/');
+  await page.goto('/explorar?q=beca&page=1');
+  await expectUrl('/explorar');
+  await page.getByRole('link', { name: 'Beca Indígena', exact: true }).click();
+  await expectUrl(`/becas/${beca.idBeca}`);
+  await page.goto('/login/');
+  await expectUrl('/login');
+});

@@ -53,7 +53,7 @@ $remote = @'
 set -euo pipefail
 umask 077
 release=__RELEASE__
-origin=https://becasfind.vercel.app
+origin=https://becasfind.benjaminaranda.dev
 work=$(mktemp -d "$HOME/becasfind-filtros.XXXXXXXX")
 exec 9> "$HOME/.config/becasfind/deploy-search-filters.lock"
 if ! flock -n 9; then

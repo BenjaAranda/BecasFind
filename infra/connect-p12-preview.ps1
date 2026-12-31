@@ -1,7 +1,7 @@
 param(
     [string]$KeyPath = (Join-Path $env:USERPROFILE '.ssh\becasfind'),
     [string]$Destination = $env:BECASFIND_SSH,
-    [ValidatePattern('\Ahttps://[a-z0-9-]+\.vercel\.app\z')]
+    [ValidatePattern('\Ahttps://([a-z0-9-]+\.vercel\.app|becasfind\.benjaminaranda\.dev)\z')]
     [string]$Origin = 'https://becasfind-ejsx6hw61-benjatlou13-1274.vercel.app',
     [switch]$SetFrontendUrl
 )

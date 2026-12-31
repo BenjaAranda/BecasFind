@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route } from 'react-router-dom';
 import AnimatedRoutes from './components/router/AnimatedRoutes';
+import PageUrl from './components/router/PageUrl';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/router/ProtectedRoute';
 import { AdminRoute } from './components/router/AdminRoute';
@@ -26,6 +27,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <PageUrl />
         <AnimatedRoutes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />

@@ -39,7 +39,7 @@ No usar las reparaciones MySQL `UNHEX`/`RLIKE` en PostgreSQL. Reparar sobre copi
 
 DatabaseSeeder solo se registra con `dev` cuando no están activos `prod` ni `test`. Incluso en dev preserva usuarios existentes, incluidos los desactivados; no restablece contraseñas. El administrador inicial de producción se debe provisionar por un procedimiento separado, sin habilitar el perfil de demostración.
 
-CORS tiene una única configuración en Spring Security. Producción exige `CORS_ALLOWED_ORIGINS` con orígenes exactos separados por comas; no admite comodines. Dev permite los puertos locales 5173, 5174 y 3000. La autenticación usa Bearer y no necesita cookies entre orígenes.
+CORS tiene una única configuración en Spring Security. Producción exige `CORS_ALLOWED_ORIGINS` con orígenes exactos separados por comas; no admite comodines. Los orígenes vigentes están en [P13_OPERACION.md](P13_OPERACION.md). Dev permite los puertos locales 5173, 5174 y 3000. La autenticación usa Bearer y no necesita cookies entre orígenes.
 
 La recuperación no registra tokens y su respuesta no indica si un correo existe. El consumo del mismo token queda protegido con bloqueo de fila y probado con dos solicitudes simultáneas en PostgreSQL real. La integración HTTP de correo y la interfaz están implementadas; configurar la cuenta y el remitente y verificar la recepción real siguen pendientes. Los demás paquetes de búsqueda, datos, diseño y calidad siguen pendientes; aún no se conecta a Oracle.
 
