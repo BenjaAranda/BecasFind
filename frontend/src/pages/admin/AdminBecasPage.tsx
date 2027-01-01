@@ -38,7 +38,7 @@ function fechaDelEstado(beca: AdminBecaSummary) {
 
 function Estado({ beca }: { beca: AdminBecaSummary }) {
   return <div>
-    <EstadoPostulacion beca={beca} />
+    <EstadoPostulacion beca={beca} neutro />
     <p className="mt-0.5 text-xs text-body tabular">{fechaDelEstado(beca)}{!beca.estadoActiva && <> · <span className="font-medium text-ink-deep">Ficha inactiva</span></>}</p>
   </div>;
 }

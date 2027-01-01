@@ -17,9 +17,9 @@ const looks: Record<Estado, { tone: string; Icon: LucideIcon }> = {
   EN_REVISION: { tone: 'text-slate-700', Icon: FileSearch },
 };
 
-/** Icono y texto del color de su estado, sin fondo ni borde. */
-export default function EstadoPostulacion({ beca }: { beca: Fechas }) {
+/** Icono y texto del color de su estado, sin fondo ni borde. `neutro` quita el color (panel de administración). */
+export default function EstadoPostulacion({ beca, neutro }: { beca: Fechas; neutro?: boolean }) {
   const state = estadoPostulacion(beca);
   const { tone, Icon } = looks[state];
-  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[0.8125rem] font-semibold leading-5 ${tone}`}><Icon aria-hidden="true" className="size-4 shrink-0" />{ESTADO_LABELS[state]}</span>;
+  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[0.8125rem] font-semibold leading-5 ${neutro ? 'text-ink-deep' : tone}`}><Icon aria-hidden="true" className="size-4 shrink-0" />{ESTADO_LABELS[state]}</span>;
 }
