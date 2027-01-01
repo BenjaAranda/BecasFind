@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/ficha.js": { "includeFiles": "dist/index.html" }
+  },
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/becas/:id", "destination": "/api/ficha?id=:id" },
     { "source": "/api/:path*", "destination": "/api/proxy?p=:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
