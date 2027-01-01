@@ -23,9 +23,11 @@ def main():
     global ORIGIN
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--production', action='store_true', help='Verifica el dominio final sin escribir el recibo histórico')
+    parser.add_argument('--origin', default='https://becasfind.benjaminaranda.dev',
+                        help='Con --production, origen que se comprueba (por ejemplo https://becasfind.vercel.app)')
     args = parser.parse_args()
     if args.production:
-        ORIGIN = 'https://becasfind.vercel.app'
+        ORIGIN = args.origin
     expected = set((ROOT/'backend/src/main/resources/catalogo-publico-uuid.txt').read_text().splitlines())
     # La preview histórica conserva 528 fichas; producción sigue la lista pública vigente.
     total = len(expected) if args.production else 528
@@ -33,7 +35,7 @@ def main():
         'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type'})
     assert status == 200
     rows = []
-    for page in range(6):
+    for page in range(-(-total // 100)):
         _, result = request('/becas/catalogo/buscar', {'page': page, 'size': 100})
         assert result['data']['totalElements'] == total
         rows.extend(result['data']['content'])

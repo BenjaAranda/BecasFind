@@ -1,11 +1,26 @@
-# P13 · Operación y reversión de la preview
+# P13 · Operación y reversión
+
+## Dominios vigentes
+
+El sitio principal es <https://becasfind.benjaminaranda.dev>. <https://becasfind.vercel.app>
+sigue activo, sin redirección, y muestra el mismo despliegue de Vercel. La API acepta
+ambos orígenes en `CORS_ALLOWED_ORIGINS`; `FRONTEND_URL` usa el dominio principal, así
+que los correos de recuperación enlazan ahí. El DNS está en Cloudflare: un CNAME
+`becasfind` hacia Vercel, en modo «DNS only». El canonical y `og:url` de cada ruta
+salen de `frontend/src/components/router/PageUrl.tsx`.
+
+`connect-p12-preview.ps1 -Origin https://becasfind.benjaminaranda.dev` añade un origen y
+recrea la API con respaldo; con `-SetFrontendUrl` cambia además el dominio de los correos.
+Si la API no responde, restaura solo la configuración y el contenedor anteriores.
+
+## Antecedentes del 3 de noviembre de 2026
 
 El usuario autorizó P13 el 3 de noviembre de 2026 y aplazó el trabajo editorial.
-La preview vigente usa el frontend `719646b` y la API de Oracle. La última evidencia
+La preview de esa fecha usaba el frontend `719646b` y la API de Oracle. La última evidencia
 de datos registra la imagen `sha256:61ae574ac76814af140ab56955f1fb94b42fda1ab5e76a40c5a652ef47b2fe12`.
 El inventario operativo debe confirmar cuál está ejecutándose antes de intervenir.
 
-- [Preview vigente](https://becasfind-pf8timp72-benjatlou13-1274.vercel.app/explorar)
+- [Preview de esa fecha](https://becasfind-pf8timp72-benjatlou13-1274.vercel.app/explorar)
 - [Evidencia P12](P12_DESPLIEGUE.md)
 - [Última restauración aislada registrada](../documentacion/auditoria_corpus/procesados/seguimiento_incertidumbres_31_2026_11_02/verificacion_constitucion_357.json)
 
@@ -20,8 +35,8 @@ El destino SSH y la URL de la API se leen de `BECASFIND_SSH` y `BECASFIND_API_UR
 ```
 
 El script verifica Docker, Nginx, firewall, renovación de TLS, el temporizador FUAS,
-estado y política de reinicio de los contenedores, PostgreSQL, espacio, HTTPS y CORS
-externo. Inspecciona el índice del respaldo más reciente e inventaría contenedores
+estado y política de reinicio de los contenedores, PostgreSQL, espacio, HTTPS y el
+preflight CORS externo de ambos dominios. Inspecciona el índice del respaldo más reciente e inventaría contenedores
 detenidos. La lectura del índice no sustituye la restauración aislada de 14 tablas
 registrada en P12. Conservar el identificador del clúster y el nombre del respaldo
 en el recibo de operación. El próximo cierre FUAS esperado es el 5 de noviembre de
@@ -29,7 +44,7 @@ en el recibo de operación. El próximo cierre FUAS esperado es el 5 de noviembr
 
 Si falla HTTPS, comprobar primero API, Nginx y firewall. Si falla PostgreSQL,
 comprobar su contenedor y volumen antes de tocar la aplicación. Si falla solo CORS,
-comparar el origen exacto de la preview con la configuración privada de la API.
+comparar los orígenes de «Dominios vigentes» con la configuración privada de la API.
 Si falta un respaldo legible, detener cambios hasta recuperar una copia verificada.
 
 ## Reversión ante una regresión
