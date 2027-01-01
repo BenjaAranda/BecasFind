@@ -21,6 +21,7 @@ colors:
   open-wash: "#f0fdf4"
   pending: "#92400e"          # fechas por confirmar, revisión
   pending-wash: "#fffbeb"
+  soon: "#9e6900"             # próxima convocatoria y «Quedan N días»
   danger: "#991b1b"           # errores, cerrada
   danger-wash: "#fef2f2"
   chile-blue: "#0039a6"       # solo bandera y franja tricolor de la portada

@@ -23,6 +23,8 @@
   --color-open-wash: #f0fdf4;
   --color-pending: #92400e;
   --color-pending-wash: #fffbeb;
+  /* Amarillo de «Próxima convocatoria» y «Quedan N días»: casi el más claro que se lee sobre blanco (4,7:1). */
+  --color-soon: #9e6900;
   --color-danger: #991b1b;
   --color-danger-wash: #fef2f2;
   /* Rojo para iconos sobre la barra azul: el normal no se distingue ahí (este da 3:1). */

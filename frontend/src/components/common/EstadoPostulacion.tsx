@@ -11,7 +11,7 @@ type Fechas = Pick<BecaSummary, 'estadoActiva' | 'fechaCierrePostulacion' | 'fec
 const looks: Record<Estado, { tone: string; Icon: LucideIcon }> = {
   ABIERTA: { tone: 'text-green-700', Icon: CalendarCheck },
   CONVOCATORIA_ANUAL: { tone: 'text-primary', Icon: RefreshCw },
-  PROXIMA: { tone: 'text-yellow-800', Icon: CalendarClock },
+  PROXIMA: { tone: 'text-soon', Icon: CalendarClock },
   CERRADA: { tone: 'text-danger', Icon: Lock },
   FECHAS_POR_CONFIRMAR: { tone: 'text-slate-700', Icon: CalendarSearch },
   EN_REVISION: { tone: 'text-slate-700', Icon: FileSearch },
