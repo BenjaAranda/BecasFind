@@ -54,7 +54,7 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
         <div className="flex h-9 items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col">
             <EstadoPostulacion beca={beca} />
-            <p className="mt-0.5 truncate text-xs leading-4 text-body tabular">{fecha.text}{fecha.urgent && <> · <strong className="font-semibold text-pending">{fecha.urgent}</strong></>}</p>
+            <p className="mt-0.5 truncate text-xs leading-4 text-body tabular">{fecha.text}{fecha.urgent && <> · <strong className="font-semibold text-soon">{fecha.urgent}</strong></>}</p>
           </div>
           {onToggleFavorito && (
             <button
