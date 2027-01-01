@@ -27,7 +27,7 @@ function calendario(beca: BecaSummary): { text: string; urgent?: string } {
       const days = daysUntil(cierre);
       const fecha = formatCalendarDate(cierre);
       // Con «Quedan N días» al lado, el año sobra y en móvil cortaba la fecha.
-      return { text: `Cierra el ${days <= 14 ? fecha.replace(/ de \d{4}$/, '') : fecha}`, urgent: days <= 14 ? (days <= 0 ? 'Cierra hoy' : days === 1 ? 'Queda 1 día' : `Quedan ${days} días`) : undefined };
+      return { text: `Cierra el ${days <= 14 ? fecha.replace(/ de \d{4}$/, '') : fecha}`, urgent: days <= 14 ? (days <= 0 ? 'Último día' : days === 1 ? 'Queda 1 día' : `Quedan ${days} días`) : undefined };
     }
     case 'PROXIMA': return { text: beca.fechaInicioPostulacion ? `Abre el ${formatCalendarDate(beca.fechaInicioPostulacion)}` : 'Abre pronto' };
     case 'CONVOCATORIA_ANUAL': {
@@ -85,12 +85,11 @@ export default function BecaCard({ beca, href, isFavorito, onToggleFavorito, fav
       </p>
 
       <div className="mt-auto pt-3.5">
-        <div className="flex items-center justify-between gap-3 border-t border-hairline pt-3 text-xs tabular">
+        <div className="border-t border-hairline pt-3 text-xs tabular">
           <p className="flex min-h-5 min-w-0 items-center gap-1.5 text-body">
             <CalendarDays aria-hidden="true" className="size-3.5 shrink-0 text-secondary" />
-            <span className="truncate">{fecha.text}</span>
+            <span className="truncate">{fecha.text}{fecha.urgent && <> · <strong className="font-semibold text-pending">{fecha.urgent}</strong></>}</span>
           </p>
-          {fecha.urgent && <span className="shrink-0 rounded-full bg-pending-wash px-2 py-0.5 font-semibold text-pending">{fecha.urgent}</span>}
         </div>
       </div>
     </article>
