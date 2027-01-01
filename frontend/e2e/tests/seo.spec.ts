@@ -62,6 +62,16 @@ test('robots.txt señala el sitemap', async ({ request }) => {
   expect(await res.text()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
 });
 
+test('la página declara el nombre del sitio, el favicon y la imagen para compartir', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  const datos = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]);
+  expect(datos).toMatchObject({ '@type': 'WebSite', name: 'BecasFind', url: `${SITE}/` });
+  expect(html).toContain(`<meta property="og:image" content="${SITE}/compartir.jpg"`);
+  // vite preview responde index.html a lo que no existe: el tipo confirma que los archivos están.
+  expect((await request.get('/compartir.jpg')).headers()['content-type']).toBe('image/jpeg');
+  expect((await request.get('/favicon.ico')).headers()['content-type']).toMatch(/icon/);
+});
+
 test('la ficha llega con su título, descripción y dirección, y la web no los duplica', async ({ page, request }) => {
   const res = await request.get(`${base}/fn/ficha?id=${beca.idBeca}`);
   expect(res.status()).toBe(200);
