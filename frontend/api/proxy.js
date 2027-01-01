@@ -1,7 +1,8 @@
 // Solo para previews de Vercel: el API exige orígenes exactos (CORS) y rechaza los dominios de preview.
 // Compilando con VITE_API_URL=/ la web llama a /api del mismo dominio y esta función reenvía la petición
 // al API sin la cabecera Origin. Producción sigue llamando al API directo (VITE_API_URL con su dominio).
-const API = process.env.PREVIEW_API_ORIGIN ?? 'https://155-181-41-231.sslip.io';
+import { API } from '../lib/api-origin.js';
+
 const skipped = new Set(['host', 'origin', 'referer', 'connection', 'content-length', 'accept-encoding']);
 
 async function readBody(req) {

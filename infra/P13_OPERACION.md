@@ -9,6 +9,11 @@ que los correos de recuperación enlazan ahí. El DNS está en Cloudflare: un CN
 `becasfind` hacia Vercel, en modo «DNS only». El canonical y `og:url` de cada ruta
 salen de `frontend/src/components/router/PageUrl.tsx`.
 
+Para buscadores: `/sitemap.xml` (`frontend/api/sitemap.js`) lista el catálogo público y
+`/becas/:id` (`frontend/api/ficha.js`) entrega la página con el título y la descripción de
+la beca. Son funciones de Vercel que consultan la API y guardan la respuesta una hora: una
+beca nueva aparece sola, sin publicar la web. Si la API falla, la ficha carga sin esos textos.
+
 `connect-p12-preview.ps1 -Origin https://becasfind.benjaminaranda.dev` añade un origen y
 recrea la API con respaldo; con `-SetFrontendUrl` cambia además el dominio de los correos.
 Si la API no responde, restaura solo la configuración y el contenedor anteriores.
