@@ -50,8 +50,19 @@ def main():
         assert result['data']['estadoPostulacion'] == state
         assert result['data']['idBeca'] == item['idBeca']
     _, opened = request('/becas/buscar', {'size': 100})
-    assert opened['data']['totalElements'] == (states.get('ABIERTA', 0) if args.production else 7)
-    assert all(r['estadoActiva'] and r['estadoPostulacion'] == 'ABIERTA' for r in opened['data']['content'])
+    current = opened['data']['content']
+    if args.production:
+        # BR-VIGENCIA mira solo el cierre: también devuelve las próximas, que aún no abren.
+        for page in range(1, -(-opened['data']['totalElements'] // 100)):
+            current.extend(request('/becas/buscar', {'page': page, 'size': 100})[1]['data']['content'])
+        assert len(current) == len({r['idBeca'] for r in current}) == opened['data']['totalElements']
+        assert all(r['estadoActiva'] for r in current)
+        in_review = {r['idBeca'] for r in rows if r['estadoPostulacion'] == 'EN_REVISION'}
+        assert {r['idBeca'] for r in current} - in_review == {r['idBeca'] for r in rows
+            if r['estadoActiva'] and r['estadoPostulacion'] in ('ABIERTA', 'PROXIMA')}
+    else:
+        assert opened['data']['totalElements'] == 7
+        assert all(r['estadoActiva'] and r['estadoPostulacion'] == 'ABIERTA' for r in current)
     _, filtered = request('/becas/catalogo/buscar', {'query': 'Funcionarios', 'size': 100})
     assert filtered['data']['totalElements'] > 0
     _, institutions = request('/instituciones')
@@ -59,7 +70,8 @@ def main():
     assert {row['nombreInstitucion'] for row in rows} <= institution_names
     report = {'verificado_utc': datetime.now(timezone.utc).isoformat(), 'origen': ORIGIN,
         'catalogo': len(rows), 'uuid_conservados': True, 'estados': states,
-        'postulaciones_abiertas': opened['data']['totalElements'],
+        'postulaciones_abiertas': states.get('ABIERTA', 0) if args.production else len(current),
+        'busqueda_vigente': len(current),
         'filtro_funcionarios': filtered['data']['totalElements'],
         'instituciones_en_selector': len(institution_names), 'selector_incluye_todo_el_catalogo': True,
         'preflight_y_cors': 'APROBADOS', 'detalles_por_estado': 'APROBADOS',
