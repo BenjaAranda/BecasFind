@@ -77,7 +77,7 @@ Pruebas: `mvn test` verifica API, transacciones y un proveedor HTTP local de pru
 
 ## Reglas del buscador — FASE 5
 
-El listado público y las recomendaciones incluyen únicamente becas activas con fecha de cierre igual o posterior al día actual en America/Santiago. La fecha de inicio no participa en este criterio, conforme a BR-VIGENCIA. No se modifica la fecha de ninguna beca para hacerla visible.
+El listado público y las recomendaciones incluyen únicamente becas activas con fecha de cierre igual o posterior al día actual en America/Santiago. Desde el 31/12/2026, «Postulaciones abiertas» (`/api/becas/buscar` y sus filtros) exige además que la fecha de inicio ya haya llegado o no esté publicada; las que aún no abren siguen en el catálogo completo como «Próxima convocatoria». No se modifica la fecha de ninguna beca para hacerla visible.
 
 Si se suministra RSH o NEM, se exigen valores registrados que satisfagan respectivamente RSH máximo >= RSH del estudiante y NEM mínimo <= NEM del estudiante. Un requisito nulo no certifica compatibilidad y se excluye para ese filtro. Si el filtro no se suministra, no restringe los resultados. Es una aplicación conservadora de las comparaciones del contrato; revisar y completar requisitos desconocidos sin inventarlos.
 

@@ -79,10 +79,10 @@ class RelevanceOrderTest extends BaseTest {
         long bicentenario = beca(mineduc, "Beca Bicentenario", null, far);
         long gratuidad = beca(mineduc, "Gratuidad", null, far);
 
-        var ids = becas.buscarBecas(null, null, null, "Relevancia-", null, null, null, "relevancia",
+        var ids = becas.buscarCatalogo(null, null, null, "Relevancia-", null, null, null, "relevancia",
                 PageRequest.of(0, 100)).map(b -> b.getIdBeca()).getContent();
         assertEquals(List.of(chile, lagos, muniAbierta, muniCerrada, gratuidad, bicentenario), ids);
-        var page = becas.buscarBecas(null, null, null, "Relevancia-", null, null, null, "relevancia", PageRequest.of(1, 2));
+        var page = becas.buscarCatalogo(null, null, null, "Relevancia-", null, null, null, "relevancia", PageRequest.of(1, 2));
         assertEquals(List.of(muniAbierta, muniCerrada), page.map(b -> b.getIdBeca()).getContent());
         assertEquals(6, page.getTotalElements());
     }

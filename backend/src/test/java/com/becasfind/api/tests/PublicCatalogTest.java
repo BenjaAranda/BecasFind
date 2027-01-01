@@ -89,6 +89,33 @@ class PublicCatalogTest extends BaseTest {
         return value == null ? null : ((Number) value).longValue();
     }
 
+    @Test void unaBecaQueAunNoAbreQuedaFueraDeAbiertasPeroSigueEnElCatalogo() {
+        var original = jdbc.queryForMap("select estado_activa,fecha_inicio_postulacion,fecha_cierre_postulacion from becas where id_beca=1");
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("America/Santiago"));
+        var id = publicScholarshipId(1);
+        try {
+            jdbc.update("update becas set estado_activa=true,fecha_inicio_postulacion=?,fecha_cierre_postulacion=? where id_beca=1",
+                    java.sql.Date.valueOf(today.plusDays(1)), java.sql.Date.valueOf(today.plusDays(30)));
+            assertFalse(ids("/api/becas/buscar").contains(id));
+            assertTrue(ids("/api/becas/catalogo/buscar").contains(id));
+            // El día en que abre ya cuenta como abierta, igual que una beca sin fecha de inicio publicada.
+            jdbc.update("update becas set fecha_inicio_postulacion=? where id_beca=1", java.sql.Date.valueOf(today));
+            assertTrue(ids("/api/becas/buscar").contains(id));
+            jdbc.update("update becas set fecha_inicio_postulacion=null where id_beca=1");
+            assertTrue(ids("/api/becas/buscar").contains(id));
+        } finally {
+            jdbc.update("update becas set estado_activa=?,fecha_inicio_postulacion=?,fecha_cierre_postulacion=? where id_beca=1",
+                    original.get("estado_activa"), original.get("fecha_inicio_postulacion"), original.get("fecha_cierre_postulacion"));
+        }
+    }
+
+    private List<String> ids(String path) {
+        var response = post(path, null, Map.of("size", 100), Map.class);
+        assertEquals(200, response.getStatusCode().value());
+        var content = (List<?>) ((Map<?, ?>) response.getBody().get("data")).get("content");
+        return content.stream().map(row -> (String) ((Map<?, ?>) row).get("idBeca")).toList();
+    }
+
     @Test void approvedUnknownDatesRemainVisibleWithoutOpeningApplications() {
         var original = jdbc.queryForMap("select public_id,estado_activa,fecha_inicio_postulacion,fecha_cierre_postulacion from becas where id_beca=1");
         var approved = catalogo.getPublicIds().iterator().next();
