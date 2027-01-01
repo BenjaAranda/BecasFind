@@ -37,6 +37,13 @@ public final class BecaSpecifications {
                 cb.greaterThanOrEqualTo(root.get("fechaCierrePostulacion"), today));
     }
 
+    /** La postulación ya comenzó, según el día en Chile, o no tiene fecha de inicio publicada. */
+    public static Specification<Beca> hasStarted(Clock clock) {
+        LocalDate today = LocalDate.now(clock);
+        return (root, query, cb) -> cb.or(cb.isNull(root.get("fechaInicioPostulacion")),
+                cb.lessThanOrEqualTo(root.get("fechaInicioPostulacion"), today));
+    }
+
     /**
      * BR-RSH (LIMITE SUPERIOR): rp.rsh_maximo_porcentaje >= parametroRsh.
      * Estudiante con RSH 60% ve becas de 60%+, no ve becas de 40%.

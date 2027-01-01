@@ -130,7 +130,10 @@ public class BecaServiceImpl implements BecaService {
 
     private Specification<Beca> visibility(boolean abiertas, boolean estatales) {
         Specification<Beca> visibility = BecaSpecifications.isVigente();
-        if (!abiertas) {
+        if (abiertas) {
+            // Una beca que aún no abre sigue en el catálogo completo como «Próxima convocatoria».
+            visibility = visibility.and(BecaSpecifications.hasStarted(java.time.Clock.system(ZoneId.of("America/Santiago"))));
+        } else {
             visibility = visibility.or((root, criteria, cb) -> root.get("publicId").in(catalogoPublico.getPublicIds()));
         }
         return estatales ? visibility.and(BecaSpecifications.isStateBenefit()) : visibility;

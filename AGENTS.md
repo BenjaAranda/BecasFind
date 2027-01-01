@@ -243,6 +243,8 @@ una query dinámica con las siguientes reglas matemáticas exactas:
 b.estado_activa = true AND b.fecha_cierre_postulacion >= CURRENT_DATE
 ```
 Solo se muestran becas activas cuya fecha de cierre no haya expirado.
+«Postulaciones abiertas» exige además que la postulación ya haya comenzado:
+`b.fecha_inicio_postulacion IS NULL OR b.fecha_inicio_postulacion <= CURRENT_DATE` (día en Chile).
 
 ### BR-RSH (Registro Social de Hogares — LÍMITE SUPERIOR)
 ```
