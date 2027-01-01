@@ -31,5 +31,5 @@ export const eyebrow = 'text-xs font-semibold uppercase tracking-[0.16em] text-s
 /** Botón principal sobre fondo azul (portada). */
 export const buttonOnDark = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-primary shadow-[0_1px_2px_rgb(0_0_0/0.2)] hover:bg-primary-wash ${press} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
 
-/** `<li>` de una BecaCard: ocupa las cuatro filas que la tarjeta alinea con sus vecinas. */
-export const becaCardItem = 'sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-0';
+/** `<li>` de una BecaCard: ocupa las tres filas que la tarjeta alinea con sus vecinas. */
+export const becaCardItem = 'sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-0';
